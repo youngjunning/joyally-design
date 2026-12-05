@@ -1,5 +1,7 @@
 # Joyally Design
 
+官网：[joyally-design.youngjunning.com](https://joyally-design.youngjunning.com/)（站点源码在 `website/`，Vercel 从此目录部署）。
+
 Joyally Design 的独立维护仓库。当前文件来自 `youngjunning/joyally-skills` 已公开的 `skills/design/joyally-design/` 快照，并以干净的首次提交建立本仓库；旧仓库保留兼容副本，安装入口已指向这里。后续新增设计方法、工具与素材在此仓库维护。其他 Joyally 技能是可选的独立依赖，不随本仓库打包。
 
 按产品任务选择设计与走查方法，按需使用语义 tokens、跨平台状态、主题资产、报告；主题和组件预设均不代替当前产品的品牌与既有设计。选择依据见[完整设计方法](references/fused-method.md)。

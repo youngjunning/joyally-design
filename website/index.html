@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="Joyally Design：从内容、网格、视觉主题到组件状态的设计方法。浏览设计体系与公开 Skill。">
+  <link rel="canonical" href="https://joyally-design.youngjunning.com/">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+  <title>Joyally Design · 让界面有远近</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Joyally Design 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Joyally <small>Design</small></span></a>
+    <nav aria-label="主导航"><a href="#system">设计体系</a><a href="#themes">视觉主题</a><a href="#method">工作方法</a><a href="/grid">网格系统</a></nav>
+    <a class="header-action" href="https://youngjunning.com/">俊宁的主页 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero page-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow">JOYALLY DESIGN / 设计语言与方法</p><h1 id="hero-title">让界面有远近，<br><em>让操作在眼前。</em></h1><p class="hero-lead">从真实内容出发，建立可解释的网格、层级和操作状态。主题改变画面的气质，共同的语义让每一次选择都可落地、可验证。</p><div class="hero-actions"><a class="button primary" href="#system">了解体系 <span aria-hidden="true">↘</span></a><a class="button secondary" href="https://github.com/youngjunning/joyally-design">查看 Skill 源码 <span aria-hidden="true">↗</span></a></div><p class="hero-note">公开源码 · 非商业使用 · 商业使用需另行授权</p></div>
+      <div class="hero-composition" aria-label="网格中的标题、内容、操作与辅助信息示意"><div class="composition-rule"></div><span class="composition-index">JD / 01 — 视觉秩序</span><div class="composition-orbit" aria-hidden="true"><span></span><span></span><span></span></div><div class="composition-caption"><small>01 / STRUCTURE</small><strong>内容决定<br>画面的秩序</strong></div><div class="composition-bottom"><span>Seed → Map<br>→ Alias → Component</span><span>24 — 36<br>响应式节奏</span></div></div>
+    </section>
+
+    <section class="section page-wrap" id="system" aria-labelledby="system-title"><div class="section-heading"><p class="eyebrow">01 / THE SYSTEM</p><h2 id="system-title">先有关系，<br>再有形式。</h2><p>网格安排阅读和比较，语义 token 保持状态一致，组件把这些决定落实到可操作的界面。</p></div><div class="principle-grid"><article><span class="principle-number">01 / CONTENT</span><h3>内容与任务</h3><p>找到主要对象、判断依据和下一步动作。用真实长文本、密集数据和空状态检查结构。</p></article><article><span class="principle-number">02 / GRID</span><h3>网格与层级</h3><p>从正文度量、版心和栏宽建立对齐轴线。允许有理由的跨栏与留白，不强制等宽等高。</p></article><article><span class="principle-number">03 / SEMANTICS</span><h3>主题与语义</h3><p>主题选择构图、色彩、材质和节奏；成功、警告、错误、焦点等状态始终保持可理解。</p></article><article><span class="principle-number">04 / STATES</span><h3>组件与验收</h3><p>按平台复用真实组件，核对键盘、触控、窄屏、减少动态效果和异常反馈。</p></article></div></section>
+
+    <section class="theme-section" id="themes" aria-labelledby="themes-title"><div class="page-wrap"><div class="section-heading horizontal"><div><p class="eyebrow">02 / VISUAL DIRECTIONS</p><h2 id="themes-title">同一套语言，<br>不同的画面气质。</h2></div><p>主题不是一层配色皮肤。每种方向都有自己的参考、构图和材质选择，同时共享内容层级与操作语义。</p></div><div class="theme-grid"><a class="theme-card theme-lake" href="https://github.com/youngjunning/joyally-design/blob/main/references/visual-language.md"><span class="theme-card-top">01 / LANDSCAPE <span aria-hidden="true">↗</span></span><span class="theme-art art-lake" aria-hidden="true"><i></i><i></i></span><strong>青山湖</strong><small>水色、雾感与安静的距离</small></a><a class="theme-card theme-garden" href="https://github.com/youngjunning/joyally-design/blob/main/references/visual-language.md"><span class="theme-card-top">02 / LANDSCAPE <span aria-hidden="true">↗</span></span><span class="theme-art art-garden" aria-hidden="true"><i></i><i></i></span><strong>苏州园林</strong><small>框景、路径与层层展开</small></a><a class="theme-card theme-plain" href="https://github.com/youngjunning/joyally-design/blob/main/references/quiet-plain.md"><span class="theme-card-top">03 / EDITORIAL <span aria-hidden="true">↗</span></span><span class="theme-art art-plain" aria-hidden="true"><i></i><i></i></span><strong>素境</strong><small>清晰、克制的内容空间</small></a></div><p class="theme-more">更多方向包括西湖、马尔代夫、阿尔卑斯雪山、香奈儿风、太空、手绘与小可风格。<a href="https://github.com/youngjunning/joyally-design#joyally-design">查看全部主题 ↗</a></p></div></section>
+
+    <section class="section page-wrap method-section" id="method" aria-labelledby="method-title"><div class="section-heading horizontal"><div><p class="eyebrow">03 / WORKING METHOD</p><h2 id="method-title">把设计判断<br>带到交付现场。</h2></div><p>Joyally Design 是供 Agent 和设计者使用的工作方法与工具。选择参考、实现界面、检查真实画面，形成一条可以回查的路径。</p></div><ol class="method-list"><li><span>01</span><div><h3>明确任务</h3><p>读者、平台、主要动作、已有品牌和不可更改的约束。</p></div></li><li><span>02</span><div><h3>量内容，定网格</h3><p>用真实样张决定容器、栏宽、间距、基线与跨屏阅读顺序。</p></div></li><li><span>03</span><div><h3>选择主题与组件</h3><p>映射语义 token，在目标项目接入合适的真实组件。</p></div></li><li><span>04</span><div><h3>看画面与状态</h3><p>逐一核对常态、焦点、加载、空状态、错误及窄屏。</p></div></li></ol><div class="method-links"><a href="/grid">阅读网格系统 <span aria-hidden="true">↗</span></a><a href="https://github.com/youngjunning/joyally-design/blob/main/DESIGN_PROCESS.md">完整设计流程 <span aria-hidden="true">↗</span></a><a href="https://github.com/youngjunning/joyally-design/blob/main/references/anti-ai-taste.md">反模板感检查 <span aria-hidden="true">↗</span></a></div></section>
+
+    <section class="install-section" id="install" aria-labelledby="install-title"><div class="page-wrap install-inner"><div><p class="eyebrow">START WITH A REAL TASK</p><h2 id="install-title">让下一张界面，<br>从问题开始。</h2><p>安装公开 Skill，说明使用者、目标平台与要完成的任务。设计方法也可直接在仓库阅读。</p></div><div class="install-panel"><span>INSTALL / GLOBAL</span><code>npx skills add youngjunning/joyally-design -g</code><button type="button" class="copy-button" data-copy="npx skills add youngjunning/joyally-design -g">复制命令</button><span class="sr-only" role="status" aria-live="polite" data-copy-status></span><small>基于 PolyForm Noncommercial 1.0.0 提供。第三方参考素材保留各自权利。</small></div></div></section>
+  </main>
+  <footer class="site-footer page-wrap"><a class="footer-brand" href="/">Joyally <em>Design</em></a><p>内容有秩序，操作有回应。</p><div><a href="/grid">网格系统</a><a href="https://github.com/youngjunning/joyally-design">GitHub</a><a href="https://youngjunning.com/">俊宁的主页</a><a href="https://polyformproject.org/licenses/noncommercial/1.0.0/">使用许可</a></div></footer>
+</body>
+</html>
