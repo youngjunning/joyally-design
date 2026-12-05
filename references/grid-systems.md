@@ -88,7 +88,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
   gap: var(--gutter);
-  width: min(100% - 2 * var(--page-inset), 72rem);
+  width: calc(100% - var(--page-inset) - var(--page-inset));
+  max-width: 72rem;
   margin-inline: auto;
 }
 .article-layout > * { min-width: 0; }
