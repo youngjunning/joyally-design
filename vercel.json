@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "website",
-  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/grid", "destination": "/grid.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
