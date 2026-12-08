@@ -29,7 +29,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 | Chrome 扩展图标制作或精修 | `joyally-icons` | 由图标技能负责设计、尺寸与实际工具栏验收 |
 | React Web 中后台 | `react-design-system.md` 与 `web-dashboard.md`；再读 `direction-workspace.md` | 新建项目使用 Next.js App Router；Joyally 自有中后台使用完整 shadcn/ui 基础；存量项目沿用现有架构和组件；H5、Chrome 扩展和 React Native 按各自平台路径 |
 | H5 页面 | `h5-ui.md`；React 项目再读 `component-workflow.md`；按内容领域读取对应参考 | Joyally 自有 React 新界面以 shadcn/ui 为基础，非 React 或存量项目保留现有组件与交互合同 |
-| Chrome 扩展页面或独立窗口 | `chrome-extension-ui.md`；React 项目再读 `component-workflow.md`；工作区界面再读 `direction-workspace.md` | Joyally 自有 React 新界面以 shadcn/ui 为基础，并按扩展打包、CSP 与实际入口验收 |
+| Chrome 扩展页面或独立窗口 | `chrome-extension-ui.md`；工作区界面再读 `direction-workspace.md` | Joyally 自有新界面使用 Tailwind CSS + daisyUI；所有交互控件通过组件样式门禁，并按扩展打包、CSP 与实际入口验收 |
 | 新界面方向未定 | 适用领域入口；领域未覆盖时 `design-direction.md` | 用真实产品事实与参考形成可落地方向；默认深化一个 |
 | 用户要求多方向或版式比较 | `task-explore.md`、`style-explorer.md` | 固定内容、主任务与 Joyally 品牌语义，比较结构、图像、密度或获准的变量 |
 | 去 AI 味、去模板感或检查生成界面 | `anti-ai-taste.md`；按页面领域继续读对应入口 | 从实际任务和画面定位问题，保留有语义的视觉表达 |
