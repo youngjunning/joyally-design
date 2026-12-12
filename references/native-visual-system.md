@@ -25,15 +25,18 @@ Use Seed → Map → Alias → Component mapping; `semantic` stores Alias roles.
 
 | Role | Default | Notes |
 | --- | --- | --- |
-| Canvas | `#F8F7F3` | warm mist, low noise |
-| Surface | `#FFFDFB` | readable content surface |
-| Surface muted | `#EDF3F1` | filters, secondary containers |
+| Canvas | `#FCFAF3` | warm mist, low noise |
+| Surface | `#FFFEFA` | readable content surface |
+| Surface muted | `#E1F0E5` | filters, secondary containers |
 | Text | `#23393D` | neutral ink, not a scenic green |
+| Feature panel | `#A7CDB8` | jade fill for a summary or header, with neutral ink for all labels |
+| Panel edge | `#79AE94` | decorative boundary on feature panels |
+| Data mark | `#39866D` | chart marks and progress on warm white or a light green track |
 | Text secondary | `#52696B` | passes normal-text contrast on canvas |
-| Primary | `#63ACA2` | visual accent; do not place small white text on it |
-| Primary action | `#78BEB3` | clear lake fill paired with `#23393D` text |
+| Primary | `#82B79B` | visual accent; do not place small white text on it |
+| Primary action | `#B4DBC3` | clear lake fill paired with `#23393D` text |
 | Focus | `#57958E` | visible boundary without becoming a large dark fill |
-| Primary container | `#E1F2EE` | selected or informative background |
+| Primary container | `#BEDFCB` | selected or informative background |
 | Success | `#356439` | accessible foreground role |
 | Warning | `#7A5B1E` | accessible foreground role |
 | Error | `#8E493E` | accessible foreground role |

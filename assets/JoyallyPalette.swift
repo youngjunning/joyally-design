@@ -1,16 +1,19 @@
 import SwiftUI
 
 enum JoyallyPalette {
-    static let canvas = Color(red: 0.973, green: 0.969, blue: 0.953)
-    static let surface = Color(red: 1.000, green: 0.992, blue: 0.984)
-    static let surfaceMuted = Color(red: 0.929, green: 0.953, blue: 0.945)
+    static let canvas = Color(red: 0.988, green: 0.980, blue: 0.953)
+    static let surface = Color(red: 1.000, green: 0.996, blue: 0.980)
+    static let surfaceMuted = Color(red: 0.882, green: 0.941, blue: 0.898)
 
     static let text = Color(red: 0.137, green: 0.224, blue: 0.239)
     static let textSecondary = Color(red: 0.322, green: 0.412, blue: 0.420)
 
-    static let lakeTeal = Color(red: 0.388, green: 0.675, blue: 0.635)
-    static let primaryAction = Color(red: 0.471, green: 0.745, blue: 0.702)
-    static let primaryContainer = Color(red: 0.882, green: 0.949, blue: 0.933)
+    static let lakeTeal = Color(red: 0.510, green: 0.718, blue: 0.608)
+    static let primaryAction = Color(red: 0.706, green: 0.859, blue: 0.765)
+    static let primaryContainer = Color(red: 0.745, green: 0.875, blue: 0.796)
+    static let lakePanel = Color(red: 0.655, green: 0.804, blue: 0.722)
+    static let lakePanelEdge = Color(red: 0.475, green: 0.682, blue: 0.580)
+    static let lakeData = Color(red: 0.224, green: 0.525, blue: 0.427)
 
     static let success = Color(red: 0.208, green: 0.392, blue: 0.224)
     static let warning = Color(red: 0.478, green: 0.357, blue: 0.118)

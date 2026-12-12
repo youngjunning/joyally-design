@@ -1,13 +1,18 @@
 :root {
-  --joyally-canvas: #f8f7f3;
-  --joyally-surface: #fffdfb;
-  --joyally-surface-muted: #edf3f1;
+  --joyally-canvas: #fcfaf3;
+  --joyally-surface: #fffefa;
+  --joyally-surface-muted: #e1f0e5;
   --joyally-text: #23393d;
   --joyally-text-secondary: #52696b;
-  --joyally-primary: #63aca2;
-  --joyally-primary-action: #78beb3;
+  --joyally-primary: #82b79b;
+  --joyally-primary-action: #b4dbc3;
+  --joyally-primary-hover: #cce5d5;
+  --joyally-primary-pressed: #98c7aa;
+  --joyally-lake-panel: #a7cdb8;
+  --joyally-lake-panel-edge: #79ae94;
+  --joyally-lake-data: #39866d;
   --joyally-on-primary: #23393d;
-  --joyally-primary-container: #e1f2ee;
+  --joyally-primary-container: #bedfcb;
   --joyally-success: #356439;
   --joyally-warning: #7a5b1e;
   --joyally-error: #8e493e;
@@ -46,11 +51,11 @@
 }
 
 .joyally-primary-action:hover {
-  background: #74b9ae;
+  background: var(--joyally-primary-hover);
 }
 
 .joyally-primary-action:active {
-  background: #68aaa1;
+  background: var(--joyally-primary-pressed);
   transform: translateY(1px);
 }
 

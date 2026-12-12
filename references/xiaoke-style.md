@@ -1,6 +1,6 @@
 # 小可风格视觉主题
 
-小可风格是独立的融合主题。它取[香奈儿风](fashion-xiaoxiang.md)的黑白对比、暖金细边和编辑式标题；取 Apple 的[设计原则](https://developer.apple.com/design/human-interface-guidelines/design-principles/)、[布局](https://developer.apple.com/design/human-interface-guidelines/layout)与[材质层级](https://developer.apple.com/design/human-interface-guidelines/materials)中的清晰层级、轻盈材质和精确反馈；取素境的留白、疏密与安静的工作顺序。默认画面保持明亮，以银白、石墨和少量暖金形成识别，不把科技感等同于蓝色或深色大屏。这些是设计方法来源，不暗示 Apple 或 Chanel 授权，也不复制其商标、系统控件或产品页面。
+小可风格是独立的融合主题。它取[香奈儿风](fashion-xiaoxiang.md)的黑白对比、暖金细边和编辑式标题；取 Apple 的[设计原则](https://developer.apple.com/design/human-interface-guidelines/design-principles/)、[布局](https://developer.apple.com/design/human-interface-guidelines/layout)与[材质层级](https://developer.apple.com/design/human-interface-guidelines/materials)中的清晰层级、轻盈材质和精确反馈；取[素境](quiet-plain.md)的留白、疏密与安静的工作顺序。默认画面保持明亮，以银白、石墨和少量暖金形成识别，不把科技感等同于蓝色或深色大屏。这些是设计方法来源，不暗示 Apple 或 Chanel 授权，也不复制其商标、系统控件或产品页面。
 
 ## 空间与内容
 

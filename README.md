@@ -2,7 +2,7 @@
 
 官网：[joyally-design.youngjunning.com](https://joyally-design.youngjunning.com/)（站点源码在 `website/`，Vercel 从此目录部署）。
 
-Joyally Design 的独立维护仓库。当前文件来自 `youngjunning/joyally-skills` 已公开的 `skills/design/joyally-design/` 快照，并以干净的首次提交建立本仓库；旧仓库保留兼容副本，安装入口已指向这里。后续新增设计方法、工具与素材在此仓库维护。其他 Joyally 技能是可选的独立依赖，不随本仓库打包。
+`youngjunning/joyally-design` 是 Joyally Design 的唯一维护源、安装源与发布源。其他 Joyally 技能是可选的独立依赖，不随本仓库打包。
 
 按产品任务选择设计与走查方法，按需使用语义 tokens、跨平台状态、主题资产、报告；主题和组件预设均不代替当前产品的品牌与既有设计。选择依据见[完整设计方法](references/fused-method.md)。
 
@@ -22,11 +22,11 @@ npx skills add youngjunning/joyally-design -g
 
 ## 去 AI 味
 
-这里的“AI 味”指任务和画面脱节的模板感，不能用来判断制作来源。Joyally Design 的[反模板感检查](references/anti-ai-taste.md)覆盖六类问题：任务焦点错位、重复容器、无语义侧边强调条、通用样式误套场景、空泛文案与整齐假数据、装饰代替反馈。例如，普通分组边缘反复出现的竖条若不表示状态或位置，就用标题和间距分组；若它表示当前步骤，则保留并配上可见文字。检查依据来自[一手设计研究与规范](references/ai-taste-research.md)，颜色、圆角和渐变本身不作为缺陷。
+这里的“AI 味”指任务和画面脱节的模板感，不能用来判断制作来源。Joyally Design 的[反模板感检查](references/anti-ai-taste.md)覆盖任务焦点错位、重复容器、无语义强调线、悬空或错位的引线、通用样式误套场景、布局解释失效与文案复述、空泛文案与整齐假数据、装饰代替反馈。例如，普通分组边缘反复出现的竖条若不表示状态或位置，就用标题和间距分组；若它表示当前步骤，则保留并配上可见文字。检查依据来自[一手设计研究与规范](references/ai-taste-research.md)，颜色、圆角和渐变本身不作为缺陷。
 
 ## 快速上手
 
-安装后，在支持 Skills 的对话里输入 `$joyally-design`，接着写任务、使用者、要保留的约束和预期交付。
+安装后，在支持 Skills 的对话里输入 `$joyally-design`，接着写任务、使用者、要保留的约束和预期交付。独立图标任务交给 `joyally-icons`。
 
 | 场景 | 可复制的提问 | 预期交付 |
 | --- | --- | --- |
@@ -53,10 +53,10 @@ node scripts/design-engine.mjs deck "$output_dir/joyally-deck" --scenario projec
 printf "%s\n" "$output_dir/joyally-deck/index.html"
 ```
 
-图表与结构化图示另装 `joyally-charts` 并使用其命令；本仓库只提供页面视觉系统与设计评审。`scripts/validate-diagram-theme.py` 和旧 `diagram` 转发入口仅在 `joyally-charts` 与本技能安装于相邻目录时可用；没有该依赖时可以独立使用本仓库的其他能力。
+图表与结构化图示另装 `joyally-charts` 并使用其命令和验证器；本仓库只提供页面视觉系统与设计评审，不保留图表命令、运行时或跨技能验证器的兼容入口。
 
 ## 视觉与许可
 
 报告、原生示例与图表遵循 [token 契约](references/token-contract.md)。交互图表的四种样式 共用语义颜色，保留构图、线条与动效特点。旧项目已复制的源码不自动重写；原生 CSS 统一使用 `joyally-` 前缀。
 
-默认本地交付，托管使用调用项目已授权的服务。公开包不依赖内部上传工具。Joyally Design 自身源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，允许非商业使用、修改和分发；商业使用需另行授权。演示资源的 MIT 许可随产物打包。从 `node scripts/design-engine.mjs --help` 查看报告与演示命令；图表新调用统一使用 `joyally-charts/scripts/joyally-diagram.mjs`，旧 `diagram` 命令仅作弃用转发。
+默认本地交付，托管使用调用项目已授权的服务。公开包不依赖内部上传工具。Joyally Design 自身源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，允许非商业使用、修改和分发；商业使用需另行授权。演示资源的 MIT 许可随产物打包。从 `node scripts/design-engine.mjs --help` 查看报告与演示命令；图表新调用统一交给实际发现的 `joyally-charts` 技能。

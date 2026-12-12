@@ -1,1 +1,4 @@
-:root { --bg:#f8f7f3; --bg-soft:#edf3f1; --surface:#fffdfb; --surface-2:#f1f8f6; --border:rgba(99,172,162,.22); --border-strong:rgba(87,149,142,.44); --text-1:#23393d; --text-2:#52696b; --text-3:#5f7475; --accent:#3c746e; --accent-2:#63aca2; --accent-3:#a8d8cf; --good:#356439; --warn:#96620f; --bad:#a7472d; --grad:linear-gradient(90deg,#3c746e,#4f8e87,#57958e); --grad-soft:linear-gradient(135deg,#f1f8f6,#f8f7f3 65%,#edf3f1); --font-display:var(--font-sans); }
+:root { --bg:#fcfaf3; --bg-soft:#e1f0e5; --surface:#fffefa; --surface-2:#edf7ee; --border:rgba(99,172,162,.22); --border-strong:rgba(87,149,142,.44); --text-1:#23393d; --text-2:#52696b; --text-3:#5f7475; --accent:#3c746e; --accent-2:#82b79b; --lake-data:#39866d; --accent-3:#a8d8cf; --good:#356439; --warn:#96620f; --bad:#a7472d; --grad:linear-gradient(90deg,#3c746e,#4f8e87,#57958e); --grad-soft:linear-gradient(135deg,#edf7ee,#fcfaf3 65%,#e1f0e5); --font-display:var(--font-sans); }
+.joyally-deck .deck-bar-fill { background: var(--lake-data); }
+.joyally-deck .deck-chart-svg .plot { stroke: var(--lake-data); }
+.joyally-deck .deck-chart-svg .dot { fill: var(--lake-data); }

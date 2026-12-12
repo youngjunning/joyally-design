@@ -26,10 +26,10 @@ Empty work surfaces may use visible but soft neutral gray-white mist at their ed
 
 | Source cue | Token direction | UI use |
 | --- | --- | --- |
-| Clear lake teal and mist reflection | `#63ACA2` / `#78BEB3` family | Primary actions, focus, navigation and Chat selection |
+| Clear lake teal and mist reflection | `#82B79B` / `#B4DBC3` family | Primary actions, focus, navigation and Chat selection |
 | Red and yellow cypress foliage | `#C86848` / `#D89848` sampled highlights; `#A7472D` / `#96620F` readable status text | Foliage artwork, error and warning feedback |
 | Low sun and water sparkle | Small localized highlights | Never a page-wide color wash |
-| Warm mist-white paper | `#F8F7F3` / `#FFFDFB` | Canvas, cards, readable content surfaces |
+| Warm mist-white paper | `#FCFAF3` / `#FFFEFA` | Canvas, cards, readable content surfaces |
 
 Primary actions, selected navigation, Chat rows and other active controls use clear lake-teal fills with dark text. The light theme does not use deep lake green as a seed or a large interaction surface. A stronger teal may support small links, icons and focus boundaries. Red cypress is reserved for error and destructive feedback, yellow cypress for warning, each paired with an icon or label. Keep these semantic colors off large interactive surfaces; success remains green and the rest of the interface stays quiet.
 
@@ -106,7 +106,7 @@ The executable appearance contract lives in `joyally-design.tokens.json.appearan
 - `materialTokens` contains surface alpha, quiet-border alpha, blur and fallback behavior for each material. `celadon-glaze` is the more opaque, glaze-like surface; `glass` is more translucent and is restricted to perimeter/orientation surfaces.
 - `materialRules` is a hard boundary: `surfaceRoles` names material-bearing chrome and opaque reading areas; transparency is forbidden behind evidence/table/code/log/long text, and `semanticColorsUnaffected` must remain `true`.
 
-When changing theme tokens or material, update the JSON first and run `python3 .codex/skills/joyally-design/scripts/validate-joyally-tokens.py`. Do not add a CSS selector or page-local variable without a corresponding contract entry. If a browser cannot support `backdrop-filter`, or the user requests reduced transparency, remove the effect and use the declared opaque fallback; do not lower text contrast to preserve the material.
+When changing theme tokens or material, update the JSON first and run `python3 scripts/validate-joyally-tokens.py` from the Joyally Design directory. Do not add a CSS selector or page-local variable without a corresponding contract entry. If a browser cannot support `backdrop-filter`, or the user requests reduced transparency, remove the effect and use the declared opaque fallback; do not lower text contrast to preserve the material.
 
 ### Element coverage and material boundaries
 
@@ -144,7 +144,7 @@ In product language, call `celadon-glaze` **青瓷釉** or a **surface material*
 | Validated outcome | `success` | Complete or verified state |
 | Attention and risk | `warning`, `error` | Explicit severity with text/icon support |
 
-The bundled 青山湖 palette anchors are lake teal `#63ACA2`, clear-lake action `#78BEB3` with neutral ink `#23393D`, focus teal `#57958E`, and warm mist-white background `#F8F7F3`. Cypress remains the success family rather than the main interaction fill. Copper foliage and cool mist remain local accents; lake mist `#A8D8CF` can mark atmosphere without covering reading surfaces.
+In the 青山湖 light preset, use ivory `background` (#FCFAF3) for the page and warm white `surface` (#FFFEFA) for reading cards. Give a summary or feature header `lakePanel` (#A7CDB8) with an optional `lakePanelEdge` (#79AE94). Use neutral `text` (#23393D) for every label on that panel. A pale green track (`surfaceMuted`, #E1F0E5) and a stronger `lakeData` mark (#39866D) keep progress visible. Use `primaryAction` (#B4DBC3) with a dark label, `primaryHover` (#CCE5D5) and `primaryPressed` (#98C7AA) for the main control. Use `primaryContainer` (#BEDFCB) for selection. Cypress remains the success family.
 
 ## Report hierarchy
 

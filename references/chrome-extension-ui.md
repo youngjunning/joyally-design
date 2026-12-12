@@ -1,6 +1,6 @@
 # Chrome 扩展界面
 
-从 [主入口](../SKILL.md) 进入 Chrome 扩展的 popup、options、side panel 或独立窗口设计时读取。扩展图标另读 [扩展图标](chrome-extension-icon.md)。
+从 [主入口](../SKILL.md) 进入 Chrome 扩展的 popup、options、side panel 或独立窗口设计时读取。扩展图标的独立设计、尺寸适配与真实工具栏验收交给 `joyally-icons`。
 
 ## 组件基础
 

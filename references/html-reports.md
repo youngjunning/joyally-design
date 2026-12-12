@@ -27,6 +27,7 @@ The lake report uses an editorial hierarchy: a Song-style display title, a decis
 
 ## Authoring rules
 
+- Before drafting or rewriting reader-facing report copy, use `joyally-writing`. Give it the audience, decision questions, verified findings, counts and denominators, source links, uncertainty, and required section order. It owns titles, conclusions, explanatory text, chart captions, table labels, and editorial acceptance. Joyally Design lays out the approved copy; layout changes that alter meaning return to the writing pass. A report remains an analysis artifact, not a long-form article: keep evidence tables and charts, cut repeated qualifications, and preserve unknowns beside the affected claim.
 - Start from the Joyally Design report shell and its local layout primitives.
 - Put the report's actual takeaway and its most important measured value in the first screen. Use a short metric strip only when each figure has a clear unit, comparison baseline, and source; use a simple visual comparison when it helps readers see a real change.
 - Use semantic tokens in report content. Add a new Joyally Design token only when existing roles cannot express the meaning.

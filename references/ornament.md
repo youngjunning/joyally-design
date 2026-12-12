@@ -18,7 +18,7 @@
 | 颗粒质感 | `feTurbulence type="fractalNoise"` 生成噪声，`feColorMatrix` 把它染成页面的颜色并控制透明度，写成 data URI 平铺成 `background-image`。细颗粒 `baseFrequency` 约 0.8–0.9、透明度 0.05–0.08；再叠一层约 0.004 的大块起伏，表面就不是均匀色块 | 加 `stitchTiles="stitch"` 避免拼缝。做成固定尺寸的平铺图，不把 `filter` 挂在整页或滚动容器上，否则每次重绘都要重算。只在方向本身有实物材质时加，不当作提升质感的通用补丁 |
 | 手绘框、粗糙边缘、大号数字的毛边 | `feTurbulence` 接 `feDisplacementMap`，`scale` 约 1.5–3。同类图形各换一个 `seed`，不要一模一样 | 正文不加；`scale` 太大像坏了。滤镜区域默认只向外留 10%，位移、光晕和投影会被裁掉，给 `filter` 设足够的 `x`、`y`、`width`、`height` |
 | 沿弧线或环形排字 | `<textPath>` 配 `startOffset="50%"` 和 `text-anchor="middle"` 居中 | 字放在弧的外侧；放在内侧，字距被挤压，字形会相撞。手机换一套 `viewBox` 重新取景，不只是等比缩小 |
-| 下划线、轨迹、连接两处内容的引线 | `path` 加 `stroke-linecap="round"`；缩放时线宽不变用 `vector-effect="non-scaling-stroke"`；描线动画设 `pathLength="1"` 和 `stroke-dasharray="1"`，让 `stroke-dashoffset` 从 1 走到 0 | 引线两端要真的指向内容。让光点沿线流动：用一段短虚线加长间隔，动画 `stroke-dashoffset`，再叠一份模糊的副本当光晕 |
+| 有必要显示的轨迹或连接关系 | `path` 加 `stroke-linecap="round"`；缩放时线宽不变用 `vector-effect="non-scaling-stroke"`；确需描线时设 `pathLength="1"` 和 `stroke-dasharray="1"`，让 `stroke-dashoffset` 从 1 走到 0 | 先按[反模板感检查](anti-ai-taste.md)确认邻近与对齐不足以说明关系；引线两端绑定真实对象，运动和缩放后仍对准。线条和光晕只在它们增加可读信息时使用 |
 
 颜色统一用 `currentColor` 或设计变量，让效果跟着主题和深色模式变。
 

@@ -37,4 +37,4 @@
 
 ## 图表配色
 
-`joyally-design.tokens.json` 的 `diagram.light` / `diagram.dark` 是交互图表的配色源。通用画布与文字引用已有 seed，七种图表类别保留可区分的独立色相。四种 preset 使用同一映射，打印以浅色类别配色加白色背景输出。运行 `validate-diagram-theme.py` 检查模板映射及正文、节点和连线对比度。湖色种子保留原有命名，原生 CSS 使用 `joyally-` 前缀。手绘主题中的 Chart 使用 Looseleaf 组件与图表 tokens；需要导出到既有交互图表引擎时另做该引擎的映射，不把组件主题样本冒充现有 diagram preset。
+`joyally-design.tokens.json` 的 `diagram.light` / `diagram.dark` 是交互图表的页面配色源。通用画布与文字引用已有 seed，七种图表类别保留可区分的独立色相。Joyally Design 只维护这套视觉语义；图表模板映射、正文、节点、连线对比度和打印输出由 `joyally-charts` 自己验证。湖色种子保留原有命名，原生 CSS 使用 `joyally-` 前缀。手绘主题中的 Chart 使用 Looseleaf 组件与图表 tokens；需要导出到既有交互图表引擎时另做该引擎的映射，不把组件主题样本冒充现有 diagram preset。

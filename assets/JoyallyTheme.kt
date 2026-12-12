@@ -4,18 +4,23 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
+val JoyallyLightDataMark = Color(0xFF39866D)
+
 val JoyallyLightColors = lightColorScheme(
-    primary = Color(0xFF78BEB3),
+    primary = Color(0xFFB4DBC3),
     onPrimary = Color(0xFF23393D),
-    primaryContainer = Color(0xFFE1F2EE),
+    primaryContainer = Color(0xFFBEDFCB),
     onPrimaryContainer = Color(0xFF23393D),
+    secondaryContainer = Color(0xFFA7CDB8),
+    onSecondaryContainer = Color(0xFF23393D),
+    outlineVariant = Color(0xFF79AE94),
     secondary = Color(0xFFA8D8CF),
     onSecondary = Color(0xFF23393D),
-    background = Color(0xFFF8F7F3),
+    background = Color(0xFFFCFAF3),
     onBackground = Color(0xFF23393D),
-    surface = Color(0xFFFFFDFB),
+    surface = Color(0xFFFFFEFA),
     onSurface = Color(0xFF23393D),
-    surfaceVariant = Color(0xFFEDF3F1),
+    surfaceVariant = Color(0xFFE1F0E5),
     onSurfaceVariant = Color(0xFF52696B),
     error = Color(0xFF8E493E),
     onError = Color(0xFFFFFFFF),

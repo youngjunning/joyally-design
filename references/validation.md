@@ -15,6 +15,7 @@ Do not claim completion from source inspection or a successful build alone.
 9. Verify every visible component state's foreground/background pair from computed or runtime colors, not only source hex values. Normal text must reach 4.5:1; large text, disabled labels, functional icons, and visible control boundaries must reach 3:1. A local background override must carry its matching foreground override in the same scope.
 10. Inspect performance while atmosphere is idle, offscreen, and backgrounded.
 11. For rounded interactive containers such as report disclosures, inspect all four corners in default, hover, keyboard focus, and expanded states. The fill must remain clipped inside one continuous border; use the bundled `report-disclosure` pattern for generated reports.
+12. For every new or changed layout, complete the [post-implementation spacing acceptance](layout.md#实现后间距验收): inspect the real page and adjacent module boundaries at supported viewports, fix spacing at its owning container, and recheck the same content states. Keep viewport, state, findings, and screenshot references; source tokens and automated checks alone do not pass this gate.
 
 ## Style gate
 

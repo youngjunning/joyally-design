@@ -78,7 +78,7 @@ npx skills add youngjunning/joyally-skills --skill joyally-image -g
 | 中后台／工作台（Next.js Web） | Joyally 自有中后台与可交互 Demo 使用 Next.js App Router；读 [React 设计系统](references/react-design-system.md) 与[工作台](references/web-dashboard.md)。基础控件来自项目维护的 Joyally 组件库，使用 shadcn/ui 作为组件基线；同时按页面任务实际接入 Magic UI 组件，承担信息呈现或操作反馈的明确职责。不能只用原生 HTML、CSS、JavaScript 仿造产品界面。存量非 Next.js 项目的框架迁移单独评估 |
 | 落地页（含官网首页、产品介绍页） | [Landing page](references/web-landing-page.md)；按实际平台选组件基础，需要展示或交互动效时再考虑 Magic UI、React Bits；制作产品界面演示、Banner 或 Bento 展示素材时读 [StageShow 接入](references/stageshow.md) |
 | Chrome 扩展界面 | [扩展界面](references/chrome-extension-ui.md)；Joyally 自有新界面使用 Tailwind CSS + daisyUI，存量扩展沿用成熟组件基础，但所有面向用户的交互控件必须使用组件样式，不能呈现裸 HTML 默认外观 |
-| Chrome 扩展图标 | [扩展图标](references/chrome-extension-icon.md) |
+| Chrome 扩展图标 | `joyally-icons`；本 Skill 只负责扩展页面视觉系统与图标在页面中的集成 |
 
 按交付场景选组件基础：Joyally Design 自有的 Next.js Web 产品界面在本地维护 shadcn/ui 基线和 Joyally 业务组合组件，中后台及其可交互 Demo 同时接入合适的 Magic UI 组件；HTML 报告、静态介绍页和 HTML PPT 仍按各自交付模式处理。H5 与 Chrome 扩展的新界面按平台路径处理触控、尺寸、CSP 和打包；存量其他项目先沿用已有组件体系并按获准范围升级。验收时核对组件源码、导入、实际渲染状态和关键交互，不把安装依赖或手写相似外观当成接入。
 
@@ -99,7 +99,7 @@ npx skills add youngjunning/joyally-skills --skill joyally-image -g
 
 所有数据图表与结构化图示由 `joyally-charts` 负责语义、绘制和运行时；需要无字背景或其他图像素材时由 `joyally-image` 提供。本 Skill 按需提供页面配色、字体、层级、材质和设计验收，不接管图表实现。
 
-1. 新建报告：明确读者、决策与证据结构，读取 [设计系统](references/design-system.md)、[报告语言](references/report-language.md)、[网格系统](references/grid-systems.md)、[布局](references/layout.md) 与 [HTML 报告](references/html-reports.md)。报告只用 Joyally 自有模板和样式。
+1. 新建报告：明确读者、决策与证据结构，读取 [设计系统](references/design-system.md)、[报告语言](references/report-language.md)、[网格系统](references/grid-systems.md)、[布局](references/layout.md) 与 [HTML 报告](references/html-reports.md)。生成或改写面向读者的标题、结论、分析说明、图注与表头时，使用实际安装名 `joyally-writing` 完成写作和编辑验收；本 Skill 负责获准文案的布局与视觉验收，并保留数据和证据边界。报告只用 Joyally 自有模板和样式。
    制作需要逐页播放、讲稿或现场演示的 HTML PPT 时读[演示文稿](references/presentations.md)，选 Joyally 主题并用独立的 `deck` 命令；阅读型报告继续用 `report`。
    制作社交平台封面、轮播内页或可分享图文时读[社交卡片](references/social-cards.md)，按内容选 `editorial`、`swiss` 或 `poster`，生成单张 HTML 并导出 PNG；这一路径与阅读型报告、演示文稿分别交付。
    当报告或演示转为内容已锁定、纸面优先的静态成品时，按“纸面与静态成品”选择对应 Joyally 输出路径；需要可编辑 PPTX 时在 brief 中明确格式。不要同时以 `report`、`deck` 与静态文档重复出多版，先确定一次明确交付。
@@ -138,7 +138,6 @@ node <skill-dir>/scripts/design-engine.mjs deck-bundle <output-dir>/index.html -
 node <skill-dir>/scripts/design-engine.mjs --help
 python3 <skill-dir>/scripts/validate-joyally-tokens.py
 python3 <skill-dir>/scripts/validate-native-tokens.py
-python3 <skill-dir>/scripts/validate-diagram-theme.py
 node <skill-dir>/scripts/validate-joyally-html.mjs <output-dir>/index.html
 ```
 

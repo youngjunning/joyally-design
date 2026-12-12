@@ -129,10 +129,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
 .social-card--swiss .social-card__highlight { align-self: flex-start; }
 
 .social-card--poster {
-  --paper: #e7f1ee;
+  --paper: #e1f0e5;
   --ink: #23393d;
   --muted: #52696b;
-  --accent: #78beb3;
+  --accent: #39866d;
   --line: rgba(35, 57, 61, .42);
   background: var(--paper);
 }
@@ -153,21 +153,21 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   margin: 0 -80px -68px;
   padding: 30px 80px;
   border: 0;
-  color: #f4f8f6;
-  background: var(--ink);
+  color: var(--ink);
+  background: #a7cdb8;
 }
 .social-card--poster.social-card--insight {
-  --paper: #dff1ed;
+  --paper: #cce5d5;
   --ink: #23393d;
   --muted: #52696b;
-  --accent: #78beb3;
+  --accent: #39866d;
   --line: rgba(35, 57, 61, .42);
 }
 .social-card--poster.social-card--insight .social-card__main { justify-content: flex-start; }
 .social-card--poster.social-card--insight .social-card__title { font-size: 108px; }
 .social-card--poster.social-card--insight .social-card__eyebrow,
-.social-card--poster.social-card--insight .social-card__highlight { color: #23393d; background: #a8d8cf; }
-.social-card--poster.social-card--insight .social-card__bottom { color: #23393d; background: #a8d8cf; }
+.social-card--poster.social-card--insight .social-card__highlight { color: #23393d; background: #a7cdb8; }
+.social-card--poster.social-card--insight .social-card__bottom { color: #23393d; background: #a7cdb8; }
 
 .social-card--insight .social-card__main { justify-content: flex-start; padding-top: 116px; }
 .social-card--insight .social-card__title { font-size: 90px; line-height: 1.16; }
