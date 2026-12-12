@@ -25,18 +25,33 @@ const commands = {
 const [command, ...args] = process.argv.slice(2);
 if (!command || command === '--help') {
   process.stdout.write(`Joyally Design
-Usage: node <joyally-dir>/scripts/design-engine.mjs <${Object.keys(commands).join('|')}|path|run> [tool arguments]
-report <output-dir>: generate a scrolling HTML report
-social-card <output-dir> --title <text> --subtitle <text> --credit <source>: generate a 3:4 social card
-social-render <index.html> [--out <image.png>]: export a social card as PNG
-deck <output-dir> [--scenario <name>|--source <deck.json>]: generate a Joyally presentation
-deck-gallery <output-dir>: preview Joyally presentation themes and layouts
-deck-render <index.html> --format png|pdf: export slides
-deck-bundle <index.html> --out <standalone.html>: bundle a deck into one HTML file
-interactive diagrams and data charts: use the joyally-charts skill
-image generation and editing: use the joyally-image skill
-path <relative-file>: show a bundled reference, asset or script path
-run <script-name> [...arguments]: run a bundled script
+Usage: node scripts/design-engine.mjs <command> [arguments]
+
+Create a first editable report (choose a new output directory):
+  node scripts/design-engine.mjs report my-report --title "Weekly review"
+  Open my-report/index.html in a browser, then replace the sample content.
+
+Create a deliverable:
+  report <output-dir>                  Scrolling HTML report
+  deck <output-dir>                    HTML slides; use --source for your slide content
+  social-card <output-dir> --title <text> --subtitle <text> --credit <source>
+
+Preview and export:
+  deck-gallery <output-dir>            Preview presentation themes and layouts
+  deck-bundle <index.html> --out <standalone.html>
+  deck-render <index.html> --format png|pdf
+  social-render <index.html> [--out <image.png>]
+
+Design tools:
+  explore, cards                       Build style comparisons or card previews
+  shoot, measure                       Capture a page or measure a reference
+  media, prep-image                    Curate or prepare image assets
+  design-check                         Check a design specification
+  path <relative-file>                 Locate a bundled reference, asset or script
+  run <script-name> [...arguments]     Run a bundled script
+
+For interfaces, open the target project in your Agent and describe the task to $joyally-design.
+For command options, see references/capability-routing.md.
 `);
   process.exit(command ? 0 : 2);
 }

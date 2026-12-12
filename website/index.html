@@ -4,33 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="Joyally Design：从内容、网格、视觉主题到组件状态的设计方法。浏览设计体系与公开 Skill。">
+  <meta name="description" content="在 Codex 等支持 Skills 的 Agent 中使用 Joyally Design。选择页面、报告、演示稿或卡片，复制任务并查看成品示例。">
   <link rel="canonical" href="https://joyally-design.youngjunning.com/">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/site.js" defer></script>
-  <title>Joyally Design · 让界面有远近</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+  <title>Joyally Design · 使用手册</title>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <a class="brand" href="/" aria-label="Joyally Design 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Joyally <small>Design</small></span></a>
-    <nav aria-label="主导航"><a href="#system">设计体系</a><a href="#themes">视觉主题</a><a href="#method">工作方法</a><a href="/grid">网格系统</a></nav>
-    <a class="header-action" href="https://youngjunning.com/">俊宁的主页 <span aria-hidden="true">↗</span></a>
+    <nav aria-label="主导航"><a href="#tasks">任务示例</a><a href="#method">设计参考</a><a href="grid.html">网格练习</a></nav>
+    <a class="header-action" href="https://github.com/youngjunning/joyally-design">GitHub ↗</a>
   </header>
-  <main id="main">
-    <section class="hero page-wrap" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="eyebrow">JOYALLY DESIGN / 设计语言与方法</p><h1 id="hero-title">让界面有远近，<br><em>让操作在眼前。</em></h1><p class="hero-lead">从真实内容出发，建立可解释的网格、层级和操作状态。主题改变画面的气质，共同的语义让每一次选择都可落地、可验证。</p><div class="hero-actions"><a class="button primary" href="#system">了解体系 <span aria-hidden="true">↘</span></a><a class="button secondary" href="https://github.com/youngjunning/joyally-design">查看 Skill 源码 <span aria-hidden="true">↗</span></a></div><p class="hero-note">公开源码 · 非商业使用 · 商业使用需另行授权</p></div>
-      <div class="hero-composition" aria-label="网格中的标题、内容、操作与辅助信息示意"><div class="composition-rule"></div><span class="composition-index">JD / 01 — 视觉秩序</span><div class="composition-orbit" aria-hidden="true"><span></span><span></span><span></span></div><div class="composition-caption"><small>01 / STRUCTURE</small><strong>内容决定<br>画面的秩序</strong></div><div class="composition-bottom"><span>Seed → Map<br>→ Alias → Component</span><span>24 — 36<br>响应式节奏</span></div></div>
+  <main id="main" class="guide page-wrap">
+    <div class="guide-intro">
+      <div><p class="guide-label">Joyally Design 使用手册</p><h1>用 Agent 做设计</h1>
+      <p>在 Codex 等支持 Skills 的工具里，新建界面、打磨已有页面，或把手头的材料做成报告、演示稿和卡片。</p></div>
+      <section class="install" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">第一次用？先在终端安装</h2>
+        <div class="command"><code id="install-command">npx skills add youngjunning/joyally-design -g</code>
+        <button hidden type="button" data-copy-from="install-command">复制命令</button></div>
+        <p>需要 Node.js 和 npm。装好后，在 Agent 里打开你的项目。</p>
+      </section>
+    </div>
+    <div class="workbench">
+      <section id="tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">选一个任务，贴进对话</h2>
+        <div class="task-list">
+          <details name="task" open>
+            <summary><strong>做一个新页面</strong><span>可操作的页面</span></summary>
+            <div class="task-body"><p id="prompt-1"><b>$joyally-design</b> 做一个可以在浏览器打开的网格排版练习页。让我在 8、20、32 个字段之间切换，看同一段标题、正文和插图如何重排。请实现页面，并检查手机和键盘操作。</p>
+              <p class="task-note">这个例子可以在空项目中开始。</p><button hidden type="button" data-copy-from="prompt-1">复制这条任务</button>
+            </div>
+          </details>
+          <details name="task">
+            <summary><strong>改进现有页面</strong><span>修改与前后对照</span></summary>
+            <div class="task-body"><p id="prompt-2"><b>$joyally-design</b> 精修附图里的设置页。保留字段和保存逻辑，让我能找到校验失败的字段并重新提交。</p>
+              <p class="task-note">附上页面路径或截图。需要直接修改时，在 Agent 里打开对应项目。</p><button hidden type="button" data-copy-from="prompt-2">复制这条任务</button>
+            </div>
+          </details>
+          <details name="task">
+            <summary><strong>评审一个界面</strong><span>问题与改法</span></summary>
+            <div class="task-body"><p id="prompt-3"><b>$joyally-design</b> 只评审这个结算页。沿着确认订单这条路径，标出容易误操作的位置，按影响排序并给出依据和改法。</p>
+              <p class="task-note">附上界面截图或可访问的页面。</p><button hidden type="button" data-copy-from="prompt-3">复制这条任务</button>
+            </div>
+          </details>
+          <details name="task">
+            <summary><strong>排一份报告</strong><span>可打印的 HTML</span></summary>
+            <div class="task-body"><p id="prompt-4"><b>$joyally-design</b> 把附件里的工单数据做成可打印的 HTML 周报。给运营负责人看，保留统计口径和来源。</p>
+              <p class="task-note">附上数据或已确认的文稿。</p><button hidden type="button" data-copy-from="prompt-4">复制这条任务</button>
+            </div>
+          </details>
+          <details name="task">
+            <summary><strong>做一套演示稿</strong><span>离线 HTML 演示</span></summary>
+            <div class="task-body"><p id="prompt-5"><b>$joyally-design</b> 把这份提纲做成能离线播放的 HTML 演示稿，每页配讲稿。</p>
+              <p class="task-note">附上提纲，写明听众和演讲时长。</p><button hidden type="button" data-copy-from="prompt-5">复制这条任务</button>
+            </div>
+          </details>
+          <details name="task">
+            <summary><strong>做一张分享卡片</strong><span>HTML 与 PNG</span></summary>
+            <div class="task-body"><p id="prompt-6"><b>$joyally-design</b> 用这段定稿和署名做一张 3:4 分享卡片，交付可编辑的 HTML 和 PNG。</p>
+              <p class="task-note">附上标题、正文和署名。</p><button hidden type="button" data-copy-from="prompt-6">复制这条任务</button>
+            </div>
+          </details>
+        </div>
+      </section>
+      <aside class="specimen">
+        <h2>成品示例</h2>
+        <a href="grid.html" class="print">
+          <span class="print-kicker">交互网页 <span lang="en">Grid systems</span></span>
+          <strong>网格<br>排版练习</strong>
+          <span class="field-drawing" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="print-link">打开练习页 <span aria-hidden="true">↗</span></span>
+        </a>
+        <p>在 8、20、32 个字段间切换，观察同一份内容怎样重新排列。</p>
+      </aside>
+    </div>
+    <section id="method" class="library" aria-labelledby="method-title">
+      <h2 id="method-title">设计参考</h2>
+      <a id="system" href="https://github.com/youngjunning/joyally-design/blob/main/DESIGN_PROCESS.md"><strong>设计流程</strong><span>从任务范围到页面验收</span></a>
+      <a id="themes" href="https://github.com/youngjunning/joyally-design/blob/main/references/fused-method.md"><strong>品牌与主题</strong><span>从现有品牌选择视觉方向</span></a>
+      <a href="https://github.com/youngjunning/joyally-design/blob/main/references/capability-routing.md"><strong>工具索引</strong><span>查平台、组件与生成命令</span></a>
     </section>
-
-    <section class="section page-wrap" id="system" aria-labelledby="system-title"><div class="section-heading"><p class="eyebrow">01 / THE SYSTEM</p><h2 id="system-title">先有关系，<br>再有形式。</h2><p>网格安排阅读和比较，语义 token 保持状态一致，组件把这些决定落实到可操作的界面。</p></div><div class="principle-grid"><article><span class="principle-number">01 / CONTENT</span><h3>内容与任务</h3><p>找到主要对象、判断依据和下一步动作。用真实长文本、密集数据和空状态检查结构。</p></article><article><span class="principle-number">02 / GRID</span><h3>网格与层级</h3><p>从正文度量、版心和栏宽建立对齐轴线。允许有理由的跨栏与留白，不强制等宽等高。</p></article><article><span class="principle-number">03 / SEMANTICS</span><h3>主题与语义</h3><p>主题选择构图、色彩、材质和节奏；成功、警告、错误、焦点等状态始终保持可理解。</p></article><article><span class="principle-number">04 / STATES</span><h3>组件与验收</h3><p>按平台复用真实组件，核对键盘、触控、窄屏、减少动态效果和异常反馈。</p></article></div></section>
-
-    <section class="theme-section" id="themes" aria-labelledby="themes-title"><div class="page-wrap"><div class="section-heading horizontal"><div><p class="eyebrow">02 / VISUAL DIRECTIONS</p><h2 id="themes-title">同一套语言，<br>不同的画面气质。</h2></div><p>主题不是一层配色皮肤。每种方向都有自己的参考、构图和材质选择，同时共享内容层级与操作语义。</p></div><div class="theme-grid"><a class="theme-card theme-lake" href="https://github.com/youngjunning/joyally-design/blob/main/references/visual-language.md"><span class="theme-card-top">01 / LANDSCAPE <span aria-hidden="true">↗</span></span><span class="theme-art art-lake" aria-hidden="true"><i></i><i></i></span><strong>青山湖</strong><small>水色、雾感与安静的距离</small></a><a class="theme-card theme-garden" href="https://github.com/youngjunning/joyally-design/blob/main/references/visual-language.md"><span class="theme-card-top">02 / LANDSCAPE <span aria-hidden="true">↗</span></span><span class="theme-art art-garden" aria-hidden="true"><i></i><i></i></span><strong>苏州园林</strong><small>框景、路径与层层展开</small></a><a class="theme-card theme-plain" href="https://github.com/youngjunning/joyally-design/blob/main/references/quiet-plain.md"><span class="theme-card-top">03 / EDITORIAL <span aria-hidden="true">↗</span></span><span class="theme-art art-plain" aria-hidden="true"><i></i><i></i></span><strong>素境</strong><small>清晰、克制的内容空间</small></a></div><p class="theme-more">更多方向包括西湖、马尔代夫、阿尔卑斯雪山、香奈儿风、太空、手绘与小可风格。<a href="https://github.com/youngjunning/joyally-design#joyally-design">查看全部主题 ↗</a></p></div></section>
-
-    <section class="section page-wrap method-section" id="method" aria-labelledby="method-title"><div class="section-heading horizontal"><div><p class="eyebrow">03 / WORKING METHOD</p><h2 id="method-title">把设计判断<br>带到交付现场。</h2></div><p>Joyally Design 是供 Agent 和设计者使用的工作方法与工具。选择参考、实现界面、检查真实画面，形成一条可以回查的路径。</p></div><ol class="method-list"><li><span>01</span><div><h3>明确任务</h3><p>读者、平台、主要动作、已有品牌和不可更改的约束。</p></div></li><li><span>02</span><div><h3>量内容，定网格</h3><p>用真实样张决定容器、栏宽、间距、基线与跨屏阅读顺序。</p></div></li><li><span>03</span><div><h3>选择主题与组件</h3><p>映射语义 token，在目标项目接入合适的真实组件。</p></div></li><li><span>04</span><div><h3>看画面与状态</h3><p>逐一核对常态、焦点、加载、空状态、错误及窄屏。</p></div></li></ol><div class="method-links"><a href="/grid">阅读网格系统 <span aria-hidden="true">↗</span></a><a href="https://github.com/youngjunning/joyally-design/blob/main/DESIGN_PROCESS.md">完整设计流程 <span aria-hidden="true">↗</span></a><a href="https://github.com/youngjunning/joyally-design/blob/main/references/anti-ai-taste.md">反模板感检查 <span aria-hidden="true">↗</span></a></div></section>
-
-    <section class="install-section" id="install" aria-labelledby="install-title"><div class="page-wrap install-inner"><div><p class="eyebrow">START WITH A REAL TASK</p><h2 id="install-title">让下一张界面，<br>从问题开始。</h2><p>安装公开 Skill，说明使用者、目标平台与要完成的任务。设计方法也可直接在仓库阅读。</p></div><div class="install-panel"><span>INSTALL / GLOBAL</span><code>npx skills add youngjunning/joyally-design -g</code><button type="button" class="copy-button" data-copy="npx skills add youngjunning/joyally-design -g">复制命令</button><span class="sr-only" role="status" aria-live="polite" data-copy-status></span><small>基于 PolyForm Noncommercial 1.0.0 提供。第三方参考素材保留各自权利。</small></div></div></section>
+    <p class="copy-feedback" role="status" aria-live="polite" data-copy-status></p>
   </main>
-  <footer class="site-footer page-wrap"><a class="footer-brand" href="/">Joyally <em>Design</em></a><p>内容有秩序，操作有回应。</p><div><a href="/grid">网格系统</a><a href="https://github.com/youngjunning/joyally-design">GitHub</a><a href="https://youngjunning.com/">俊宁的主页</a><a href="https://polyformproject.org/licenses/noncommercial/1.0.0/">使用许可</a></div></footer>
+  <footer class="site-footer page-wrap"><a class="footer-brand" href="/">Joyally <em>Design</em></a><p>源码采用 PolyForm Noncommercial 1.0.0</p><div><a href="https://github.com/youngjunning/joyally-design/blob/main/LICENSE">使用许可</a><a href="https://youngjunning.com/">俊宁的主页</a></div></footer>
 </body>
 </html>

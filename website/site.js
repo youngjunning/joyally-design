@@ -1,17 +1,3 @@
-const copyButton = document.querySelector('[data-copy]');
-const copyStatus = document.querySelector('[data-copy-status]');
-copyButton?.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(copyButton.dataset.copy);
-    copyButton.textContent = '已复制';
-    copyStatus.textContent = '安装命令已复制';
-    window.setTimeout(() => { copyButton.textContent = '复制命令'; }, 1800);
-  } catch {
-    copyButton.textContent = '请手动复制';
-    copyStatus.textContent = '复制失败，请手动选择命令文字';
-  }
-});
-
 const gridCanvas = document.querySelector('[data-grid-canvas]');
 const gridCaption = document.querySelector('[data-grid-caption]');
 const gridDescriptions = {

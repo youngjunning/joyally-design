@@ -1,4 +1,4 @@
 interface:
   display_name: "Joyally Design"
-  short_description: "设计并精修界面布局、操作与视觉层级"
-  default_prompt: "Use $joyally-design to design or polish this interface. Inspect the current task flow and component states, then adapt the visual system and accessibility guidance to this product."
+  short_description: "新建或精修界面，制作 HTML 报告、演示稿和分享卡片"
+  default_prompt: "用 $joyally-design 做一个可以在浏览器打开的网格排版练习页。让我在 8、20、32 个字段之间切换，看同一段标题、正文和插图如何重排。请实现页面，并检查手机和键盘操作。"

@@ -26,7 +26,7 @@
 | 明确要求比较设计方向、改动档位或版式 | 在原任务上叠加 [显式探索](references/task-explore.md)；数量服从用户，未指定时才默认三个 |
 | 回改：用户看过交付的画面后提意见，没有点名改法（“不够高级”“这里还是不对”） | [回改](references/iterate.md) |
 | 单个组件，要打磨到极致或做出辨识度 | [组件](references/component.md)；组件在存量项目里时，样式按 [存量项目](references/existing-project.md) 的“从源头修改”落到现有变量和组件上 |
-| 已有的一页或一块区域看着别扭、想优化，没说改成什么样 | [整理已有页面](references/existing-polish.md)：先截图诊断，把诊断发给用户后结束这一轮，等回复再改文件 |
+| 已有的一页或一块区域看着别扭、想优化，没说改成什么样 | [整理已有页面](references/existing-polish.md)：先截图诊断；已要求精修时继续修正可核实的问题，涉及业务取舍时再确认 |
 | 存量项目里优化整个产品或独立页面、改流程、加新功能（包括新增页面） | [存量项目](references/existing-project.md)，先分清是哪一种 |
 | 明确要求重设计或重塑 | [重设计](references/task-redesign.md)，先写锁定与可改范围 |
 | 把用户已认可的原型实现为真实项目的代码 | [把原型实现为工程代码](references/implementation.md) |

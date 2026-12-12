@@ -1,62 +1,51 @@
 # Joyally Design
 
-官网：[joyally-design.youngjunning.com](https://joyally-design.youngjunning.com/)（站点源码在 `website/`，Vercel 从此目录部署）。
-
-`youngjunning/joyally-design` 是 Joyally Design 的唯一维护源、安装源与发布源。其他 Joyally 技能是可选的独立依赖，不随本仓库打包。
-
-按产品任务选择设计与走查方法，按需使用语义 tokens、跨平台状态、主题资产、报告；主题和组件预设均不代替当前产品的品牌与既有设计。选择依据见[完整设计方法](references/fused-method.md)。
-
-它可独立使用，也可与 Joyally Writing 和 Joyally image 协作。联合任务只设一个整体主导 Skill：Joyally Design 负责视觉方向、构图、信息层级、版式、品牌、交互与设计验收；准确文稿由 Joyally Writing 负责，像素落成与图像技术验收由 Joyally image 负责。图像任务可由 Joyally image 主导整体交付，其中的设计阶段由 Joyally Design 主导。使用本 Skill 时，会对缺失的另两个技能给出一次可选安装建议。
-
-统一的跨平台设计 Skill：从产品与品牌建立视觉语言，覆盖原生平台适配、React 组件契约、可移植 HTML 报告、HTML PPT，并可为 `joyally-charts` 提供页面视觉系统和设计评审；图表语义、制作与运行时由 `joyally-charts` 维护。现有并列主题包括「青山湖」「西湖」「苏州园林」「马尔代夫」「阿尔卑斯雪山」、[香奈儿风](references/fashion-xiaoxiang.md)、[太空](references/space.md)、[手绘](references/hand-drawn.md)、[素境](references/quiet-plain.md)与[小可风格](references/xiaoke-style.md)；青山湖正在补齐四季参考；西湖、苏州园林、马尔代夫、阿尔卑斯雪山、香奈儿风与太空各有 20 张可追溯的参考画面。前五套的[景观视觉规则](references/visual-language.md)从地点取景，香奈儿风从包袋、山茶花、巴黎夜景、时装细节与编辑式呈现取材，太空主题从真实观测影像研究轨道与行星地平线。香奈儿风与太空分别有[浅色与深色 token 样本](assets/xiaoxiang-theme.tokens.json)和[浅色与深色 token 样本](assets/space-theme.tokens.json)；[小可风格 token 样本](assets/xiaoke-style.tokens.json)覆盖银白、石墨与暖金的语义映射；现有平台 tokens 与四季预设是青山湖主题的实现样本。真实参考画面保存在[青山湖](assets/references/qingshan-lake/README.md)、[西湖](assets/references/west-lake/README.md)、[苏州园林](assets/references/suzhou-gardens/README.md)、[马尔代夫](assets/references/maldives/README.md)、[阿尔卑斯雪山](assets/references/alpine-snow-mountains/README.md)、[香奈儿风](assets/references/xiaoxiang/README.md)与[太空](assets/references/space/README.md)目录；苏州园林也使用[留园照片](assets/references/lingering-garden/README.md)。
-
-```bash
-npx skills add youngjunning/joyally-design -g
-```
-
-使用 `$joyally-design`，说明产品、目标平台和要完成的任务。入口与按需参考见 [SKILL.md](SKILL.md)。Joyally Design 以[完整设计流程](DESIGN_PROCESS.md)与[设计方法](references/fused-method.md)把方向探索、各类页面方法、存量改造、素材、动效、对比页、截图、评审和规范工具落到共享的语义变量、组件状态与验收契约；按任务选用[景观视觉主题](references/visual-language.md)、[香奈儿风主题](references/fashion-xiaoxiang.md)、[素境](references/quiet-plain.md)或[小可风格](references/xiaoke-style.md)。全部方法、工具和素材位于本目录，按[能力路由](references/capability-routing.md)读取。更新源包时运行 `python3 scripts/sync-upstream.py <压缩包> --check`，确认后用 `--apply` 导入；已有本地修改会报告冲突，不会被覆盖。
-
-## 网格系统
-
-新建和重排版面时，从[网格系统工作方法](references/grid-systems.md)开始。它参考 Müller-Brockmann 的全书主题链路，将字体度量、栏与基线、8/20/32 字段练习、图文组织、品牌系列、展陈和响应式界面转成 Joyally 的原创操作规则；不分发原书内容或图版。
-
-## 去 AI 味
-
-这里的“AI 味”指任务和画面脱节的模板感，不能用来判断制作来源。Joyally Design 的[反模板感检查](references/anti-ai-taste.md)覆盖任务焦点错位、重复容器、无语义强调线、悬空或错位的引线、通用样式误套场景、布局解释失效与文案复述、空泛文案与整齐假数据、装饰代替反馈。例如，普通分组边缘反复出现的竖条若不表示状态或位置，就用标题和间距分组；若它表示当前步骤，则保留并配上可见文字。检查依据来自[一手设计研究与规范](references/ai-taste-research.md)，颜色、圆角和渐变本身不作为缺陷。
+把要做的页面、要改的地方或要呈现的材料交给设计 Agent。它可以在现有项目中实现界面，也可以生成独立打开的 HTML 报告、演示稿和社交卡片。
 
 ## 快速上手
 
-安装后，在支持 Skills 的对话里输入 `$joyally-design`，接着写任务、使用者、要保留的约束和预期交付。独立图标任务交给 `joyally-icons`。
+1. 在终端安装 Skill（需要 Node.js、npm 和支持 Skills 的 Agent）：
 
-| 场景 | 可复制的提问 | 预期交付 |
+   ```sh
+   npx skills add youngjunning/joyally-design -g
+   ```
+
+2. 在 Codex 等支持 Skills 的工具里打开一个可写的项目目录。在对话中选择 `$joyally-design`，或者直接粘贴下面这句。这个例子无需准备素材：
+
+   > $joyally-design 做一个可以在浏览器打开的网格排版练习页。让我在 8、20、32 个字段之间切换，看同一段标题、正文和插图如何重排。请实现页面，并检查手机和键盘操作。
+
+3. 打开 Agent 返回的页面，切换字段数量，检查内容和阅读顺序。这里有一个可以直接操作的[网格练习示例](https://joyally-design.youngjunning.com/grid)。你可以继续在同一对话里指出要改的地方。
+
+## 换成你的任务
+
+| 想做什么 | 在项目对话里这样说 | 完成时看什么 |
 | --- | --- | --- |
-| 新建官网 | `$joyally-design 给团队设计系统做一个 React 官网。访客需要找到视觉规范、组件和安装方式。先实现首页，验证桌面、手机和键盘导航。` | 可运行页面与验收截图 |
-| 精修已有表单 | `$joyally-design 精修截图里的项目设置表单。保留字段、保存逻辑和组件库，核对校验失败、提交中和提交成功三种状态。` | 改动与前后对比 |
-| 实现中后台组件 | `$joyally-design 在现有 React 工作台实现任务列表。先检查组件来源，选用 Button、Input、Select、Table 与反馈组件；保留数据层，验证搜索、筛选、空状态、窄屏和键盘操作。` | 本地组件源码、可操作页面和验证结果 |
-| 生成 HTML 周报 | `$joyally-design 把附上的工单数据整理成可离线打开和打印的 HTML 周报，给运营同学看。先写响应时长的变化，再列数据和下一步。` | 报告 HTML 和资源目录 |
-| 制作 HTML PPT | `$joyally-design 把项目进展做成给团队评审的逐页 HTML 演示稿。按结论、证据和下一步组织，使用青山湖主题，每页附讲稿。` | 可离线播放的演示目录、逐页源稿及可选 PNG/PDF |
-| 设计图表视觉系统 | `$joyally-design 为工具调用审批图定义视觉层级、状态色和交互验收标准，图表及运行时由 joyally-charts 交付。` | 视觉 brief、语义 token 与设计验收标准 |
+| 新做一个界面 | `$joyally-design 在当前项目做一个活动报名页。访客要能看时间地点、填写报名并看到结果。沿用现有组件。` | 在目标项目打开页面，走通报名或约定的演示流程 |
+| 精修现有页面 | `$joyally-design 精修附图里的设置页。保留字段和保存逻辑，让我能找到校验失败的字段并重新提交。` | 附页面路径或截图，有代码时直接验证出错和重试 |
+| 只做设计评审 | `$joyally-design 只评审这个结算页。沿着确认订单这条路径，标出容易误操作的位置和改法。` | 收到按影响排序的问题、位置和依据 |
+| 做阅读型报告 | `$joyally-design 把附件里的工单数据做成可打印的 HTML 周报。给运营负责人看，保留统计口径和来源。` | 在浏览器阅读结论、查证据、打开打印预览 |
+| 做现场演示 | `$joyally-design 把这份提纲做成能离线播放的 HTML 演示稿，每页配讲稿。` | 可以翻页、查看讲稿，按需导出 PDF 或 PNG |
+| 做社交卡片 | `$joyally-design 用这段定稿和署名做一张 3:4 分享卡片，交付可编辑的 HTML 和 PNG。` | 核对成图的文字、署名和裁切 |
 
-也可以在 macOS 或 Linux 终端进入 Skill 目录，运行下面的示例。命令会打印可用浏览器打开的产物路径。
+一个目标、一份材料和你想拿到的结果，通常就足够开始。已有品牌、技术栈或必须保留的交互可以直接写进请求里。主题、组件、图像与图表工具由 Agent 按任务选用。
 
-编码 Agent 的组件选择、官方源码安装、Joyally tokens 映射和验收顺序见 [React 组件工作流](references/component-workflow.md)。跨项目实现按目标项目和官方 CLI 获取源码。
+## 用命令生成一份样稿
 
-```bash
+想直接查看文件结构时，在克隆的仓库根目录运行以下命令（macOS 或 Linux，已安装 Node.js）。生成器会在新目录写入带占位内容的可编辑 HTML 和本地样式；请用真实材料替换示例。
+
+```sh
 output_dir=$(mktemp -d)
-node scripts/design-engine.mjs report "$output_dir/joyally-report" --title "工单响应周报"
-printf "%s\n" "$output_dir/joyally-report/index.html"
+node scripts/design-engine.mjs report "$output_dir/report" --title "工单响应周报"
+node scripts/validate-joyally-html.mjs "$output_dir/report/index.html"
 ```
 
-```bash
-output_dir=$(mktemp -d)
-node scripts/design-engine.mjs deck "$output_dir/joyally-deck" --scenario project-report --theme lake
-printf "%s\n" "$output_dir/joyally-deck/index.html"
-```
+用浏览器打开命令输出的 `index.html`。想看填好内容的样子，可在本地打开[客服响应复盘示例](assets/report-demo.html)。演示稿的场景、主题、逐页源稿和导出命令见[演示文稿指南](references/presentations.md)。所有命令可通过 `node scripts/design-engine.mjs --help` 查看。
 
-图表与结构化图示另装 `joyally-charts` 并使用其命令和验证器；本仓库只提供页面视觉系统与设计评审，不保留图表命令、运行时或跨技能验证器的兼容入口。
+## 按需要深入
 
-## 视觉与许可
+- **设计一个页面** · [范围与领域选择](DESIGN_PROCESS.md)、[布局网格](references/grid-systems.md)、[React 组件接入](references/component-workflow.md)。
+- **建立视觉风格** · [品牌与主题选择](references/fused-method.md)、[颜色与状态](references/color-system.md)、[主题与交付约定](references/design-contracts.md)。
+- **检查现有设计** · [界面评审](references/task-review.md)、[反模板感检查](references/anti-ai-taste.md)、[跨平台验收](references/validation.md)。
+- **维护 Skill** · [Agent 入口](SKILL.md)、[专项参考与工具索引](references/capability-routing.md)。上游更新用 `python3 scripts/sync-upstream.py <压缩包> --check` 核对，再用 `--apply` 导入。
 
-报告、原生示例与图表遵循 [token 契约](references/token-contract.md)。交互图表的四种样式 共用语义颜色，保留构图、线条与动效特点。旧项目已复制的源码不自动重写；原生 CSS 统一使用 `joyally-` 前缀。
-
-默认本地交付，托管使用调用项目已授权的服务。公开包不依赖内部上传工具。Joyally Design 自身源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，允许非商业使用、修改和分发；商业使用需另行授权。演示资源的 MIT 许可随产物打包。从 `node scripts/design-engine.mjs --help` 查看报告与演示命令；图表新调用统一交给实际发现的 `joyally-charts` 技能。
+[官网](https://joyally-design.youngjunning.com/)源码在 `website/`。`youngjunning/joyally-design` 是本项目的维护、安装和发布源。项目源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商业使用需另行授权。[第三方声明](THIRD_PARTY_NOTICES.md)列出素材和依赖各自适用的许可。
