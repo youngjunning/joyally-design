@@ -1,51 +1,71 @@
 # Joyally Design
 
-把要做的页面、要改的地方或要呈现的材料交给设计 Agent。它可以在现有项目中实现界面，也可以生成独立打开的 HTML 报告、演示稿和社交卡片。
+Joyally Design 是给 Codex 等编程 Agent 用的设计技能（Skill）。在自己的项目里，你可以让它做一个能操作的页面、改进一段难用的流程，或评审现有界面。手头只有文稿和数据时，也可以用它做 HTML 报告、演示稿和分享卡片。
+
+[设计官网](https://joyally-design.youngjunning.com/) · [使用手册](https://joyally-design.vercel.app/guide.html) · [按任务找示例](https://joyally-design.vercel.app/joyally-design/examples/)
 
 ## 快速上手
 
-1. 在终端安装 Skill（需要 Node.js、npm 和支持 Skills 的 Agent）：
-
-   ```sh
-   npx skills add youngjunning/joyally-design -g
-   ```
-
-2. 在 Codex 等支持 Skills 的工具里打开一个可写的项目目录。在对话中选择 `$joyally-design`，或者直接粘贴下面这句。这个例子无需准备素材：
-
-   > $joyally-design 做一个可以在浏览器打开的网格排版练习页。让我在 8、20、32 个字段之间切换，看同一段标题、正文和插图如何重排。请实现页面，并检查手机和键盘操作。
-
-3. 打开 Agent 返回的页面，切换字段数量，检查内容和阅读顺序。这里有一个可以直接操作的[网格练习示例](https://joyally-design.youngjunning.com/grid)。你可以继续在同一对话里指出要改的地方。
-
-## 换成你的任务
-
-| 想做什么 | 在项目对话里这样说 | 完成时看什么 |
-| --- | --- | --- |
-| 新做一个界面 | `$joyally-design 在当前项目做一个活动报名页。访客要能看时间地点、填写报名并看到结果。沿用现有组件。` | 在目标项目打开页面，走通报名或约定的演示流程 |
-| 精修现有页面 | `$joyally-design 精修附图里的设置页。保留字段和保存逻辑，让我能找到校验失败的字段并重新提交。` | 附页面路径或截图，有代码时直接验证出错和重试 |
-| 只做设计评审 | `$joyally-design 只评审这个结算页。沿着确认订单这条路径，标出容易误操作的位置和改法。` | 收到按影响排序的问题、位置和依据 |
-| 做阅读型报告 | `$joyally-design 把附件里的工单数据做成可打印的 HTML 周报。给运营负责人看，保留统计口径和来源。` | 在浏览器阅读结论、查证据、打开打印预览 |
-| 做现场演示 | `$joyally-design 把这份提纲做成能离线播放的 HTML 演示稿，每页配讲稿。` | 可以翻页、查看讲稿，按需导出 PDF 或 PNG |
-| 做社交卡片 | `$joyally-design 用这段定稿和署名做一张 3:4 分享卡片，交付可编辑的 HTML 和 PNG。` | 核对成图的文字、署名和裁切 |
-
-一个目标、一份材料和你想拿到的结果，通常就足够开始。已有品牌、技术栈或必须保留的交互可以直接写进请求里。主题、组件、图像与图表工具由 Agent 按任务选用。
-
-## 用命令生成一份样稿
-
-想直接查看文件结构时，在克隆的仓库根目录运行以下命令（macOS 或 Linux，已安装 Node.js）。生成器会在新目录写入带占位内容的可编辑 HTML 和本地样式；请用真实材料替换示例。
+**1. 在终端安装。** 需要 Node.js 和 npm。
 
 ```sh
-output_dir=$(mktemp -d)
-node scripts/design-engine.mjs report "$output_dir/report" --title "工单响应周报"
-node scripts/validate-joyally-html.mjs "$output_dir/report/index.html"
+npx skills add youngjunning/joyally-design -g
 ```
 
-用浏览器打开命令输出的 `index.html`。想看填好内容的样子，可在本地打开[客服响应复盘示例](assets/report-demo.html)。演示稿的场景、主题、逐页源稿和导出命令见[演示文稿指南](references/presentations.md)。所有命令可通过 `node scripts/design-engine.mjs --help` 查看。
+**2. 在 Codex 中打开一个项目目录。** 第一次试用可以选空目录。把下面这段粘贴到对话框里发送：
 
-## 按需要深入
+> $joyally-design 做一个手机记账页。用户可以输入金额、选择分类，保存后在本月账单里看到这笔支出。金额为空时，在输入框旁提示原因。用虚构数据，给我一个可以用浏览器打开的版本。
 
-- **设计一个页面** · [范围与领域选择](DESIGN_PROCESS.md)、[布局网格](references/grid-systems.md)、[React 组件接入](references/component-workflow.md)。
-- **建立视觉风格** · [品牌与主题选择](references/fused-method.md)、[颜色与状态](references/color-system.md)、[主题与交付约定](references/design-contracts.md)。
-- **检查现有设计** · [界面评审](references/task-review.md)、[反模板感检查](references/anti-ai-taste.md)、[跨平台验收](references/validation.md)。
-- **维护 Skill** · [Agent 入口](SKILL.md)、[专项参考与工具索引](references/capability-routing.md)。上游更新用 `python3 scripts/sync-upstream.py <压缩包> --check` 核对，再用 `--apply` 导入。
+**3. 打开生成的页面，记一笔午餐费。** 先留空金额点保存，再输入 28 元、选择餐饮并保存。看看错误提示是否清楚、账单里是否出现这笔支出。想调整哪里，直接在原对话里指出来。
 
-[官网](https://joyally-design.youngjunning.com/)源码在 `website/`。使用 Node.js 24，在仓库根目录运行 `npm ci --prefix website` 和 `npm --prefix website run build`，再用 `python3 -m http.server --directory website/out` 预览完整静态站。首页进入设计子站，`/guide.html` 是首次使用手册，`/grid.html` 是网格练习。项目源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商业使用需另行授权。[第三方声明](THIRD_PARTY_NOTICES.md)列出素材和依赖各自适用的许可。
+想先体验成品，可以打开「日日有数」试记一笔。它带有虚构账单，你新加的记录保存在当前浏览器。[打开记账应用](https://joyally-design.vercel.app/joyally-design/apps/ledger-h5/index.html)
+
+## 用在自己的项目里
+
+| 手头有什么 | 可以怎样开口 | 交付物 |
+| --- | --- | --- |
+| 一个要做的新页面 | 给活动做一个报名页，访客能看时间地点、报名并看到结果。沿用项目现有组件。 | 项目中可运行的页面 |
+| 一个难用的页面 | 改进设置页。保存失败后，让用户能找到出错字段并重试，保留现有字段和接口。 | 修改后的页面与操作验证 |
+| 一个待评审的流程 | 只评审结算流程。沿着提交订单走一遍，指出最容易误操作的地方。 | 按影响排序的问题、复现位置和改法 |
+| 一份工单数据 | 做成给运营看的周报，保留统计口径，适合打印。 | 可阅读、打印的 HTML 报告 |
+| 一份分享提纲 | 把这份提纲做成六页演示稿，每页配讲稿。 | 可播放的 HTML 演示稿 |
+| 一段文案和署名 | 把这段定稿排成一张 3:4 的分享卡片，保留署名。 | 可编辑的 HTML 卡片和 PNG 成图 |
+
+改现有页面时，给出页面路径和用户要完成的操作。做报告或演示稿时，附上材料，并说明谁会看、看完要做什么决定。
+
+## 看成品和设计方法
+
+- **比较布局** — 用相同的工作任务对照任务收件箱、对象桌面等方案，也可以在网格练习里切换密度。[工作台布局](https://joyally-design.vercel.app/joyally-design/layouts/) · [交互网格练习](https://joyally-design.vercel.app/grid)
+- **选择视觉风格** — 浏览十套主题的配色、构图和参考画面，再看组件在界面里的状态。[视觉语言](https://joyally-design.vercel.app/joyally-design/foundations/) · [组件示例](https://joyally-design.vercel.app/joyally-design/components/)
+- **把材料做成成品** — 打开客服周报核对结论与数据，或逐页播放一次项目汇报。[客服响应复盘](https://joyally-design.vercel.app/samples/report.html) · [六页演示稿](https://joyally-design.vercel.app/samples/deck.html)
+
+## 在本地运行
+
+要直接使用生成器，或修改官网，先克隆仓库并进入项目根目录。
+
+```sh
+git clone https://github.com/youngjunning/joyally-design.git
+cd joyally-design
+```
+
+**生成一份报告样稿**（macOS 或 Linux）。命令会创建一个临时目录，输出带占位内容的报告并校验 HTML。用浏览器打开输出的 `index.html`，即可查看版式。
+
+```sh
+report_dir=$(mktemp -d)
+node scripts/design-engine.mjs report "$report_dir/report" --title "工单响应周报"
+node scripts/validate-joyally-html.mjs "$report_dir/report/index.html"
+```
+
+**预览官网**（Node.js 24、npm 和 Python 3）。运行后访问 `http://localhost:8000`。官网源码在 [website/](website/)，构建产物在 `website/out/`。
+
+```sh
+npm ci --prefix website
+npm --prefix website run build
+python3 -m http.server 8000 --bind 127.0.0.1 --directory website/out
+```
+
+修改 Skill 时，从 [SKILL.md](SKILL.md) 查看任务如何分派，从[设计流程](DESIGN_PROCESS.md)和[工具索引](references/capability-routing.md)进入具体实现。演示稿的逐页源稿与导出方式见[演示文稿指南](references/presentations.md)。
+
+## 许可
+
+项目原创代码、设计方法、文档和素材采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商业使用需另行授权。第三方照片、组件和其他素材遵循各自许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。
