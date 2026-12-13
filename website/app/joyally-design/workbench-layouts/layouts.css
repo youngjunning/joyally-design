@@ -174,10 +174,66 @@
 .jwl-commerce-sidebar nav{display:grid;gap:3px}
 .jwl-commerce-sidebar nav span,.jwl-commerce-sidebar nav b{padding:9px 8px;border-radius:7px;color:var(--jwl-muted);font-size:10px;font-weight:500}
 .jwl-commerce-sidebar nav b{background:var(--jwl-accent);color:var(--jwl-surface);font-weight:700}
-.jwl-sidebar-account{display:grid;gap:12px;margin-top:auto;padding:10px;color:var(--jwl-muted);font-size:9px}
-.jwl-sidebar-account>span{justify-self:end}
-.jwl-sidebar-account>strong{display:grid;gap:4px;padding:9px;border:1px solid var(--jwl-line);border-radius:7px;color:var(--jwl-ink);font-size:10px}
-.jwl-sidebar-account small{color:var(--jwl-muted);font-size:8px}
+.jwl-sidebar-account {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--jwl-line);
+}
+.jwl-mode-row, .jwl-account-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 8px;
+}
+.jwl-mode-row {
+  min-height: 36px;
+  border-radius: 6px;
+  color: var(--jwl-ink);
+  font-size: 11px;
+  cursor: pointer;
+}
+.jwl-mode-row:hover { background: color-mix(in srgb, var(--jwl-ink) 5%, transparent); }
+.jwl-mode-row svg { color: var(--jwl-muted); }
+.jwl-mode-row input {
+  appearance: none;
+  flex: none;
+  width: 27px;
+  height: 16px;
+  margin: 0 0 0 auto;
+  padding: 2px;
+  border: 1px solid var(--jwl-muted);
+  border-radius: 99px;
+  background: var(--jwl-muted);
+  cursor: pointer;
+}
+.jwl-mode-row input::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+}
+.jwl-mode-row input:checked { background: #18775d; border-color: #4dba94; }
+.jwl-mode-row input:checked::before { transform: translateX(11px); }
+.jwl-mode-row input:focus-visible { outline: 2px solid var(--jwl-ink); outline-offset: 3px; }
+.jwl-account-profile { padding-block: 5px; line-height: 1.35; }
+.jwl-account-avatar {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #38826e 15%, var(--jwl-surface));
+  color: var(--jwl-ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+.jwl-account-profile strong, .jwl-account-profile small { display: block; }
+.jwl-account-profile strong { font-size: 11px; }
+.jwl-account-profile small { margin-top: 2px; color: var(--jwl-muted); font-size: 10px; }
 .jwl-commerce-content{display:grid;align-content:start;gap:13px;min-width:0;padding:16px}
 .jwl-commerce-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:36px;color:var(--jwl-muted);font-size:10px}
 .jwl-commerce-toolbar>span{padding:9px 11px;border:1px solid var(--jwl-line);border-radius:7px;background:var(--jwl-surface)}
@@ -510,6 +566,35 @@
 .jwl-commerce-faithful .jwl-commerce-sidebar nav b,.jwl-commerce-faithful .jwl-commerce-ai>b,.jwl-commerce-faithful .jwl-commerce-products .jwl-panel-head b{background:linear-gradient(90deg,#08a99f,#22d64f);color:#fff}
 .jwl-commerce-faithful .jwl-commerce-ai{background:linear-gradient(100deg,#e9fafa,#fceeed 52%,#def5f8);box-shadow:inset 0 1px #fff,0 5px 18px #64899d14}
 .jwl-commerce-faithful .jwl-commerce-kpi,.jwl-commerce-faithful .jwl-panel{background:#fff;box-shadow:inset 0 1px #fff,0 4px 12px #536c7a10}
+.jwl-commerce-faithful:has(.jwl-mode-row input:checked) {
+  color-scheme: dark;
+  --jwl-canvas: #141e23;
+  --jwl-surface: #202d32;
+  --jwl-line: #38494e;
+  --jwl-ink: #ecf3f1;
+  --jwl-muted: #a8bab7;
+  --jwl-accent: #70d9ae;
+  background: var(--jwl-canvas);
+}
+.jwl-commerce-faithful:has(.jwl-mode-row input:checked) :is(.jwl-commerce-sidebar, .jwl-commerce-kpi, .jwl-panel, .jwl-commerce-ai) {
+  background: var(--jwl-surface);
+  box-shadow: none;
+}
+.jwl-commerce-faithful:has(.jwl-mode-row input:checked) :is(nav b, .jwl-commerce-ai>b, .jwl-commerce-products .jwl-panel-head b) {
+  background: #215644;
+  color: var(--jwl-ink);
+}
+.jwl-commerce-faithful:has(.jwl-mode-row input:checked) .jwl-active-pill { color: var(--jwl-accent); }
+@media (max-width: 620px) {
+  .jwl-commerce-sidebar .jwl-sidebar-account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+  .jwl-mode-row { min-height: 44px; }
+}
 .jwl-ops-faithful{--jwl-canvas:#f7f7f7;--jwl-surface:#fff;--jwl-line:#e8e8ed;--jwl-ink:#202128;--jwl-muted:#737883;--jwl-accent:#776dff;background:#f7f7f7}
 .jwl-ops-faithful .jwl-ops-sidebar,.jwl-ops-faithful .jwl-ops-toolbar,.jwl-ops-faithful .jwl-ops-metric,.jwl-ops-faithful .jwl-panel,.jwl-ops-faithful .jwl-ops-activity{background:#fff}
 .jwl-ops-faithful .jwl-ops-metric,.jwl-ops-faithful .jwl-panel,.jwl-ops-faithful .jwl-activity-card{box-shadow:0 2px 8px #24243f08}
