@@ -1,5 +1,13 @@
 export const landingPages = [
   {
+    title: '模型宇宙 · 公开星图',
+    category: '探索型落地页',
+    description: '从卡西尼号拍下的土星出发，按代码、视觉、语音切换任务，找到可以继续阅读的模型与官方示例。',
+    preview: '/previews/model-atlas.webp',
+    href: '/samples/model-atlas.html',
+    action: '探索模型星图',
+  },
+  {
     title: '小可 · 从一次漏检到复验',
     category: '产品演示',
     description: '同一份交接说明，用「换班」为什么搜不到？切换补别名前后的模拟记录，看小可怎样把一次漏检交给下一班复验。',

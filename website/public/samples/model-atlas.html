@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0c12">
+  <title>模型宇宙 · 公开星图 | Joyally Design</title>
+  <meta name="description" content="从任务出发，探索代码、视觉与语音模型，打开官方项目与示例。">
+  <style>
+    :root { color-scheme: dark; --paper: #eae7dd; --muted: #afb0b4; --gold: #ead2a2; --line: #3b3b3e; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; color: var(--paper); background: #0a0c12; }
+    * { box-sizing: border-box; }
+    body, figure, h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:focus-visible, input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(90%, 1320px); margin-inline: auto; }
+    .top { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .signature, .technical { font: 500 12px/1.4 ui-monospace, monospace; letter-spacing: .12em; }
+    .signature { display: inline-flex; align-items: center; gap: 12px; }
+    .orbit { width: 27px; height: 13px; border: 1px solid var(--gold); border-radius: 50%; transform: rotate(-27deg); position: relative; }
+    .orbit::after { content: ''; position: absolute; inset: 1px 8px; border-radius: 50%; background: var(--gold); }
+    .top a { font-size: 14px; text-decoration: none; color: var(--muted); padding-block: 10px; }
+    .top a:hover, footer a:hover { color: var(--gold); }
+    .hero { position: relative; display: grid; grid-template-columns: 0.86fr 1.14fr; align-items: center; min-height: clamp(440px, 45vw, 650px); border-bottom: 1px solid var(--line); }
+    .hero-copy { z-index: 1; padding-block: 58px; }
+    .technical { color: var(--gold); }
+    h1 { font-size: clamp(58px, 8.3vw, 136px); font-weight: 600; letter-spacing: -.075em; line-height: 1.16; margin: 14px 0 20px; }
+    .intro { max-width: 27em; color: var(--muted); line-height: 1.85; text-wrap: pretty; }
+    .launch { display: inline-flex; gap: 26px; align-items: center; margin-top: 30px; padding: 10px 17px; background: var(--gold); color: #211e18; text-decoration: none; font-weight: 650; }
+    .launch:hover { background: #f9e7c5; }
+    .planet { position: relative; align-self: stretch; display: grid; align-content: center; min-width: 0; }
+    .planet img { display: block; width: 112%; max-width: none; margin-left: -7%; transform: rotate(-13deg); mix-blend-mode: screen; }
+    .planet figcaption { text-align: right; font: 11px/1.6 ui-monospace, monospace; color: var(--muted); letter-spacing: .06em; }
+    #atlas { padding-block: clamp(34px, 5vw, 78px); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 6vw, 94px); }
+    h2 { font-size: clamp(24px, 3vw, 46px); line-height: 1.28; font-weight: 550; }
+    fieldset { position: relative; min-width: 0; margin: 0; padding: 0; border: none; display: flex; align-items: flex-start; flex-wrap: wrap; column-gap: 8px; }
+    fieldset input, legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    fieldset label { display: inline-flex; align-items: center; min-height: 42px; padding: 6px 15px; border-bottom: 2px solid transparent; cursor: pointer; color: var(--muted); }
+    fieldset input:checked + label { border-color: var(--gold); color: var(--paper); }
+    .entry { display: none; flex-basis: 100%; border-top: 1px solid var(--line); padding-block: 23px 10px; }
+    #code:checked ~ .code, #vision:checked ~ .vision, #voice:checked ~ .voice { display: block; }
+    h3 { font-size: clamp(22px, 2.8vw, 36px); font-weight: 550; line-height: 1.25; }
+    .entry p { max-width: 35em; color: var(--muted); margin: 10px 0 16px; }
+    .entry a { color: var(--gold); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; padding-block: 18px 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 700px) {
+      .top { min-height: 58px; }
+      .hero, #atlas { grid-template-columns: minmax(0,1fr); }
+      .hero-copy { padding-block: 38px 0; }
+      .planet { padding: 5px 0 16px; }
+      .planet img { width: min(100%, 480px); margin: 0 auto; }
+      #atlas { gap: 15px; }
+      fieldset label { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <span class="signature"><i class="orbit" aria-hidden="true"></i>MODEL ATLAS</span>
+    <a href="/joyally-design/landing-pages/">落地页案例 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="technical" lang="en">MODEL FIELD GUIDE</p>
+        <h1 id="title">模型宇宙</h1>
+        <p class="intro">写一段代码，从图中圈出一个物体，或把一段声音变成文字。沿着你的任务，找到第一份值得打开的模型示例。</p>
+        <a class="launch" href="#atlas">按任务探索 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="planet">
+        <img src="/references/space/research-03.jpg" alt="卡西尼号镜头下，土星环斜穿明暗交界的行星。" width="1920" height="981" fetchpriority="high" style="height:auto">
+        <figcaption>土星 / CASSINI · PIA06193</figcaption>
+      </figure>
+    </section>
+    <section id="atlas" aria-labelledby="atlas-title">
+      <h2 id="atlas-title">你想让模型做什么？</h2>
+      <fieldset>
+        <legend>选择任务方向</legend>
+        <input id="code" name="task" type="radio" checked><label for="code">写代码</label>
+        <input id="vision" name="task" type="radio"><label for="vision">选取图像</label>
+        <input id="voice" name="task" type="radio"><label for="voice">转写语音</label>
+        <article class="entry code"><h3>Qwen3-Coder</h3><p>从代码任务入手，在官方仓库查看调用示例和模型使用说明。</p><a href="https://github.com/QwenLM/Qwen3-Coder">打开 Qwen 官方项目 ↗</a></article>
+        <article class="entry vision"><h3>Segment Anything</h3><p>用点或框指定图中的物体，让模型给出对应的分割掩码。官方项目提供可运行的示例笔记本。</p><a href="https://github.com/facebookresearch/segment-anything">查看图像分割示例 ↗</a></article>
+        <article class="entry voice"><h3>Whisper</h3><p>把一段录音交给语音识别模型，得到文字转录。官方项目给出了命令行和 Python 两种用法。</p><a href="https://github.com/openai/whisper">查看语音转写用法 ↗</a></article>
+      </fieldset>
+    </section>
+  </main>
+  <footer class="wrap"><span>Joyally Design · 模型宇宙公开星图</span><a href="https://images.nasa.gov/details/PIA06193">土星影像：NASA / JPL-Caltech</a></footer>
+</body>
+</html>
