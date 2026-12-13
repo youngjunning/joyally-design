@@ -1,0 +1,648 @@
+{
+  "favorites": [
+    {
+      "id": "d0da800340042252",
+      "title": "Answer me with HTML：复杂回答的一页 HTML Skill",
+      "url": "https://github.com/QingYunA/answer-me-with-html",
+      "summary": "QingYunA 维护的 MIT 开源 Agent Skill。Agent 编写简短 Markdown 稿件，由随包 CLI 生成含文字、表格与图示的一页 HTML；官方 README 提供安装、示例和基准测试材料。",
+      "tags": [
+        "UI",
+        "Agent Skills",
+        "HTML",
+        "一页纸",
+        "可视化回答",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "d3bd9702ef23672a",
+      "title": "用 AI 做 Logo，第二篇来了：再分享10种风格，附完整提示词",
+      "url": "https://mp.weixin.qq.com/s/YXgqdS8f-wLoIUhQLwNrbQ",
+      "summary": "公众号“像素空间笔记”的 AI Logo 风格参考，整理东方侘寂意象、细线东方字形、负空间藏意、观念叙事型、精致动物徽记、风土手作图文、稚拙民艺图文、趣味动物徽记、萌怪角色字标与潮萌粗线条 IP，并为每类提供效果示例和可替换品牌信息的完整提示词。",
+      "tags": [
+        "UI",
+        "Logo",
+        "品牌设计",
+        "AI 生图",
+        "提示词",
+        "视觉风格"
+      ]
+    },
+    {
+      "id": "88d5a4b8269711d0",
+      "title": "Taste Skill：面向编码 Agent 的网页美术指导",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "summary": "Leon Lin 维护的 MIT 开源 Agent Skill，为公司网站和产品展示页提供美术方向、版式、字体、配色、真实图片与产品界面约束，并通过真实浏览器检查和完成门禁减少通用 AI 模板感。",
+      "tags": [
+        "Taste Skill",
+        "UI",
+        "Agent Skills",
+        "网页设计",
+        "美术指导",
+        "浏览器验收"
+      ]
+    },
+    {
+      "id": "f74a6b67ba2828cb",
+      "title": "UI UX Pro Max：跨平台设计智能 Skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "summary": "Next Level Builder 维护的 MIT 开源 Agent Skill，通过产品类型、界面风格、配色、字体、页面模式和技术栈等多域检索生成设计系统建议，并包含反模式、响应式、可访问性与交付前检查。",
+      "tags": [
+        "UI UX Pro Max",
+        "UI",
+        "Agent Skills",
+        "设计系统",
+        "跨平台",
+        "可访问性"
+      ]
+    },
+    {
+      "id": "ef8f76a8846ea88c",
+      "title": "Awesome DESIGN.md：网站设计语言分析集合",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "summary": "VoltAgent 维护的 MIT 开源 DESIGN.md 集合，把公开网站可见的设计语言整理为供 Agent 使用的 Markdown，并附视觉预览。内容是对公开网站的分析，不是相关品牌发布的官方设计系统，也不授予复制品牌视觉身份的权利。",
+      "tags": [
+        "Awesome DESIGN.md",
+        "DESIGN.md",
+        "UI",
+        "设计系统",
+        "设计语言",
+        "参考集合"
+      ]
+    },
+    {
+      "id": "5567b4656a385e4a",
+      "title": "颜色：27 个术语图解",
+      "url": "https://mp.weixin.qq.com/s/y5iWwzbjVPxacIBmhhJ9Tw",
+      "summary": "公众号“柯基的科”的颜色术语速查图：区分背景、表面、文本、边框、主色、强调、中性和状态等界面角色；解释色相、明度、OKLCH 彩度与 HSL 饱和度；梳理色阶、透明度、遮罩，hover、pressed、selected、focus、disabled，以及亮色／暗色主题、对比度、色值、色板、语义颜色和颜色变量。",
+      "tags": [
+        "UI",
+        "颜色体系",
+        "Design Tokens",
+        "OKLCH",
+        "交互状态",
+        "无障碍",
+        "Joyally Design"
+      ]
+    },
+    {
+      "id": "3de629d87f7b8288",
+      "title": "Looseleaf：手绘纸张风 shadcn/ui 组件库",
+      "url": "https://github.com/kevintngo/looseleaf",
+      "summary": "Kevin Ngo 的 MIT 开源组件库与 shadcn registry，基于 React、Tailwind CSS 4 和 Radix；官方 umbrella registry 在 2026-11-17 核对时覆盖 123 个组件，并保留 shadcn/ui 的 parts、props 与 data-slot 语义。组件以本地源码进入项目，纸张表面、笔触、贴纸、印章、字体和可访问状态由同一主题系统提供。",
+      "tags": [
+        "Looseleaf",
+        "UI",
+        "组件库",
+        "shadcn/ui",
+        "React",
+        "Tailwind CSS",
+        "Radix",
+        "手绘风"
+      ]
+    },
+    {
+      "id": "8a0c7e645c092b1f",
+      "title": "json-render：受组件目录约束的生成式 UI",
+      "url": "https://github.com/vercel-labs/json-render",
+      "summary": "Vercel Labs 的生成式 UI 框架：先定义组件和动作目录，由 AI 生成符合 schema 的 JSON spec，再由对应渲染器呈现。官方提供 core 与 React 等编码 Agent Skill；React 渲染器使用应用定义的组件 registry。",
+      "tags": [
+        "json-render",
+        "UI",
+        "生成式 UI",
+        "Agent Skills",
+        "React",
+        "JSON spec"
+      ]
+    },
+    {
+      "id": "bbd73072ac77476a",
+      "title": "StageShow：产品界面演示 Skill",
+      "url": "https://github.com/benjitaylor/skills/tree/main/stageshow",
+      "summary": "Benji Taylor 的 Agent Skill，用 React 和 CSS 制作缩微产品界面静帧、光标操作演示、Banner 和 Bento 组合，适用于落地页、功能卡与文档展示。上游 Skill 使用 MIT 许可，示例中的品牌及第三方素材另按 NOTICE 核对。",
+      "tags": [
+        "StageShow",
+        "UI",
+        "Agent Skills",
+        "React",
+        "Banner",
+        "Bento",
+        "动效"
+      ]
+    },
+    {
+      "id": "98652632992a930f",
+      "title": "Vditor：Markdown 编辑器",
+      "url": "https://github.com/Vanessa219/vditor",
+      "summary": "Vditor 是开源 Markdown 编辑器，提供源文、即时渲染和所见即所得模式；支持预览、目录与自定义提示。当前 Fwork-UX 仅用它制作独立 Skill 编写试用页。",
+      "tags": [
+        "Vditor",
+        "Markdown",
+        "编辑器",
+        "Skill",
+        "UI"
+      ]
+    },
+    {
+      "id": "719b735db2d4d3c3",
+      "title": "Hallmark：面向编码 Agent 的去 AI 味设计 Skill",
+      "url": "https://github.com/nutlope/hallmark",
+      "summary": "Hallmark 是由 Together AI 推出的开源设计 Skill，面向 Claude Code、Codex、Cursor 和 OpenCode。它提供 50 套视觉主题、从页面任务生成结构的设计流程，以及针对对比度、焦点、减少动态效果、移动端布局和常见 AI 模板痕迹的分级检查；也支持对现有页面执行显式 redesign 或 audit。",
+      "tags": [
+        "Hallmark",
+        "UI",
+        "AI 设计",
+        "Agent Skills",
+        "去 AI 味",
+        "设计审查"
+      ]
+    },
+    {
+      "id": "a336e788f770a9b1",
+      "title": "ReactDrops",
+      "url": "https://reactdrops.dev/components",
+      "summary": "ReactDrops 是由 crisjavr 维护的 React 创意组件项目。2026-11-14 官方目录列有 13 个组件，覆盖玻璃折射、地形与物理背景、文字、图像、图库、按钮、光标及 AI 状态视觉效果。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "动效",
+        "ReactDrops"
+      ]
+    },
+    {
+      "id": "570e13524b52986f",
+      "title": "如何使用 AI 做出有高级感的设计",
+      "url": "https://www.bilibili.com/video/av117608837946786",
+      "summary": "oil欧呦讲解 AI 辅助 UI 设计流程：识别模板化问题，先探索有实际差异的视觉方向，选定后写入设计规范，再通过截图评审、文案删减、素材与动效精修页面。视频约 31 分钟。",
+      "tags": [
+        "oil欧呦",
+        "UI",
+        "AI 设计",
+        "视觉方向",
+        "文案",
+        "截图评审"
+      ]
+    },
+    {
+      "id": "cd791f2c74a2845a",
+      "title": "B站 UP 主：oil欧呦",
+      "url": "https://space.bilibili.com/13030183",
+      "summary": "分享产品设计心得与 AI 实践技巧的 B站 UP 主；其公开视频涉及界面设计、Agent 工具和独立产品。",
+      "tags": [
+        "oil欧呦",
+        "B站 UP 主",
+        "产品设计",
+        "AI 实践"
+      ]
+    },
+    {
+      "id": "e2d7af93bd038517",
+      "title": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components",
+      "summary": "React 组件源码、组件目录与 Registry，可作为可修改的 Web 交互组件基础；其 Charts 组件基于 Recharts，提供 ChartContainer、Tooltip 等配套样式与组合方式。",
+      "tags": [
+        "UI",
+        "组件库",
+        "图表",
+        "React",
+        "shadcn/ui",
+        "Recharts"
+      ]
+    },
+    {
+      "id": "c5f2388e14577276",
+      "title": "Radix Primitives",
+      "url": "https://www.radix-ui.com/primitives/docs/overview/introduction",
+      "summary": "面向 React 的低层 UI 组件，重视无障碍行为和可定制性。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "Radix",
+        "无障碍"
+      ]
+    },
+    {
+      "id": "be0638f170471a61",
+      "title": "Base UI",
+      "url": "https://base-ui.com/react/components",
+      "summary": "可自定样式的 React 组件基础，提供表单、菜单、弹窗、导航等交互控件。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "Base UI",
+        "无障碍"
+      ]
+    },
+    {
+      "id": "39a0e8784fa86465",
+      "title": "Ant Design",
+      "url": "https://ant.design/components/overview/",
+      "summary": "面向 Web 应用的完整组件库，提供表单、表格、导航和反馈控件。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "Ant Design",
+        "中后台"
+      ]
+    },
+    {
+      "id": "c87b421fcb8b036f",
+      "title": "Mantine",
+      "url": "https://mantine.dev/",
+      "summary": "React 组件与 hooks 集合，涵盖表单、日期选择、通知及弹窗等应用场景。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "Mantine",
+        "中后台"
+      ]
+    },
+    {
+      "id": "77816930b3acbcdc",
+      "title": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/concepts/overview",
+      "summary": "提供可组合、可设置主题的 React 组件与常见交互模式。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "Chakra UI"
+      ]
+    },
+    {
+      "id": "46bc07bd2a6cac3e",
+      "title": "Aceternity UI",
+      "url": "https://ui.aceternity.com/",
+      "summary": "面向 React、Next.js、Tailwind CSS 与 Motion 的展示型组件库，提供组件、页面区块、完整落地页、模板和微交互，并支持复制源码、shadcn CLI 与 MCP/Agent 接入。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Motion",
+        "MCP",
+        "Aceternity UI",
+        "落地页",
+        "动效"
+      ]
+    },
+    {
+      "id": "8358395a0a27e01c",
+      "title": "React Bits",
+      "url": "https://www.reactbits.dev/",
+      "summary": "提供可按需取用的 React 动画组件、文字动效和背景效果源码。",
+      "tags": [
+        "UI",
+        "组件库",
+        "React",
+        "React Bits",
+        "动效"
+      ]
+    },
+    {
+      "id": "7de12a9cb68f4305",
+      "title": "Impeccable：面向编码 Agent 的设计指导",
+      "url": "https://github.com/pbakaus/impeccable",
+      "summary": "提供设计评审、技术审计、界面精修、排版与响应式适配等指导。上游还包含 CLI、检测器和工具集成；可按需参考其设计方法。",
+      "tags": [
+        "设计系统",
+        "Agent Skills",
+        "界面设计"
+      ]
+    },
+    {
+      "id": "d89f4c7a120e6b53",
+      "title": "Plasma UI：React 液态玻璃组件库",
+      "url": "https://github.com/CruxGarden/plasma-ui",
+      "summary": "CruxGarden 开源的 React 液态玻璃组件库，仓库使用 TypeScript，采用 MIT 许可证，并提供在线演示入口。",
+      "tags": [
+        "React",
+        "UI",
+        "组件库",
+        "液态玻璃",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "a9e4f61d7c2038b5",
+      "title": "statechart-art：奶茶店业务的手绘状态图",
+      "url": "https://github.com/kevintngo/statechart-art",
+      "summary": "以奶茶店业务为主题的四幅手绘风格状态图。项目 README 展示了从 TLA+ 模型、TLC 检查、Mermaid 状态图到 pele 布局和代码绘图的流程，涵盖分支与循环、父状态、并行区域及违反规则的路径。",
+      "tags": [
+        "状态图",
+        "TLA+",
+        "形式化验证",
+        "可视化",
+        "Mermaid"
+      ]
+    },
+    {
+      "id": "845736bf57c284ad",
+      "title": "W3C APG：可访问名称与描述的编写规则",
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
+      "summary": "解释 accessible name 和 description 的用途、来源与命名规则，覆盖原生标签、aria-label、aria-labelledby 和 aria-describedby。",
+      "tags": [
+        "Accessibility",
+        "ARIA",
+        "HTML",
+        "Browser Agent"
+      ]
+    },
+    {
+      "id": "9005d098dc844cdb",
+      "title": "Lucian UXUI：交互元素检索与适配 Skill",
+      "url": "https://github.com/Seokwoooo/lucian-uxui",
+      "summary": "面向编码 Agent 的 Skill，支持检索 Lucian UX/UI Prompt 的交互元素，并将原生 HTML、CSS、JavaScript 示例适配到目标项目。",
+      "tags": [
+        "AI 辅助开发",
+        "UI",
+        "Agent Skills"
+      ]
+    },
+    {
+      "id": "e310000000000005",
+      "title": "Magic UI",
+      "url": "https://github.com/magicuidesign/magicui",
+      "summary": "React 动效组件库，提供官方 MCP，使 AI 编程工具能够获取组件上下文与源码。",
+      "tags": [
+        "UI",
+        "React",
+        "组件",
+        "组件库"
+      ]
+    },
+    {
+      "id": "ce11d50c8c1a996b",
+      "title": "daisyUI：机器可读文档与 Blueprint MCP",
+      "url": "https://github.com/saadeghi/daisyui",
+      "summary": "Tailwind CSS 组件库，提供精简的 llms.txt 和 AI 编辑器接入指南；官方 Blueprint MCP 需要许可证。",
+      "tags": [
+        "AI 辅助开发",
+        "UI",
+        "组件库",
+        "MCP"
+      ]
+    },
+    {
+      "id": "edb98199bdeb908b",
+      "title": "lucian-uxui-prompt：交互组件提示词库",
+      "url": "https://github.com/Seokwoooo/lucian-uxui-prompt",
+      "summary": "用户提供的清单将其描述为可交互 UI 组件的提示词与代码资源；具体规模和能力待复核。",
+      "tags": [
+        "Lucian",
+        "UI",
+        "Prompt"
+      ]
+    },
+    {
+      "id": "24446e3e885f00ac",
+      "title": "三类颜色！构建 UI 色彩系统！",
+      "url": "https://mp.weixin.qq.com/s/aoj7NM-s5hVkAqreIJhZjg",
+      "summary": "用户提供的文章摘录以中性灰、强调色和语义色组织界面色彩，并讨论灰阶与交互状态；原文尚未在本轮复核。",
+      "tags": [
+        "UI",
+        "UI 色彩",
+        "灰阶",
+        "设计系统"
+      ]
+    },
+    {
+      "id": "1a6fc40b5313375e",
+      "title": "Motion Design Skill：Agent 动效设计规则",
+      "url": "https://github.com/LottieFiles/motion-design-skill",
+      "summary": "LottieFiles 的动效设计 Skill 仓库，围绕时间、缓动与编排等原则；实际应用效果尚未评估。",
+      "tags": [
+        "Motion Design",
+        "动效",
+        "Skill"
+      ]
+    },
+    {
+      "id": "edd1df4db200752b",
+      "title": "EvilCharts",
+      "url": "https://evilcharts.com/",
+      "summary": "面向 React 的图表组件集合，使用 Recharts 与 Apache ECharts，提供与 shadcn/ui 风格配合的图表样式。",
+      "tags": [
+        "UI",
+        "组件库",
+        "图表",
+        "React",
+        "shadcn/ui",
+        "EvilCharts"
+      ]
+    },
+    {
+      "id": "dc5838b88a6813db",
+      "title": "Tremor Raw",
+      "url": "https://www.tremor.so/docs/getting-started/about",
+      "summary": "面向数据看板的可复制 React 组件源码，包含图表及配套工作台组件；Tremor Raw 以复制源码和自行定制为主，区别于原 Tremor 组件库包。",
+      "tags": [
+        "UI",
+        "组件库",
+        "图表",
+        "React",
+        "Tremor Raw",
+        "数据看板"
+      ]
+    },
+    {
+      "id": "a0c6d8d64b6deac1",
+      "title": "你应该知道的网页交互术语 03｜指针悬停②",
+      "url": "https://www.bilibili.com/video/BV1vzsg6XEmj",
+      "summary": "JIEJOE_轻敲代码整理的网页指针悬停案例，涵盖内容显影、悬停手风琴、图片或文字预览、共享导航指示器与指针轨迹可视化。",
+      "tags": [
+        "UI",
+        "网页交互",
+        "Hover",
+        "Motion",
+        "微交互"
+      ]
+    },
+    {
+      "id": "d59d2b6b4aa6df44",
+      "title": "做了个插件，把 AI 对话侧边栏变成视觉地图【DSH 插件】",
+      "url": "https://www.bilibili.com/video/BV16u8h6aE17/",
+      "summary": "塔斯海 Tasihi 演示的 DSH 对话地图：把线性会话列表变成空间画布，用卡片承载会话，支持工作区分组、自由摆放、颜色区分和关系连线；还可把一个会话的任务摘要注入新会话，让跨会话协作形成可见的上下游管道。对应开源项目 dsh-talk-map 进一步说明了双击进入或创建会话、网格吸附、自动摘要与来源关系等能力。",
+      "tags": [
+        "UI",
+        "会话地图",
+        "无限画布",
+        "AI Agent",
+        "DSH",
+        "dsh-talk-map",
+        "Owlet"
+      ]
+    },
+    {
+      "id": "bcb1c049a8ce9a46",
+      "title": "Kubai Icons 2.0：动态双色功能图标 Skill 与组件库",
+      "url": "https://github.com/kubai087/kubai-icons",
+      "summary": "Kubai087 维护的动态图标 Agent Skill 与图标库。2.0.0 新增 16 网格的双色面性风格，用浅色主体和品牌主色点缀表达功能，并保留 hover 动效；官方 Release 确认首批 502 个双色图标。图标与 React、Vue、JavaScript、静态 SVG 包采用 MIT License，Skill 规则、引擎和自检工具使用单独的 Kubai Icons License。",
+      "tags": [
+        "Kubai Icons",
+        "UI",
+        "Agent Skills",
+        "动态图标",
+        "双色图标",
+        "SVG",
+        "Motion",
+        "React",
+        "Vue"
+      ]
+    },
+    {
+      "id": "580f2a56f94c7ece",
+      "title": "coss ui：React 组件库",
+      "url": "https://github.com/cosscom/ui",
+      "summary": "coss ui 是基于 Base UI 和 Tailwind CSS v4 的 React 组件库，提供可复制到项目中的组件源码，并支持通过 shadcn CLI 按组件接入。",
+      "tags": [
+        "coss ui",
+        "UI",
+        "React",
+        "Base UI",
+        "Tailwind CSS",
+        "组件库"
+      ]
+    },
+    {
+      "id": "c4b02c6f566f1d08",
+      "title": "Recharts",
+      "url": "https://recharts.github.io/",
+      "summary": "以 React 组件组合折线、柱形、面积、坐标轴、图例和提示框；适合在 React 页面中复用常见业务图表，也是 shadcn/ui Charts 的底层图表库。",
+      "tags": [
+        "UI",
+        "图表",
+        "React",
+        "Recharts",
+        "组件库"
+      ]
+    },
+    {
+      "id": "60b6a685cbcfad2a",
+      "title": "ApexCharts",
+      "url": "https://apexcharts.com/",
+      "summary": "用 JavaScript 配置对象快速生成交互式图表，支持常见折线、柱形和面积图；可直接嵌入独立页面，并提供缩放、选择等交互选项。",
+      "tags": [
+        "UI",
+        "图表",
+        "JavaScript",
+        "ApexCharts",
+        "交互"
+      ]
+    },
+    {
+      "id": "d2201a2621571b61",
+      "title": "Chart.js",
+      "url": "https://www.chartjs.org/",
+      "summary": "基于 Canvas 的 JavaScript 图表库，提供常见图表类型、响应式容器设置和插件扩展；适合以配置方式绘制通用图表。",
+      "tags": [
+        "UI",
+        "图表",
+        "JavaScript",
+        "Chart.js",
+        "Canvas"
+      ]
+    },
+    {
+      "id": "5b4fb6a845922428",
+      "title": "TanStack Charts",
+      "url": "https://tanstack.com/charts/latest",
+      "summary": "类型化的图表语法，以 marks、数据通道和比例尺组合图形；默认渲染可访问的 SVG，可选 Canvas，适合需要精细控制数据表达和交互的应用。",
+      "tags": [
+        "UI",
+        "图表",
+        "TanStack Charts",
+        "React",
+        "SVG",
+        "Canvas"
+      ]
+    },
+    {
+      "id": "2bf0aaa1cffc8ef0",
+      "title": "visx",
+      "url": "https://github.com/airbnb/visx",
+      "summary": "Airbnb 的 React 底层可视化组件集合，结合 D3 计算与 React 渲染；可按需组合自定义图形，轴线、交互与视觉细节需要自行设计。",
+      "tags": [
+        "UI",
+        "图表",
+        "visx",
+        "React",
+        "D3",
+        "组件库"
+      ]
+    },
+    {
+      "id": "428613e599eec36e",
+      "title": "Nivo",
+      "url": "https://nivo.rocks/",
+      "summary": "基于 D3 的 React 图表组件，提供多种现成图表、主题配置及 SVG/Canvas 等实现；适合优先获得丰富图表类型和统一视觉表现。",
+      "tags": [
+        "UI",
+        "图表",
+        "Nivo",
+        "React",
+        "D3",
+        "组件库"
+      ]
+    },
+    {
+      "id": "203e4c52ade4c07a",
+      "title": "Apache ECharts",
+      "url": "https://echarts.apache.org/en/",
+      "summary": "图表类型丰富的 JavaScript 可视化库，支持数据集与数据变换，并可在 Canvas 与 SVG 渲染之间选择；适合复杂分析和较密集数据展示。",
+      "tags": [
+        "UI",
+        "图表",
+        "Apache ECharts",
+        "JavaScript",
+        "Canvas",
+        "SVG"
+      ]
+    },
+    {
+      "id": "5d21b488276d757e",
+      "title": "原生 SVG 图表绘制参考",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "summary": "SVG 是可缩放的二维矢量图形 Web 标准，可直接用元素、路径、文本与 CSS/JavaScript 绘制和控制图表细节；不提供现成图表组件，轴线、提示框、交互和无障碍说明需自行实现。",
+      "tags": [
+        "UI",
+        "图表",
+        "SVG",
+        "原生绘制",
+        "Web 标准"
+      ]
+    },
+    {
+      "id": "e6357f1e7e944cc8",
+      "title": "Plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "summary": "面向 Agent 产物的本地审阅工具，可对计划、文档、HTML 与代码变更进行定位批注，并把反馈交回 Agent。Inbox 支持异步留置问题与产物。",
+      "tags": [
+        "UI",
+        "Agent",
+        "批注",
+        "代码审阅",
+        "异步反馈"
+      ]
+    },
+    {
+      "id": "59cd9d62b27cdf22",
+      "title": "Kites Motion",
+      "url": "https://kitesmotion.com/",
+      "summary": "展示 UI 动画与微交互案例，并提供面向不同前端框架的可复制提示词。",
+      "tags": [
+        "UI",
+        "动效",
+        "微交互",
+        "提示词",
+        "Kites Motion"
+      ]
+    }
+  ]
+}

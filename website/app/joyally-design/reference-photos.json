@@ -1,0 +1,793 @@
+{
+  "qingshan-lake": [
+    {
+      "src": "/references/qingshan-lake/research-01.jpg",
+      "title": "湖山远眺",
+      "note": "2020 年 5 月 3 日拍摄；观察春季湖面与远山",
+      "season": "spring",
+      "credit": "MasaneMiyaPA",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:20200503%E9%9D%92%E5%B1%B1%E6%B9%96.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/qingshan-lake/research-03.jpg",
+      "title": "水上森林",
+      "note": "2025 年 4 月 3 日拍摄；观察春季水上森林",
+      "season": "spring",
+      "credit": "Yumeto",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Qingshanhu_Guojia_Senlin_Gongyuan.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/qingshan-lake/research-02.jpg",
+      "title": "青山湖水面",
+      "note": "2026 年 1 月 8 日拍摄；观察冬季湖面与晨光",
+      "season": "winter",
+      "credit": "User:CatOnMars",
+      "width": 1920,
+      "height": 1280,
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_-_Qinshan_Lake.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "/references/qingshan-lake/research-04.jpg",
+      "title": "浮萍与水杉",
+      "note": "季节按画面推定，拍摄日期未知",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/Zu975A84GjU",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-05.jpg",
+      "title": "新绿与水面",
+      "note": "季节按画面推定，拍摄日期未知",
+      "season": "spring",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/wwTk1QUydC0",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-06.jpg",
+      "title": "夏日水上森林",
+      "note": "季节按画面推定，拍摄日期未知",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/MJPkoM5qS0Y",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    }
+  ],
+  "west-lake": [
+    {
+      "src": "/references/west-lake/research-01.jpg",
+      "title": "雷峰塔远眺",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "张元柏",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:2009_%E6%9D%AD%E5%B7%9E_%E8%A5%BF%E6%B9%96_-_panoramio_(1).jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "src": "/references/west-lake/research-02.jpg",
+      "title": "湖岸水影",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "Jakub Hałun",
+      "width": 1920,
+      "height": 1277,
+      "source": "https://commons.wikimedia.org/wiki/File:20090523_Hangzhou_West_Lake_6995.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-03.jpg",
+      "title": "暮色湖岸",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "Jakub Hałun",
+      "width": 1920,
+      "height": 1277,
+      "source": "https://commons.wikimedia.org/wiki/File:20090524_Hangzhou_West_Lake_7539.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-04.jpg",
+      "title": "雾中湖面",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "Hermann Luyken",
+      "width": 1920,
+      "height": 1280,
+      "source": "https://commons.wikimedia.org/wiki/File:2014.11.21.083756_View_Xihu_Hangzhou.jpg",
+      "license": "CC0"
+    },
+    {
+      "src": "/references/west-lake/research-05.jpg",
+      "title": "荷塘远山",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "Yumeto",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:20230629_Xi_Hu.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-06.jpg",
+      "title": "秋岸湖光",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "源義信",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:2025-12-19_%E6%9D%AD%E5%B7%9E%E8%A5%BF%E6%B9%96_West_Lake_Hangzhou_01.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-07.jpg",
+      "title": "岸线城影",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "源義信",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:2025-12-19_%E6%9D%AD%E5%B7%9E%E8%A5%BF%E6%B9%96_West_Lake_Hangzhou_02.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-08.jpg",
+      "title": "远湖孤岛",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "Rose Abrams",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Big_lake_in_Hangzhou_2.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-09.jpg",
+      "title": "低云湖心",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "Rose Abrams",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Big_lake_in_Hangzhou_3.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-10.jpg",
+      "title": "湖畔树冠",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "G41rn8",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_2009_1570.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-11.jpg",
+      "title": "湖岸楼阁",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "G41rn8",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_2009_1574.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/west-lake/research-12.jpg",
+      "title": "林荫水道",
+      "note": "观察湖面、岸线与远景的层次",
+      "credit": "TheTokl",
+      "width": 1920,
+      "height": 1080,
+      "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_by_TheTokl_-_15.jpg",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "suzhou-gardens": [
+    {
+      "src": "/references/suzhou-gardens/research-01.jpg",
+      "title": "拙政园花圃",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Jakub Hałun",
+      "width": 1920,
+      "height": 1277,
+      "source": "https://commons.wikimedia.org/wiki/File:20090905_Suzhou_Humble_Administrator%27s_Garden_4536.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/suzhou-gardens/research-02.jpg",
+      "title": "拙政园游廊",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Jakub Hałun",
+      "width": 1920,
+      "height": 1277,
+      "source": "https://commons.wikimedia.org/wiki/File:20090905_Suzhou_Humble_Administrator%27s_Garden_4538.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/suzhou-gardens/research-03.jpg",
+      "title": "拙政园亭台",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Jakub Hałun",
+      "width": 1920,
+      "height": 1277,
+      "source": "https://commons.wikimedia.org/wiki/File:20090905_Suzhou_Humble_Administrator%27s_Garden_4552.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/suzhou-gardens/research-04.jpg",
+      "title": "拙政园荷塘",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Zossolino",
+      "width": 1920,
+      "height": 866,
+      "source": "https://commons.wikimedia.org/wiki/File:2015-09-24-121330_-_Suzhou,_Garten_des_bescheidenen_Beamten.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/suzhou-gardens/research-05.jpg",
+      "title": "留园题额",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Windmemories",
+      "width": 1800,
+      "height": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:20240203_Lingering_Garden_02.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/suzhou-gardens/research-06.jpg",
+      "title": "留园水院",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Windmemories",
+      "width": 1800,
+      "height": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:20240203_Lingering_Garden_03.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/suzhou-gardens/research-07.jpg",
+      "title": "留园临水窗景",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Windmemories",
+      "width": 1800,
+      "height": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:20240203_Lingering_Garden_07.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/suzhou-gardens/research-08.jpg",
+      "title": "留园厅堂映水",
+      "note": "观察院墙、廊道与庭院的框景",
+      "credit": "Windmemories",
+      "width": 1800,
+      "height": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:20240203_Lingering_Garden_09.jpg",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "maldives": [
+    {
+      "src": "/references/maldives/research-01.jpg",
+      "title": "白沙礁湖",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Dr. Ondřej Havelka (cestovatel)",
+      "width": 1920,
+      "height": 1039,
+      "source": "https://commons.wikimedia.org/wiki/File:1_Maldives,_Indian_Ocean,_Asia.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-02.jpg",
+      "title": "小岛航拍",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Dr. Ondřej Havelka (cestovatel)",
+      "width": 1920,
+      "height": 892,
+      "source": "https://commons.wikimedia.org/wiki/File:1_Small_Island,_Maldives.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-03.jpg",
+      "title": "环礁色带",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Dr. Ondřej Havelka (cestovatel)",
+      "width": 1920,
+      "height": 1280,
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_shot,_Maldives.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-04.jpg",
+      "title": "浅海岛缘",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Ibrahim Asad",
+      "width": 1920,
+      "height": 1272,
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Island_-_panoramio.jpg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "src": "/references/maldives/research-05.jpg",
+      "title": "岛屿与水屋",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Joannaja",
+      "width": 1920,
+      "height": 1296,
+      "source": "https://commons.wikimedia.org/wiki/File:Ariel_View_of_Amilla_Fushi_Island_Maldives.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-06.jpg",
+      "title": "群岛航拍",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Frédéric Ducarme",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Baa_atoll_islands.JPG",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-07.jpg",
+      "title": "巴塔拉岛岸",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Gzzz",
+      "width": 1920,
+      "height": 1192,
+      "source": "https://commons.wikimedia.org/wiki/File:Bathala_(Maldives)_1.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-08.jpg",
+      "title": "巴塔拉环礁",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Gzzz",
+      "width": 1920,
+      "height": 1199,
+      "source": "https://commons.wikimedia.org/wiki/File:Bathala_(Maldives)_2.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-09.jpg",
+      "title": "岛屿绿心",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "╚ DD╔ from Male, Maldives",
+      "width": 1920,
+      "height": 1085,
+      "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Maldives_(5733582125).jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "src": "/references/maldives/research-10.jpg",
+      "title": "古丽岛航拍",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Luka Peternel",
+      "width": 1920,
+      "height": 1496,
+      "source": "https://commons.wikimedia.org/wiki/File:Guriadhoo-2019-aerial-view-Luka-Peternel.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-11.jpg",
+      "title": "蓝海礁盘",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "dronepicr",
+      "width": 1920,
+      "height": 1078,
+      "source": "https://commons.wikimedia.org/wiki/File:Inselurlaub_Malediven_(28831939675).jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "src": "/references/maldives/research-12.jpg",
+      "title": "科曼杜岛",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "eNil from Portsmouth, UK",
+      "width": 1920,
+      "height": 1197,
+      "source": "https://commons.wikimedia.org/wiki/File:Komandoo_(Lhaviyani_Atoll).jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "src": "/references/maldives/research-13.jpg",
+      "title": "库雷杜岛",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "dronepicr",
+      "width": 1920,
+      "height": 1078,
+      "source": "https://commons.wikimedia.org/wiki/File:Kuredo_Resort_Malediven_(28800496576).jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "src": "/references/maldives/research-14.jpg",
+      "title": "兰达吉拉瓦鲁",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Frédéric Ducarme",
+      "width": 1920,
+      "height": 1407,
+      "source": "https://commons.wikimedia.org/wiki/File:Landaa_Giraavaru_vue_du_ciel.JPG",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/maldives/research-15.jpg",
+      "title": "空中岛影",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Nevit Dilmen (talk)",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Landing_Maldives_6883.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "src": "/references/maldives/research-16.jpg",
+      "title": "松石色海面",
+      "note": "观察岛缘、礁湖与海水的色带",
+      "credit": "Ishan @seefromthesky seefromthesky",
+      "width": 1920,
+      "height": 2385,
+      "source": "https://commons.wikimedia.org/wiki/File:Lost_in_the_Turquoise_(Unsplash).jpg",
+      "license": "CC0"
+    }
+  ],
+  "alpine-snow-mountains": [
+    {
+      "src": "/references/alpine-snow-mountains/research-01.jpg",
+      "title": "少女峰远眺",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Earth explorer",
+      "width": 1920,
+      "height": 1285,
+      "source": "https://commons.wikimedia.org/wiki/File:2008_Jungfrau-2.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-02.jpg",
+      "title": "少女峰雪脊",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Earth explorer",
+      "width": 1920,
+      "height": 1280,
+      "source": "https://commons.wikimedia.org/wiki/File:2008_Jungfrau.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-03.jpg",
+      "title": "阿莱奇冰川全景",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Fulvio Barudoni",
+      "width": 1920,
+      "height": 1434,
+      "source": "https://commons.wikimedia.org/wiki/File:Aletsch_-_panoramio.jpg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-04.jpg",
+      "title": "翁根山坡",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Andrew Bossi",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:5280_-_View_from_Wengeralp.JPG",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-05.jpg",
+      "title": "山谷雪峰",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Andrew Bossi",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:5661_-_Schynige_Platte_-_View_of_Jungfrau_and_Lauterbrunnental.JPG",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-06.jpg",
+      "title": "山脊群峰",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Andrew Bossi",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:5837_-_Schynige_Platte_-_M%C3%A4nnlichen,_Tschuggen,_Lauberhorn,_Jungfrau,_Silberhorn,_Ebnefluh,_Mittaghorn,_Grosshorn.JPG",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-07.jpg",
+      "title": "劳特布龙嫩山谷",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Andrew Bossi",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:5856_-_Schynige_Platte_-_Jungfrau,_Silberhorn,_Ebnefluh,_Mittaghorn,_Grosshorn,_Breithorn,_and_Lauterbrunnental_viewed_from_Oberberghorn.JPG",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-08.jpg",
+      "title": "翁根阿尔卑斯山景",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Barbara Steinemann",
+      "width": 1920,
+      "height": 1277,
+      "source": "https://commons.wikimedia.org/wiki/File:Alpenpanorama_bei_der_Wengeneralp.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-09.jpg",
+      "title": "冰湖与三峰",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "LiLaLu13",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Blick_auf_Eiger,_M%C3%B6nch,_jungfraujoch_Fallbodensee.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-10.jpg",
+      "title": "夕照少女峰",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Westernbuddha",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Die_Jungfrau_im_Abendrot_von_Wilderswil_aus_gesehen.JPG",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-11.jpg",
+      "title": "阿莱奇冰川远眺",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Andrew Bossi",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:3623_-_Aletschgletscher_und_M%C3%B6nch_viewed_from_Eggishorn.JPG",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-12.jpg",
+      "title": "冰川纹理",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Andrew Bossi",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:3626_-_Aletschgletscher_viewed_from_Eggishorn.JPG",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-13.jpg",
+      "title": "冰川谷地",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Andrew Bossi",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:3627_-_Aletschgletscher_viewed_from_Eggishorn.JPG",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-14.jpg",
+      "title": "阿莱奇冰川山脊",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "LiLaLu13",
+      "width": 1920,
+      "height": 1440,
+      "source": "https://commons.wikimedia.org/wiki/File:Aletsch_Blick.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/alpine-snow-mountains/research-15.jpg",
+      "title": "少女峰冰原",
+      "note": "观察雪脊、冰川与山谷的明暗",
+      "credit": "Short final",
+      "width": 1920,
+      "height": 1282,
+      "source": "https://commons.wikimedia.org/wiki/File:Aletsch_Glacier_(Jungfraufirn).jpg",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "xiaoxiang": [
+    {
+      "src": "/references/xiaoxiang/reference-01.jpg",
+      "title": "斜纹套装细节",
+      "note": "观察织纹、袖口与纽扣",
+      "credit": "Mabalu",
+      "width": 1280,
+      "height": 1707,
+      "source": "https://commons.wikimedia.org/wiki/File:1965_Chanel_suit_and_silk_blouse_detail.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-02.jpg",
+      "title": "翻领与滚边细节",
+      "note": "观察浅色内衬和细边层次",
+      "credit": "Mabalu",
+      "width": 1280,
+      "height": 1707,
+      "source": "https://commons.wikimedia.org/wiki/File:1965_Chanel_suit_and_silk_blouse_detail2.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-03.jpg",
+      "title": "斜纹套装全貌",
+      "note": "观察短外套与及膝裙的比例",
+      "credit": "Mabalu",
+      "width": 1262,
+      "height": 2823,
+      "source": "https://commons.wikimedia.org/wiki/File:1965_Chanel_suit_and_silk_blouse.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-04.jpg",
+      "title": "紫色套装",
+      "note": "观察紫蓝织面与深色滚边",
+      "credit": "Mabalu",
+      "width": 1280,
+      "height": 2297,
+      "source": "https://commons.wikimedia.org/wiki/File:1965_purple_Chanel_suit.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-05.jpg",
+      "title": "紫红短外套",
+      "note": "观察粗花呢、口袋和金属纽扣",
+      "credit": "Titit",
+      "width": 1080,
+      "height": 1139,
+      "source": "https://commons.wikimedia.org/wiki/File:Chanel_Haute_Couture_jacket%2C_1961.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-06.jpg",
+      "title": "白色蓝边套装",
+      "note": "观察奶油白底与深蓝色轮廓",
+      "credit": "Titit",
+      "width": 1280,
+      "height": 1943,
+      "source": "https://commons.wikimedia.org/wiki/File:Chanel_Haute_Couture_suit%2C_1965.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-07.jpg",
+      "title": "伸展台套装",
+      "note": "观察人物尺度下的成套造型",
+      "credit": "Christopher Macsurak",
+      "width": 547,
+      "height": 296,
+      "source": "https://commons.wikimedia.org/wiki/File:Chanel_model_suit_2009.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-08.jpg",
+      "title": "米色滚边套装",
+      "note": "观察腰线、口袋和边线位置",
+      "credit": "Laura Blanchard",
+      "width": 1280,
+      "height": 1707,
+      "source": "https://commons.wikimedia.org/wiki/File:Chanel_suit_designed_by_Gaston_Berthelet_for_Chanel%2C_Fall-Winter_1972-3.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-09.jpg",
+      "title": "浅色长外套",
+      "note": "观察长短层次与浅色织物",
+      "credit": "User:Promking",
+      "width": 1280,
+      "height": 1707,
+      "source": "https://commons.wikimedia.org/wiki/File:Chanel_suit.jpg",
+      "license": "Public domain"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-10.jpg",
+      "title": "奶油白套装",
+      "note": "观察深色上衣与暖白下装",
+      "credit": "Mabalu",
+      "width": 1280,
+      "height": 1707,
+      "source": "https://commons.wikimedia.org/wiki/File:Cream_Chanel_suit%2C_late_1960s.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-11.jpg",
+      "title": "日装与复刻",
+      "note": "比较原设计与复制件的轮廓",
+      "credit": "Museum at FIT from USA",
+      "width": 615,
+      "height": 920,
+      "source": "https://commons.wikimedia.org/wiki/File:Gabrielle_%E2%80%9CCoco%E2%80%9D_Chanel_day_suit_and_Licensed_copy.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-12.jpg",
+      "title": "展陈中的套装",
+      "note": "观察格纹织面与中性色调",
+      "credit": "dalbera",
+      "width": 1280,
+      "height": 1920,
+      "source": "https://commons.wikimedia.org/wiki/File:Hommage_%C3%A0_Karl_Lagerfeld_(mus%C3%A9e_des_arts_d%C3%A9coratifs%2C_Paris)_-_33415030458.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-13.jpg",
+      "title": "深蓝套装",
+      "note": "观察低饱和深蓝与短外套轮廓",
+      "credit": "Daderot",
+      "width": 1280,
+      "height": 1997,
+      "source": "https://commons.wikimedia.org/wiki/File:Suit_by_Coco_Chanel%2C_c._1955%2C_wool%2C_silk_-_Mus%C3%A9e_de_la_mode_-_Montreal%2C_Canada_-_DSC07028.jpg",
+      "license": "CC0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-14.jpg",
+      "title": "粉白三件套",
+      "note": "观察粉色外套、线条与细节",
+      "credit": "Daderot",
+      "width": 1280,
+      "height": 1915,
+      "source": "https://commons.wikimedia.org/wiki/File:Three-piece_suit%2C_Coco_Chanel%2C_early_1960s_-_National_Museum_of_American_History_-_DSC00033.jpg",
+      "license": "CC0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-15.jpg",
+      "title": "1936 年秀场造型",
+      "note": "观察历史秀场的肩线与裙长",
+      "credit": "Los Angeles Times",
+      "width": 1280,
+      "height": 1003,
+      "source": "https://commons.wikimedia.org/wiki/File:1936_Model_in_tweed_suit_designed_by_Vera_West_at_the_Los_Angeles_Times_Fashion_Show.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-16.jpg",
+      "title": "秋季粗花呢广告",
+      "note": "观察黑白摄影与编辑式版面",
+      "credit": "Robert Perrier",
+      "width": 1280,
+      "height": 1849,
+      "source": "https://commons.wikimedia.org/wiki/File:Autumn_tweed_by_Robert_Perrier_for_Dior.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-17.jpg",
+      "title": "棕色外套与裙装",
+      "note": "观察外套廓形与腰带",
+      "credit": "Rhododendrites",
+      "width": 1280,
+      "height": 2022,
+      "source": "https://commons.wikimedia.org/wiki/File:Bonnie_Cashin_ensemble_at_the_Met_(52699).jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-18.jpg",
+      "title": "珊瑚粉套装",
+      "note": "观察开襟、腰线和柔粉配色",
+      "credit": "Titit",
+      "width": 821,
+      "height": 1740,
+      "source": "https://commons.wikimedia.org/wiki/File:Christian_Dior_Haute_Coutre_Suit_by_Marc_Bohan%2C_Spring-Summer_1973.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-19.jpg",
+      "title": "粗花呢近观",
+      "note": "观察黑白纱线的交织纹路",
+      "credit": "原图作者未注明",
+      "width": 612,
+      "height": 394,
+      "source": "https://commons.wikimedia.org/wiki/File:Tweed_cloth_close_up.jpg",
+      "license": "Public domain"
+    },
+    {
+      "src": "/references/xiaoxiang/reference-20.jpg",
+      "title": "多色织物悬挂",
+      "note": "观察多色织物的肌理与垂坠",
+      "credit": "tanakawho",
+      "width": 1280,
+      "height": 1707,
+      "source": "https://commons.wikimedia.org/wiki/File:Tweed_fabric.jpg",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

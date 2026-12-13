@@ -1,0 +1,86 @@
+.jyd-material-page { padding: 88px 0 120px; }
+.jyd-material-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 36px; padding-bottom: 38px; border-bottom: 1px solid var(--jyd-line); }
+.jyd-material-hero h1 { margin: 20px 0 22px; font: 500 clamp(42px, 5.4vw, 76px)/1.22 var(--jyd-serif); letter-spacing: -.055em; }
+.jyd-material-hero h1 em { color: var(--jyd-lake); font-weight: 400; }
+.jyd-material-hero p { max-width: 660px; color: var(--jyd-muted); font-size: 15px; line-height: 1.95; }
+.jyd-material-hero-count { display: flex; align-items: end; gap: 14px; min-width: 210px; padding-bottom: 8px; color: var(--jyd-lake); }
+.jyd-material-hero-count strong { font: 400 clamp(70px, 8vw, 112px)/.8 var(--jyd-serif); letter-spacing: -.08em; }
+.jyd-material-hero-count span { padding-bottom: 7px; font-size: 12px; line-height: 1.6; font-weight: 700; }
+.jyd-material-intro { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 22px 0 36px; }
+.jyd-material-intro > span, .jyd-material-adoptions-label { color: var(--jyd-lake); font: 700 11px ui-monospace, SFMono-Regular, monospace; letter-spacing: .07em; }
+.jyd-material-intro p { max-width: 770px; color: var(--jyd-muted); font-size: 13px; line-height: 1.8; }
+.jyd-material-intro a, .jyd-material-end a { color: var(--jyd-lake); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.jyd-material-intro a:hover, .jyd-material-end a:hover { text-decoration: underline; }
+.jyd-material-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.jyd-material-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--jyd-line); border-radius: 14px; background: var(--jyd-surface); scroll-margin-top: 150px; }
+.jyd-material-stage { position: relative; display: grid; place-items: center; height: 226px; overflow: hidden; isolation: isolate; background: #e5ece7; }
+.jyd-material-stage-number, .jyd-material-stage-caption { position: absolute; z-index: 3; left: 23px; color: #26413c; font: 700 10px ui-monospace, SFMono-Regular, monospace; letter-spacing: .12em; }
+.jyd-material-stage-number { top: 21px; }
+.jyd-material-stage-caption { bottom: 18px; opacity: .7; }
+.jyd-material-form { position: relative; z-index: 2; display: block; width: min(62%, 215px); height: 124px; border-radius: 11px; transform: rotate(-8deg); box-shadow: 0 24px 25px #172d2525; }
+.jyd-material-form i { position: absolute; display: block; }
+.jyd-material-card-copy { flex: 1; padding: 25px 25px 20px; }
+.jyd-material-card-title { display: flex; align-items: baseline; gap: 13px; }
+.jyd-material-card-title > span { color: var(--jyd-lake); font: 700 11px ui-monospace, SFMono-Regular, monospace; }
+.jyd-material-card h2 { font: 550 27px/1.4 var(--jyd-serif); color: var(--jyd-ink); }
+.jyd-material-card-copy p { margin-top: 14px; color: var(--jyd-ink); font-size: 13px; line-height: 1.7; }
+.jyd-material-card-copy small { display: block; min-height: 44px; margin-top: 8px; color: var(--jyd-muted); font-size: 11px; line-height: 1.75; }
+.jyd-material-adoptions { display: flex; flex-direction: column; gap: 11px; min-height: 90px; padding: 15px 25px 22px; border-top: 1px solid var(--jyd-line); }
+.jyd-material-adoptions > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.jyd-material-theme-link, .jyd-material-unassigned { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 5px 9px; border: 1px solid var(--jyd-line); border-radius: 5px; color: var(--jyd-ink); font-size: 11px; }
+.jyd-material-theme-link b { color: var(--jyd-lake); font-size: 10px; }
+.jyd-material-theme-link:hover { border-color: var(--jyd-lake); }
+.jyd-material-unassigned { color: var(--jyd-muted); }
+.jyd-material-end { display: flex; justify-content: space-between; align-items: start; gap: 30px; padding: 24px 0 0; }
+.jyd-material-end p { max-width: 800px; color: var(--jyd-muted); font-size: 12px; line-height: 1.8; }
+
+.jyd-material-stage--celadon { background: radial-gradient(circle at 30% 20%, #edf7e9, transparent 50%), linear-gradient(145deg, #c4d9cb, #7da99f); }
+.jyd-material-stage--celadon .jyd-material-form { border: 2px solid #67968b; background: radial-gradient(ellipse at 25% 12%, #f1fff4c9, transparent 44%), linear-gradient(145deg, #a7cdc0, #4b817a 82%); box-shadow: inset 0 0 0 5px #c9e2d155, inset 0 -8px 15px #245f603b, 0 23px 25px #2c544340; }
+.jyd-material-stage--celadon .jyd-material-form i:first-child { inset: 11px; border: 1px solid #e1f1e080; border-radius: 6px; }
+.jyd-material-stage--paper { background: #e4e4d9; }
+.jyd-material-stage--paper .jyd-material-form { border: 1px solid #cebfa2; border-radius: 2px; background: repeating-linear-gradient(8deg, #af916a12 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, #bca6880e 0 1px, transparent 1px 6px), #f6f1e2; box-shadow: 3px 5px 0 #dfd5be, 7px 10px 0 #c9c0ab, 0 24px 25px #453c2a2b; }
+.jyd-material-stage--paper .jyd-material-form i:first-child { left: 22px; right: 22px; top: 40px; height: 1px; background: #b2a283; box-shadow: 0 13px 0 #c9bda7, 0 26px 0 #d8ceb8; }
+.jyd-material-stage--stone { background: linear-gradient(145deg, #cbd0c7, #9ba69e); }
+.jyd-material-stage--stone .jyd-material-form { border: 1px solid #69746f; border-radius: 2px; background: linear-gradient(132deg, #e3e4db 0 34%, #c6cbc5 35% 66%, #aab7b1 67%), repeating-linear-gradient(20deg, #59696022 0 1px, transparent 1px 16px); box-shadow: inset 0 0 0 8px #384a4750, 0 22px 30px #263e383b; }
+.jyd-material-stage--stone .jyd-material-form i:first-child { inset: 18px; border: 2px solid #687a73; }
+.jyd-material-stage--sand { background: linear-gradient(150deg, #bde4e5 0 42%, #ecdfb8 43%); }
+.jyd-material-stage--sand .jyd-material-form { border: 1px solid #e8d8aa; background: radial-gradient(#bbac7a55 .7px, transparent 1px) 0 0/6px 6px, linear-gradient(130deg, #fcf4da, #d9c99f); box-shadow: inset 0 1px 0 #fff7db, 0 22px 30px #28607936; }
+.jyd-material-stage--sand .jyd-material-form i:first-child { left: 18px; right: 18px; top: 20px; bottom: 20px; border: 1px solid #c5b4847a; border-radius: 6px; }
+.jyd-material-stage--matte { background: linear-gradient(150deg, #dce7eb, #8fa6b5); }
+.jyd-material-stage--matte .jyd-material-form { border: 1px solid #e7f3f5; background: linear-gradient(145deg, #f9fbfa, #dce5e7); box-shadow: 0 21px 25px #2f4b5a37; }
+.jyd-material-stage--matte .jyd-material-form i:first-child { inset: 12px; border: 1px solid #cddbdd; border-radius: 5px; }
+.jyd-material-stage--textile { background: #d7d0c4; }
+.jyd-material-stage--textile .jyd-material-form { border: 3px solid #d4c6aa; background: repeating-linear-gradient(0deg, #d6d2c6 0 3px, #2a2928 3px 6px, #aaa59b 6px 9px), repeating-linear-gradient(90deg, #e8e0d3 0 3px, #282726 3px 6px, #bcb6a9 6px 9px); background-blend-mode: multiply; box-shadow: inset 0 0 0 8px #171717a8, 0 24px 28px #1717174a; }
+.jyd-material-stage--textile .jyd-material-form i:first-child { inset: 18px; border: 1px solid #e3d4b47d; }
+.jyd-material-stage--metal { background: linear-gradient(140deg, #242729, #5d5e5e); }
+.jyd-material-stage--metal .jyd-material-stage-number, .jyd-material-stage--metal .jyd-material-stage-caption { color: #eee6d7; }
+.jyd-material-stage--metal .jyd-material-form { border: 2px solid #c9ae77; background: linear-gradient(140deg, #1e2427, #3c464a); box-shadow: inset 0 0 0 6px #b5a27522, 0 24px 30px #0007; }
+.jyd-material-stage--metal .jyd-material-form i:first-child { inset: 13px; border: 1px solid #e6d4ab8c; border-radius: 4px; }
+.jyd-material-stage--solid { background: radial-gradient(circle at 70% 25%, #334c73, #0e182e 70%); }
+.jyd-material-stage--solid .jyd-material-stage-number, .jyd-material-stage--solid .jyd-material-stage-caption { color: #d5e9f5; }
+.jyd-material-stage--solid .jyd-material-form { border: 1px solid #7388a8; background: #172440; box-shadow: 0 24px 28px #030a1a8c; }
+.jyd-material-stage--solid .jyd-material-form i:first-child { inset: 17px; border-top: 1px solid #9db1d4; border-bottom: 1px solid #9db1d4; }
+.jyd-material-stage--glass { background: radial-gradient(circle at 68% 70%, #c799b5 0 15%, transparent 16%), radial-gradient(circle at 28% 44%, #71a7aa 0 19%, transparent 20%), linear-gradient(130deg, #d4e9e7, #bbcedd); }
+.jyd-material-stage--glass .jyd-material-form { border: 1px solid #ffffffb8; background: #ffffffb0; box-shadow: inset 0 1px 0 #fff, 0 24px 30px #3b5a6c44; }
+@supports (backdrop-filter: blur(1px)) { .jyd-material-stage--glass .jyd-material-form { background: #ffffff66; backdrop-filter: blur(18px) saturate(1.12); } }
+.jyd-material-stage--glass .jyd-material-form i:first-child { inset: 13px; border: 1px solid #ffffffae; border-radius: 4px; }
+
+.jyd-scene-materials { width: 100%; margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--scene-card-line, var(--jyd-line)); }
+.jyd-scene-materials > span { display: block; margin-bottom: 8px; color: var(--scene-card-ink, var(--jyd-muted)); font-size: 10px; font-weight: 700; }
+.jyd-scene-materials > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.jyd-scene-materials a { padding: 4px 7px; border: 1px solid var(--scene-card-line, var(--jyd-line)); border-radius: 4px; color: var(--scene-card-accent, var(--jyd-lake)); font-size: 10px; font-weight: 700; }
+.jyd-scene-materials a:hover { text-decoration: underline; }
+.jyd-scene-card { scroll-margin-top: 150px; }
+.jyd-path-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1100px) { .jyd-material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jyd-path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .jyd-material-page { padding: 55px 0 78px; }
+  .jyd-material-hero { grid-template-columns: 1fr; gap: 20px; }
+  .jyd-material-hero-count strong { font-size: 75px; }
+  .jyd-material-intro { grid-template-columns: 1fr; gap: 8px; }
+  .jyd-material-grid { grid-template-columns: 1fr; }
+  .jyd-material-end { flex-direction: column; gap: 10px; }
+  .jyd-path-grid .jyd-path-card:last-child { grid-column: auto; }
+}
+@media (max-width: 480px) { .jyd-path-grid { grid-template-columns: 1fr; } }

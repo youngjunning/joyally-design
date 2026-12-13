@@ -1,17 +1,28 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "website",
+  "outputDirectory": "website/out",
   "rewrites": [
-    { "source": "/grid", "destination": "/grid.html" }
+    {
+      "source": "/grid",
+      "destination": "/grid.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
-  ]
+  ],
+  "installCommand": "npm ci --prefix website",
+  "buildCommand": "npm --prefix website run build"
 }

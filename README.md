@@ -48,4 +48,4 @@ node scripts/validate-joyally-html.mjs "$output_dir/report/index.html"
 - **检查现有设计** · [界面评审](references/task-review.md)、[反模板感检查](references/anti-ai-taste.md)、[跨平台验收](references/validation.md)。
 - **维护 Skill** · [Agent 入口](SKILL.md)、[专项参考与工具索引](references/capability-routing.md)。上游更新用 `python3 scripts/sync-upstream.py <压缩包> --check` 核对，再用 `--apply` 导入。
 
-[官网](https://joyally-design.youngjunning.com/)源码在 `website/`。`youngjunning/joyally-design` 是本项目的维护、安装和发布源。项目源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商业使用需另行授权。[第三方声明](THIRD_PARTY_NOTICES.md)列出素材和依赖各自适用的许可。
+[官网](https://joyally-design.youngjunning.com/)源码在 `website/`。使用 Node.js 24，在仓库根目录运行 `npm ci --prefix website` 和 `npm --prefix website run build`，再用 `python3 -m http.server --directory website/out` 预览完整静态站。首页进入设计子站，`/guide.html` 是首次使用手册，`/grid.html` 是网格练习。项目源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商业使用需另行授权。[第三方声明](THIRD_PARTY_NOTICES.md)列出素材和依赖各自适用的许可。

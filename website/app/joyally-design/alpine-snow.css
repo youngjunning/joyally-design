@@ -1,0 +1,35 @@
+/* Alpine Snow Mountains: directional ridges and matte snow surfaces. */
+.jyd-scene-art-alpine-snow{background-color:#b9d2df;background-image:url('/references/alpine-snow-mountains/eiger-moench-jungfrau-distant.jpg')}
+.jyd-site[data-scene=alpine-snow]{--jyd-bg:#f4f7f9;--jyd-surface:#fff;--jyd-ink:#20313e;--jyd-muted:#526776;--jyd-line:#cbd9e1;--jyd-lake:#245d79;--jyd-lake-dark:#194a65;--jyd-leaf:#5d786b}
+.jyd-site[data-scene=alpine-snow] .jyd-header{background:#f8fafbed;border-color:#cbd9e1}
+.jyd-site[data-scene=alpine-snow] .jyd-hero{background:radial-gradient(circle at 78% 15%,#fcebdc 0,transparent 25%),linear-gradient(148deg,#f9fbfc 5%,#e6f0f5 67%,#c9deea)}
+.jyd-site[data-scene=alpine-snow] .jyd-hero::before{content:"";position:absolute;inset:9% 3% 15% 53%;background:url('/references/alpine-snow-mountains/jungfraujoch-view.jpg') 48% center/cover;clip-path:polygon(0 24%,18% 10%,36% 15%,56% 0,76% 19%,100% 6%,100% 94%,0 100%);box-shadow:0 25px 65px #254f6a40}
+.jyd-site[data-scene=alpine-snow] .jyd-hero::after,.jyd-site[data-scene=alpine-snow] .jyd-hero-aura{display:none}
+.jyd-site[data-scene=alpine-snow] .jyd-hero-content{width:min(650px,51%)}
+.jyd-site[data-scene=alpine-snow] .jyd-hero-caption{background:#ffffffd9;border-color:#a9bdc9;color:#315267;border-radius:5px}
+.jyd-site[data-scene=alpine-snow] :is(.jyd-hero-content>p,.jyd-intro>p,.jyd-section-head>p,.jyd-page-head p,.jyd-scene-footnote,.jyd-theme-definition p,.jyd-scene-card-body>p,.jyd-album-intro p){color:var(--jyd-muted)}
+.jyd-site[data-scene=alpine-snow] :is(.jyd-path-card,.jyd-color-card,.jyd-principle-grid article,.jyd-scope-grid article,.jyd-album-tile,.jyd-theme-definition,.jyd-album-intro,.jyd-layer-section,.jyd-source,.jyd-footer){background:var(--jyd-surface);border-color:var(--jyd-line);color:var(--jyd-ink)}
+.jyd-site[data-scene=alpine-snow] :is(.jyd-theme-definition h3,.jyd-scene-contract strong,.jyd-scene-card-body h3){color:var(--jyd-ink)}
+.jyd-site[data-scene=alpine-snow] .jyd-scene-contract{background:var(--jyd-line);border-color:var(--jyd-line)}
+.jyd-site[data-scene=alpine-snow] .jyd-scene-contract>div{background:var(--jyd-surface)}
+.jyd-site[data-scene=alpine-snow] .jyd-album-tabs button{background:var(--jyd-surface);border-color:var(--jyd-line);color:var(--jyd-ink)}
+.jyd-site[data-scene=alpine-snow] .jyd-album-tabs button[aria-pressed=true]{background:var(--jyd-lake);color:#fff}
+.jyd-site[data-scene=alpine-snow] .jyd-scene-alpine-snow{border-color:var(--jyd-lake);box-shadow:0 0 0 2px #245d7952,0 18px 38px #254f6a1c}
+.jyd-scene-alpine-snow{--scene-card-bg:#f7fafb;--scene-card-ink:#20313e;--scene-card-line:#bed0db;--scene-card-accent:#245d79;border-radius:7px}
+.jyd-scene-alpine-snow .jyd-scene-image{grid-template-columns:1fr 1fr;grid-template-rows:1.2fr .8fr;gap:4px;padding:4px;background:#bed0db}
+.jyd-scene-alpine-snow .jyd-scene-image-cell:first-child{grid-column:1/3}
+.jyd-scene-alpine-snow .jyd-scene-card-body{border-top:3px solid #245d79}
+.jyd-gallery[data-scene=alpine-snow]{--preview-bg:#edf3f6;--preview-surface:#fff;--preview-ink:#20313e;--preview-muted:#526776;--preview-line:#cbd9e1;--preview-primary:#245d79;--preview-primary-hover:#194a65}
+.jyd-site[data-scene=alpine-snow],body:has(.jyd-site[data-scene=alpine-snow]),.jyd-gallery[data-scene=alpine-snow],body:has(.jyd-gallery[data-scene=alpine-snow]){--background:#f4f7f9;--foreground:#20313e;--card:#fff;--card-foreground:#20313e;--popover:#fff;--popover-foreground:#20313e;--primary:#245d79;--primary-foreground:#fff;--secondary:#dceef5;--secondary-foreground:#173a4d;--muted:#e8f0f4;--muted-foreground:#526776;--accent:#dceef5;--accent-foreground:#173a4d;--border:#cbd9e1;--input:#bed0db;--ring:#245d79;--sidebar:#eaf1f5;--sidebar-foreground:#20313e;--sidebar-primary:#245d79;--sidebar-primary-foreground:#fff;--sidebar-accent:#dceef5;--sidebar-accent-foreground:#173a4d;--sidebar-border:#cbd9e1;--sidebar-ring:#245d79}
+.jyd-site[data-scene=alpine-snow][data-mode=dark]{--jyd-bg:#142631;--jyd-surface:#1c3442;--jyd-ink:#f1f7fa;--jyd-muted:#bbd0dc;--jyd-line:#536d7c;--jyd-lake:#abd7e9;--jyd-lake-dark:#d4ebf4;--jyd-leaf:#a6c7b4}
+.jyd-site[data-scene=alpine-snow][data-mode=dark] .jyd-header{background:#192e3ae9;border-color:#536d7c}
+.jyd-site[data-scene=alpine-snow][data-mode=dark] .jyd-hero{background:radial-gradient(circle at 79% 13%,#526a7a 0,transparent 26%),linear-gradient(145deg,#142631,#254250 68%,#34566a)}
+.jyd-site[data-scene=alpine-snow][data-mode=dark] .jyd-hero::before{filter:brightness(.5) saturate(.8)}
+.jyd-site[data-scene=alpine-snow][data-mode=dark] .jyd-hero-caption{background:#1c3442df;border-color:#658394;color:#f1f7fa}
+.jyd-site[data-scene=alpine-snow][data-mode=dark] .jyd-button-primary{color:#142631!important}
+.jyd-site[data-mode=dark] .jyd-scene-alpine-snow{--scene-card-bg:#1c3442;--scene-card-ink:#f1f7fa;--scene-card-line:#658394;--scene-card-accent:#abd7e9}
+.jyd-gallery[data-scene=alpine-snow][data-mode=dark]{--preview-bg:#142631;--preview-surface:#1c3442;--preview-ink:#f1f7fa;--preview-muted:#bbd0dc;--preview-line:#536d7c;--preview-primary:#abd7e9;--preview-primary-hover:#d4ebf4}
+.jyd-site[data-scene=alpine-snow][data-mode=dark],body:has(.jyd-site[data-scene=alpine-snow][data-mode=dark]),.jyd-gallery[data-scene=alpine-snow][data-mode=dark],body:has(.jyd-gallery[data-scene=alpine-snow][data-mode=dark]){--background:#142631;--foreground:#f1f7fa;--card:#1c3442;--card-foreground:#f1f7fa;--popover:#1c3442;--popover-foreground:#f1f7fa;--primary:#abd7e9;--primary-foreground:#142631;--secondary:#294858;--secondary-foreground:#f1f7fa;--muted:#294552;--muted-foreground:#bbd0dc;--accent:#315669;--accent-foreground:#f1f7fa;--border:#536d7c;--input:#658394;--ring:#abd7e9;--sidebar:#1a3240;--sidebar-foreground:#f1f7fa;--sidebar-primary:#abd7e9;--sidebar-primary-foreground:#142631;--sidebar-accent:#315669;--sidebar-accent-foreground:#f1f7fa;--sidebar-border:#536d7c;--sidebar-ring:#abd7e9}
+@media(min-width:1001px){.jyd-scene-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.jyd-scene-grid>.jyd-scene-card{grid-column:span 2}.jyd-scene-grid>.jyd-scene-card:nth-last-child(-n+2){grid-column:span 3}}
+@media(max-width:1000px){.jyd-site[data-scene=alpine-snow] .jyd-hero-content{width:min(600px,70%)}.jyd-site[data-scene=alpine-snow] .jyd-hero::before{inset:13% 2% 15% 47%;opacity:.62}}
+@media(max-width:700px){.jyd-site[data-scene=alpine-snow] .jyd-hero{min-height:910px}.jyd-site[data-scene=alpine-snow] .jyd-hero-content{width:auto;padding-bottom:340px}.jyd-site[data-scene=alpine-snow] .jyd-hero::before{inset:55% 7% 8%;opacity:.92}}

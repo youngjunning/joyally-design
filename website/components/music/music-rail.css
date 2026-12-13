@@ -1,0 +1,96 @@
+.music-rail {
+  --rail-presence: 0;
+  --rail-glow-opacity: .04;
+  --rail-glow-scale: .76;
+  --rail-line-opacity: .16;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  height: min(34dvh, 330px);
+  width: 32px;
+  color: inherit;
+  pointer-events: none;
+}
+
+.music-rail::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px -26px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, currentColor 20%, transparent), transparent 70%);
+  filter: blur(10px);
+  opacity: var(--rail-glow-opacity);
+  transform: scaleX(var(--rail-glow-scale));
+  transition: opacity .18s ease-out, transform .18s ease-out;
+}
+
+.music-rail::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px auto 8px -5px;
+  width: 1px;
+  background: linear-gradient(transparent, color-mix(in srgb, currentColor 36%, transparent) 18% 82%, transparent);
+  opacity: var(--rail-line-opacity);
+}
+
+.music-rail i {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 32px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 0 var(--rail-glow, 2px) color-mix(in srgb, currentColor 24%, transparent);
+  opacity: var(--rail-emphasis, .16);
+  transform: scaleX(var(--rail-extent, .22));
+  transform-origin: left center;
+}
+
+.site-music-rail {
+  position: fixed;
+  z-index: 24;
+  inset-inline-start: clamp(8px, 1.25vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--style-ink, #292622);
+}
+
+@media (max-width: 900px) {
+  .site-music-rail {
+    top: auto;
+    inset-inline-start: 50%;
+    bottom: max(4px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+  }
+
+  .site-music-rail .music-rail {
+    flex-direction: row;
+    align-items: flex-end;
+    width: min(56vw, 250px);
+    height: 12px;
+  }
+
+  .site-music-rail .music-rail i {
+    width: 1.5px;
+    height: 11px;
+    transform: scaleY(var(--rail-extent, .22));
+    transform-origin: center bottom;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-music-rail { inset-inline-start: 12px; transform: none; }
+  .site-music-rail .music-rail { width: 46vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-rail::before { transition: none; }
+}
+
+@media print { .site-music-rail { display: none; } }

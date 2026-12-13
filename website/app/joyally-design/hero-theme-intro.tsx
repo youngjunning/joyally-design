@@ -1,0 +1,40 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { isSceneTheme, type SceneTheme } from './scene-theme';
+
+const introductions: Record<SceneTheme, { name: string; text: string }> = {
+  'sparse-grove': { name: '青山湖', text: '从水上杉林的四季变化取色，以树列、湖面和雾白留出清楚的阅读路径。' },
+  'long-bridge': { name: '西湖', text: '沿长堤与桥的水平视线展开，让湖面留白和远山层次承托内容。' },
+  'framed-court': { name: '苏州园林', text: '借粉墙、门洞与曲廊层层取景，让浏览路径像游园一样自然转折。' },
+  'coral-atoll': { name: '马尔代夫', text: '从环礁弧线与浅海色带出发，用明亮留白组织轻松的探索感。' },
+  'alpine-snow': { name: '阿尔卑斯雪山', text: '沿雪脊和冰川谷地建立方向，以冷蓝、岩灰与雪白拉开远近。' },
+  'fashion-tweed': { name: '香奈儿风', text: '从包袋、巴黎夜景、山茶花和珍珠取意，以黑白对比、暖金细节与杂志排版组织阅读。' },
+  'orbital-horizon': { name: '太空', text: '以真实行星影像、深空底色和轨道弧线呈现尺度；操作仍落在清晰表面。' },
+  'paper-notebook': { name: '手绘', text: '直接采用 Looseleaf 的纸笔语法与 shadcn 接口，让组件像铺在桌面上的纸张、便签与墨迹。' },
+  'quiet-plain': { name: '素境', text: '让留白成为内容的间隔，以疏密分组、纸木石质感和清晰的操作层级形成安静的界面。' },
+  'xiaoke-style': { name: '小可风格', text: '单幅时装主视觉与黑白暖金保留编辑气质；银白层次、悬浮导航和精确的交互反馈带来科技感。' },
+};
+
+export default function HeroThemeIntro() {
+  const [theme, setTheme] = useState<SceneTheme>('sparse-grove');
+
+  useEffect(() => {
+    const site = document.querySelector('.jyd-site');
+    if (!site) return;
+    const sync = () => {
+      const next = site.getAttribute('data-scene');
+      if (isSceneTheme(next)) setTheme(next);
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(site, { attributes: true, attributeFilter: ['data-scene'] });
+    return () => observer.disconnect();
+  }, []);
+
+  const current = introductions[theme];
+  return <aside className="jyd-hero-theme-intro" aria-label="当前视觉主题介绍">
+    <span><small>THEME / 当前主题</small><strong>{current.name}</strong></span>
+    <p>{current.text}</p>
+  </aside>;
+}

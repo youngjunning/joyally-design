@@ -1,0 +1,46 @@
+/* shadcn/ui semantic roles mapped to Joyally Design. Variables are scoped to
+   this subsite; body receives them for Radix portals mounted outside the page. */
+.jyd-site,body:has(.jyd-site){
+  --background:#f5f8f5;--foreground:#25443e;--card:#fffefa;--card-foreground:#25443e;
+  --popover:#fffefa;--popover-foreground:#25443e;--primary:#3c8076;--primary-foreground:#fffefa;
+  --secondary:#e9f1eb;--secondary-foreground:#2c6258;--muted:#eaf0eb;--muted-foreground:#617a71;
+  --accent:#e2eee7;--accent-foreground:#245e55;--destructive:#b24f49;--destructive-foreground:#fff;--border:#cbddd3;
+  --input:#c5d9d0;--ring:#3c8076;--chart-1:#3c8076;--chart-2:#79a9a0;
+  --chart-3:#a6b98d;--chart-4:#d5a975;--chart-5:#829ba4;--radius:.65rem;
+  --sidebar:#edf4ee;--sidebar-foreground:#25443e;--sidebar-primary:#3c8076;
+  --sidebar-primary-foreground:#fffefa;--sidebar-accent:#dcebe0;--sidebar-accent-foreground:#245e55;
+  --sidebar-border:#cbddd3;--sidebar-ring:#3c8076;
+}
+.jyd-gallery[data-mode="dark"],body:has(.jyd-gallery[data-mode="dark"]){
+  --background:#152b2a;--foreground:#edf5ef;--card:#203734;--card-foreground:#edf5ef;
+  --popover:#203734;--popover-foreground:#edf5ef;--primary:#94cbb9;--primary-foreground:#17332d;
+  --secondary:#29463e;--secondary-foreground:#e7f3eb;--muted:#294039;--muted-foreground:#bdd1c5;
+  --accent:#315247;--accent-foreground:#edf5ef;--border:#4b6b60;--input:#527267;--ring:#a6d7c6;
+  --sidebar:#1b3330;--sidebar-foreground:#edf5ef;--sidebar-primary:#94cbb9;
+  --sidebar-primary-foreground:#17332d;--sidebar-accent:#315247;--sidebar-accent-foreground:#edf5ef;
+  --sidebar-border:#4b6b60;--sidebar-ring:#a6d7c6;
+}
+body:has(.jyd-site) [data-slot=button]{color:var(--foreground)}
+body:has(.jyd-site) [data-slot=button][data-variant=default]{color:var(--primary-foreground)}
+body:has(.jyd-site) [data-slot=button][data-variant=destructive]{color:var(--destructive-foreground)}
+body:has(.jyd-site) [data-slot=button][data-variant=secondary]{color:var(--secondary-foreground)}
+body:has(.jyd-site) [data-slot=button][data-variant=link]{color:var(--primary)}
+body:has(.jyd-site) [data-slot=alert-dialog-action]{color:var(--primary-foreground)}
+@theme inline{
+  --color-background:var(--background);--color-foreground:var(--foreground);
+  --color-card:var(--card);--color-card-foreground:var(--card-foreground);
+  --color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);
+  --color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);
+  --color-secondary:var(--secondary);--color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);
+  --color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);
+  --color-destructive:var(--destructive);--color-destructive-foreground:var(--destructive-foreground);--color-border:var(--border);--color-input:var(--input);
+  --color-ring:var(--ring);--color-chart-1:var(--chart-1);--color-chart-2:var(--chart-2);
+  --color-chart-3:var(--chart-3);--color-chart-4:var(--chart-4);--color-chart-5:var(--chart-5);
+  --color-sidebar:var(--sidebar);--color-sidebar-foreground:var(--sidebar-foreground);
+  --color-sidebar-primary:var(--sidebar-primary);--color-sidebar-primary-foreground:var(--sidebar-primary-foreground);
+  --color-sidebar-accent:var(--sidebar-accent);--color-sidebar-accent-foreground:var(--sidebar-accent-foreground);
+  --color-sidebar-border:var(--sidebar-border);--color-sidebar-ring:var(--sidebar-ring);
+  --radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);
+  --radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);
+}

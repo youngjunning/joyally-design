@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小界 · 分场景工作区布局原型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203431;
+      --muted: #64736d;
+      --line: #d9dfd7;
+      --line-strong: #bbc9bf;
+      --canvas: #f5f5ef;
+      --paper: #fffefa;
+      --lake: #214f4a;
+      --lake-soft: #e2eee8;
+      --accent: #c6a36a;
+      --danger: #9d4d3b;
+      --shadow: 0 18px 60px rgba(34, 63, 57, .13);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 14px; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, .data-row:focus-visible {
+      outline: 2px solid #286e69; outline-offset: 3px;
+    }
+    .app { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar {
+      height: 66px; flex: 0 0 66px; display: flex; align-items: center; gap: 24px;
+      padding: 0 28px; background: #fcfcf7; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 151px; }
+    .brand img { width: 37px; height: 37px; border-radius: 50%; object-fit: cover; }
+    .brand b { display: block; font-size: 16px; letter-spacing: -.02em; line-height: 1.1; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .spaces { align-self: stretch; display: flex; align-items: stretch; gap: 4px; }
+    .space-button {
+      position: relative; min-width: 88px; border: 0; background: transparent; color: #52645c;
+      padding: 0 17px; font-size: 14px; font-weight: 600;
+    }
+    .space-button:hover { color: var(--lake); background: #f2f5ed; }
+    .space-button.active { color: var(--lake); }
+    .space-button.active::after {
+      content: ""; position: absolute; height: 3px; left: 16px; right: 16px; bottom: 0;
+      background: var(--lake); border-radius: 3px 3px 0 0;
+    }
+    .top-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .search-trigger {
+      display: flex; align-items: center; gap: 16px; min-width: 218px; height: 34px;
+      border: 1px solid var(--line); border-radius: 8px; background: #f7f8f3;
+      color: #687971; padding: 0 10px; text-align: left;
+    }
+    .search-trigger span { flex: 1; }
+    kbd { font: 11px -apple-system, BlinkMacSystemFont, sans-serif; border: 1px solid #d7ded6; border-radius: 4px; padding: 2px 5px; color: #687971; background: #fff; }
+    .avatar { width: 31px; height: 31px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+    .prototype-tag { font-size: 11px; color: #796e57; border: 1px solid #dfd2b6; background: #faf5e9; border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
+
+    .localbar {
+      min-height: 54px; flex: 0 0 54px; display: flex; align-items: center; gap: 22px;
+      padding: 0 32px; border-bottom: 1px solid var(--line); background: #f4f6f0;
+    }
+    .space-name { display: flex; align-items: center; gap: 8px; color: var(--lake); font-weight: 700; white-space: nowrap; }
+    .space-name .dot { width: 8px; height: 8px; border-radius: 50%; background: #85a391; }
+    .local-nav { display: flex; align-items: stretch; height: 54px; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .local-nav::-webkit-scrollbar { display: none; }
+    .local-link {
+      border: 0; border-bottom: 2px solid transparent; padding: 0 11px; white-space: nowrap;
+      background: transparent; color: #596c61;
+    }
+    .local-link:hover { color: var(--lake); }
+    .local-link.selected { border-bottom-color: var(--lake); color: var(--lake); font-weight: 700; }
+    .recent-link { margin-left: auto; white-space: nowrap; color: #52736b; border: 0; background: transparent; }
+    .recent-link:hover { text-decoration: underline; }
+
+    .screen {
+      display: none; flex: 1; min-height: 0; overflow: auto; padding: 27px 32px 31px;
+      background: radial-gradient(ellipse 58% 45% at 97% 2%, #e7efe4 0, transparent 100%), var(--canvas);
+    }
+    .screen.active { display: flex; flex-direction: column; }
+    .page-head { display: flex; align-items: flex-end; gap: 24px; justify-content: space-between; margin-bottom: 20px; }
+    .eyebrow { color: #657f70; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+    h1 { margin: 5px 0 0; font-size: clamp(25px, 2.5vw, 34px); line-height: 1.18; letter-spacing: -.04em; font-weight: 700; }
+    .lede { margin: 7px 0 0; color: var(--muted); line-height: 1.5; }
+    .head-actions, .toolbar-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .button {
+      min-height: 36px; border: 1px solid var(--line-strong); border-radius: 8px;
+      background: #fffefa; color: var(--lake); font-weight: 600; padding: 0 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      white-space: nowrap;
+    }
+    .button:hover { background: #f2f7f0; border-color: #9eb6a7; }
+    .button.primary { background: var(--lake); color: white; border-color: var(--lake); }
+    .button.primary:hover { background: #143e39; }
+    .button.icon { width: 36px; padding: 0; }
+    .button.text { border: 0; background: transparent; padding: 0 5px; color: #55736a; }
+    .button.text:hover { text-decoration: underline; }
+    .button:disabled { opacity: .5; cursor: not-allowed; }
+    .count { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 7px; background: var(--lake-soft); color: var(--lake); }
+
+    .work-surface {
+      flex: 1; min-height: 0; background: rgba(255,254,250,.93); border: 1px solid var(--line);
+      box-shadow: 0 4px 22px rgba(32, 52, 49, .035); border-radius: 12px; overflow: hidden;
+    }
+    .chat-surface { display: flex; flex-direction: column; }
+    .chat-topline { min-height: 52px; border-bottom: 1px solid var(--line); padding: 0 22px; display: flex; align-items: center; gap: 12px; }
+    .chat-topline strong { font-size: 13px; }
+    .chat-topline .status { margin-left: auto; font-size: 12px; color: #3b7669; }
+    .chat-topline .status::before { content: ""; width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: #72a490; margin-right: 6px; vertical-align: 2px; }
+    .chat-body { flex: 1; min-height: 0; overflow: auto; padding: 22px max(24px, calc((100% - 830px)/2)); }
+    .message { display: flex; align-items: flex-start; gap: 12px; max-width: 830px; margin: 0 auto 21px; }
+    .message .mini-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: 0 0 28px; }
+    .message-content { max-width: 100%; line-height: 1.6; }
+    .message-content .who { font-size: 11px; color: #728179; margin-bottom: 5px; }
+    .user .message-content p { margin: 0; display: inline-block; padding: 9px 13px; background: #eef2ec; border-radius: 8px; }
+    .agent .message-content p { margin: 0 0 12px; }
+    .runline { display: flex; flex-wrap: wrap; gap: 0; align-items: center; border: 1px solid #d9e2d8; border-radius: 9px; background: #f7faf6; padding: 11px 13px; }
+    .runline span { display: inline-flex; align-items: center; color: #467367; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .runline span + span::before { content: "→"; color: #a6b5a9; margin: 0 14px; font-weight: 400; }
+    .runline .now { color: #ab7741; }
+    .result-note { margin-top: 12px; padding-left: 11px; border-left: 2px solid #bdcfc2; color: #53655c; font-size: 12px; }
+    .composer-wrap { padding: 0 max(24px, calc((100% - 830px)/2)) 18px; }
+    .composer { border: 1px solid #aebeb2; border-radius: 11px; background: #fff; box-shadow: 0 6px 18px rgba(38,76,66,.07); }
+    .composer textarea { display: block; width: 100%; height: 52px; resize: none; border: 0; outline: 0; background: transparent; color: var(--ink); padding: 14px 16px 4px; }
+    .composer-row { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 8px 14px; }
+    .composer-row small { color: #819088; }
+    .send { height: 30px; min-width: 62px; border-radius: 7px; background: var(--lake); border: 0; color: #fff; font-weight: 700; }
+
+    .section-toolbar { display: flex; align-items: center; gap: 14px; justify-content: space-between; margin-bottom: 13px; }
+    .field { height: 36px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; padding: 0 11px; color: var(--ink); min-width: 220px; }
+    .field::placeholder { color: #95a19b; }
+    .segmented { display: flex; gap: 3px; background: #e9eee7; border-radius: 8px; padding: 3px; }
+    .segmented button { border: 0; background: transparent; min-height: 30px; border-radius: 6px; padding: 0 10px; color: #65766a; }
+    .segmented button.selected { background: #fffefa; box-shadow: 0 1px 4px #c9d5c9; color: var(--lake); font-weight: 700; }
+    .list-surface { flex: 1; min-height: 0; background: var(--paper); border-top: 1px solid var(--line-strong); overflow: auto; }
+    .table-head, .data-row { display: grid; align-items: center; column-gap: 18px; }
+    .asset-grid { grid-template-columns: minmax(280px, 2.4fr) minmax(120px, .8fr) minmax(100px, .7fr) minmax(100px, .7fr) 88px; }
+    .govern-grid { grid-template-columns: minmax(245px, 2fr) minmax(115px, .8fr) minmax(95px, .7fr) minmax(115px, .8fr) minmax(90px, .6fr) 75px; }
+    .table-head { min-height: 38px; border-bottom: 1px solid var(--line); padding: 0 17px; font-size: 11px; font-weight: 700; color: #77867e; background: #f8f9f5; }
+    .data-row { width: 100%; min-height: 68px; border: 0; border-bottom: 1px solid #e7ebe4; padding: 8px 17px; color: var(--ink); background: transparent; text-align: left; }
+    .data-row:hover { background: #f4f8f1; }
+    .row-main { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .object-icon { width: 38px; height: 38px; object-fit: contain; flex: 0 0 38px; }
+    .row-copy { min-width: 0; }
+    .row-copy strong { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row-copy small { display: block; color: #87948c; font-size: 11px; margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cell-muted { color: #68786f; font-size: 12px; }
+    .pill { width: fit-content; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; white-space: nowrap; background: #edf2ec; color: #48675c; }
+    .pill.amber { background: #fbf1db; color: #966c33; }
+    .pill.red { background: #f8e9e5; color: var(--danger); }
+    .row-action { color: #3c6d60; font-size: 12px; font-weight: 700; text-align: right; }
+    .empty-result { padding: 42px; text-align: center; color: var(--muted); }
+    .summary-strip { display: flex; align-items: center; gap: 20px; min-height: 44px; border-top: 1px solid var(--line); padding: 0 17px; color: #697a70; font-size: 12px; background: #f8f9f5; }
+    .summary-strip b { color: var(--ink); }
+    .summary-strip .push { margin-left: auto; }
+    .focus-line { margin: -5px 0 18px; color: #5c7167; font-size: 12px; }
+    .focus-line strong { color: #a16c36; }
+    .focus-line button { border: 0; background: transparent; color: #2c6a5d; font-weight: 700; padding: 0 4px; }
+
+    .scrim { position: fixed; inset: 0; background: rgba(22,42,36,.27); z-index: 20; display: none; }
+    .scrim.show { display: block; }
+    .drawer {
+      position: fixed; z-index: 21; right: 0; top: 0; bottom: 0; width: min(390px, 100vw);
+      background: var(--paper); box-shadow: var(--shadow); transform: translateX(105%);
+      transition: transform .2s ease; display: flex; flex-direction: column;
+    }
+    .drawer.show { transform: translateX(0); }
+    .drawer.left { right: auto; left: 0; transform: translateX(-105%); width: min(320px, 100vw); }
+    .drawer.left.show { transform: translateX(0); }
+    .drawer-head { padding: 23px 23px 17px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+    .drawer-head h2 { font-size: 20px; margin: 5px 0 0; line-height: 1.25; }
+    .drawer-body { padding: 22px 23px; overflow: auto; line-height: 1.6; }
+    .drawer-body p { color: #5f7066; }
+    .drawer-body dt { font-size: 11px; color: #829087; margin: 18px 0 3px; }
+    .drawer-body dd { margin: 0; font-size: 13px; }
+    .drawer-body .history-item { display: block; width: 100%; text-align: left; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+    .drawer-body .history-item small { display: block; color: #8a968f; margin-top: 3px; }
+    .drawer-body .history-item:hover { color: var(--lake); }
+    .drawer-foot { margin-top: auto; border-top: 1px solid var(--line); padding: 14px 22px; display: flex; gap: 8px; }
+    .drawer-foot .button { flex: 1; }
+    .timeline { list-style: none; margin: 18px 0; padding: 0 0 0 17px; border-left: 1px solid #c8d7ca; }
+    .timeline li { position: relative; padding: 0 0 22px 15px; }
+    .timeline li::before { content: ""; position: absolute; top: 5px; left: -22px; width: 8px; height: 8px; background: #7fa38c; border: 2px solid #fff; border-radius: 50%; }
+    .timeline small { display: block; color: #829087; }
+    .placeholder { display: grid; place-content: center; flex: 1; text-align: center; color: #667b6d; }
+    .placeholder img { width: 72px; margin: 0 auto 14px; }
+    .placeholder h2 { color: var(--ink); margin: 0 0 7px; }
+    .placeholder p { max-width: 440px; line-height: 1.7; }
+    .command { position: fixed; z-index: 31; top: 16vh; left: 50%; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); display: none; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); overflow: hidden; }
+    .command.show { display: block; }
+    .command input { width: 100%; height: 54px; border: 0; border-bottom: 1px solid var(--line); padding: 0 18px; outline: 0; background: transparent; }
+    .command-list { max-height: 360px; overflow: auto; padding: 8px; }
+    .command-list button { width: 100%; border: 0; border-radius: 7px; background: transparent; text-align: left; display: flex; justify-content: space-between; padding: 10px; }
+    .command-list button:hover, .command-list button:focus-visible { background: #eef4eb; }
+    .command-list small { color: #89958c; }
+    .command-list p { color: var(--muted); text-align: center; }
+    .toast { position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: white; border-radius: 8px; padding: 10px 14px; display: none; box-shadow: var(--shadow); }
+    .toast.show { display: block; }
+    @media (max-width: 1040px) {
+      .topbar { padding: 0 18px; gap: 12px; }
+      .localbar { padding: 0 18px; gap: 13px; }
+      .screen { padding: 21px 20px; }
+      .search-trigger { min-width: 36px; width: 36px; justify-content: center; padding: 0; }
+      .search-trigger span, .search-trigger kbd { display: none; }
+      .asset-grid { grid-template-columns: minmax(260px, 2fr) minmax(100px, .7fr) minmax(90px, .6fr) 75px; }
+      .asset-grid > :nth-child(4) { display: none; }
+      .govern-grid { grid-template-columns: minmax(235px, 2fr) minmax(100px, .7fr) minmax(90px, .6fr) minmax(90px, .6fr) 65px; }
+      .govern-grid > :nth-child(5) { display: none; }
+    }
+    @media (max-width: 700px) {
+      .app { min-height: 450px; }
+      .topbar { height: 58px; flex-basis: 58px; padding: 0 12px; gap: 8px; }
+      .brand { min-width: 33px; }
+      .brand img { width: 32px; height: 32px; }
+      .brand div, .avatar, .prototype-tag { display: none; }
+      .spaces { flex: 1; justify-content: center; }
+      .space-button { min-width: 62px; padding: 0 7px; }
+      .space-button.active::after { left: 8px; right: 8px; }
+      .top-actions { margin-left: 0; }
+      .localbar { min-height: 48px; flex-basis: 48px; padding: 0 11px; }
+      .space-name { display: none; }
+      .local-nav { height: 48px; flex: 1; min-width: 0; }
+      .local-link { padding: 0 10px; }
+      .recent-link { flex: 0 0 32px; width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 7px; font-size: 0; }
+      .recent-link::before { content: "↗"; font-size: 17px; }
+      .screen { padding: 17px 14px; }
+      .page-head { align-items: flex-start; gap: 10px; margin-bottom: 15px; }
+      h1 { font-size: 25px; }
+      .lede { font-size: 12px; }
+      .head-actions .button:not(.primary) { display: none; }
+      .head-actions .button.primary { padding: 0 9px; }
+      #execute-screen .page-head { display: block; }
+      #execute-screen .head-actions { margin-top: 12px; }
+      #execute-screen .head-actions .button:not(.primary) { display: inline-flex; }
+      .chat-topline { padding: 0 14px; }
+      .chat-body { padding: 17px 14px; }
+      .composer-wrap { padding: 0 10px 10px; }
+      .runline span + span::before { margin: 0 6px; }
+      .section-toolbar { flex-wrap: wrap; }
+      .field { min-width: 0; width: 100%; }
+      .toolbar-actions { width: 100%; }
+      .list-surface { border-top: 1px solid var(--line); }
+      .table-head { display: none; }
+      .data-row { display: flex; flex-wrap: wrap; gap: 7px 16px; min-height: 90px; padding: 12px 4px; }
+      .data-row > :first-child { flex-basis: 100%; }
+      .data-row > :not(:first-child) { font-size: 11px; }
+      .data-row .row-action { margin-left: auto; }
+      .summary-strip { padding: 0 8px; flex-wrap: wrap; gap: 6px 13px; }
+      .summary-strip .push { display: none; }
+      .focus-line { margin-top: 0; line-height: 1.6; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (prefers-contrast: more) {
+      :root { --line: #899a90; --line-strong: #697d70; --muted: #43574b; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/joyally-design/xiaoke-platform/mark.svg" alt="">
+        <div><b>小界</b><small>体验治理工作台</small></div>
+      </div>
+      <nav class="spaces" aria-label="工作空间">
+        <button class="space-button active" data-space="execute" aria-current="page">执行</button>
+        <button class="space-button" data-space="assets">资产</button>
+        <button class="space-button" data-space="govern">治理</button>
+      </nav>
+      <div class="top-actions">
+        <span class="prototype-tag">布局原型 · 演示内容</span>
+        <button class="search-trigger" id="open-command" aria-label="全局搜索"><span>搜索任务、技能与页面</span><kbd>⌘ K</kbd>⌕</button>
+        <img class="avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="小界">
+      </div>
+    </header>
+    <div class="localbar">
+      <div class="space-name"><span class="dot"></span><span id="space-label">执行空间</span></div>
+      <nav class="local-nav" id="local-nav" aria-label="当前空间导航"></nav>
+      <button class="recent-link" id="recent-link">最近工作 ↗</button>
+    </div>
+
+    <main class="screen active" id="execute-screen">
+      <div class="page-head">
+        <div><span class="eyebrow">EXECUTE / 01</span><h1>正在与小界协作</h1><p class="lede">把会话、行动与证据放在同一件事里。此处为布局演示内容。</p></div>
+        <div class="head-actions"><button class="button" data-drawer="history">会话历史</button><button class="button" data-drawer="evidence">运行证据</button><button class="button primary" id="new-conversation">＋ 新会话</button></div>
+      </div>
+      <section class="work-surface chat-surface" aria-label="当前会话">
+        <div class="chat-topline"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="" width="25" height="25" style="border-radius:50%"><strong>示例机票优惠券核对</strong><span class="count">当前任务</span><span class="status">核对中</span></div>
+        <div class="chat-body" id="chat-body">
+          <div class="message user"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><div class="message-content"><div class="who">你 · 10:24</div><p>帮我核对机票优惠券是否生效，重点看下单页的价格变化。</p></div></div>
+          <div class="message agent"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><div class="message-content"><div class="who">小界 · 10:25</div><p>我会先确认优惠券入口与适用条件，再比较使用前后的应付金额。完成后给出页面证据和结论。</p><div class="runline"><span>识别任务</span><span>定位优惠券</span><span class="now">核对价格</span></div><div class="result-note">已记录 2 个关键页面状态。点击右上方「运行证据」查看过程。</div></div></div>
+        </div>
+        <div class="composer-wrap"><div class="composer"><textarea id="chat-input" aria-label="给小界发送消息" placeholder="继续补充检查范围，或追问当前进展…"></textarea><div class="composer-row"><small>演示交互，不连接服务</small><button class="send" id="send-message">发送 ↑</button></div></div></div>
+      </section>
+    </main>
+
+    <main class="screen" id="assets-screen">
+      <div class="page-head">
+        <div><span class="eyebrow">ASSETS / 02</span><h1>技能池</h1><p class="lede">在资产空间查找、复用和维护技能；点开一项即可从侧边查看详情。</p></div>
+        <div class="head-actions"><button class="button primary" id="new-skill">＋ 新建技能</button></div>
+      </div>
+      <div class="section-toolbar">
+        <input class="field" id="skill-search" aria-label="搜索技能" placeholder="搜索技能名称或用途">
+        <div class="toolbar-actions">
+          <div class="segmented" role="group" aria-label="技能筛选"><button class="selected" data-skill-filter="all">全部</button><button data-skill-filter="recent">最近使用</button><button data-skill-filter="mine">我创建的</button></div>
+          <button class="button" id="skill-sort">最近更新 ↓</button>
+        </div>
+      </div>
+      <section class="list-surface" aria-label="技能列表">
+        <div class="table-head asset-grid"><span>技能 / 用途</span><span>分类</span><span>归属</span><span>最近更新</span><span style="text-align:right">操作</span></div>
+        <div id="skill-list"></div>
+        <div class="summary-strip"><span>共 <b id="skill-count">0</b> 项演示技能</span><span>点开条目查看详情，不跳离当前空间</span><span class="push">技能池 · 小界资产</span></div>
+      </section>
+    </main>
+
+    <main class="screen" id="govern-screen">
+      <div class="page-head">
+        <div><span class="eyebrow">GOVERN / 03</span><h1>体验走查</h1><p class="lede">从待处理任务直接进入证据与结果；表格得到完整的横向空间。</p></div>
+        <div class="head-actions"><button class="button primary" id="new-task">＋ 新建走查</button></div>
+      </div>
+      <p class="focus-line"><strong>今天需要处理 2 项</strong>：1 项运行异常，1 项等待复核。<button data-drawer="attention">查看待处理 →</button></p>
+      <div class="section-toolbar">
+        <input class="field" id="task-search" aria-label="搜索走查任务" placeholder="搜索任务、页面或业务线">
+        <div class="toolbar-actions">
+          <div class="segmented" role="group" aria-label="任务筛选"><button class="selected" data-task-filter="all">全部</button><button data-task-filter="active">进行中</button><button data-task-filter="attention">待处理</button></div>
+          <button class="button" id="filter-task">筛选条件</button>
+        </div>
+      </div>
+      <section class="list-surface" aria-label="走查任务列表">
+        <div class="table-head govern-grid"><span>任务 / 检查范围</span><span>业务线</span><span>状态</span><span>最近运行</span><span>发现问题</span><span style="text-align:right">操作</span></div>
+        <div id="task-list"></div>
+        <div class="summary-strip"><span>共 <b id="task-count">0</b> 项演示任务</span><span>状态使用文字与颜色共同表达</span><span class="push">体验走查 · 小界治理</span></div>
+      </section>
+    </main>
+
+    <main class="screen" id="placeholder-screen">
+      <div class="page-head"><div><span class="eyebrow" id="placeholder-eyebrow">WORKSPACE</span><h1 id="placeholder-title">页面</h1><p class="lede">这一版先验证空间导航与三条核心路径。</p></div></div>
+      <div class="placeholder"><img id="placeholder-icon" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><h2>这个模块尚未展开</h2><p>入口保留在所属空间，方便判断分组是否顺手。回到「召唤小界」「技能池」或「体验走查」，可体验本轮的页面布局与侧边详情。</p></div>
+    </main>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="详情面板" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow" id="drawer-eyebrow"></span><h2 id="drawer-title"></h2></div><button class="button icon" id="close-drawer" aria-label="关闭面板">×</button></div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot" id="drawer-foot"></div>
+  </aside>
+  <div class="command" id="command" role="dialog" aria-modal="true" aria-label="全局搜索">
+    <input id="command-input" placeholder="查找任务、技能或页面…" aria-label="搜索页面">
+    <div class="command-list" id="command-list"></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const asset = {"account-object.webp":"/joyally-design/xiaoke-platform/mark.svg","benchmark-object.webp":"/joyally-design/xiaoke-platform/mark.svg","chat-object.webp":"/joyally-design/xiaoke-platform/mark.svg","evolve-object.webp":"/joyally-design/xiaoke-platform/mark.svg","experience-object.webp":"/joyally-design/xiaoke-platform/mark.svg","explore-object.webp":"/joyally-design/xiaoke-platform/mark.svg","government-object.webp":"/joyally-design/xiaoke-platform/mark.svg","joyally-skills-ink.png":"/joyally-design/xiaoke-platform/mark.svg","knowledge-object.webp":"/joyally-design/xiaoke-platform/mark.svg","rules-object.webp":"/joyally-design/xiaoke-platform/mark.svg","sandbox-object.webp":"/joyally-design/xiaoke-platform/mark.svg","service-object.webp":"/joyally-design/xiaoke-platform/mark.svg","skills-object.webp":"/joyally-design/xiaoke-platform/mark.svg"};
+    const navigation = {
+      execute: [
+        { label: '召唤小界', route: 'execute', icon: 'chat-object.webp' },
+        { label: '小南·链路探索', route: 'xiaonan', icon: 'explore-object.webp' },
+        { label: '小萌·自进化', route: 'evolve', icon: 'evolve-object.webp' }
+      ],
+      assets: [
+        { label: '技能池', route: 'assets', icon: 'skills-object.webp' },
+        { label: '小霜·知识库', route: 'knowledge', icon: 'knowledge-object.webp' },
+        { label: '账号池', route: 'accounts', icon: 'account-object.webp' },
+        { label: '沙箱池', route: 'sandboxes', icon: 'sandbox-object.webp' },
+        { label: 'Joyally Skills', route: 'docs', icon: 'joyally-skills-ink.png' }
+      ],
+      govern: [
+        { label: '体验走查', route: 'govern', icon: 'experience-object.webp' },
+        { label: '平台规则巡检', route: 'rules', icon: 'rules-object.webp' },
+        { label: '客服提效', route: 'service', icon: 'service-object.webp' },
+        { label: '政府创单', route: 'government', icon: 'government-object.webp' },
+        { label: '小界的评测', route: 'benchmark', icon: 'benchmark-object.webp' }
+      ]
+    };
+    const spaceNames = { execute: '执行空间', assets: '资产空间', govern: '治理空间' };
+    const skills = [
+      { name: '示例机票优惠券核对', desc: '核对机票优惠券是否生效', category: '机票', owner: '小界', date: '今天 10:25', recent: true, mine: true },
+      { name: '订单详情页价格检查', desc: '对比优惠使用前后的应付金额', category: '订单', owner: '小南', date: '昨天 17:40', recent: true, mine: false },
+      { name: '酒店入住信息核对', desc: '检查入住人、日期与房型是否一致', category: '酒店', owner: '小界', date: '11 月 11 日', recent: false, mine: true },
+      { name: '客服入口可达性走查', desc: '检查页面入口和首轮反馈', category: '客服', owner: '小界', date: '11 月 10 日', recent: false, mine: false },
+      { name: '退改签规则页面核对', desc: '确认规则展示与关键链接', category: '规则', owner: '小霜', date: '11 月 8 日', recent: false, mine: false },
+      { name: '搜索结果首屏巡检', desc: '检查首屏信息与筛选反馈', category: '搜索', owner: '小南', date: '11 月 6 日', recent: false, mine: true }
+    ];
+    const tasks = [
+      { name: '机票优惠券下单链路走查', desc: '优惠券入口、价格与提交前状态', team: '机票', status: '运行异常', tone: 'red', date: '今天 10:25', issues: '待确认 1', attention: true, active: false },
+      { name: '酒店详情页移动端走查', desc: '房型与入住信息核对', team: '酒店', status: '待复核', tone: 'amber', date: '今天 09:18', issues: '发现 2 项', attention: true, active: false },
+      { name: '客服咨询入口周期走查', desc: '入口可达性与首次响应', team: '客服', status: '运行中', tone: '', date: '今天 08:40', issues: '—', attention: false, active: true },
+      { name: '订单支付结果页检查', desc: '状态说明与下一步指引', team: '订单', status: '已完成', tone: '', date: '昨天 16:12', issues: '发现 0 项', attention: false, active: false },
+      { name: '机票搜索筛选项巡检', desc: '筛选结果与重置反馈', team: '机票', status: '运行中', tone: '', date: '昨天 14:30', issues: '—', attention: false, active: true },
+      { name: '退改签规则展示检查', desc: '关键条款与辅助说明', team: '规则', status: '已完成', tone: '', date: '11 月 10 日', issues: '发现 1 项', attention: false, active: false }
+    ];
+    const state = { space: 'execute', route: 'execute', skillFilter: 'all', taskFilter: 'all', skillQuery: '', taskQuery: '', skillReverse: false, drawer: null, command: false };
+    const byId = id => document.getElementById(id);
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    function toast(message) {
+      byId('toast').textContent = message;
+      byId('toast').classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => byId('toast').classList.remove('show'), 2600);
+    }
+    function renderNav() {
+      document.querySelectorAll('.space-button').forEach(button => {
+        const active = button.dataset.space === state.space;
+        button.classList.toggle('active', active);
+        if (active) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      byId('space-label').textContent = spaceNames[state.space];
+      byId('local-nav').innerHTML = navigation[state.space].map(item => `<button class="local-link ${state.route === item.route ? 'selected' : ''}" data-route="${item.route}">${escapeHtml(item.label)}</button>`).join('');
+      document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+      const primary = ['execute', 'assets', 'govern'].includes(state.route);
+      byId(primary ? state.route + '-screen' : 'placeholder-screen').classList.add('active');
+      if (!primary) {
+        const item = Object.values(navigation).flat().find(entry => entry.route === state.route);
+        byId('placeholder-title').textContent = item.label;
+        byId('placeholder-eyebrow').textContent = state.space.toUpperCase() + ' / PREVIEW';
+        byId('placeholder-icon').src = asset[item.icon];
+      }
+    }
+    function switchSpace(space) {
+      state.space = space;
+      state.route = space;
+      closeDrawer();
+      closeCommand();
+      renderNav();
+    }
+    function switchRoute(route) {
+      const entry = Object.entries(navigation).find(([, items]) => items.some(item => item.route === route));
+      if (!entry) return;
+      state.space = entry[0];
+      state.route = route;
+      closeDrawer();
+      closeCommand();
+      renderNav();
+    }
+    function renderSkills() {
+      const query = state.skillQuery.trim().toLowerCase();
+      let visible = skills.filter(skill =>
+        (state.skillFilter === 'all' || (state.skillFilter === 'recent' && skill.recent) || (state.skillFilter === 'mine' && skill.mine)) &&
+        (!query || (skill.name + skill.desc + skill.category).toLowerCase().includes(query))
+      );
+      if (state.skillReverse) visible = [...visible].reverse();
+      byId('skill-count').textContent = visible.length;
+      byId('skill-list').innerHTML = visible.length ? visible.map(skill => `
+        <button class="data-row asset-grid" data-skill="${escapeHtml(skill.name)}">
+          <span class="row-main"><img class="object-icon" src="${asset['skills-object.webp']}" alt=""><span class="row-copy"><strong>${escapeHtml(skill.name)}</strong><small>${escapeHtml(skill.desc)}</small></span></span>
+          <span class="cell-muted">${escapeHtml(skill.category)}</span><span class="cell-muted">${escapeHtml(skill.owner)}</span>
+          <span class="cell-muted">${escapeHtml(skill.date)}</span><span class="row-action">查看详情 →</span>
+        </button>`).join('') : '<div class="empty-result">没有匹配的技能。试试其他关键词或筛选条件。</div>';
+      document.querySelectorAll('[data-skill-filter]').forEach(button => button.classList.toggle('selected', button.dataset.skillFilter === state.skillFilter));
+    }
+    function renderTasks() {
+      const query = state.taskQuery.trim().toLowerCase();
+      const visible = tasks.filter(task =>
+        (state.taskFilter === 'all' || (state.taskFilter === 'active' && task.active) || (state.taskFilter === 'attention' && task.attention)) &&
+        (!query || (task.name + task.desc + task.team).toLowerCase().includes(query))
+      );
+      byId('task-count').textContent = visible.length;
+      byId('task-list').innerHTML = visible.length ? visible.map(task => `
+        <button class="data-row govern-grid" data-task="${escapeHtml(task.name)}">
+          <span class="row-main"><img class="object-icon" src="${asset['experience-object.webp']}" alt=""><span class="row-copy"><strong>${escapeHtml(task.name)}</strong><small>${escapeHtml(task.desc)}</small></span></span>
+          <span class="cell-muted">${escapeHtml(task.team)}</span><span class="pill ${task.tone}">${escapeHtml(task.status)}</span>
+          <span class="cell-muted">${escapeHtml(task.date)}</span><span class="cell-muted">${escapeHtml(task.issues)}</span><span class="row-action">查看 →</span>
+        </button>`).join('') : '<div class="empty-result">没有匹配的任务。试试其他关键词或筛选条件。</div>';
+      document.querySelectorAll('[data-task-filter]').forEach(button => button.classList.toggle('selected', button.dataset.taskFilter === state.taskFilter));
+    }
+    function openDrawer(type, itemName) {
+      state.drawer = type;
+      const drawer = byId('drawer');
+      drawer.classList.toggle('left', type === 'history');
+      const title = byId('drawer-title');
+      const body = byId('drawer-body');
+      const foot = byId('drawer-foot');
+      const eyebrow = byId('drawer-eyebrow');
+      foot.innerHTML = '';
+      if (type === 'history') {
+        eyebrow.textContent = 'EXECUTE / RECENT';
+        title.textContent = '会话历史';
+        body.innerHTML = '<p>当前空间只展示与执行相关的最近工作。</p><button class="history-item" data-close-to="execute"><strong>示例机票优惠券核对</strong><small>今天 10:25 · 正在核对价格</small></button><button class="history-item" data-close-to="execute"><strong>订单详情页价格检查</strong><small>昨天 17:40 · 已完成</small></button><button class="history-item" data-close-to="execute"><strong>搜索结果首屏巡检</strong><small>11 月 11 日 · 已完成</small></button>';
+      } else if (type === 'recent') {
+        eyebrow.textContent = state.space.toUpperCase() + ' / RECENT';
+        title.textContent = '最近工作';
+        if (state.space === 'assets') {
+          body.innerHTML = '<p>最近使用的资产留在资产空间内。</p>' + skills.filter(skill => skill.recent).map(skill => `<button class="history-item" data-skill="${escapeHtml(skill.name)}"><strong>${escapeHtml(skill.name)}</strong><small>${escapeHtml(skill.date)} · ${escapeHtml(skill.category)}</small></button>`).join('');
+        } else {
+          body.innerHTML = '<p>最近处理的走查任务留在治理空间内。</p>' + tasks.slice(0, 3).map(task => `<button class="history-item" data-task="${escapeHtml(task.name)}"><strong>${escapeHtml(task.name)}</strong><small>${escapeHtml(task.status)} · ${escapeHtml(task.date)}</small></button>`).join('');
+        }
+      } else if (type === 'evidence') {
+        eyebrow.textContent = 'EXECUTE / EVIDENCE';
+        title.textContent = '运行证据';
+        body.innerHTML = '<p>本次核对的演示过程。实际产品中这里承载页面截图、日志和结论。</p><ol class="timeline"><li><strong>识别核对目标</strong><small>10:24 · 优惠券生效与应付价格</small></li><li><strong>定位优惠券入口</strong><small>10:25 · 已记录入口页面状态</small></li><li><strong>核对下单价格</strong><small>进行中 · 等待页面结果</small></li></ol><div class="result-note">证据内容为布局演示，不代表真实执行结果。</div>';
+      } else if (type === 'skill') {
+        const skill = skills.find(entry => entry.name === itemName);
+        eyebrow.textContent = 'ASSETS / SKILL';
+        title.textContent = skill.name;
+        body.innerHTML = `<p>${escapeHtml(skill.desc)}</p><dl><dt>分类</dt><dd>${escapeHtml(skill.category)}</dd><dt>归属</dt><dd>${escapeHtml(skill.owner)}</dd><dt>最近更新</dt><dd>${escapeHtml(skill.date)}</dd></dl><div class="result-note">详情在资产空间内打开，不打断列表查找。</div>`;
+        foot.innerHTML = '<button class="button" data-close-drawer>返回列表</button><button class="button primary" id="demo-use-skill">使用技能</button>';
+      } else if (type === 'task') {
+        const task = tasks.find(entry => entry.name === itemName);
+        eyebrow.textContent = 'GOVERN / TASK';
+        title.textContent = task.name;
+        body.innerHTML = `<p>${escapeHtml(task.desc)}</p><dl><dt>业务线</dt><dd>${escapeHtml(task.team)}</dd><dt>当前状态</dt><dd>${escapeHtml(task.status)}</dd><dt>最近运行</dt><dd>${escapeHtml(task.date)}</dd><dt>问题</dt><dd>${escapeHtml(task.issues)}</dd></dl><div class="result-note">任务详情、运行记录与证据可在此延展；这版只验证布局。</div>`;
+        foot.innerHTML = '<button class="button" data-close-drawer>返回表格</button><button class="button primary" id="demo-open-task">打开任务</button>';
+      } else if (type === 'attention') {
+        eyebrow.textContent = 'GOVERN / INBOX';
+        title.textContent = '今天待处理';
+        body.innerHTML = '<p>从治理空间直达需要判断的任务。</p>' + tasks.filter(task => task.attention).map(task => `<button class="history-item" data-task="${escapeHtml(task.name)}"><strong>${escapeHtml(task.name)}</strong><small>${escapeHtml(task.status)} · ${escapeHtml(task.issues)}</small></button>`).join('');
+      } else if (type === 'filter') {
+        eyebrow.textContent = 'GOVERN / FILTER';
+        title.textContent = '筛选条件';
+        body.innerHTML = '<p>此原型演示状态筛选；真实产品可在此放业务线、时间与负责人等条件。</p><div class="segmented" style="width:max-content"><button data-task-filter="all">全部</button><button data-task-filter="active">进行中</button><button data-task-filter="attention">待处理</button></div>';
+      }
+      byId('scrim').classList.add('show');
+      drawer.classList.add('show');
+      drawer.setAttribute('aria-hidden', 'false');
+      byId('close-drawer').focus();
+    }
+    function closeDrawer() {
+      state.drawer = null;
+      byId('drawer').classList.remove('show');
+      byId('drawer').setAttribute('aria-hidden', 'true');
+      if (!state.command) byId('scrim').classList.remove('show');
+    }
+    function renderCommand() {
+      const query = byId('command-input').value.trim().toLowerCase();
+      const results = Object.entries(navigation).flatMap(([space, items]) => items.map(item => ({ ...item, space })))
+        .filter(item => !query || item.label.toLowerCase().includes(query));
+      byId('command-list').innerHTML = results.length ? results.map(item => `<button data-route="${item.route}"><span>${escapeHtml(item.label)}</span><small>${escapeHtml(spaceNames[item.space])}</small></button>`).join('') : '<p>没有匹配的页面</p>';
+    }
+    function openCommand() {
+      closeDrawer();
+      state.command = true;
+      byId('scrim').classList.add('show');
+      byId('command').classList.add('show');
+      byId('command-input').value = '';
+      renderCommand();
+      byId('command-input').focus();
+    }
+    function closeCommand() {
+      state.command = false;
+      byId('command').classList.remove('show');
+      if (!state.drawer) byId('scrim').classList.remove('show');
+    }
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target) return;
+      if (target.dataset.space) switchSpace(target.dataset.space);
+      else if (target.dataset.route) switchRoute(target.dataset.route);
+      else if (target.dataset.drawer) openDrawer(target.dataset.drawer);
+      else if (target.dataset.skill) openDrawer('skill', target.dataset.skill);
+      else if (target.dataset.task) openDrawer('task', target.dataset.task);
+      else if (target.dataset.skillFilter) { state.skillFilter = target.dataset.skillFilter; renderSkills(); }
+      else if (target.dataset.taskFilter) { state.taskFilter = target.dataset.taskFilter; renderTasks(); if (state.drawer === 'filter') closeDrawer(); }
+      else if (target.dataset.closeDrawer !== undefined) closeDrawer();
+      else if (target.dataset.closeTo) { closeDrawer(); switchSpace(target.dataset.closeTo); }
+    });
+    byId('scrim').addEventListener('click', () => { closeDrawer(); closeCommand(); });
+    byId('close-drawer').addEventListener('click', closeDrawer);
+    byId('open-command').addEventListener('click', openCommand);
+    byId('recent-link').addEventListener('click', () => openDrawer(state.space === 'execute' ? 'history' : 'recent'));
+    byId('command-input').addEventListener('input', renderCommand);
+    byId('skill-search').addEventListener('input', event => { state.skillQuery = event.target.value; renderSkills(); });
+    byId('task-search').addEventListener('input', event => { state.taskQuery = event.target.value; renderTasks(); });
+    byId('skill-sort').addEventListener('click', () => { state.skillReverse = !state.skillReverse; byId('skill-sort').textContent = state.skillReverse ? '最早更新 ↑' : '最近更新 ↓'; renderSkills(); });
+    byId('filter-task').addEventListener('click', () => openDrawer('filter'));
+    for (const id of ['new-conversation', 'new-skill', 'new-task']) byId(id).addEventListener('click', () => toast('此原型只验证布局，新建流程尚未接入。'));
+    document.addEventListener('click', event => {
+      if (event.target.closest('#demo-use-skill, #demo-open-task')) toast('此原型只验证布局，执行流程尚未接入。');
+    });
+    byId('send-message').addEventListener('click', () => {
+      const input = byId('chat-input');
+      if (!input.value.trim()) return toast('先输入一条消息。');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'message user';
+      wrapper.innerHTML = '<img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><div class="message-content"><div class="who">你 · 刚刚</div><p></p></div>';
+      wrapper.querySelector('p').textContent = input.value.trim();
+      byId('chat-body').append(wrapper);
+      byId('chat-body').scrollTop = byId('chat-body').scrollHeight;
+      input.value = '';
+      toast('演示消息已加入会话；此原型不连接服务。');
+    });
+    document.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openCommand(); }
+      if (event.key === 'Escape') { closeDrawer(); closeCommand(); }
+      if (event.key === 'Enter' && state.command && event.target === byId('command-input')) {
+        const first = byId('command-list').querySelector('button');
+        if (first) switchRoute(first.dataset.route);
+      }
+    });
+    renderNav();
+    renderSkills();
+    renderTasks();
+  </script>
+</body>
+</html>

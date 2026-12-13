@@ -1,0 +1,529 @@
+/*
+ * Looseleaf-scoped Joyally Design theme.
+ * Source: https://github.com/kevintngo/looseleaf
+ * Verified snapshot: 4bdb647940e2fefb3cebb394f3bad25c766a27d2 (MIT)
+ * The selectors are deliberately scoped so the other seven themes keep their
+ * existing tokens, geometry and component treatment.
+ */
+
+.jyd-scene-art-paper-notebook {
+  position: relative;
+  overflow: hidden;
+  border-color: #8e887f !important;
+  background:
+    linear-gradient(90deg, transparent 0 15%, #d9776a 15% 17%, transparent 17%),
+    repeating-linear-gradient(0deg, #f8f5ee 0 9px, #8fb0d4 10px, #f8f5ee 11px);
+  box-shadow: 2px 3px 0 #6b666055;
+}
+.jyd-scene-art-paper-notebook::before,
+.jyd-scene-art-paper-notebook::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.jyd-scene-art-paper-notebook::before {
+  width: 52%;
+  height: 22%;
+  left: 28%;
+  top: 25%;
+  border-radius: 48% 54% 47% 52%;
+  background: #df6b3c;
+  rotate: -4deg;
+}
+.jyd-scene-art-paper-notebook::after {
+  width: 42%;
+  height: 2px;
+  left: 38%;
+  bottom: 24%;
+  border-top: 2px solid #2c4f9e;
+  border-radius: 50%;
+  rotate: 3deg;
+}
+
+.jyd-site[data-scene=paper-notebook],
+.jyd-gallery[data-scene=paper-notebook],
+body:has(.jyd-site[data-scene=paper-notebook]),
+body:has(.jyd-gallery[data-scene=paper-notebook]) {
+  --ll-desk: #a8c8bb;
+  --ll-desk-deep: #93b4a7;
+  --ll-paper: #f8f5ee;
+  --ll-paper-shade: #ece6da;
+  --ll-slip: #fbf8f1;
+  --ll-card: #fbf6e9;
+  --ll-graph: #f4f7ef;
+  --ll-kraft: #dcc8a3;
+  --ll-check: #dfe9d8;
+  --ll-pad: #f8f2de;
+  --ll-photo: #fffdf6;
+  --ll-rule-blue: #8fb0d4;
+  --ll-rule-red: #d9776a;
+  --ll-pad-rule: #b2c3dc;
+  --ll-check-rule: #7fa37c;
+  --ll-sticky-yellow: #f7e38a;
+  --ll-sticky-green: #cfe6a8;
+  --ll-sticky-orange: #f7c08e;
+  --ll-sticky-pink: #f6b8b0;
+  --ll-sticky-blue: #bcd8f0;
+  --ll-ink: #2a2420;
+  --ll-ink-soft: #4a423b;
+  --ll-ink-muted: #4a433c;
+  --ll-ink-you: #2c4f9e;
+  --ll-pencil: #6b6660;
+  --ll-pencil-text: #5a554e;
+  --ll-pencil-mark: #8e887f;
+  --ll-red: #c2412d;
+  --ll-green: #3b7a4b;
+  --ll-marker: #df6b3c;
+  --ll-orange-text: #a4502a;
+  --ll-hi: #f8dc4c;
+  --ll-hi-deep: #a87f0c;
+  --ll-focus: #2c4f9e;
+  --ll-link: #2c4f9e;
+  --ll-link-hover: #1f3b7a;
+  --ll-shade: 58 44 30;
+  --ll-shadow-hair: 0 1px 1.5px rgb(var(--ll-shade) / .16);
+  --ll-shadow-loose: 0 1px 2px rgb(var(--ll-shade) / .12), 0 6px 16px -2px rgb(var(--ll-shade) / .12);
+  --ll-shadow-slip: 0 1px 1px rgb(var(--ll-shade) / .2), 0 4px 8px -3px rgb(var(--ll-shade) / .2);
+  --ll-shadow-card: 0 1px 1.5px rgb(var(--ll-shade) / .2), 0 6px 11px -5px rgb(var(--ll-shade) / .24);
+  --ll-shadow-paper: 0 1px 1.5px rgb(var(--ll-shade) / .2), 0 2px 5px -1px rgb(var(--ll-shade) / .1), 0 12px 22px -8px rgb(var(--ll-shade) / .2);
+  --ll-canvas-gutter: clamp(22px, 2.4vw, 32px);
+  --ll-paper-gutter-inline: clamp(28px, 3vw, 42px);
+  --ll-paper-gutter-block: clamp(28px, 2.6vw, 38px);
+  --font-hand: "Kevin Sans Hand", "Kevin Sans", "Bradley Hand", "Kaiti SC", "STKaiti", cursive;
+  --font-script: "Kevin Sans Script", "Kevin Sans", "Bradley Hand", "Kaiti SC", "STKaiti", cursive;
+
+  --jyd-bg: var(--ll-desk);
+  --jyd-surface: var(--ll-paper);
+  --jyd-ink: var(--ll-ink);
+  --jyd-muted: var(--ll-ink-muted);
+  --jyd-line: var(--ll-pencil-mark);
+  --jyd-lake: var(--ll-marker);
+  --jyd-lake-dark: var(--ll-orange-text);
+  --jyd-leaf: var(--ll-green);
+
+  --background: var(--ll-desk);
+  --foreground: var(--ll-ink);
+  --card: var(--ll-paper);
+  --card-foreground: var(--ll-ink);
+  --popover: var(--ll-slip);
+  --popover-foreground: var(--ll-ink);
+  --primary: var(--ll-marker);
+  --primary-foreground: var(--ll-ink);
+  --secondary: color-mix(in srgb, var(--ll-hi) 35%, var(--ll-paper));
+  --secondary-foreground: var(--ll-ink);
+  --muted: var(--ll-paper-shade);
+  --muted-foreground: var(--ll-ink-muted);
+  --accent: color-mix(in srgb, var(--ll-hi) 62%, var(--ll-paper));
+  --accent-foreground: var(--ll-ink);
+  --destructive: var(--ll-red);
+  --destructive-foreground: var(--ll-slip);
+  --border: var(--ll-pencil-mark);
+  --input: var(--ll-pencil-mark);
+  --ring: var(--ll-focus);
+  --chart-1: var(--ll-marker);
+  --chart-2: var(--ll-ink-you);
+  --chart-3: var(--ll-green);
+  --chart-4: var(--ll-hi-deep);
+  --chart-5: #8f6fd6;
+  --sidebar: var(--ll-pad);
+  --sidebar-foreground: var(--ll-ink);
+  --sidebar-primary: var(--ll-marker);
+  --sidebar-primary-foreground: var(--ll-ink);
+  --sidebar-accent: color-mix(in srgb, var(--ll-hi) 40%, var(--ll-pad));
+  --sidebar-accent-foreground: var(--ll-ink);
+  --sidebar-border: var(--ll-pad-rule);
+  --sidebar-ring: var(--ll-focus);
+  --radius: 3px;
+  color-scheme: light;
+}
+
+/* Looseleaf currently ships a complete light paper system. Dark keeps the
+   paper palette instead of pretending that automatic inversion is supported. */
+.jyd-site[data-scene=paper-notebook][data-mode=dark],
+.jyd-gallery[data-scene=paper-notebook][data-mode=dark],
+body:has(.jyd-site[data-scene=paper-notebook][data-mode=dark]),
+body:has(.jyd-gallery[data-scene=paper-notebook][data-mode=dark]) {
+  --jyd-bg: var(--ll-desk);
+  --jyd-surface: var(--ll-paper);
+  --jyd-ink: var(--ll-ink);
+  --jyd-muted: var(--ll-ink-muted);
+  --jyd-line: var(--ll-pencil-mark);
+  --jyd-lake: var(--ll-marker);
+  --jyd-lake-dark: var(--ll-orange-text);
+  --background: var(--ll-desk);
+  --foreground: var(--ll-ink);
+  --card: var(--ll-paper);
+  --card-foreground: var(--ll-ink);
+  --popover: var(--ll-slip);
+  --popover-foreground: var(--ll-ink);
+  --primary: var(--ll-marker);
+  --primary-foreground: var(--ll-ink);
+  --muted: var(--ll-paper-shade);
+  --muted-foreground: var(--ll-ink-muted);
+  --accent: color-mix(in srgb, var(--ll-hi) 62%, var(--ll-paper));
+  --accent-foreground: var(--ll-ink);
+  --border: var(--ll-pencil-mark);
+  --input: var(--ll-pencil-mark);
+  --ring: var(--ll-focus);
+  color-scheme: light;
+}
+
+.jyd-site[data-scene=paper-notebook] {
+  background:
+    radial-gradient(circle at 16% 15%, #ffffff24 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 36%, #5e786d1f 0 1px, transparent 2px),
+    var(--ll-desk);
+  background-size: 31px 29px, 37px 41px, auto;
+  color: var(--ll-ink);
+  font-family: var(--font-hand), system-ui, sans-serif;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-header {
+  border-bottom: 1.7px solid var(--ll-pencil-mark);
+  background: color-mix(in srgb, var(--ll-paper) 94%, transparent);
+  box-shadow: 0 3px 0 #6b66601f;
+}
+.jyd-site[data-scene=paper-notebook] :is(.jyd-brand,.jyd-nav a,.jyd-back,.jyd-scene-trigger,.jyd-appearance-trigger) {
+  color: var(--ll-ink);
+}
+.jyd-site[data-scene=paper-notebook] :is(.jyd-scene-trigger,.jyd-appearance-trigger,.jyd-back) {
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 3px 5px 2px 4px;
+  background: var(--ll-slip);
+  box-shadow: var(--ll-shadow-slip);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-scene-trigger:hover,
+.jyd-site[data-scene=paper-notebook] .jyd-appearance-trigger:hover,
+.jyd-site[data-scene=paper-notebook] .jyd-back:hover {
+  translate: 0 -1px;
+  rotate: -.35deg;
+  border-color: var(--ll-ink);
+}
+
+body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-menu {
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 3px 6px 2px 5px;
+  background: var(--ll-slip);
+  color: var(--ll-ink);
+  box-shadow: var(--ll-shadow-paper);
+  font-family: var(--font-hand), system-ui, sans-serif;
+}
+body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-menu-head {
+  border-color: var(--ll-pencil-mark);
+}
+body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option[data-highlighted] {
+  background: color-mix(in srgb, var(--ll-hi) 55%, var(--ll-paper));
+  color: var(--ll-ink);
+}
+body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option[data-state=checked] {
+  border-color: var(--ll-marker);
+  background: color-mix(in srgb, var(--ll-sticky-orange) 46%, var(--ll-paper));
+}
+body:has(.jyd-site[data-scene=paper-notebook]) :is(.jyd-theme-option-copy small,.jyd-theme-option-tags span) {
+  color: var(--ll-ink-muted);
+}
+body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option-check { color: var(--ll-green); }
+
+.jyd-site[data-scene=paper-notebook] .jyd-hero {
+  min-height: 770px;
+  border-color: var(--ll-pencil-mark);
+  background: var(--ll-desk);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-hero::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6% 17% 57%;
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 2px 5px 3px 6px;
+  background:
+    linear-gradient(90deg, transparent 0 12%, var(--ll-rule-red) 12% 12.4%, transparent 12.4%),
+    repeating-linear-gradient(0deg, var(--ll-paper) 0 31px, var(--ll-rule-blue) 32px, var(--ll-paper) 33px);
+  box-shadow: var(--ll-shadow-paper);
+  rotate: 1.1deg;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-hero::after {
+  content: "GOOD TOOLS\A SHOULD FEEL\A HUMAN.";
+  white-space: pre;
+  position: absolute;
+  z-index: 1;
+  right: 10%;
+  top: 25%;
+  width: 28%;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ll-ink);
+  font: 700 clamp(24px, 3.2vw, 50px)/1.2 var(--font-script);
+  rotate: -2deg;
+  transform: none;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-hero-content {
+  width: min(650px, 49%);
+  margin-left: clamp(24px, 7vw, 110px);
+  padding: 78px 42px 126px;
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 3px 6px 2px 4px;
+  background: var(--ll-slip);
+  box-shadow: var(--ll-shadow-paper);
+  rotate: -.45deg;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-hero-aura { display: none; }
+.jyd-site[data-scene=paper-notebook] :is(.jyd-hero h1,.jyd-page-head h1,.jyd-intro h2,.jyd-section-head h2,.jyd-theme-definition h3,.jyd-scene-card-body h3) {
+  font-family: var(--font-script), var(--jyd-serif);
+  letter-spacing: -.025em;
+}
+.jyd-site[data-scene=paper-notebook] :is(.jyd-hero-content>p,.jyd-intro>p,.jyd-section-head>p,.jyd-page-head p,.jyd-scene-footnote,.jyd-theme-definition p,.jyd-scene-card-body>p,.jyd-album-intro p) {
+  color: var(--ll-ink-muted);
+}
+.jyd-site[data-scene=paper-notebook] :is(.jyd-button-primary,.jyd-album-tabs button[aria-pressed=true]) {
+  border: 1.7px solid var(--ll-ink);
+  border-radius: 3px 5px 2px 4px;
+  background: var(--ll-marker);
+  color: var(--ll-ink) !important;
+  box-shadow: 2px 3px 0 var(--ll-ink);
+}
+.jyd-site[data-scene=paper-notebook] :is(.jyd-button-quiet,.jyd-album-tabs button) {
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 5px 2px 4px 3px;
+  background: var(--ll-paper);
+  color: var(--ll-ink);
+  box-shadow: var(--ll-shadow-slip);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-hero-theme-intro {
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 2px 5px 3px 4px;
+  background: var(--ll-sticky-yellow);
+  color: var(--ll-ink);
+  box-shadow: var(--ll-shadow-card);
+  backdrop-filter: none;
+  rotate: .45deg;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-hero-theme-intro :is(p,small) { color: var(--ll-ink-muted); }
+.jyd-site[data-scene=paper-notebook] .jyd-hero-theme-intro p { border-color: var(--ll-pencil-mark); }
+
+.jyd-site[data-scene=paper-notebook] .jyd-intro {
+  grid-template-columns: 1.1fr .9fr;
+  gap: 30px;
+  margin-block: 82px;
+  padding: 42px;
+  border: 1.7px solid var(--ll-pencil-mark);
+  background: var(--ll-paper);
+  box-shadow: var(--ll-shadow-paper);
+  rotate: .25deg;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-path-grid { gap: 22px; align-items: start; }
+.jyd-site[data-scene=paper-notebook] .jyd-path-card {
+  min-height: 350px;
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 3px 6px 2px 5px;
+  background: var(--ll-paper);
+  box-shadow: var(--ll-shadow-card);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-path-card:nth-child(2) { margin-top: 28px; background: var(--ll-sticky-yellow); rotate: -.7deg; }
+.jyd-site[data-scene=paper-notebook] .jyd-path-card:nth-child(3) { margin-top: 9px; background: var(--ll-check); rotate: .55deg; }
+.jyd-site[data-scene=paper-notebook] .jyd-path-card:hover { translate: 0 -3px; rotate: -.35deg; border-color: var(--ll-ink); }
+.jyd-site[data-scene=paper-notebook] .jyd-path-mark { color: var(--ll-marker); text-shadow: 2px 2px 0 var(--ll-hi); }
+
+.jyd-site[data-scene=paper-notebook] :is(.jyd-theme-definition,.jyd-album-intro,.jyd-layer-section,.jyd-source,.jyd-footer,.jyd-principle-grid article,.jyd-scope-grid article,.jyd-color-card,.jyd-demo-card) {
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 3px 6px 2px 5px;
+  background: var(--ll-paper);
+  color: var(--ll-ink);
+  box-shadow: var(--ll-shadow-card);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-scene-contract { gap: 2px; border: 1.7px solid var(--ll-pencil-mark); background: var(--ll-pencil-mark); }
+.jyd-site[data-scene=paper-notebook] .jyd-scene-contract>div { background: var(--ll-paper); }
+.jyd-site[data-scene=paper-notebook] .jyd-page-head {
+  border-left: 0;
+  padding: 28px 34px;
+  background: var(--ll-paper);
+  box-shadow: var(--ll-shadow-paper);
+  rotate: -.25deg;
+}
+
+.jyd-site[data-scene=paper-notebook] .jyd-scene-paper-notebook {
+  border-color: var(--ll-marker) !important;
+  border-radius: 3px 6px 2px 5px;
+  background: var(--ll-paper) !important;
+  box-shadow: 3px 4px 0 var(--ll-ink), var(--ll-shadow-paper) !important;
+  --scene-card-bg: var(--ll-paper);
+  --scene-card-ink: var(--ll-ink);
+  --scene-card-line: var(--ll-pencil-mark);
+  --scene-card-accent: var(--ll-orange-text);
+}
+.jyd-scene-paper-notebook .jyd-scene-image {
+  display: block;
+  position: relative;
+  border-bottom: 1.7px solid var(--ll-pencil-mark);
+  background: var(--ll-desk);
+}
+.jyd-scene-paper-notebook .jyd-scene-image::before {
+  content: "";
+  position: absolute;
+  inset: 25px 44px 30px 34px;
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 2px 4px 3px 5px;
+  background:
+    linear-gradient(90deg, transparent 0 15%, var(--ll-rule-red) 15% 15.6%, transparent 15.6%),
+    repeating-linear-gradient(0deg, var(--ll-paper) 0 20px, var(--ll-rule-blue) 21px, var(--ll-paper) 22px);
+  box-shadow: var(--ll-shadow-paper);
+  rotate: -2deg;
+}
+.jyd-scene-paper-notebook .jyd-scene-image::after {
+  content: "LOOSELEAF\A 123 × SHADCN";
+  white-space: pre;
+  position: absolute;
+  inset: 76px auto auto 76px;
+  z-index: 1;
+  border: 0;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--ll-hi) 78%, transparent) 58%);
+  color: var(--ll-ink);
+  font: 700 22px/1.35 var(--font-script);
+  rotate: -3deg;
+}
+.jyd-scene-paper-notebook .jyd-scene-image-index { color: var(--ll-ink); text-shadow: none; }
+.jyd-scene-paper-notebook .jyd-scene-card-body { border-top: 4px solid var(--ll-marker); }
+.jyd-scene-card .jyd-scene-card-actions .jyd-scene-card-action {
+  color: var(--scene-card-accent) !important;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+/* Every current Joyally shadcn component keeps its API and receives the
+   Looseleaf paper/ink construction only inside this theme. */
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] {
+  --component-panel-radius: 3px;
+  --component-elevation: var(--ll-shadow-paper);
+  --component-stage: var(--ll-desk);
+  --component-field: var(--ll-slip);
+  background:
+    radial-gradient(circle at 20% 18%, #ffffff2b 0 1px, transparent 2px),
+    var(--ll-desk);
+  color: var(--ll-ink);
+  font-family: var(--font-hand), system-ui, sans-serif;
+  padding: var(--ll-canvas-gutter);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(.jyd-library-catalog,.jyd-catalog-group,.jyd-preview-group,.jyd-preview-card,.jyd-previews-entry,.jyd-compositions,.jyd-workbench) {
+  border-color: var(--ll-pencil-mark);
+  border-radius: 3px 6px 2px 5px;
+  background-color: var(--ll-paper);
+  color: var(--ll-ink);
+  box-shadow: var(--ll-shadow-card);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-catalog-group:nth-child(3n+2) { rotate: -.22deg; }
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-catalog-group:nth-child(3n) { rotate: .18deg; }
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-preview-stage { background: var(--ll-desk); }
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-library-catalog {
+  padding: var(--ll-paper-gutter-block) var(--ll-paper-gutter-inline);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-library-catalog-head {
+  margin-bottom: clamp(24px, 2.2vw, 32px);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-gallery-controls {
+  flex: none;
+  padding-top: 6px;
+}
+
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(
+  [data-slot=button], [data-slot=input], [data-slot=textarea], [data-slot=native-select],
+  [data-slot=select-trigger], [data-slot=input-group], [data-slot=command], [data-slot=menubar],
+  [data-slot=card], [data-slot=alert], [data-slot=empty], [data-slot=item], [data-slot=table-container],
+  [data-slot=tabs-list], [data-slot=toggle], [data-slot=toggle-group], [data-slot=badge],
+  [data-slot=accordion-item], [data-slot=calendar], [data-slot=pagination-content]
+) {
+  border-color: var(--ll-pencil-mark);
+  border-radius: 3px 6px 2px 5px;
+  box-shadow: var(--ll-shadow-hair);
+  font-family: var(--font-hand), system-ui, sans-serif;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is([data-slot=input],[data-slot=textarea],[data-slot=native-select],[data-slot=select-trigger],[data-slot=input-group],[data-slot=command],[data-slot=menubar]) {
+  border-width: 1.7px;
+  background: var(--ll-slip);
+  color: var(--ll-ink);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button] {
+  border: 1.7px solid var(--ll-ink);
+  background: var(--ll-marker);
+  color: var(--ll-ink);
+  box-shadow: 2px 3px 0 var(--ll-ink);
+  transition: translate .14s ease-out, rotate .14s ease-out, box-shadow .14s ease-out;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button]:hover { translate: 0 -1px; rotate: -.35deg; }
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button]:active { translate: 1px 2px; box-shadow: 1px 1px 0 var(--ll-ink); }
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button][data-variant=outline] {
+  background: var(--ll-paper);
+  color: var(--ll-ink);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button][data-variant=secondary] {
+  background: color-mix(in srgb, var(--ll-hi) 55%, var(--ll-paper));
+  color: var(--ll-ink);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button][data-variant=destructive] {
+  background: var(--ll-red);
+  color: var(--ll-slip);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button][data-variant=ghost],
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button][data-variant=link] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] [data-slot=button][data-variant=link] {
+  color: var(--ll-link);
+  text-decoration: underline 2px wavy var(--ll-ink-you);
+  text-underline-offset: 4px;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is([data-slot=card],[data-slot=alert],[data-slot=empty],[data-slot=item]) {
+  border-width: 1.7px;
+  background: var(--ll-paper);
+  color: var(--ll-ink);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch]) {
+  border-color: var(--ll-pencil-mark);
+  border-width: 1.7px;
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])[data-state=checked] {
+  border-color: var(--ll-ink);
+  background: var(--ll-marker);
+  color: var(--ll-ink);
+}
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(button,input,textarea,select):focus-visible,
+body:has(.jyd-site[data-scene=paper-notebook]) :is([data-slot=dialog-content],[data-slot=popover-content],[data-slot=dropdown-menu-content],[data-slot=select-content]):focus-visible {
+  outline: 3px solid var(--ll-focus);
+  outline-offset: 3px;
+}
+
+body:has(.jyd-site[data-scene=paper-notebook]) :is([data-slot=dialog-content],[data-slot=alert-dialog-content],[data-slot=popover-content],[data-slot=hover-card-content],[data-slot=dropdown-menu-content],[data-slot=context-menu-content],[data-slot=select-content],[data-slot=sheet-content]) {
+  border: 1.7px solid var(--ll-pencil-mark);
+  border-radius: 3px 6px 2px 5px;
+  background: var(--ll-slip);
+  color: var(--ll-ink);
+  box-shadow: var(--ll-shadow-paper);
+  font-family: var(--font-hand), system-ui, sans-serif;
+}
+
+@media (max-width: 1000px) {
+  .jyd-site[data-scene=paper-notebook] .jyd-hero-content { width: min(600px, 60%); padding-inline: 30px; }
+  .jyd-site[data-scene=paper-notebook] .jyd-hero::before { left: 55%; }
+}
+@media (max-width: 700px) {
+  .jyd-site[data-scene=paper-notebook],
+  .jyd-gallery[data-scene=paper-notebook] {
+    --ll-canvas-gutter: 14px;
+    --ll-paper-gutter-inline: 20px;
+    --ll-paper-gutter-block: 24px;
+  }
+  .jyd-site[data-scene=paper-notebook] .jyd-hero { min-height: 940px; }
+  .jyd-site[data-scene=paper-notebook] .jyd-hero-content { width: auto; margin: 28px 20px 0; padding: 44px 24px 285px; }
+  .jyd-site[data-scene=paper-notebook] .jyd-hero::before { inset: 59% 8% 10%; }
+  .jyd-site[data-scene=paper-notebook] .jyd-hero::after { top: 66%; right: 18%; width: 62%; font-size: 26px; }
+  .jyd-site[data-scene=paper-notebook] .jyd-intro { grid-template-columns: 1fr; margin-block: 60px; padding: 28px 24px; }
+  .jyd-site[data-scene=paper-notebook] .jyd-path-card:nth-child(2),
+  .jyd-site[data-scene=paper-notebook] .jyd-path-card:nth-child(3) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jyd-site[data-scene=paper-notebook] *,
+  .jyd-site[data-scene=paper-notebook] *::before,
+  .jyd-site[data-scene=paper-notebook] *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

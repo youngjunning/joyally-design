@@ -1,0 +1,202 @@
+[
+  {
+    "src": "/references/space/research-01.jpg",
+    "title": "土星环的夜缘",
+    "note": "卡西尼号可见光相机；4 帧拼接，土星投影划过环面",
+    "credit": "NASA / JPL-Caltech",
+    "width": 640,
+    "height": 142,
+    "source": "https://images.nasa.gov/details/PIA17199",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-02.jpg",
+    "title": "冰幕与土星",
+    "note": "卡西尼号可见光相机；土星环与卫星潘",
+    "credit": "NASA / JPL-Caltech",
+    "width": 638,
+    "height": 640,
+    "source": "https://images.nasa.gov/details/PIA21901",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-03.jpg",
+    "title": "土星全景",
+    "note": "卡西尼号拍摄 126 帧，合成为自然色全景",
+    "credit": "NASA / JPL-Caltech",
+    "width": 1920,
+    "height": 981,
+    "source": "https://images.nasa.gov/details/PIA06193",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-04.jpg",
+    "title": "环面之下",
+    "note": "卡西尼号从土星环平面下方拍摄",
+    "credit": "NASA / JPL-Caltech",
+    "width": 640,
+    "height": 52,
+    "source": "https://images.nasa.gov/details/PIA21898",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-05.jpg",
+    "title": "土卫二弯月",
+    "note": "卡西尼号拍摄的土卫二侧光轮廓",
+    "credit": "NASA / JPL-Caltech",
+    "width": 640,
+    "height": 640,
+    "source": "https://images.nasa.gov/details/PIA12770",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-06.jpg",
+    "title": "土卫二新月",
+    "note": "卡西尼号拍摄的土卫二弯月",
+    "credit": "NASA / JPL-Caltech",
+    "width": 570,
+    "height": 570,
+    "source": "https://images.nasa.gov/details/PIA17121",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-07.jpg",
+    "title": "土卫二喷流",
+    "note": "卡西尼号拍摄的冰与水汽喷流",
+    "credit": "NASA / JPL-Caltech",
+    "width": 640,
+    "height": 640,
+    "source": "https://images.nasa.gov/details/PIA14858",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-08.jpg",
+    "title": "海王星与海卫一",
+    "note": "旅行者 2 号拍摄两颗天体的弯月",
+    "credit": "NASA / JPL-Caltech",
+    "width": 800,
+    "height": 600,
+    "source": "https://images.nasa.gov/details/PIA02215",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-09.jpg",
+    "title": "海王星",
+    "note": "旅行者 2 号拍摄的海王星",
+    "credit": "NASA / JPL-Caltech",
+    "width": 640,
+    "height": 640,
+    "source": "https://images.nasa.gov/details/PIA02210",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-10.jpg",
+    "title": "天王星弯月",
+    "note": "旅行者 2 号飞掠后拍摄",
+    "credit": "NASA / JPL-Caltech",
+    "width": 540,
+    "height": 800,
+    "source": "https://images.nasa.gov/details/PIA00346",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-11.jpg",
+    "title": "地球升起",
+    "note": "阿波罗 8 号在月球轨道拍摄",
+    "credit": "NASA / JSC",
+    "width": 1920,
+    "height": 1920,
+    "source": "https://images.nasa.gov/details/as08-14-2383",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-12.jpg",
+    "title": "地球日出",
+    "note": "国际空间站远征 7 队员拍摄地球大气辉光",
+    "credit": "NASA / JSC",
+    "width": 1920,
+    "height": 1307,
+    "source": "https://images.nasa.gov/details/iss007e17719",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-13.jpg",
+    "title": "耶泽罗三角洲",
+    "note": "毅力号 Mastcam-Z 拍摄；1118 帧拼接",
+    "credit": "NASA / JPL-Caltech",
+    "width": 1920,
+    "height": 538,
+    "source": "https://images.nasa.gov/details/PIA24921",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-14.jpg",
+    "title": "圣克鲁斯岩原",
+    "note": "毅力号 Mastcam-Z 拍摄；24 帧拼接",
+    "credit": "NASA / JPL-Caltech",
+    "width": 1920,
+    "height": 333,
+    "source": "https://images.nasa.gov/details/PIA25172",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-15.jpg",
+    "title": "火星弯曲岩带",
+    "note": "毅力号 Mastcam-Z 拍摄；203 帧自然色拼接",
+    "credit": "NASA / JPL-Caltech",
+    "width": 1920,
+    "height": 693,
+    "source": "https://images.nasa.gov/details/PIA25829",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-16.jpg",
+    "title": "太阳日冕洞",
+    "note": "太阳动力学天文台观测；非自然色波段图",
+    "credit": "NASA / GSFC",
+    "width": 1920,
+    "height": 1845,
+    "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000759",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-17.jpg",
+    "title": "木星与两颗卫星",
+    "note": "旅行者 1 号拍摄木星、木卫一和木卫二",
+    "credit": "NASA / JPL-Caltech",
+    "width": 820,
+    "height": 540,
+    "source": "https://images.nasa.gov/details/PIA00144",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-18.jpg",
+    "title": "大红斑",
+    "note": "旅行者 1 号拍摄的木星大红斑拼接图",
+    "credit": "NASA / JPL-Caltech",
+    "width": 1920,
+    "height": 1392,
+    "source": "https://images.nasa.gov/details/PIA00022",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-19.jpg",
+    "title": "木星云带",
+    "note": "旅行者 2 号拍摄的木星云层",
+    "credit": "NASA / JPL-Caltech",
+    "width": 916,
+    "height": 901,
+    "source": "https://images.nasa.gov/details/PIA01369",
+    "license": "NASA 媒体使用指南"
+  },
+  {
+    "src": "/references/space/research-20.jpg",
+    "title": "土卫六自然色",
+    "note": "卡西尼号拍摄的土卫六自然色合成图",
+    "credit": "NASA / JPL-Caltech",
+    "width": 758,
+    "height": 766,
+    "source": "https://images.nasa.gov/details/PIA06230",
+    "license": "NASA 媒体使用指南"
+  }
+]

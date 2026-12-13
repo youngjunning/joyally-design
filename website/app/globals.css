@@ -1,0 +1,5 @@
+@import "tailwindcss" source(none);
+@import "./joyally-design/theme.css";
+@source "./";
+@source "../components";
+body { margin: 0; }

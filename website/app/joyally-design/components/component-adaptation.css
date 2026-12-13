@@ -1,0 +1,325 @@
+/* The gallery, including 61 base and two existing composition previews,
+   plus the Decision Route specimen, shares one scene and mode.
+   Radix and Sonner surfaces are portalled to body, so body receives the same
+   semantic roles as the gallery through the existing scene selectors. */
+.jyd-site .jyd-gallery {
+  --component-stage: color-mix(in srgb, var(--background) 82%, var(--card));
+  --component-field: color-mix(in srgb, var(--card) 94%, var(--background));
+  --component-elevation: 0 8px 24px color-mix(in srgb, var(--foreground) 9%, transparent);
+  --component-panel-radius: var(--radius);
+  --component-emphasis: var(--primary);
+  color-scheme: light;
+}
+.jyd-site .jyd-gallery[data-mode=dark] { color-scheme: dark; }
+body:has(.jyd-gallery[data-mode=dark]) { color-scheme: dark; }
+body:has(.jyd-gallery[data-mode=light]) { color-scheme: light; }
+
+/* Each scene has a distinct component construction, not merely an accent color. */
+.jyd-site .jyd-gallery[data-scene=sparse-grove],
+body:has(.jyd-gallery[data-scene=sparse-grove]) {
+  --radius: .8rem;
+  --component-panel-radius: 1rem;
+  --component-elevation: 0 12px 28px #26594c14;
+  --component-stage: #e8f2ea;
+  --component-field: #fffefa;
+  --muted-foreground: #536c62;
+  --destructive: #a94343;
+  --destructive-foreground: #fff;
+  --chart-1: #397b61; --chart-2: #6c8e51; --chart-3: #a66a48; --chart-4: #66868b; --chart-5: #347e79;
+}
+.jyd-site .jyd-gallery[data-scene=sparse-grove][data-mode=dark],
+body:has(.jyd-gallery[data-scene=sparse-grove][data-mode=dark]) {
+  --muted-foreground: #bdd1c5;
+  --component-stage: #193331;
+  --component-field: #203b37;
+  --component-elevation: 0 12px 28px #06151355;
+  --destructive: #f1aaa2;
+  --destructive-foreground: #321b1b;
+  --chart-1: #9bd6c0; --chart-2: #b5d2a2; --chart-3: #dfab83; --chart-4: #a9c4c8; --chart-5: #89ccc1;
+}
+.jyd-site .jyd-gallery[data-scene=long-bridge],
+body:has(.jyd-gallery[data-scene=long-bridge]) {
+  --radius: .34rem;
+  --component-panel-radius: .48rem;
+  --component-elevation: 0 6px 20px #244c6a12;
+  --component-stage: #e8f0f4;
+  --component-field: #fbfcfc;
+  --muted-foreground: #536674;
+  --destructive: #a64048;
+  --destructive-foreground: #fff;
+  --chart-1: #315c7b; --chart-2: #4a8caa; --chart-3: #738e80; --chart-4: #9a7296; --chart-5: #ae744e;
+}
+.jyd-site .jyd-gallery[data-scene=long-bridge][data-mode=dark],
+body:has(.jyd-gallery[data-scene=long-bridge][data-mode=dark]) {
+  --muted-foreground: #b8cbd4;
+  --component-stage: #142b3b;
+  --component-field: #20394a;
+  --component-elevation: 0 8px 24px #020c1555;
+  --destructive: #f1a6ad;
+  --destructive-foreground: #321a23;
+  --chart-1: #9dc8dd; --chart-2: #76b4d2; --chart-3: #a7c5ad; --chart-4: #d3a9d0; --chart-5: #e0b28d;
+}
+.jyd-site .jyd-gallery[data-scene=framed-court],
+body:has(.jyd-gallery[data-scene=framed-court]) {
+  --radius: .12rem;
+  --component-panel-radius: .12rem;
+  --component-elevation: inset 0 0 0 1px #8d827255;
+  --component-stage: #eee9dd;
+  --component-field: #fbf8f0;
+  --destructive: #9e493d;
+  --destructive-foreground: #fff;
+  --chart-1: #735545; --chart-2: #627565; --chart-3: #866a78; --chart-4: #97804f; --chart-5: #4b6975;
+}
+.jyd-site .jyd-gallery[data-scene=framed-court][data-mode=dark],
+body:has(.jyd-gallery[data-scene=framed-court][data-mode=dark]) {
+  --component-stage: #252926;
+  --component-field: #343731;
+  --component-elevation: inset 0 0 0 1px #a5947b55;
+  --destructive: #eeb0a0;
+  --destructive-foreground: #352018;
+  --chart-1: #d5ad8b; --chart-2: #a9c2a1; --chart-3: #d0a5bd; --chart-4: #d8c18a; --chart-5: #9ebfc6;
+}
+.jyd-site .jyd-gallery[data-scene=coral-atoll],
+body:has(.jyd-gallery[data-scene=coral-atoll]) {
+  --radius: 1.05rem;
+  --component-panel-radius: 1.35rem;
+  --component-elevation: 0 14px 28px #176b8415;
+  --component-stage: #e5f5f1;
+  --component-field: #fffdf8;
+  --destructive: #a94343;
+  --destructive-foreground: #fff;
+  --chart-1: #176b84; --chart-2: #208a84; --chart-3: #6b7f55; --chart-4: #a16e83; --chart-5: #a36d41;
+}
+.jyd-site .jyd-gallery[data-scene=coral-atoll][data-mode=dark],
+body:has(.jyd-gallery[data-scene=coral-atoll][data-mode=dark]) {
+  --component-stage: #153846;
+  --component-field: #214b58;
+  --component-elevation: 0 14px 30px #04182166;
+  --destructive: #f4aaa2;
+  --destructive-foreground: #3a1b1a;
+  --chart-1: #94dce2; --chart-2: #78c9b4; --chart-3: #c5d794; --chart-4: #e2aec5; --chart-5: #edc391;
+}
+.jyd-site .jyd-gallery[data-scene=alpine-snow],
+body:has(.jyd-gallery[data-scene=alpine-snow]) {
+  --radius: .42rem;
+  --component-panel-radius: .58rem;
+  --component-elevation: 0 10px 26px #26485d1a;
+  --component-stage: #e8f1f5;
+  --component-field: #fff;
+  --destructive: #a83d47;
+  --destructive-foreground: #fff;
+  --chart-1: #245d79; --chart-2: #347f9d; --chart-3: #697d91; --chart-4: #886d94; --chart-5: #a46a53;
+}
+.jyd-site .jyd-gallery[data-scene=alpine-snow][data-mode=dark],
+body:has(.jyd-gallery[data-scene=alpine-snow][data-mode=dark]) {
+  --component-stage: #1a303d;
+  --component-field: #25404e;
+  --component-elevation: 0 12px 28px #03111d66;
+  --destructive: #f0abb4;
+  --destructive-foreground: #351c26;
+  --chart-1: #abd7e9; --chart-2: #85c4dc; --chart-3: #a9bfd4; --chart-4: #c7a9d2; --chart-5: #e5b39e;
+}
+.jyd-site .jyd-gallery[data-scene=fashion-tweed],
+body:has(.jyd-gallery[data-scene=fashion-tweed]) {
+  --radius: .22rem;
+  --component-panel-radius: .3rem;
+  --component-elevation: 0 8px 0 #28252a14;
+  --component-stage: #f1eae5;
+  --component-field: #fffefa;
+  --destructive: #9e3847;
+  --destructive-foreground: #fff;
+  --chart-1: #6d354d; --chart-2: #9d5871; --chart-3: #69727b; --chart-4: #9d805a; --chart-5: #836b83;
+}
+.jyd-site .jyd-gallery[data-scene=fashion-tweed][data-mode=dark],
+body:has(.jyd-gallery[data-scene=fashion-tweed][data-mode=dark]) {
+  --component-stage: #272126;
+  --component-field: #352b31;
+  --component-elevation: 0 8px 0 #09050866;
+  --destructive: #f2a8b5;
+  --destructive-foreground: #341923;
+  --chart-1: #e8b0c2; --chart-2: #d58ca7; --chart-3: #b8c0c8; --chart-4: #d9bb8d; --chart-5: #c4a9cb;
+}
+
+/* The grouped previews share the actual component environment. */
+.jyd-site .jyd-gallery .jyd-library-shell,
+.jyd-site .jyd-gallery .jyd-catalog-group,
+.jyd-site .jyd-gallery .jyd-preview-group {
+  border-color: var(--border);
+  border-radius: var(--component-panel-radius);
+  box-shadow: var(--component-elevation);
+}
+.jyd-site .jyd-gallery .jyd-preview-stage {
+  background: var(--component-stage);
+  border-radius: var(--radius);
+  color: var(--foreground);
+}
+.jyd-site .jyd-gallery .jyd-preview-card :is(h4,strong,label) {
+  color: var(--card-foreground);
+}
+.jyd-site .jyd-gallery .jyd-preview-card :is(code,small),
+.jyd-site .jyd-gallery .jyd-preview-card-head span {
+  color: var(--muted-foreground);
+}
+.jyd-site .jyd-gallery .jyd-preview-card:target,
+.jyd-site .jyd-gallery .jyd-catalog-items a:focus-visible,
+.jyd-site .jyd-gallery .jyd-preview-card>a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Inputs, selection and keyboard affordances keep their own surface in dark mode. */
+.jyd-site .jyd-gallery :is(
+  [data-slot=input], [data-slot=textarea], [data-slot=native-select],
+  [data-slot=select-trigger], [data-slot=input-group], [data-slot=command],
+  [data-slot=menubar], [data-slot=input-otp-slot]
+) {
+  background-color: var(--component-field);
+  color: var(--foreground);
+  border-color: var(--input);
+}
+.jyd-site .jyd-gallery [data-slot=native-select-option],
+.jyd-site .jyd-gallery [data-slot=native-select-optgroup] {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+.jyd-site .jyd-gallery :is(input,textarea,select)::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+.jyd-site .jyd-gallery :is(
+  [data-slot=input], [data-slot=textarea], [data-slot=native-select],
+  [data-slot=select-trigger], [data-slot=input-group], [data-slot=command-input]
+):focus-visible,
+.jyd-site .jyd-gallery :is(
+  [data-slot=input], [data-slot=textarea], [data-slot=native-select]
+):focus {
+  border-color: var(--ring);
+  outline-color: var(--ring);
+}
+.jyd-site .jyd-gallery :is([data-slot=input],[data-slot=textarea],[data-slot=native-select])[aria-invalid=true] {
+  border-color: var(--destructive);
+}
+.jyd-site .jyd-gallery :is([data-slot=field-description],[data-slot=card-description],[data-slot=empty-description],[data-slot=item-description],[data-slot=form-message]) {
+  color: var(--muted-foreground);
+}
+.jyd-site .jyd-gallery [data-slot=form-message] { color: var(--destructive); }
+
+/* State colors are explicit so a light action always gets dark ink and vice versa. */
+.jyd-site .jyd-gallery [data-slot=button][data-variant=default],
+body:has(.jyd-gallery) [data-slot=alert-dialog-action] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.jyd-site .jyd-gallery [data-slot=button][data-variant=default]:hover,
+body:has(.jyd-gallery) [data-slot=alert-dialog-action]:hover {
+  background-color: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+}
+.jyd-site .jyd-gallery [data-slot=button][data-variant=destructive],
+.jyd-site .jyd-gallery [data-slot=badge][data-variant=destructive] {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+.jyd-site .jyd-gallery [data-slot=button][data-variant=destructive]:hover {
+  background-color: color-mix(in srgb, var(--destructive) 86%, var(--foreground));
+}
+.jyd-site .jyd-gallery [data-slot=button][data-variant=outline] {
+  background-color: var(--component-field);
+  border-color: var(--input);
+  color: var(--foreground);
+}
+.jyd-site .jyd-gallery [data-slot=button][data-variant=outline]:hover,
+.jyd-site .jyd-gallery [data-slot=button][data-variant=ghost]:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+.jyd-site .jyd-gallery :is([data-slot=button],[data-slot=select-trigger],[data-slot=tabs-trigger],[data-slot=toggle],[data-slot=toggle-group-item]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.jyd-site .jyd-gallery :is(button,input,textarea,select)[disabled],
+.jyd-site .jyd-gallery [data-disabled] {
+  cursor: not-allowed;
+  opacity: .56;
+}
+.jyd-site .jyd-gallery :is([data-slot=tabs-trigger],[data-slot=toggle],[data-slot=toggle-group-item])[data-state=active],
+.jyd-site .jyd-gallery :is([data-slot=toggle],[data-slot=toggle-group-item])[data-state=on] {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.jyd-site .jyd-gallery :is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])[data-state=checked] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.jyd-site .jyd-gallery [data-slot=slider-range],
+.jyd-site .jyd-gallery [data-slot=progress-indicator] { background-color: var(--primary); }
+
+/* Dense data and feedback surfaces follow each scene's rhythm. */
+.jyd-site .jyd-gallery :is([data-slot=card],[data-slot=alert],[data-slot=empty],[data-slot=item],[data-slot=command]) {
+  border-color: var(--border);
+  border-radius: var(--component-panel-radius);
+  color: var(--card-foreground);
+}
+.jyd-site .jyd-gallery :is([data-slot=table-head],[data-slot=table-cell]) { color: var(--foreground); }
+.jyd-site .jyd-gallery [data-slot=table-header] { background: var(--muted); }
+.jyd-site .jyd-gallery [data-slot=table-row]:hover { background: var(--accent); }
+.jyd-site .jyd-gallery [data-slot=table-row]:hover :is([data-slot=table-head],[data-slot=table-cell]) { color: var(--accent-foreground); }
+.jyd-site .jyd-gallery :is([data-slot=badge],[data-slot=avatar-fallback],[data-slot=kbd]) { border-radius: var(--radius); }
+.jyd-site .jyd-gallery [data-slot=avatar-fallback] { background: var(--secondary); color: var(--secondary-foreground); }
+.jyd-site .jyd-gallery [data-slot=skeleton] { background: var(--muted); }
+
+/* Portalled menus and dialogs inherit the gallery's semantic roles from body. */
+body:has(.jyd-gallery) :is(
+  [data-slot=dialog-content], [data-slot=alert-dialog-content],
+  [data-slot=popover-content], [data-slot=select-content],
+  [data-slot=dropdown-menu-content], [data-slot=context-menu-content],
+  [data-slot=menubar-content], [data-slot=hover-card-content],
+  [data-slot=combobox-content], [data-slot=sheet-content], [data-slot=drawer-content]
+) {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border-color: var(--border);
+  border-radius: var(--component-panel-radius);
+  box-shadow: var(--component-elevation);
+}
+body:has(.jyd-gallery) :is(
+  [data-slot=select-item], [data-slot=dropdown-menu-item],
+  [data-slot=context-menu-item], [data-slot=menubar-item],
+  [data-slot=command-item], [data-slot=combobox-item]
+)[data-highlighted],
+body:has(.jyd-gallery) :is([data-slot=command-item],[data-slot=combobox-item])[data-selected=true] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+body:has(.jyd-gallery) :is([data-slot=dialog-description],[data-slot=alert-dialog-description],[data-slot=sheet-description],[data-slot=drawer-description]) {
+  color: var(--muted-foreground);
+}
+body:has(.jyd-gallery) [data-sonner-toast] {
+  background-color: var(--popover);
+  border-color: var(--border);
+  color: var(--popover-foreground);
+  border-radius: var(--component-panel-radius);
+}
+body:has(.jyd-gallery) [data-slot=toast] {
+  background-color: var(--popover);
+  border-color: var(--border);
+  color: var(--popover-foreground);
+  border-radius: var(--component-panel-radius);
+}
+body:has(.jyd-gallery) [data-slot=toast-description] { color: var(--muted-foreground); }
+.jyd-site .jyd-typeset-preview {
+  --typeset-font-heading: var(--jyd-serif);
+  --typeset-size: .875rem;
+  --typeset-leading: 1.7;
+  --typeset-flow: .8em;
+  color: var(--foreground);
+}
+.jyd-site .jyd-typeset-preview a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: reduce) {
+  .jyd-site .jyd-gallery :is(button,input,textarea,select),
+  body:has(.jyd-gallery) :is([data-slot=dialog-content],[data-slot=popover-content],[data-sonner-toast],[data-slot=toast]) {
+    transition-duration: .01ms;
+    animation-duration: .01ms;
+  }
+}

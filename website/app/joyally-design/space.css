@@ -1,0 +1,62 @@
+/* Orbital Horizon keeps astronomy-inspired decoration outside reading surfaces. */
+.jyd-scene-art-orbital-horizon{background:#132741 url('/references/space/research-03.jpg') center/cover}
+.jyd-site[data-scene=orbital-horizon]{--jyd-bg:#f2f5fa;--jyd-surface:#fff;--jyd-ink:#15243b;--jyd-muted:#4b5f78;--jyd-line:#bac9da;--jyd-lake:#285c87;--jyd-lake-dark:#1e4668;--jyd-leaf:#286b53}
+.jyd-site[data-scene=orbital-horizon] .jyd-header{background:#f8fafdF2;border-color:var(--jyd-line)}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero{background:radial-gradient(circle at 75% 48%,#243f64 0,#0c1b32 36%,#07111f 78%);border-color:#284462}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero::before{content:"";position:absolute;z-index:0;inset:0 0 0 42%;border:0;border-radius:0;background:linear-gradient(90deg,#07111f 0%,#07111f00 32%),url('/references/space/research-03.jpg') 53% center/cover;box-shadow:none;opacity:.96}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero::after{content:"";position:absolute;z-index:0;inset:0;border:0;border-radius:0;transform:none;box-shadow:none;pointer-events:none;background:radial-gradient(circle at 63% 14%,#cbe9ffbb 0 1px,transparent 2px),radial-gradient(circle at 94% 27%,#dcecffaa 0 1px,transparent 2px),radial-gradient(circle at 54% 70%,#dcecff99 0 1px,transparent 2px),radial-gradient(circle at 86% 82%,#dcecff99 0 1px,transparent 2px);background-size:420px 330px,370px 420px,520px 310px,480px 390px}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero-aura{display:none}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero-content{width:min(650px,52%)}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero-caption{background:#fffffff0;border-color:#a8bbce;color:#234764;border-radius:8px}
+.jyd-site[data-scene=orbital-horizon] :is(.jyd-hero-content>p,.jyd-intro>p,.jyd-section-head>p,.jyd-page-head p,.jyd-scene-footnote,.jyd-theme-definition p,.jyd-scene-card-body>p,.jyd-album-intro p){color:var(--jyd-muted)}
+.jyd-site[data-scene=orbital-horizon] :is(.jyd-path-card,.jyd-color-card,.jyd-principle-grid article,.jyd-scope-grid article,.jyd-album-tile,.jyd-theme-definition,.jyd-album-intro,.jyd-layer-section,.jyd-source,.jyd-footer){background:var(--jyd-surface);border-color:var(--jyd-line);color:var(--jyd-ink)}
+.jyd-site[data-scene=orbital-horizon] :is(.jyd-theme-definition h3,.jyd-scene-contract strong){color:var(--jyd-ink)}
+.jyd-site[data-scene=orbital-horizon] .jyd-scene-contract{background:var(--jyd-line);border-color:var(--jyd-line)}
+.jyd-site[data-scene=orbital-horizon] .jyd-scene-contract>div{background:var(--jyd-surface)}
+.jyd-site[data-scene=orbital-horizon] .jyd-album-tabs button{background:var(--jyd-surface);border-color:var(--jyd-line);color:var(--jyd-ink)}
+.jyd-site[data-scene=orbital-horizon] .jyd-album-tabs button[aria-pressed=true]{background:var(--jyd-lake);color:var(--primary-foreground)}
+.jyd-site[data-scene=orbital-horizon] .jyd-scene-orbital-horizon{box-shadow:0 0 0 2px #285c874d,0 18px 38px #173b581c}
+.jyd-scene-orbital-horizon{--scene-card-bg:#f8fbff;--scene-card-ink:#15243b;--scene-card-line:#bac9da;--scene-card-accent:#285c87;border-radius:8px}
+.jyd-scene-orbital-horizon .jyd-scene-image{grid-template-columns:1.18fr .82fr;grid-template-rows:1fr 1fr;gap:3px;background:#20314c}
+.jyd-scene-orbital-horizon .jyd-scene-image-cell:first-child{grid-row:1/3}
+.jyd-scene-orbital-horizon .jyd-scene-card-body{border-top:3px solid #285c87}
+.jyd-site[data-mode=dark] .jyd-scene-orbital-horizon{--scene-card-bg:#17233a;--scene-card-ink:#f3f7ff;--scene-card-line:#58708e;--scene-card-accent:#9bd3f5}
+.jyd-gallery[data-scene=orbital-horizon]{--preview-bg:#f2f5fa;--preview-surface:#fff;--preview-ink:#15243b;--preview-muted:#4b5f78;--preview-line:#bac9da;--preview-primary:#285c87;--preview-primary-hover:#1e4668}
+.jyd-site[data-scene=orbital-horizon],body:has(.jyd-site[data-scene=orbital-horizon]),.jyd-gallery[data-scene=orbital-horizon],body:has(.jyd-gallery[data-scene=orbital-horizon]){--background:#f2f5fa;--foreground:#15243b;--card:#fff;--card-foreground:#15243b;--popover:#fff;--popover-foreground:#15243b;--primary:#285c87;--primary-foreground:#fff;--secondary:#dce9f5;--secondary-foreground:#193b58;--muted:#e9eff6;--muted-foreground:#4b5f78;--accent:#dce9f5;--accent-foreground:#193b58;--destructive:#a63849;--border:#bac9da;--input:#bac9da;--ring:#285c87;--chart-1:#285c87;--chart-2:#527c9b;--chart-3:#618f7d;--chart-4:#a47b44;--chart-5:#8a728f;--sidebar:#e9eff6;--sidebar-foreground:#15243b;--sidebar-primary:#285c87;--sidebar-primary-foreground:#fff;--sidebar-accent:#dce9f5;--sidebar-accent-foreground:#193b58;--sidebar-border:#bac9da;--sidebar-ring:#285c87;--radius:8px}
+.jyd-site[data-scene=orbital-horizon][data-mode=dark]{--jyd-bg:#0b1222;--jyd-surface:#17233a;--jyd-ink:#f3f7ff;--jyd-muted:#c0cde0;--jyd-line:#58708e;--jyd-lake:#9bd3f5;--jyd-lake-dark:#c4e6fa;--jyd-leaf:#8bd7b7}
+.jyd-site[data-scene=orbital-horizon][data-mode=dark] .jyd-header{background:#101a2cf2;border-color:#58708e}
+.jyd-site[data-scene=orbital-horizon][data-mode=dark] .jyd-hero{background:radial-gradient(circle at 75% 48%,#243f64 0,#0c1b32 36%,#07111f 78%)}
+.jyd-site[data-scene=orbital-horizon][data-mode=dark] .jyd-hero::before{box-shadow:none}
+.jyd-site[data-scene=orbital-horizon][data-mode=dark] .jyd-hero-caption{background:#17233af0;border-color:#6b86a5;color:#f3f7ff}
+.jyd-site[data-scene=orbital-horizon][data-mode=dark] .jyd-button-primary{color:#0b2238!important}
+.jyd-gallery[data-scene=orbital-horizon][data-mode=dark]{--preview-bg:#0b1222;--preview-surface:#17233a;--preview-ink:#f3f7ff;--preview-muted:#c0cde0;--preview-line:#58708e;--preview-primary:#9bd3f5;--preview-primary-hover:#c4e6fa}
+.jyd-site[data-scene=orbital-horizon][data-mode=dark],body:has(.jyd-site[data-scene=orbital-horizon][data-mode=dark]),.jyd-gallery[data-scene=orbital-horizon][data-mode=dark],body:has(.jyd-gallery[data-scene=orbital-horizon][data-mode=dark]){--background:#0b1222;--foreground:#f3f7ff;--card:#17233a;--card-foreground:#f3f7ff;--popover:#17233a;--popover-foreground:#f3f7ff;--primary:#9bd3f5;--primary-foreground:#0b2238;--secondary:#24344e;--secondary-foreground:#f3f7ff;--muted:#24344e;--muted-foreground:#c0cde0;--accent:#294661;--accent-foreground:#e8f5ff;--destructive:#f1a0ad;--border:#58708e;--input:#58708e;--ring:#9bd3f5;--chart-1:#9bd3f5;--chart-2:#a5bce6;--chart-3:#8bd7b7;--chart-4:#f1c27a;--chart-5:#d6acd9;--sidebar:#111c30;--sidebar-foreground:#f3f7ff;--sidebar-primary:#9bd3f5;--sidebar-primary-foreground:#0b2238;--sidebar-accent:#294661;--sidebar-accent-foreground:#e8f5ff;--sidebar-border:#58708e;--sidebar-ring:#9bd3f5}
+@media(max-width:1000px){.jyd-site[data-scene=orbital-horizon] .jyd-hero-content{width:min(630px,70%)}.jyd-site[data-scene=orbital-horizon] .jyd-hero::before{inset:0 0 0 37%;opacity:.75}}
+@media(max-width:700px){.jyd-site[data-scene=orbital-horizon] .jyd-hero{min-height:920px}.jyd-site[data-scene=orbital-horizon] .jyd-hero-content{width:auto;padding-bottom:340px}.jyd-site[data-scene=orbital-horizon] .jyd-hero::before{inset:51% 0 16%;background:linear-gradient(180deg,#07111f 0%,#07111f00 31%),url('/references/space/research-03.jpg') center/cover;opacity:1}}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero h1{color:#f4f8ff}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero h1 em{color:#a8daf4}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero .jyd-kicker{color:#96cde9}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero .jyd-hero-content>p{color:#d4e2f1}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero .jyd-button-primary{background:#9bd3f5;color:#0b2238!important;box-shadow:0 10px 35px #030a18aa}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero .jyd-button-quiet{background:#11233bcc;border-color:#6983a2;color:#f4f8ff}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero-theme-intro{background:#0b1a30df;border-color:#55728d;color:#f4f8ff;box-shadow:0 10px 36px #02091699}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero-theme-intro :is(p,small){color:#d4e2f1}
+.jyd-site[data-scene=orbital-horizon] .jyd-hero-theme-intro p{border-color:#55728d}
+
+/* In light mode, the Saturn image is a framed reference, not the page surface. */
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero{background:radial-gradient(circle at 84% 18%,#dce9f8 0,transparent 31%),linear-gradient(140deg,#fbfdff 0%,#f0f5fb 67%,#e3ecf7 100%);border-color:#c7d6e6}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero::before{inset:10% 5% 16% 55%;border:10px solid #fff;border-radius:170px 170px 10px 10px;background:url('/references/space/research-03.jpg') 53% center/cover;box-shadow:0 24px 65px #24446b2b,0 0 0 1px #9eb5cd;opacity:1}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero::after{display:none}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero h1{color:#15243b}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero h1 em{color:#285c87}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero .jyd-kicker{color:#285c87}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero .jyd-hero-content>p{color:#405b77}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero .jyd-button-primary{background:#285c87;color:#fff!important;box-shadow:0 10px 26px #285c8730}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero .jyd-button-primary:hover{background:#1e4668}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero .jyd-button-quiet{background:#fff;border-color:#9eb5cd;color:#193b58}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero .jyd-button-quiet:hover{background:#e9f1f9}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero-theme-intro{background:#fffffff0;border-color:#a8bbce;color:#15243b;box-shadow:0 12px 36px #24446b26}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero-theme-intro :is(p,small){color:#405b77}
+.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero-theme-intro p{border-color:#a8bbce}
+@media(max-width:1000px){.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero-content{width:min(520px,53%)}.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero::before{inset:12% 3% 16% 58%}}
+@media(max-width:700px){.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero-content{width:auto}.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero::before{inset:58% 9% 8%;border-width:7px;border-radius:100px 100px 9px 9px;background-position:center}.jyd-site[data-scene=orbital-horizon][data-mode=light] .jyd-hero-theme-intro{bottom:15px}}

@@ -1,0 +1,126 @@
+/* Color contract used by the gallery and by Radix portals mounted on body.
+   Qingshan Lake owns explicit light/dark seeds. Other scenes can keep their
+   existing theme values while consuming the same map, alias and component roles. */
+.jyd-site .jyd-gallery,
+body:has(.jyd-gallery) {
+  --jyd-seed-brand: var(--primary);
+  --jyd-seed-on-brand: var(--primary-foreground);
+  --jyd-seed-canvas: var(--background);
+  --jyd-seed-surface: var(--card);
+  --jyd-seed-text: var(--foreground);
+  --jyd-seed-border: var(--border);
+  --jyd-seed-error: var(--destructive);
+  --jyd-seed-success: #356439;
+  --jyd-seed-warning: #96620f;
+  --jyd-seed-info: #4d7180;
+
+  --jyd-map-brand-hover: color-mix(in srgb, var(--jyd-seed-brand) 88%, var(--jyd-seed-text));
+  --jyd-map-brand-active: color-mix(in srgb, var(--jyd-seed-brand) 76%, var(--jyd-seed-text));
+  --jyd-map-brand-subtle: color-mix(in srgb, var(--jyd-seed-brand) 10%, var(--jyd-seed-surface));
+  --jyd-map-success-bg: color-mix(in srgb, var(--jyd-seed-success) 11%, var(--jyd-seed-surface));
+  --jyd-map-warning-bg: color-mix(in srgb, var(--jyd-seed-warning) 5%, var(--jyd-seed-surface));
+  --jyd-map-error-bg: color-mix(in srgb, var(--jyd-seed-error) 11%, var(--jyd-seed-surface));
+  --jyd-map-info-bg: color-mix(in srgb, var(--jyd-seed-info) 5%, var(--jyd-seed-surface));
+
+  --jyd-alias-action: var(--jyd-seed-brand);
+  --jyd-alias-action-hover: var(--jyd-map-brand-hover);
+  --jyd-alias-action-active: var(--jyd-map-brand-active);
+  --jyd-alias-on-action: var(--jyd-seed-on-brand);
+  --jyd-alias-surface: var(--jyd-seed-surface);
+  --jyd-alias-text: var(--jyd-seed-text);
+  --jyd-alias-border: var(--jyd-seed-border);
+  --jyd-alias-focus: var(--ring);
+  --jyd-alias-success: var(--jyd-seed-success);
+  --jyd-alias-warning: var(--jyd-seed-warning);
+  --jyd-alias-error: var(--jyd-seed-error);
+  --jyd-alias-info: var(--jyd-seed-info);
+
+  --jyd-button-bg: var(--jyd-alias-action);
+  --jyd-button-bg-hover: var(--jyd-alias-action-hover);
+  --jyd-button-bg-active: var(--jyd-alias-action-active);
+  --jyd-button-fg: var(--jyd-alias-on-action);
+  --jyd-input-bg: var(--component-field);
+  --jyd-input-border: var(--input);
+  --jyd-input-focus: var(--jyd-alias-focus);
+  --jyd-input-error: var(--jyd-alias-error);
+  --jyd-table-hover: var(--jyd-map-brand-subtle);
+  --jyd-dialog-bg: var(--jyd-alias-surface);
+  --jyd-dialog-fg: var(--jyd-alias-text);
+  --jyd-dialog-border: var(--jyd-alias-border);
+}
+
+.jyd-site .jyd-gallery[data-mode=dark],
+body:has(.jyd-gallery[data-mode=dark]) {
+  --jyd-seed-success: #a9d6aa;
+  --jyd-seed-warning: #f2cb8d;
+  --jyd-seed-info: #a4d2de;
+}
+
+.jyd-site .jyd-gallery[data-scene=sparse-grove],
+body:has(.jyd-gallery[data-scene=sparse-grove]) {
+  --jyd-seed-brand: #3c8076;
+  --jyd-seed-on-brand: #fffefa;
+  --jyd-seed-canvas: #f5f8f5;
+  --jyd-seed-surface: #fffefa;
+  --jyd-seed-text: #25443e;
+  --jyd-seed-border: #cbddd3;
+  --jyd-seed-error: #a94343;
+  --background: var(--jyd-seed-canvas);
+  --card: var(--jyd-seed-surface);
+  --foreground: var(--jyd-seed-text);
+  --border: var(--jyd-seed-border);
+  --primary: var(--jyd-alias-action);
+  --primary-foreground: var(--jyd-alias-on-action);
+  --destructive: var(--jyd-alias-error);
+}
+
+.jyd-site .jyd-gallery[data-scene=sparse-grove][data-mode=dark],
+body:has(.jyd-gallery[data-scene=sparse-grove][data-mode=dark]) {
+  --jyd-seed-brand: #94cbb9;
+  --jyd-seed-on-brand: #17332d;
+  --jyd-seed-canvas: #152b2a;
+  --jyd-seed-surface: #203734;
+  --jyd-seed-text: #edf5ef;
+  --jyd-seed-border: #4b6b60;
+  --jyd-seed-error: #f1aaa2;
+}
+
+.jyd-site .jyd-gallery [data-slot=button][data-variant=default],
+body:has(.jyd-gallery) [data-slot=alert-dialog-action] {
+  background-color: var(--jyd-button-bg);
+  color: var(--jyd-button-fg);
+}
+.jyd-site .jyd-gallery [data-slot=button][data-variant=default]:hover,
+body:has(.jyd-gallery) [data-slot=alert-dialog-action]:hover { background-color: var(--jyd-button-bg-hover); }
+.jyd-site .jyd-gallery [data-slot=button][data-variant=default]:active,
+body:has(.jyd-gallery) [data-slot=alert-dialog-action]:active { background-color: var(--jyd-button-bg-active); }
+.jyd-site .jyd-gallery :is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger]) {
+  background-color: var(--jyd-input-bg);
+  border-color: var(--jyd-input-border);
+}
+.jyd-site .jyd-gallery :is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger]):focus-visible {
+  border-color: var(--jyd-input-focus);
+  outline-color: var(--jyd-input-focus);
+}
+.jyd-site .jyd-gallery :is([data-slot=input],[data-slot=textarea])[aria-invalid=true] { border-color: var(--jyd-input-error); }
+.jyd-site .jyd-gallery [data-slot=table-row]:hover { background-color: var(--jyd-table-hover); }
+body:has(.jyd-gallery) :is([data-slot=dialog-content],[data-slot=alert-dialog-content]) {
+  background-color: var(--jyd-dialog-bg);
+  color: var(--jyd-dialog-fg);
+  border-color: var(--jyd-dialog-border);
+}
+
+.jyd-site .jyd-gallery .jyd-status-alert { color: var(--jyd-alert-ink); background-color: var(--jyd-alert-bg); border-color: var(--jyd-alert-ink); }
+.jyd-site .jyd-gallery .jyd-status-alert[data-status=success] { --jyd-alert-ink: var(--jyd-alias-success); --jyd-alert-bg: var(--jyd-map-success-bg); }
+.jyd-site .jyd-gallery .jyd-status-alert[data-status=warning] { --jyd-alert-ink: var(--jyd-alias-warning); --jyd-alert-bg: var(--jyd-map-warning-bg); }
+.jyd-site .jyd-gallery .jyd-status-alert[data-status=error] { --jyd-alert-ink: var(--jyd-alias-error); --jyd-alert-bg: var(--jyd-map-error-bg); }
+.jyd-site .jyd-gallery .jyd-status-alert[data-status=info] { --jyd-alert-ink: var(--jyd-alias-info); --jyd-alert-bg: var(--jyd-map-info-bg); }
+.jyd-site .jyd-gallery .jyd-status-alert [data-slot=alert-description] { color: var(--jyd-alert-ink); }
+.jyd-site .jyd-gallery .jyd-token-state-preview { display: grid; grid-template-columns: minmax(190px,.7fr) minmax(0,2fr); gap: 24px; margin-top: 24px; padding: 25px; border: 1px solid var(--jyd-dialog-border); border-radius: var(--component-panel-radius); background: var(--jyd-dialog-bg); color: var(--jyd-dialog-fg); }
+.jyd-site .jyd-gallery .jyd-token-state-preview h3 { margin: 8px 0; font: 550 24px/1.35 var(--jyd-serif); }
+.jyd-site .jyd-gallery .jyd-token-state-preview p { font-size: 12px; line-height: 1.7; }
+.jyd-site .jyd-gallery .jyd-token-state-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+@media (max-width: 720px) {
+  .jyd-site .jyd-gallery .jyd-token-state-preview { grid-template-columns: 1fr; padding: 18px; }
+  .jyd-site .jyd-gallery .jyd-token-state-grid { grid-template-columns: 1fr; }
+}
