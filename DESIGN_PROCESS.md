@@ -40,7 +40,7 @@
 
 | 页面实际任务 | 领域入口 |
 | --- | --- |
-| 说服、品牌表达、发布或展览 | [说服型骨架](references/direction-persuasion.md) 和 [概念](references/direction-concept.md) |
+| 让访客了解产品、信任品牌、参与发布或参观展览 | [落地页专项指南](references/web-landing-page.md)。先确定主张、证据与主行动，再按材料选首屏构图；需要比较创意时才展开概念。 |
 | 反复处理对象和状态：SaaS 产品、后台、控制台、编辑器 | [工作区骨架](references/direction-workspace.md) |
 | 浏览与挑选内容：画廊、商店、信息流、文档站 | [内容浏览](references/direction-content.md) |
 | 小游戏、抽奖、计时养成或强手感操控 | [游玩](references/play.md) 和 [游玩：骨架、视觉与验收](references/play-craft.md) |
@@ -69,7 +69,7 @@
 | 需要图：选素材、生成配图、让图和页面接成一体、3D 与视频 | [素材](references/media.md) |
 | 先生成 UI 设计稿再实现 | [生图设计与还原校准](references/image-ideation.md) |
 | 动效手感、界面过渡、时长 | [动效](references/motion.md) |
-| 落地页、品牌页、发布页、展览页的滚动动效：要有按内容出场的区块，和至少一段滑动驱动的叙事 | [滚动叙事](references/scroll-narrative.md) |
+| 访客需要看清随进度变化的过程，或已明确要求滚动叙事时 | [滚动叙事](references/scroll-narrative.md) |
 | 首屏以下怎样延续方向 | [方向贯穿整页](references/direction-whole-page.md) |
 | 功能特性、业务证据要不要做成卡片；多对象画廊与空间折展 | [卡片](references/cards.md)；[空间容器](references/staging-containers.md) |
 | 流动渐变、流光、点阵、颗粒这类特效 | [点缀与特效](references/ornament.md) |

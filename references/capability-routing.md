@@ -21,7 +21,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 
 | 任务 | 领域入口 | Joyally 接法 |
 | --- | --- | --- |
-| 落地页（品牌介绍、产品发布、转化） | `web-landing-page.md` 与 `direction-persuasion.md`；需要概念时 `direction-concept.md`，整页延续看 `direction-whole-page.md` | 保留已定品牌与主张；以页面内容决定首屏骨架和叙事 |
+| 落地页（品牌介绍、产品发布、转化） | [落地页专项指南](web-landing-page.md)；由专项入口按材料选构图、整页节奏与动效 | 保留已定品牌与主张；以页面内容决定首屏骨架和叙事 |
 | 中后台（SaaS、管理后台、控制台、编辑器） | `web-dashboard.md` 与 `direction-workspace.md` | 以对象、判断字段、动作与反馈组织工作区；复杂报表读 `workspace-data.md`，复杂高频操作读 `workspace-interaction.md` |
 | 画廊、商店、信息流、文档站 | `direction-content.md` | 先让可浏览对象成为主角；需要策展容器或卡片时读 `staging-containers.md`、`cards.md` |
 | 游戏、抽奖、计时养成或强手感操控 | `play.md`、`play-craft.md` | 以规则、反馈和手感验收；视觉身份仍由产品决定 |

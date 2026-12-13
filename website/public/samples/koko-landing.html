@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeece5">
+  <title>小可 · 从一次漏检到复验</title>
+  <meta name="description" content="用一条模拟交接记录，看小可如何找出别名漏检，把建议交给小界复验。">
+  <style>
+    :root { color-scheme: light; --paper: #f6f4ec; --ink: #202922; --muted: #536055; --line: #c4cabe; --green: #cbdf8f; --terminal: #1b2922; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif; }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:focus-visible, input:focus-visible + label { outline: 3px solid #426c97; outline-offset: 4px; }
+    .wrap { width: min(100% - 48px, 1060px); margin-inline: auto; }
+    header, footer, .case-meta, .result { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    header { min-height: 76px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+    header > a:last-child, footer { font-size: 14px; color: var(--muted); }
+    .hero { padding-block: clamp(34px, 6vw, 80px) clamp(28px, 4vw, 48px); }
+    h1, h2, p, dl, dd { margin: 0; }
+    h1 { font: 650 clamp(38px, 6.6vw, 84px)/1.16 "Songti SC","STSong",serif; letter-spacing: -.045em; }
+    h1 em { font-style: normal; color: #486634; }
+    .intro { margin-top: 22px; max-width: 40em; color: var(--muted); font-size: clamp(16px, 1.45vw, 19px); }
+    .action { display: inline-flex; align-items: center; gap: 16px; padding: 10px 19px; margin-top: 20px; background: var(--ink); color: white; border-radius: 5px; text-decoration: none; font-weight: 600; }
+    .action:hover { background: #384d39; }
+    .case { color: #f4f4ea; background: var(--terminal); padding: clamp(20px, 4vw, 50px); border-radius: 12px; }
+    .case-meta { border-bottom: 1px solid #617167; padding-bottom: 14px; font-size: 14px; color: #c5d0c4; }
+    .case-meta strong { color: var(--green); font-family: ui-monospace, monospace; letter-spacing: .05em; }
+    fieldset { margin: 22px 0 0; padding: 0; border: 0; min-inline-size: 0; }
+    legend { font-size: clamp(20px, 3vw, 31px); font-weight: 650; padding: 0; margin-bottom: 14px; }
+    .switch { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .switch label { display: inline-block; cursor: pointer; border: 1px solid #718277; padding: 8px 17px; border-radius: 4px; color: #d3ded3; }
+    .switch input:checked + label { background: var(--green); border-color: var(--green); color: #182421; font-weight: 700; }
+    .switch input:focus-visible + label { outline-color: #ffe79d; }
+    .results { width: 100%; margin-top: 20px; }
+    .result { border-top: 1px solid #4e6155; min-height: 70px; padding-block: 10px; }
+    dt { font-size: clamp(19px, 3vw, 31px); }
+    dd { text-align: right; font-size: 15px; }
+    .hit { color: var(--green); } .miss { color: #ffd6ab; }
+    .after, #fixed:checked ~ .results .before { display: none; }
+    #fixed:checked ~ .results .after { display: inline; }
+    .result-note { margin-top: 13px; color: #ced8d0; font-size: 15px; }
+    .handoff { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(24px, 7vw, 100px); padding-block: clamp(44px, 7vw, 80px); }
+    .handoff h2 { font: 650 clamp(28px, 4vw, 46px)/1.25 "Songti SC","STSong",serif; }
+    .handoff ol { list-style: none; padding: 0; margin: 0; }
+    .handoff li { display: grid; grid-template-columns: 6em 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .handoff p { color: var(--muted); }
+    footer { padding: 20px 0 35px; border-top: 1px solid var(--line); }
+    @media (min-width: 960px) {
+      main.wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 clamp(28px, 4vw, 60px); padding-top: clamp(44px, 6vw, 76px); }
+      .hero { padding: 0; }
+      h1 { font-size: clamp(46px, 4.3vw, 60px); line-height: 1.23; text-wrap: balance; }
+      .case { padding: clamp(22px, 2.5vw, 34px); }
+      .handoff { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: clamp(48px, 6vw, 80px); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 1060px); }
+      header { min-height: 58px; }
+      .handoff { grid-template-columns: 1fr; }
+      .handoff li { grid-template-columns: 1fr; gap: 3px; }
+      .case-meta, .result, footer { flex-wrap: wrap; gap: 4px 12px; }
+      .result dd { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/joyally-design/xiaoke-platform/index.html"><img src="/joyally-design/xiaoke-platform/mark.svg" width="34" height="34" alt="">小可</a>
+    <a href="/joyally-design/examples/">Joyally Design 使用示例</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="promise">
+      <h1 id="promise">同一份交接说明，<br>为什么搜不到<em>「换班」</em>？</h1>
+      <p class="intro">夜班用简称找不到交接说明，换成正式名称却能命中。小可从小界的两次查询里找出用词差异，把补别名的建议交给下一班复验。</p>
+      <a class="action" href="/joyally-design/layouts/#night-review">打开复盘工作台 <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="case" aria-label="检索复验演示">
+      <div class="case-meta"><strong>K-014</strong><span>夜班复盘 · 模拟记录</span></div>
+      <fieldset>
+        <legend>补一个别名，检索结果怎么变？</legend>
+        <div class="switch">
+          <input type="radio" name="stage" id="original" checked><label for="original">原始查询</label>
+          <input type="radio" name="stage" id="fixed"><label for="fixed">补别名后</label>
+          <div class="results">
+            <dl>
+              <div class="result"><dt>「交接班」</dt><dd class="hit">命中 · 夜班交接说明</dd></div>
+              <div class="result"><dt>「换班」</dt><dd><span class="before miss">未命中 · 无匹配条目</span><span class="after hit">命中 · 夜班交接说明</span></dd></div>
+            </dl>
+            <p class="result-note"><span class="before">说明已经存在。小可建议给它补上班组常用的简称「换班」。</span><span class="after">小界用原词复验，两种问法都指向同一份说明。知识库里仍只有一个条目。</span></p>
+          </div>
+        </div>
+      </fieldset>
+    </section>
+    <section class="handoff" aria-labelledby="mechanism">
+      <div><h2 id="mechanism">这条建议<br>怎样交给早班？</h2></div>
+      <div><ol>
+        <li><strong>找到原记录</strong><p>保留小界的原始问法和各自的检索结果，让接手人能复现问题。</p></li>
+        <li><strong>限定改动</strong><p>小可把建议落在已有条目的别名字段上，保留正文和正式名称。</p></li>
+        <li><strong>按原词复验</strong><p>小界再查「换班」和「交接班」，核对两次命中的是否为同一份说明，再填写交接结果。</p></li>
+      </ol><a class="action" href="/joyally-design/layouts/#night-review">打开复盘工作台 <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>小可 · 数字员工自进化平台</span><a href="/joyally-design/xiaoke-platform/index.html">查看平台形象提案</a></footer>
+</body>
+</html>

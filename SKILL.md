@@ -1,6 +1,6 @@
 ---
 name: joyally-design
-description: 新建、精修或评审 Web、macOS、iOS、Android 和 React Native 界面。把现有材料排成可打印的 HTML 报告、可播放的 HTML 演示稿或社交卡片。按用户想拿到的结果选择实现和验收方式。
+description: 设计产品落地页、品牌官网和发布页。新建、精修或评审 Web、macOS、iOS、Android 和 React Native 界面。把现有材料排成可打印的 HTML 报告、可播放的 HTML 演示稿或社交卡片。按用户想拿到的结果选择实现和验收方式。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -20,7 +20,8 @@ metadata:
 
 | 用户想要的结果 | 从哪里做起 | 怎样验收 |
 | --- | --- | --- |
-| **新界面或新流程** | 按[完整设计流程](DESIGN_PROCESS.md#选择领域)选落地页、工作区、内容浏览或游玩领域，再用[轻路径](references/light-path.md)完成代表页。跨平台从[平台约定](references/design-contracts.md#跨平台路径)选一项。 | 打开实际入口，完成主操作；检查窄屏、键盘或原生触控及相关反馈。 |
+| **产品落地页、品牌官网或发布页** | 从[落地页专项指南](references/web-landing-page.md)开始。先找出访客要判断什么、哪份材料能证明主张、看完能做什么，再定首屏和整页。改版沿用现有品牌与有效入口；只读评审用同一指南核对现页。 | 从首屏读懂用途，沿案例找到依据，实际走到主行动的结果；在手机上复走一遍。 |
+| **新界面或新流程** | 按[完整设计流程](DESIGN_PROCESS.md#选择领域)选工作区、内容浏览或游玩领域，再用[轻路径](references/light-path.md)完成代表页。跨平台从[平台约定](references/design-contracts.md#跨平台路径)选一项。 | 打开实际入口，完成主操作；检查窄屏、键盘或原生触控及相关反馈。 |
 | **已有界面更好用** | 点名改法的小改直接做。局部精修看[已有页面](references/existing-polish.md)，改流程看[存量项目](references/existing-project.md)，明确重做看[重设计](references/task-redesign.md)。 | 用相同内容、视口和操作前后对照，核对原有行为、异常与恢复。 |
 | **只评审界面** | 沿着真实任务做[只读评审](references/task-review.md)。 | 交付按影响排序的问题、复现条件和改法，保留项目现状。 |
 | **可阅读、可打印的报告** | 按[HTML 报告](references/html-reports.md)组织结论、证据和行动；用 `report` 生成后填入用户材料。 | 打开 HTML，核对来源、窄屏和打印分页。 |

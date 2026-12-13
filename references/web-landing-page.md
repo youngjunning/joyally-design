@@ -1,41 +1,36 @@
-# Web landing page
+# 落地页设计
 
-Use this reference for product marketing, launch, portfolio, and narrative pages.
+适用于产品官网、发布页、活动报名页和以展示作品取得委托的作品集。一次设计围绕访客要做的一个决定。做已有页面时，先走通当前主行动，记下值得保留的内容、链接和品牌约定；只评审时交付发现与改法。
 
-## Narrative structure
+## 从一份能展示的材料开始
 
-1. State the product promise and primary action in the first viewport.
-2. Show real product evidence or a credible product representation.
-3. Explain the workflow or mechanism.
-4. Establish proof, differentiation, safety, or trust.
-5. Repeat one clear action after the reader has enough context.
+在现有设计说明里写清四件事。能从项目确定的直接采用。
 
-Do not turn the page into a sequence of interchangeable rounded feature cards.
+| 要确定什么 | 小可示例 |
+| --- | --- |
+| 谁带着什么问题来 | 值班负责人想知道，数字员工昨晚漏掉的知识今天还能不能查到。 |
+| 产品能做什么，有什么边界 | 小可能从任务记录提出补别名建议，交给小界复验。这一页用虚构记录演示流程。 |
+| 访客能看见什么依据 | 同一份交接说明，正式名称「交接班」能命中，简称「换班」漏检。对比补别名前后的两次结果。 |
+| 下一步做什么，结果在哪里 | 打开夜间复盘工作台，核对 K-014 的原始查询与改进建议。 |
 
-## Joyally Design application
+产品可以用操作录屏、真实交付件、可运行样例或经授权的结果证明价值。品牌可以用代表作品与制作细节；活动可以用议程、讲者与报名结果。缺少实测数据时，缩小主张，展示已有材料，或清楚标示原型与模拟结果。百分比、客户背书、上线能力各自需要可核对的来源。
 
-The landscape imagery and lake colors below apply when the product selects the Qingshan Lake preset. Other brands choose imagery and color from their own evidence; the narrative, legibility, and performance checks still apply.
+## 把证据排成页面
 
-- Let mist and lake atmosphere establish identity in the hero, then reduce decoration as information density rises.
-- Use scenic layers as gradients, restrained illustration, or low-density particles; do not use a literal tourism photo as the entire UI.
-- Keep hero copy on an opaque or controlled-contrast region. The atmosphere may surround the message but must not lower its legibility.
-- Use wildlife, leaves, or water movement as one signature motif, not a collection of simultaneous effects.
-- Keep primary actions clear lake teal with dark labels, secondary actions quiet, and warm dawn accents rare. Do not use a deep lake-green hero button or selected block in the light theme.
+1. **首屏让访客认出自己的问题。** 写一句可以被下方证据验证的话。挑出最能解释它的画面，把决定性的细节放大到手机上也读得清。让主按钮写明去向，如「打开复盘工作台」。比较照片、产品界面、编辑式大字等[首屏构图](direction-persuasion.md)时，用相同内容试排；需要独立视觉概念时再读[概念设计](direction-concept.md)。
+2. **中段只回答仍会妨碍决定的问题。** 对小可，先让访客看到两条查询的差异，再解释小可如何区分缺条目与缺别名，最后展示谁来复验。每一段都增加一份依据。证据足够时，一屏也可以完成任务。多段页面用[整页节奏](direction-whole-page.md)安排视线与留白。
+3. **让表现手法服务于材料。** 延续产品的标识、字体和配色。对照适合并排或切换，时序适合分步演示，只有连续变化能帮助理解时才引入实现成本更高的[滚动叙事](scroll-narrative.md)。例如小可的两次查询保留相同词序与条目，只突出变化的命中结果。选择青山湖主题时，湖色或自然意象可承载品牌，正文和产品证据要有稳定对比。
+4. **让行动兑现承诺。** 在访客获得足够依据的位置放置主行动。读完还在同一项决定上时，复用同一操作和明确的目的地。申请、付款或留资应在行动前交代条件；演示按钮应能到达可体验的状态。
 
-## Motion and performance
+## 交付前走一遍
 
-- Make the first meaningful content readable before decorative code or media finishes.
-- Use responsive images and explicit dimensions. Do not send desktop-sized hero art to narrow phones.
-- Avoid preloading noncritical decoration. Prioritize the actual LCP image or text region.
-- Pause Canvas and animation when offscreen or when the page is hidden.
-- Under Reduced Motion, remove travel, parallax, particle wakes, and looping wildlife; preserve a static composition.
+- 用初次来访者的视角读首屏，再指出哪一条记录、作品或事实支持主张。检查主张是否超出了证据。
+- 从主按钮走到可观察的结果。若只能提供模拟，在访客作决定的位置写清楚。
+- 在桌面和窄屏查看标题、证据与按钮的阅读顺序。用键盘操作主要控件，检查焦点、200% 放大及减少动态效果时的信息完整性。
+- 正文与主操作先可读可用。图片预留尺寸，按视口选择资源，仅优先加载真正的首屏主视觉。若用了 Canvas 或持续播放的动效，离屏或隐藏时暂停。
+- 改版用同一任务对照前后效果；只读评审给出对应页面位置、影响和优先改法。交付时列出已跑通的结果与尚未验证的假设。
 
-## Responsive composition
-
-- **Desktop:** split hero is acceptable when copy and product evidence both remain strong.
-- **Tablet:** reduce overlap and decorative depth; keep proof close to the promise.
-- **Phone:** stack copy, action, and product evidence; keep primary action reachable and avoid clipped headline rotators.
-- Verify long localized headings and 200% zoom before treating the hero as complete.
+[打开小可落地页示例](https://joyally-design.youngjunning.com/samples/koko-landing.html)后，可以先比较同一条查询的两种结果，再进入工作台核对建议。这个示例使用模拟记录；其他产品按自身材料选择证明方式。
 
 ## Official sources
 

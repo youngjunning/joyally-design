@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const previews = {
-  website: { label: '预览示例落地页', href: '/samples/website.html' },
+  website: { label: '查看设计系统落地页示例', href: '/samples/website.html' },
   form: { label: '预览表单前后对照', href: '/samples/form.html' },
   workspace: { label: '体验分场景工作区原型', href: '/samples/workspace.html' },
   thinShell: { label: '体验薄壳工作台原型', href: '/samples/thinShell.html' },
@@ -53,11 +53,11 @@ const examples = [
   {
     id: 'website',
     category: '落地页',
-    title: '从零做一个落地页',
-    prompt: '$joyally-design 给团队的设计系统做一个 React 落地页。访客需要了解它能做什么，并找到视觉规范、组件和安装方式。先实现可运行单页，采用「青山湖」主题，从同一景点的多张参考画面提炼构图与配色，验证桌面、手机和键盘导航。',
-    output: '可运行落地页、移动端布局和验收截图。',
-    href: '/joyally-design',
-    link: '查看站内落地页',
+    title: '用一次漏检讲清小可能做什么',
+    prompt: '$joyally-design 给值班负责人做小可的产品落地页。用同一份交接说明，展示小界搜「换班」漏检、小可建议补别名、小界用原词复验的过程。标明模拟数据，让访客能对照结果并进入复盘工作台。检查手机阅读顺序和键盘操作。',
+    output: '可切换的检索对照、复验结果和工作台入口。',
+    href: '/samples/koko-landing.html',
+    link: '体验小可落地页',
   },
   {
     id: 'mobile',
