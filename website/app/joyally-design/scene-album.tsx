@@ -89,8 +89,8 @@ const albums: { title: string; location: string; description: string; images: Al
     ],
   },
   {
-    title: '香奈儿风', location: '服装与织物细节参考',
-    description: '这 20 张可追溯实拍用于观察短外套、滚边、纽扣与织纹等局部细节。主题主画面另以 AI 生成的包袋、巴黎夜景和山茶花表达整体氛围。',
+    title: '香奈儿精致风', location: '服装与织物细节参考',
+    description: '这 20 张可追溯实拍用于观察短外套、滚边、纽扣与织纹等局部细节。主题主画面另以 AI 生成的包袋、珍珠和山茶花表达整体氛围。',
     images: additionalPhotos.xiaoxiang,
   },
   {

@@ -1,0 +1,125 @@
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]),
+.jyd-site .jyd-gallery:is([data-scene=fashion-tweed], [data-scene=british-heritage]),
+body:has(.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage])),
+body:has(.jyd-gallery:is([data-scene=fashion-tweed], [data-scene=british-heritage])) {
+  --background: var(--jyd-bg);
+  --foreground: var(--jyd-ink);
+  --card: var(--jyd-surface);
+  --card-foreground: var(--jyd-ink);
+  --popover: var(--jyd-surface);
+  --popover-foreground: var(--jyd-ink);
+  --primary: var(--jyd-lake);
+  --primary-foreground: var(--jyd-bg);
+  --secondary: var(--editorial-soft);
+  --secondary-foreground: var(--jyd-ink);
+  --muted: var(--editorial-soft);
+  --muted-foreground: var(--jyd-muted);
+  --accent: var(--editorial-container);
+  --accent-foreground: var(--jyd-ink);
+  --border: var(--jyd-line);
+  --input: var(--jyd-line);
+  --ring: var(--jyd-leaf);
+  --sidebar: var(--editorial-soft);
+  --sidebar-foreground: var(--jyd-ink);
+  --sidebar-primary: var(--jyd-lake);
+  --sidebar-primary-foreground: var(--jyd-bg);
+  --sidebar-accent: var(--editorial-container);
+  --sidebar-accent-foreground: var(--jyd-ink);
+  --sidebar-border: var(--jyd-line);
+  --sidebar-ring: var(--jyd-leaf);
+  --component-field: var(--jyd-surface);
+  --component-stage: var(--editorial-soft);
+  --preview-primary: var(--jyd-lake);
+  --preview-primary-hover: var(--jyd-lake-dark);
+  --preview-bg: var(--jyd-bg);
+  --preview-surface: var(--jyd-surface);
+  --preview-ink: var(--jyd-ink);
+  --preview-muted: var(--jyd-muted);
+  --preview-line: var(--jyd-line);
+  --preview-success: var(--editorial-container);
+  --preview-success-ink: var(--jyd-seed-success);
+  --radius: 3px;
+  --component-panel-radius: 3px;
+  --component-elevation: none;
+}
+
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) {
+  background: var(--jyd-bg);
+  color: var(--jyd-ink);
+}
+
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-header {
+  background: var(--jyd-surface);
+  border-bottom: 1px solid var(--jyd-line);
+}
+
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-areas: "copy image" "intro intro";
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: 0;
+  padding: clamp(36px, 6vw, 96px) max(5%, calc((100% - 1240px) / 2)) clamp(24px, 3vw, 48px);
+  background: var(--jyd-bg);
+  border-color: var(--jyd-line);
+}
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero::before {
+  content: "";
+  position: static;
+  display: block;
+  grid-area: image;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero-aura, .jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero::after { display: none; }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero-content {
+  grid-area: copy;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero h1 {
+  font-family: var(--jyd-serif);
+  font-size: clamp(2.5rem, 5.1vw, 5.1rem);
+  font-weight: 550;
+  letter-spacing: -.045em;
+  color: var(--jyd-ink);
+}
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero h1 em, .jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-kicker { color: var(--jyd-leaf); }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero-content > p { color: var(--jyd-muted); }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero-theme-intro {
+  grid-area: intro;
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 18px 0 0;
+  color: var(--jyd-ink);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--jyd-line);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero-theme-intro :is(p, small) { color: var(--jyd-muted); border-color: var(--jyd-line); }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-button { border-radius: 3px; }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-button-primary {
+  background: var(--jyd-lake);
+  border-color: var(--jyd-lake);
+  color: var(--jyd-bg) !important;
+}
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-button-primary:hover { background: var(--jyd-lake-dark); }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-button-quiet { background: var(--jyd-surface); border-color: var(--jyd-line); color: var(--jyd-ink); }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-button-quiet:hover { background: var(--editorial-soft); }
+.jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-footer { background: var(--jyd-surface); color: var(--jyd-ink); }
+@media (max-width: 740px) {
+  .jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "image" "intro";
+    padding: 34px 6% 25px;
+  }
+  .jyd-site:is([data-scene=fashion-tweed], [data-scene=british-heritage]) .jyd-hero::before { aspect-ratio: 16 / 9; }
+}

@@ -119,27 +119,6 @@ body:has(.jyd-gallery[data-scene=alpine-snow][data-mode=dark]) {
   --destructive-foreground: #351c26;
   --chart-1: #abd7e9; --chart-2: #85c4dc; --chart-3: #a9bfd4; --chart-4: #c7a9d2; --chart-5: #e5b39e;
 }
-.jyd-site .jyd-gallery[data-scene=fashion-tweed],
-body:has(.jyd-gallery[data-scene=fashion-tweed]) {
-  --radius: .22rem;
-  --component-panel-radius: .3rem;
-  --component-elevation: 0 8px 0 #28252a14;
-  --component-stage: #f1eae5;
-  --component-field: #fffefa;
-  --destructive: #9e3847;
-  --destructive-foreground: #fff;
-  --chart-1: #6d354d; --chart-2: #9d5871; --chart-3: #69727b; --chart-4: #9d805a; --chart-5: #836b83;
-}
-.jyd-site .jyd-gallery[data-scene=fashion-tweed][data-mode=dark],
-body:has(.jyd-gallery[data-scene=fashion-tweed][data-mode=dark]) {
-  --component-stage: #272126;
-  --component-field: #352b31;
-  --component-elevation: 0 8px 0 #09050866;
-  --destructive: #f2a8b5;
-  --destructive-foreground: #341923;
-  --chart-1: #e8b0c2; --chart-2: #d58ca7; --chart-3: #b8c0c8; --chart-4: #d9bb8d; --chart-5: #c4a9cb;
-}
-
 /* The grouped previews share the actual component environment. */
 .jyd-site .jyd-gallery .jyd-library-shell,
 .jyd-site .jyd-gallery .jyd-catalog-group,

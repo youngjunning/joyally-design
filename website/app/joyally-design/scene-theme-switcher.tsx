@@ -18,8 +18,9 @@ const themeImages: Partial<Record<SceneTheme, string>> = {
   'framed-court': '/references/suzhou-gardens/garden-pavilion.jpg',
   'coral-atoll': '/references/maldives/island-aerial.jpg',
   'alpine-snow': '/references/alpine-snow-mountains/eiger-moench-jungfrau-distant.jpg',
-  'fashion-tweed': '/illustrations/chanel-editorial.webp',
+  'fashion-tweed': '/illustrations/chanel-camellia.webp',
   'xiaoke-style': '/illustrations/chanel-bag.webp',
+  'british-heritage': '/illustrations/british-library.webp',
   'orbital-horizon': '/references/space/research-03.jpg',
 };
 

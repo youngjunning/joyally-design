@@ -1,0 +1,59 @@
+{
+  "name": "Joyally Design 英伦老钱风主题样本",
+  "direction": "editorial",
+  "theme": "british-heritage",
+  "version": "1.0.0",
+  "format": "semantic-value-sample",
+  "semantic": {
+    "light": {
+      "background": "#f3eee2",
+      "surface": "#fdf9f0",
+      "surfaceStrong": "#fdf9f0",
+      "surfaceMuted": "#e9e2d2",
+      "text": "#202e26",
+      "textSecondary": "#536055",
+      "textTertiary": "#536055",
+      "primary": "#294638",
+      "primaryHover": "#19382a",
+      "primaryAction": "#294638",
+      "onPrimaryAction": "#f3eee2",
+      "primaryContainer": "#dfe6d8",
+      "onPrimaryContainer": "#202e26",
+      "success": "#326344",
+      "warning": "#855317",
+      "error": "#9e3847",
+      "info": "#365e76",
+      "border": "#c0b7a5",
+      "focus": "#733d4a"
+    },
+    "dark": {
+      "background": "#182520",
+      "surface": "#22332b",
+      "surfaceStrong": "#22332b",
+      "surfaceMuted": "#304238",
+      "text": "#f4eee2",
+      "textSecondary": "#c3cabb",
+      "textTertiary": "#c3cabb",
+      "primary": "#bdcfb7",
+      "primaryHover": "#d5e3cb",
+      "primaryAction": "#bdcfb7",
+      "onPrimaryAction": "#182520",
+      "primaryContainer": "#3e5244",
+      "onPrimaryContainer": "#f4eee2",
+      "success": "#99d2ac",
+      "warning": "#edc58d",
+      "error": "#efaeb6",
+      "info": "#a8ccdd",
+      "border": "#65766a",
+      "focus": "#e2aebb"
+    }
+  },
+  "component": {
+    "headingWeight": 600,
+    "bodyWeight": 400,
+    "outlineWidth": "1px",
+    "cornerRadius": "2px",
+    "focusWidth": "2px",
+    "texture": "bookcloth-and-paper-on-display-surfaces"
+  }
+}

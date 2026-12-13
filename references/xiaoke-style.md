@@ -1,6 +1,6 @@
 # 小可风格视觉主题
 
-小可风格是独立的融合主题。它取[香奈儿风](fashion-xiaoxiang.md)的黑白对比、暖金细边和编辑式标题；取 Apple 的[设计原则](https://developer.apple.com/design/human-interface-guidelines/design-principles/)、[布局](https://developer.apple.com/design/human-interface-guidelines/layout)与[材质层级](https://developer.apple.com/design/human-interface-guidelines/materials)中的清晰层级、轻盈材质和精确反馈；取[素境](quiet-plain.md)的留白、疏密与安静的工作顺序。默认画面保持明亮，以银白、石墨和少量暖金形成识别，不把科技感等同于蓝色或深色大屏。这些是设计方法来源，不暗示 Apple 或 Chanel 授权，也不复制其商标、系统控件或产品页面。
+小可风格是独立的融合主题。它取[香奈儿精致风](fashion-xiaoxiang.md)的细边和编辑式标题；取 Apple 的[设计原则](https://developer.apple.com/design/human-interface-guidelines/design-principles/)、[布局](https://developer.apple.com/design/human-interface-guidelines/layout)与[材质层级](https://developer.apple.com/design/human-interface-guidelines/materials)中的清晰层级、轻盈材质和精确反馈；取[素境](quiet-plain.md)的留白、疏密与安静的工作顺序。默认画面保持明亮，以银白、石墨和少量暖金形成识别，不把科技感等同于蓝色或深色大屏。这些是设计方法来源，不暗示 Apple 或 Chanel 授权，也不复制其商标、系统控件或产品页面。
 
 ## 空间与内容
 
@@ -17,6 +17,6 @@
 
 ## 与现有主题的差异
 
-香奈儿风的首屏可以使用多元素编辑式拼贴，小可风格的 Landing 只留一幅主视觉；工作台用银白层次、精确反馈和轻盈悬浮的导航形成科技感。素境用更长的静区和纵向阅读次序，小可风格在静区中保留任务指标、暖金细节和有依据的反馈。主题切换不隐藏评测、建议或小界接收路径。
+香奈儿精致风以山茶花与珍珠灰表达时装细节，小可风格的 Landing 只留一幅主视觉；工作台用银白层次、精确反馈和轻盈悬浮的导航形成科技感。素境用更长的静区和纵向阅读次序，小可风格在静区中保留任务指标、暖金细节和有依据的反馈。主题切换不隐藏评测、建议或小界接收路径。
 
 代表页先核对首屏、一个内容分组和一条操作路径，再检查浅深色、窄屏、长文本、键盘焦点与状态反馈。内站示例的包袋与山茶花图片沿用现有 AI 视觉示意，不作为实拍或品牌授权素材。

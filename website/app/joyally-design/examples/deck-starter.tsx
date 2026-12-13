@@ -6,7 +6,7 @@ import { Input } from '@/components/joyally/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/joyally/ui/select';
 import { Textarea } from '@/components/joyally/ui/textarea';
 
-const themes = ['青山湖', '西湖', '苏州园林', '马尔代夫', '阿尔卑斯雪山', '香奈儿风', '太空'] as const;
+const themes = ['青山湖', '西湖', '苏州园林', '马尔代夫', '阿尔卑斯雪山', '香奈儿精致风', '太空', '英伦老钱风'] as const;
 const sample = '给团队评审虚构的协作工作台改版：本月 4 个主要页面全部完成，14 个关键接口中 12 个联调通过，20 条核心用例中 18 条通过。批量导出偶发超时，权限变更后的状态回写有延迟。下周先修复并回归，再在一个团队小范围试用。请按结论、证据、风险和下一步组织；这些数字只用于演示。';
 
 export default function DeckStarter({ previewHref }: { previewHref: string }) {

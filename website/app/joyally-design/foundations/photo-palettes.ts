@@ -41,11 +41,18 @@ export const photoPalettes: Record<SceneTheme, readonly ColorFamily[]> = {
     { name: '深谷', anchor: '#374951' },
   ],
   'fashion-tweed': [
-    { name: '墨黑', anchor: '#24211F' },
-    { name: '夜金', anchor: '#C7A66E' },
-    { name: '象牙白', anchor: '#E8E1D5' },
-    { name: '山茶白', anchor: '#BDB6AC' },
-    { name: '织纹灰', anchor: '#716B63' },
+    { name: '山茶白', anchor: '#FAF7F7' },
+    { name: '珍珠灰', anchor: '#C6C3C9' },
+    { name: '淡玫瑰', anchor: '#BC9AA8' },
+    { name: '织纹灰', anchor: '#807C87' },
+    { name: '石墨', anchor: '#37343B' },
+  ],
+  'british-heritage': [
+    { name: '墨绿书布', anchor: '#294638' },
+    { name: '酒红皮革', anchor: '#733D4A' },
+    { name: '羊皮纸', anchor: '#E9E2D2' },
+    { name: '胡桃木', anchor: '#644D43' },
+    { name: '鼠尾草', anchor: '#899582' },
   ],
   'orbital-horizon': [
     { name: '深空', anchor: '#202327' },

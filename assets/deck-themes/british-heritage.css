@@ -1,0 +1,23 @@
+:root {
+  --bg: #f3eee2;
+  --bg-soft: #e9e2d2;
+  --surface: #fdf9f0;
+  --surface-2: #e9e2d2;
+  --border: #c0b7a5;
+  --border-strong: #536055;
+  --text-1: #202e26;
+  --text-2: #536055;
+  --text-3: #536055;
+  --accent: #294638;
+  --accent-2: #733d4a;
+  --accent-3: #64765e;
+  --good: #326344;
+  --warn: #855317;
+  --bad: #9e3847;
+  --grad: linear-gradient(90deg, #294638, #733d4a);
+  --grad-soft: linear-gradient(135deg, #fdf9f0, #f3eee2);
+  --radius: 3px;
+  --radius-sm: 2px;
+  --radius-lg: 3px;
+  --font-display: var(--font-serif);
+}

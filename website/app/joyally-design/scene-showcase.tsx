@@ -74,12 +74,11 @@ const themes: ThemeShowcase[] = [
     ],
   },
   {
-    id: 'fashion-tweed', name: '香奈儿风', en: 'CHANEL STYLE',
-    idea: '黑白为幕，暖金点睛', detail: '从包袋菱格、巴黎夜景、山茶花与珍珠提炼黑金拼贴和杂志式排版；服装与织物作为局部细节参考，正文和操作保留清晰的实色表面。主画面为 AI 生成的视觉示意。',
-    primary: '墨黑 × 象牙白 × 暖金', structure: '包袋 × 巴黎 × 山茶花', count: 20,
+    id: 'fashion-tweed', name: '香奈儿精致风', en: 'CAMELLIA ATELIER',
+    idea: '珍珠光泽与细滚边', detail: '以山茶花和珍珠作近景，用淡玫瑰、石墨和宽页边组织杂志式排版。包袋与花饰为 AI 生成的造型示意。',
+    primary: '山茶白 × 珍珠灰 × 淡玫瑰', structure: '花饰近景 × 杂志留白', count: 20,
     images: [
       { src: '/illustrations/chanel-bag.webp', alt: 'AI 生成的黑色菱格包袋视觉示意' },
-      { src: '/illustrations/chanel-paris.webp', alt: 'AI 生成的巴黎夜景与金色铁塔视觉示意' },
       { src: '/illustrations/chanel-camellia.webp', alt: 'AI 生成的白色山茶花、珍珠和织物视觉示意' },
     ],
   },
@@ -111,7 +110,7 @@ const themes: ThemeShowcase[] = [
   },
   {
     id: 'xiaoke-style', name: '小可风格', en: 'KOKO STYLE',
-    idea: '高定留白，精密交互', detail: '把香奈儿风的黑白暖金、苹果设计的清晰层级与轻盈控件、素境的虚实留白融为一体。首屏聚焦一幅包袋主视觉，导航保持银白透光，任务内容落在清晰的实色表面；图片沿用现有 AI 视觉示意。',
+    idea: '高定留白，精密交互', detail: '以黑白暖金时装摄影、轻盈控件和疏密留白组织信息。首屏聚焦一幅包袋主视觉，导航保持银白透光，任务内容落在清晰的实色表面；图片沿用现有 AI 视觉示意。',
     primary: '银白 × 石墨 × 细金', structure: '单幅主视觉 × 悬浮导航', count: 0,
     images: [
       { src: '/illustrations/chanel-bag.webp', alt: 'AI 生成的黑色菱格包袋视觉示意' },
@@ -119,6 +118,13 @@ const themes: ThemeShowcase[] = [
     ],
     actionHref: '/joyally-design/components',
     actionLabel: '查看组件状态',
+  },
+  {
+    id: 'british-heritage', name: '英伦老钱风', en: 'COUNTRY LIBRARY',
+    idea: '书脊为界，扉页展开', detail: '深绿书布与酒红皮革配合衬线标题，细双线沿页边划分章节。藏书与粗花呢静物为 AI 生成的视觉示意。',
+    primary: '墨绿 × 酒红 × 羊皮纸', structure: '书脊 × 扉页双线', count: 0,
+    images: [{ src: '/illustrations/british-library.webp', alt: '墨绿布面藏书、酒红皮革和粗花呢静物示意' }],
+    actionHref: '/joyally-design/components', actionLabel: '查看组件状态',
   },
 ];
 
@@ -152,7 +158,7 @@ export default function SceneShowcase() {
   }
 
   return <section className="jyd-scene-section jyd-wrap" id="scenes" aria-labelledby="jyd-scene-title">
-    <div className="jyd-section-head"><div><span className="jyd-overline">VISUAL THEMES / 视觉方向</span><h2 id="jyd-scene-title">不同灵感，同一套清晰的操作语言。</h2></div><p>十套并列主题中，七套有参考画面，手绘主题来自 Looseleaf 的完整 shadcn registry；素境与小可风格从明确的设计原则组织空间。每套主题都用结构、路径与语义检验最终界面。</p></div>
+    <div className="jyd-section-head"><div><span className="jyd-overline">VISUAL THEMES / 视觉方向</span><h2 id="jyd-scene-title">不同灵感，同一套清晰的操作语言。</h2></div><p>{themes.length} 套并列主题中，七套有参考画面，手绘主题来自 Looseleaf 的完整 shadcn registry；素境与小可风格从明确的设计原则组织空间。每套主题都用结构、路径与语义检验最终界面。</p></div>
     <div className="jyd-scene-contract" aria-label="视觉体系共同规则">{sharedRules.map((rule, index) => <div key={rule.name}><small>0{index + 1}</small><strong>{rule.name}</strong><span>{rule.detail}</span></div>)}</div>
     <div className="jyd-theme-definition"><div><span className="jyd-overline">THEMES / 视觉主题</span><h3>灵感入画，主题成形。</h3></div><p>景观、时尚与太空主题从参考画面提炼构图和质感；手绘主题使用 Looseleaf 的纸笔语法；素境以留白和疏密组织空间，小可风格将时装细节收进单幅主视觉。主题各有气质，内容层级、操作反馈和可读性沿用同一套设计语言。</p></div>
     <div className="jyd-scene-grid">{themes.map((theme, index) => <article className={`jyd-scene-card jyd-scene-${theme.id}`} id={`scene-${theme.id}`} key={theme.id}>
@@ -161,6 +167,6 @@ export default function SceneShowcase() {
       <div className="jyd-scene-card-bottom"><div className="jyd-scene-card-actions"><button type="button" aria-pressed={previewTheme === theme.id} onClick={() => applySceneTheme(theme.id)}>{previewTheme === theme.id ? '当前预览' : '预览此主题'} <span aria-hidden="true">↗</span></button>{theme.actionHref ? <Link className="jyd-scene-card-action" href={theme.actionHref}>{theme.actionLabel} <span aria-hidden="true">↗</span></Link> : <button type="button" onClick={() => showAlbum(index)}>查看 {theme.count} 张画面与说明 <span aria-hidden="true">↗</span></button>}</div></div>
     </article>)}</div>
     <SceneAlbum selectedAlbum={selectedAlbum} onSelectAlbum={setSelectedAlbum} />
-    <p className="jyd-scene-footnote">十种主题都可在本站切换预览。七套参考画面主题、素境与小可风格可查看浅色与深色状态；Looseleaf 官方目前提供完整浅色纸张体系，本站手绘主题的 Dark 切换保留该纸面。青山湖画册区分已核实拍摄日期与按画面推定的季节，太空画册单独标明多帧拼接和科学波段着色；素境以 CSS 示意空间规则，小可风格沿用现有 AI 视觉示意。</p>
+    <p className="jyd-scene-footnote">{themes.length} 种主题都可在本站切换预览。七套参考画面主题、素境、小可风格与英伦老钱风可查看浅色与深色状态；Looseleaf 官方目前提供完整浅色纸张体系，本站手绘主题的 Dark 切换保留该纸面。青山湖画册区分已核实拍摄日期与按画面推定的季节，太空画册单独标明多帧拼接和科学波段着色；素境以 CSS 示意空间规则，小可风格沿用现有 AI 视觉示意。</p>
   </section>;
 }

@@ -1,0 +1,82 @@
+.jyd-site[data-scene=british-heritage],
+.jyd-site .jyd-gallery[data-scene=british-heritage],
+body:has(.jyd-site[data-scene=british-heritage]),
+body:has(.jyd-gallery[data-scene=british-heritage]) {
+  --jyd-bg: #f3eee2;
+  --jyd-surface: #fdf9f0;
+  --jyd-ink: #202e26;
+  --jyd-muted: #536055;
+  --jyd-line: #c0b7a5;
+  --jyd-lake: #294638;
+  --jyd-lake-dark: #19382a;
+  --jyd-leaf: #733d4a;
+  --editorial-soft: #e9e2d2;
+  --editorial-container: #dfe6d8;
+  --jyd-seed-success: #326344;
+  --jyd-seed-warning: #855317;
+  --jyd-seed-info: #365e76;
+  --destructive: #9e3847;
+  --destructive-foreground: #f3eee2;
+  --chart-1: #294638;
+  --chart-2: #733d4a;
+  --chart-3: #365e76;
+  --chart-4: #73584a;
+  --chart-5: #326344;
+}
+
+.jyd-site[data-scene=british-heritage][data-mode=dark],
+.jyd-site .jyd-gallery[data-scene=british-heritage][data-mode=dark],
+body:has(.jyd-site[data-scene=british-heritage][data-mode=dark]),
+body:has(.jyd-gallery[data-scene=british-heritage][data-mode=dark]) {
+  --jyd-bg: #182520;
+  --jyd-surface: #22332b;
+  --jyd-ink: #f4eee2;
+  --jyd-muted: #c3cabb;
+  --jyd-line: #65766a;
+  --jyd-lake: #bdcfb7;
+  --jyd-lake-dark: #d5e3cb;
+  --jyd-leaf: #e2aebb;
+  --editorial-soft: #304238;
+  --editorial-container: #3e5244;
+  --jyd-seed-success: #99d2ac;
+  --jyd-seed-warning: #edc58d;
+  --jyd-seed-info: #a8ccdd;
+  --destructive: #efaeb6;
+  --destructive-foreground: #182520;
+  --chart-1: #bdcfb7;
+  --chart-2: #e2aebb;
+  --chart-3: #a8ccdd;
+  --chart-4: #cfb2a1;
+  --chart-5: #99d2ac;
+}
+
+.jyd-scene-art-british-heritage {
+  background: center / cover url('/illustrations/british-library.webp');
+}
+.jyd-site[data-scene=british-heritage] .jyd-hero::before {
+  background: center / cover url('/illustrations/british-library.webp');
+  border-inline-start: 8px solid #294638;
+  box-shadow: -2px 0 #733d4a;
+}
+.jyd-scene-british-heritage .jyd-scene-image {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.jyd-scene-british-heritage .jyd-scene-image-cell { grid-area: auto; }
+.jyd-scene-british-heritage {
+  --scene-card-bg: #fdf9f0;
+  --scene-card-ink: #202e26;
+  --scene-card-line: #c0b7a5;
+  --scene-card-accent: #733d4a;
+}
+.jyd-site[data-mode=dark] .jyd-scene-british-heritage {
+  --scene-card-bg: #22332b;
+  --scene-card-ink: #f4eee2;
+  --scene-card-line: #65766a;
+  --scene-card-accent: #e2aebb;
+}
+
+.jyd-site[data-scene=british-heritage] .jyd-section-head {
+  border-top: 3px double var(--jyd-leaf);
+  padding-top: 1.25rem;
+}

@@ -56,6 +56,21 @@
 .jyd-material-stage--metal .jyd-material-stage-number, .jyd-material-stage--metal .jyd-material-stage-caption { color: #eee6d7; }
 .jyd-material-stage--metal .jyd-material-form { border: 2px solid #c9ae77; background: linear-gradient(140deg, #1e2427, #3c464a); box-shadow: inset 0 0 0 6px #b5a27522, 0 24px 30px #0007; }
 .jyd-material-stage--metal .jyd-material-form i:first-child { inset: 13px; border: 1px solid #e6d4ab8c; border-radius: 4px; }
+.jyd-site[data-scene=fashion-tweed] .jyd-material-stage--metal { background: linear-gradient(140deg, #414047, #6a6870); }
+.jyd-site[data-scene=fashion-tweed] .jyd-material-stage--metal :is(.jyd-material-stage-number, .jyd-material-stage-caption) { color: #faf7f7; }
+.jyd-site[data-scene=fashion-tweed] .jyd-material-stage--metal .jyd-material-form {
+  border-color: #d6d5dc;
+  background: linear-gradient(140deg, #35353b, #53535e);
+  box-shadow: inset 0 0 0 6px #d2d3df26, 0 16px 24px #24232955;
+}
+.jyd-site[data-scene=fashion-tweed] .jyd-material-stage--metal .jyd-material-form i:first-child { border-color: #d4d0da99; }
+.jyd-site[data-scene=fashion-tweed] .jyd-material-stage--textile { filter: grayscale(1); }
+.jyd-site[data-scene=british-heritage] .jyd-material-stage--textile .jyd-material-form {
+  border-color: #4b5844;
+  background: repeating-linear-gradient(0deg, #566751 0 4px, #3b4939 4px 7px, #884f5c 7px 8px),
+    repeating-linear-gradient(90deg, #e5ddcc 0 3px, #9fa98b 3px 7px, #6b5549 7px 8px);
+  background-blend-mode: multiply;
+}
 .jyd-material-stage--solid { background: radial-gradient(circle at 70% 25%, #334c73, #0e182e 70%); }
 .jyd-material-stage--solid .jyd-material-stage-number, .jyd-material-stage--solid .jyd-material-stage-caption { color: #d5e9f5; }
 .jyd-material-stage--solid .jyd-material-form { border: 1px solid #7388a8; background: #172440; box-shadow: 0 24px 28px #030a1a8c; }

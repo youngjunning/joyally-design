@@ -33,14 +33,15 @@
 .jyd-site[data-scene=alpine-snow] .jyd-path-card:nth-child(3){margin-top:76px}
 .jyd-site[data-scene=alpine-snow] .jyd-path-mark{transform:skewY(-8deg);font-size:120px}
 
-.jyd-site[data-scene=fashion-tweed] .jyd-intro{grid-template-columns:1.2fr .8fr;gap:35px;margin-block:80px;padding:44px 52px;background:#171614;color:#f8f5ee}
+.jyd-site[data-scene=fashion-tweed] .jyd-intro{grid-template-columns:1.2fr .8fr;gap:35px;margin-block:80px;padding:44px 52px;background:#302d33;color:#faf7f7}
 .jyd-site[data-scene=fashion-tweed] .jyd-intro h2{font-size:clamp(43px,5vw,76px);line-height:1.1}
-.jyd-site[data-scene=fashion-tweed] .jyd-intro>p{color:#e0d3bd}
+.jyd-site[data-scene=fashion-tweed] .jyd-intro .jyd-overline,
+.jyd-site[data-scene=fashion-tweed] .jyd-intro>p{color:#e0d7df}
 .jyd-site[data-scene=fashion-tweed] .jyd-path-grid{grid-template-columns:1.4fr .8fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
-.jyd-site[data-scene=fashion-tweed] .jyd-path-card{min-height:180px;border-radius:0;border-color:#b59b6f}
-.jyd-site[data-scene=fashion-tweed] .jyd-path-card:first-child{grid-row:1/3;min-height:430px;background:#171614;color:#f8f5ee}
-.jyd-site[data-scene=fashion-tweed] .jyd-path-card:first-child :is(h3,p,.jyd-path-top small){color:#f8f5ee}
-.jyd-site[data-scene=fashion-tweed] .jyd-path-card:first-child .jyd-path-mark{color:#b59b6f;text-shadow:none;font-size:170px}
+.jyd-site[data-scene=fashion-tweed] .jyd-path-card{min-height:180px;border-radius:0;border-color:#bfaab5}
+.jyd-site[data-scene=fashion-tweed] .jyd-path-card:first-child{grid-row:1/3;min-height:430px;background:#302d33;color:#faf7f7}
+.jyd-site[data-scene=fashion-tweed] .jyd-path-card:first-child :is(h3,p,.jyd-path-top small){color:#faf7f7}
+.jyd-site[data-scene=fashion-tweed] .jyd-path-card:first-child .jyd-path-mark{color:#bfaab5;text-shadow:none;font-size:170px}
 .jyd-site[data-scene=fashion-tweed] .jyd-path-card:not(:first-child) .jyd-path-mark{display:none}
 .jyd-site[data-scene=fashion-tweed] .jyd-path-card:not(:first-child) h3{margin-top:auto}
 

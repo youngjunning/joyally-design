@@ -20,7 +20,7 @@ export const materials: {
     id: 'paper', name: '纤维纸面', en: 'FIBROUS PAPER',
     description: '柔和的暖白底色，隐约可见纸纤维。',
     detail: '同一种纸面可随主题调整冷暖和留白比例。',
-    adoptions: [{ theme: 'long-bridge', role: 'primary' }, { theme: 'framed-court', role: 'supporting' }, { theme: 'paper-notebook', role: 'primary' }, { theme: 'quiet-plain', role: 'primary' }, { theme: 'xiaoke-style', role: 'primary' }],
+    adoptions: [{ theme: 'british-heritage', role: 'supporting' }, { theme: 'long-bridge', role: 'primary' }, { theme: 'framed-court', role: 'supporting' }, { theme: 'paper-notebook', role: 'primary' }, { theme: 'quiet-plain', role: 'primary' }, { theme: 'xiaoke-style', role: 'primary' }],
   },
   {
     id: 'stone', name: '瓦灰石面', en: 'STONE & TILE',
@@ -50,7 +50,7 @@ export const materials: {
     id: 'textile', name: '细密织纹', en: 'WOVEN TEXTILE',
     description: '交错的细线与轻微起伏，只用于局部。',
     detail: '从服装与包袋细节提炼，不铺满阅读面。',
-    adoptions: [{ theme: 'fashion-tweed', role: 'primary' }, { theme: 'xiaoke-style', role: 'supporting' }],
+    adoptions: [{ theme: 'british-heritage', role: 'primary' }, { theme: 'fashion-tweed', role: 'primary' }, { theme: 'xiaoke-style', role: 'supporting' }],
   },
   {
     id: 'metal', name: '金属细边', en: 'METAL EDGE',

@@ -6,11 +6,12 @@ export const sceneThemes = [
   { id: 'framed-court', label: '苏州园林', description: '拙政园 · 留园', tags: ['框景曲廊', '瓦灰石面'] },
   { id: 'coral-atoll', label: '马尔代夫', description: '环礁浅海 · 白沙岛缘', tags: ['弧形岛缘', '白沙颗粒'] },
   { id: 'alpine-snow', label: '阿尔卑斯雪山', description: '少女峰 · 阿莱奇冰川', tags: ['斜向山脊', '雪白哑光'] },
-  { id: 'fashion-tweed', label: '香奈儿风', description: '巴黎夜色 · 黑金拼贴', tags: ['杂志排版', '细密织纹'] },
+  { id: 'fashion-tweed', label: '香奈儿精致风', description: '山茶白 · 珍珠灰与花呢', tags: ['杂志排版', '细密织纹'] },
   { id: 'orbital-horizon', label: '太空', description: '轨道弧线 · 行星地平线', tags: ['轨道弧线', '实色观测面'] },
   { id: 'paper-notebook', label: '手绘', description: 'Looseleaf · 纸笔工作台', tags: ['完整 shadcn', '123 组件'] },
   { id: 'quiet-plain', label: '素境', description: '疏密有序 · 留白成景', tags: ['纸木石', '虚实相生'] },
   { id: 'xiaoke-style', label: '小可风格', description: '黑白暖金 · 精密交互', tags: ['单幅聚焦', '银白层次'] },
+  { id: 'british-heritage', label: '英伦老钱风', description: '乡间书房 · 书布与皮革', tags: ['藏书扉页', '墨绿酒红'] },
 ] as const;
 
 export type SceneTheme = (typeof sceneThemes)[number]['id'];
