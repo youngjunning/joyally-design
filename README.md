@@ -2,8 +2,6 @@
 
 官网：[joyally-design.youngjunning.com](https://joyally-design.youngjunning.com/)（站点源码在 `website/`，Vercel 从此目录部署）。
 
-`youngjunning/joyally-design` 是 Joyally Design 的唯一维护源、安装源与发布源。其他 Joyally 技能是可选的独立依赖，不随本仓库打包。
-
 按产品任务选择设计与走查方法，按需使用语义 tokens、跨平台状态、主题资产、报告；主题和组件预设均不代替当前产品的品牌与既有设计。选择依据见[完整设计方法](references/fused-method.md)。
 
 它可独立使用，也可与 Joyally Writing 和 Joyally image 协作。联合任务只设一个整体主导 Skill：Joyally Design 负责视觉方向、构图、信息层级、版式、品牌、交互与设计验收；准确文稿由 Joyally Writing 负责，像素落成与图像技术验收由 Joyally image 负责。图像任务可由 Joyally image 主导整体交付，其中的设计阶段由 Joyally Design 主导。使用本 Skill 时，会对缺失的另两个技能给出一次可选安装建议。
