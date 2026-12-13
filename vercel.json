@@ -4,7 +4,7 @@
   "outputDirectory": "website/out",
   "redirects": [
     { "source": "/joyally-design", "destination": "/", "permanent": true },
-    { "source": "/joyally-design/:path*", "destination": "/:path*", "permanent": true }
+    { "source": "/joyally-design/:rest(.*)", "destination": "/:rest", "permanent": true }
   ],
   "rewrites": [
     {
