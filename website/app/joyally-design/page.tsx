@@ -3,6 +3,8 @@ import Image from 'next/image';
 import HeroScene from './hero-scene';
 import HeroThemeIntro from './hero-theme-intro';
 import SceneShowcase from './scene-showcase';
+import { landingPages } from './landing-pages/cases';
+import landingStyles from './landing-pages/home-shelf.module.css';
 import './apps/apps.css';
 
 const sections = [
@@ -25,6 +27,19 @@ export default function JoyallyDesignHome() {
     <section className="jyd-intro jyd-wrap"><div><span className="jyd-overline">DESIGN PRINCIPLE</span><h2>从主题实践，<br />提炼设计语言。</h2></div><p>主题改变画面的气质与节奏，共同的设计语言守住内容层级、操作语义和可读性。新的主题加入时，我们也会用它检验并更新这些规则，让体系持续生长。</p></section>
 
     <SceneShowcase />
+
+    <section className="jyd-wrap jyd-section" aria-labelledby="home-landing-pages">
+      <div className="jyd-section-head">
+        <h2 id="home-landing-pages">落地页案例</h2>
+        <Link href="/joyally-design/landing-pages">浏览全部落地页案例 →</Link>
+      </div>
+      <div className={landingStyles.shelf}>{landingPages.map(item => (
+        <a href={item.href} key={item.href}>
+          <img src={item.preview} width="1120" height="548" loading="lazy" alt="" />
+          <span>{item.title}</span>
+        </a>
+      ))}</div>
+    </section>
 
     <section className="jyd-wrap jyd-section jyd-home-apps"><div className="jyd-section-head"><div><span className="jyd-overline">APPLICATIONS / 应用广场</span><h2>从设计语言，走进真实应用。</h2></div><p>打开可操作的作品，看看视觉、内容与交互如何在同一个任务里落地。</p></div><Link className="jyd-home-apps-card" href="/joyally-design/apps"><span className="jyd-home-apps-copy"><small>01 / H5 · 个人记账</small><strong>日日有数</strong><span>记下收支，回看月度统计和预算。</span><b>进入应用广场 ↗</b></span><span className="jyd-home-apps-image"><Image src="/joyally-design/apps/ledger-h5/cover-mobile.png" width={390} height={844} alt="日日有数记账应用手机界面" unoptimized /></span></Link></section>
 

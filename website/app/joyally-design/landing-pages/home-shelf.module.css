@@ -1,0 +1,8 @@
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(16px, 2vw, 32px);
+}
+.shelf a { display: grid; gap: 10px; color: var(--jyd-ink); text-decoration: none; }
+.shelf img { display: block; width: 100%; height: auto; border: 1px solid var(--jyd-line); border-radius: 5px; }
+.shelf a:hover span, .shelf a:focus-visible span { text-decoration: underline; text-underline-offset: 4px; }

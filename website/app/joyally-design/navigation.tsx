@@ -25,6 +25,7 @@ const groups = [
   ] },
   { label: '案例与资源', links: [
     { label: '应用广场', href: base + '/apps' },
+    { label: '落地页案例', href: base + '/landing-pages' },
     { label: '布局案例', href: base + '/layouts' },
     { label: 'UI 资源', href: base + '/resources' },
   ] },
