@@ -235,7 +235,7 @@ export default function ExamplesPage() {
 
         <SystemMapExamples />
 
-        <section className="jyd-doc-section" aria-labelledby="example-workspace"><div className="jyd-section-head"><div><span className="jyd-overline">LAYOUT STUDIES / 布局</span><h2 id="example-workspace">用三种布局复盘小可的任务</h2></div><p>用同一批虚构线索比较收件箱、证据对照台和交接看板。</p></div><Link className="jyd-button jyd-button-primary" href="/joyally-design/layouts">体验小可工作台 <span aria-hidden="true">→</span></Link></section>
+        <section className="jyd-doc-section" aria-labelledby="example-workspace"><div className="jyd-section-head"><div><span className="jyd-overline">LAYOUT STUDIES / 布局</span><h2 id="example-workspace">用三种布局复盘小可的任务</h2></div><p>用同一批虚构线索比较收件箱、证据对照台和交接看板。</p></div><Link className="jyd-button jyd-button-primary" href="/joyally-design/layouts/#night-review">体验小可工作台 <span aria-hidden="true">→</span></Link></section>
 
         <section className="jyd-doc-section" aria-labelledby="example-cli">
           <div className="jyd-section-head">

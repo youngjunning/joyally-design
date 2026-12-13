@@ -21,6 +21,6 @@ export default function WorkbenchLayoutsPage() {
         ['taskInbox', '任务收件箱'], ['flowMap', '任务关系地图'],
       ].map(([id, title]) => <a key={id} href={`/samples/${id}.html`}>{title}<ArrowRight size={14} aria-hidden="true" /></a>)}</nav>
     </section>
-    <div className="jwl-back"><Link href="/joyally-design/layouts">体验小可的夜间复盘 <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></Link></div>
+    <div className="jwl-back"><Link href="/joyally-design/layouts">返回小可的十种布局 <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></Link></div>
   </div></main>;
 }

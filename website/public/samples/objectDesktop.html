@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小界 · 对象桌面布局原型</title>
+  <title>小可 · 对象桌面布局原型</title>
   <style>
     :root {
       color-scheme: light;
@@ -242,34 +242,34 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <button class="brand" id="brand-home" style="border:0;background:transparent;padding:0;text-align:left" aria-label="返回小界工作桌"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>小界工作桌</strong><small>OBJECT DESKTOP</small></span></button>
+      <button class="brand" id="brand-home" style="border:0;background:transparent;padding:0;text-align:left" aria-label="返回小可工作桌"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>小可工作桌</strong><small>OBJECT DESKTOP</small></span></button>
       <span class="top-tag">把任务和资产放在手边</span>
       <div class="top-actions">
         <span class="prototype-badge">布局原型 · 演示内容</span>
         <button id="open-search" aria-label="搜索所有对象">⌕ <span class="search-label">搜索对象</span> <kbd>⌘ K</kbd></button>
         <button id="open-catalog">所有对象</button>
         <button class="new" id="new-object">＋ 新建</button>
-        <img class="avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="小界">
+        <img class="avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="小可">
       </div>
     </header>
     <main class="desktop" id="desktop">
-      <div class="desk-intro"><div><span class="eyebrow">TODAY / 小界的工作桌</span><h1>今天，继续把事情做完。</h1><p>正在处理、等你判断、常用的东西，都在眼前。以下为布局演示内容。</p></div><span class="date">11 月 13 日 · 最近工作</span></div>
+      <div class="desk-intro"><div><span class="eyebrow">TODAY / 小可的工作桌</span><h1>今天，继续把事情做完。</h1><p>正在处理、等你判断、常用的东西，都在眼前。以下为布局演示内容。</p></div><span class="date">11 月 13 日 · 最近工作</span></div>
       <div class="desk-grid">
         <button class="current-object" data-open="chat">
-          <span class="current-top">正在处理 · 召唤小界</span>
-          <span class="current-content"><h2>示例机票优惠券核对</h2><p>小界正在对比优惠券使用前后的应付价格，已记录两个关键页面状态。</p><span class="current-progress"><span>识别任务</span><span>定位优惠券</span><span class="now">核对价格</span></span></span>
+          <span class="current-top">正在处理 · 评测会话</span>
+          <span class="current-content"><h2>交接记录别名复核</h2><p>小可正在对照两次查询。正式名称命中了交接记录，换成班组常用的简称后，结果为空。</p><span class="current-progress"><span>识别任务</span><span>提取查询词</span><span class="now">比对命中结果</span></span></span>
           <span class="current-action">继续这件事 <i>↗</i></span>
         </button>
         <section class="pending" aria-label="待处理工作">
           <div class="group-head"><h2>等你处理</h2><small>2 件待办 · 1 个关联技能</small></div>
-          <button class="pending-item" data-open="walkthrough"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>机票优惠券下单链路走查</strong><small>优惠券入口、价格与提交前状态</small></span><em class="red">运行异常</em></button>
-          <button class="pending-item" data-open="hotel-task"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>酒店详情页移动端走查</strong><small>房型与入住信息核对</small></span><em>待复核</em></button>
-          <button class="pending-item" data-open="skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>示例机票优惠券核对</strong><small>关联技能 · 今天更新</small></span><em>可复用</em></button>
+          <button class="pending-item" data-open="walkthrough"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>回放交接记录的两次检索</strong><small>原查询、条目别名与两次命中结果</small></span><em class="red">运行异常</em></button>
+          <button class="pending-item" data-open="hotel-task"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>核对交接摘要的来源</strong><small>摘要中的陈述与引用来源</small></span><em>待复核</em></button>
+          <button class="pending-item" data-open="skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span><strong>交接记录别名复核</strong><small>关联技能 · 今天更新</small></span><em>可复用</em></button>
         </section>
       </div>
       <div class="desktop-lower">
-        <section class="shelf" aria-label="常用技能"><div class="shelf-head"><h2>常用技能</h2><small>直接打开对象</small></div><div class="skill-objects"><button class="skill-object" data-open="skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>机票优惠券核对</strong></button><button class="skill-object" data-open="price-skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>订单价格检查</strong></button><button class="skill-object" data-open="hotel-skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>入住信息核对</strong></button><button class="skill-object" data-open="service-skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>客服入口走查</strong></button></div></section>
-        <section class="shelf" aria-label="最近知识"><div class="shelf-head"><h2>刚看过的知识</h2><small>小霜·知识库</small></div><button class="knowledge-item" data-open="knowledge"><strong>机票优惠券适用规则</strong><small>继续阅读 ↗</small></button><button class="knowledge-item" data-open="refund-knowledge"><strong>退改签规则说明</strong><small>继续阅读 ↗</small></button></section>
+        <section class="shelf" aria-label="常用技能"><div class="shelf-head"><h2>常用技能</h2><small>直接打开对象</small></div><div class="skill-objects"><button class="skill-object" data-open="skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>交接记录别名复核</strong></button><button class="skill-object" data-open="price-skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>回执比对</strong></button><button class="skill-object" data-open="hotel-skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>摘要来源核对</strong></button><button class="skill-object" data-open="service-skill"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><strong>引用溯源</strong></button></div></section>
+        <section class="shelf" aria-label="最近知识"><div class="shelf-head"><h2>刚看过的知识</h2><small>交接知识库</small></div><button class="knowledge-item" data-open="knowledge"><strong>交接记录 K-014</strong><small>继续阅读 ↗</small></button><button class="knowledge-item" data-open="refund-knowledge"><strong>交接条目填写约定</strong><small>继续阅读 ↗</small></button></section>
       </div>
     </main>
     <main class="focus-view" id="focus-view" hidden>
@@ -280,10 +280,10 @@
     <nav class="dock" aria-label="最近打开的对象">
       <span class="dock-title">最近打开</span>
       <button class="dock-button selected" data-open="desktop" aria-label="工作桌"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>工作桌</span></button>
-      <button class="dock-button" data-open="chat" aria-label="优惠券核对会话"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>优惠券核对</span></button>
-      <button class="dock-button" data-open="skill" aria-label="机票优惠券核对技能"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>机票技能</span></button>
-      <button class="dock-button" data-open="walkthrough" aria-label="机票链路走查"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>机票走查</span></button>
-      <button class="dock-button" data-open="knowledge" aria-label="优惠券适用规则"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>优惠券规则</span></button>
+      <button class="dock-button" data-open="chat" aria-label="别名复核会话"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>别名复核</span></button>
+      <button class="dock-button" data-open="skill" aria-label="别名对照检索"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>检索方法</span></button>
+      <button class="dock-button" data-open="walkthrough" aria-label="交接检索回放"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>检索回放</span></button>
+      <button class="dock-button" data-open="knowledge" aria-label="交接条目别名约定"><img src="/joyally-design/xiaoke-platform/mark.svg" alt=""><span>别名约定</span></button>
       <button class="dock-all" id="dock-catalog">全部对象 ↗</button>
     </nav>
   </div>
@@ -295,15 +295,15 @@
     const icons = {"chat":"/joyally-design/xiaoke-platform/mark.svg","skills":"/joyally-design/xiaoke-platform/mark.svg","experience":"/joyally-design/xiaoke-platform/mark.svg","knowledge":"/joyally-design/xiaoke-platform/mark.svg"};
     const icon = name => icons[name];
     const objects = [
-      { id: 'chat', title: '示例机票优惠券核对', type: '进行中的会话', group: '当前任务', icon: 'chat', summary: '核对优惠券是否生效，重点看下单页的价格变化。', action: '继续会话' },
-      { id: 'walkthrough', title: '机票优惠券下单链路走查', type: '体验走查任务', group: '待处理', icon: 'experience', summary: '优惠券入口、价格与提交前状态。', action: '查看运行证据' },
-      { id: 'hotel-task', title: '酒店详情页移动端走查', type: '体验走查任务', group: '待处理', icon: 'experience', summary: '房型与入住信息核对。', action: '开始复核' },
-      { id: 'skill', title: '示例机票优惠券核对', type: '技能', group: '常用技能', icon: 'skills', summary: '核对机票优惠券是否生效。', action: '使用技能' },
-      { id: 'price-skill', title: '订单详情页价格检查', type: '技能', group: '常用技能', icon: 'skills', summary: '对比优惠使用前后的应付金额。', action: '使用技能' },
-      { id: 'hotel-skill', title: '酒店入住信息核对', type: '技能', group: '常用技能', icon: 'skills', summary: '检查入住人、日期与房型是否一致。', action: '使用技能' },
-      { id: 'service-skill', title: '客服入口可达性走查', type: '技能', group: '常用技能', icon: 'skills', summary: '检查页面入口和首轮反馈。', action: '使用技能' },
-      { id: 'knowledge', title: '机票优惠券适用规则', type: '知识', group: '最近知识', icon: 'knowledge', summary: '优惠券的使用入口、适用条件与价格核对要点。', action: '继续阅读' },
-      { id: 'refund-knowledge', title: '退改签规则说明', type: '知识', group: '最近知识', icon: 'knowledge', summary: '退改签规则展示与关键链接的核对要点。', action: '继续阅读' }
+      { id: 'chat', title: '交接记录别名复核', type: '进行中的会话', group: '当前任务', icon: 'chat', summary: '回放小界的两次查询，找出没有命中交接记录的原因。', action: '继续会话' },
+      { id: 'walkthrough', title: '回放交接记录的两次检索', type: '任务评测任务', group: '待处理', icon: 'experience', summary: '原查询、条目别名与两次命中结果。', action: '查看运行证据' },
+      { id: 'hotel-task', title: '核对交接摘要的来源', type: '任务评测任务', group: '待处理', icon: 'experience', summary: '摘要中的陈述与引用来源。', action: '开始复核' },
+      { id: 'skill', title: '交接记录别名复核', type: '技能', group: '常用技能', icon: 'skills', summary: '比较「换班」与「交接班」的检索命中。', action: '使用技能' },
+      { id: 'price-skill', title: '回执字段比对', type: '技能', group: '常用技能', icon: 'skills', summary: '逐项比对调用记录和最终回执。', action: '使用技能' },
+      { id: 'hotel-skill', title: '交接摘要溯源', type: '技能', group: '常用技能', icon: 'skills', summary: '逐句核对摘要是否附有原始记录。', action: '使用技能' },
+      { id: 'service-skill', title: '追踪引用证据', type: '技能', group: '常用技能', icon: 'skills', summary: '定位引用片段并验证来源。', action: '使用技能' },
+      { id: 'knowledge', title: '交接记录 K-014', type: '知识', group: '最近知识', icon: 'knowledge', summary: '条目 K-014 的标题、现有别名与两次查询记录。', action: '继续阅读' },
+      { id: 'refund-knowledge', title: '交接条目填写约定', type: '知识', group: '最近知识', icon: 'knowledge', summary: '交接条目必须注明的来源、负责人和待复核项。', action: '继续阅读' }
     ];
     const $ = id => document.getElementById(id);
     const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -324,13 +324,13 @@
     }
     function renderBody(current) {
       if (current.id === 'chat') {
-        $('focus-body').innerHTML = '<h2>当前会话</h2><div class="message"><strong>你 · 10:24</strong><p>帮我核对机票优惠券是否生效，重点看下单页的价格变化。</p></div><div class="message"><strong>小界 · 10:25</strong><p>我会先确认优惠券入口与适用条件，再比较使用前后的应付金额。完成后给出页面证据和结论。</p></div><div class="status-line">核对价格中</div><textarea class="input" id="message-input" aria-label="给小界发送消息" placeholder="继续补充检查范围…"></textarea><button class="primary-button" id="send-message">发送消息</button><p class="footnote">演示交互，不连接服务。</p>';
+        $('focus-body').innerHTML = '<h2>当前会话</h2><div class="message"><strong>你 · 10:24</strong><p>帮我复核小界昨晚的两次检索：「换班」和「交接班」为什么只命中一次？</p></div><div class="message"><strong>小可 · 10:25</strong><p>我找到了同一班次的两条查询记录。「交接班」命中条目 K-014，「换班」返回空结果。我会核对条目别名，把建议留给早班确认。</p></div><div class="status-line">比对命中结果中</div><textarea class="input" id="message-input" aria-label="给小可发送消息" placeholder="继续补充检查范围…"></textarea><button class="primary-button" id="send-message">发送消息</button><p class="footnote">演示交互，不连接服务。</p>';
       } else if (current.group === '待处理') {
         $('focus-body').innerHTML = `<h2>任务与证据</h2><p>${escapeHtml(current.summary)}</p><span class="status-line ${current.id === 'walkthrough' ? 'red' : ''}">${current.id === 'walkthrough' ? '运行异常 · 待确认 1 项' : '待复核 · 发现 2 项'}</span><ol class="steps"><li><strong>目标与范围</strong>检查任务对象及页面路径</li><li><strong>最近运行</strong>查看页面证据和异常位置</li><li><strong>下一步</strong>确认结果或补充检查条件</li></ol><p class="footnote">任务过程和状态均为布局演示。</p>`;
       } else if (current.group === '常用技能') {
-        $('focus-body').innerHTML = `<h2>技能概览</h2><p>${escapeHtml(current.summary)}</p><div class="line"><b>归属</b><span>小界的技能池</span></div><div class="line"><b>最近使用</b><span>今天 10:25</span></div><div class="line"><b>使用方式</b><span>打开任务后选择此技能；本原型不执行技能</span></div><p class="footnote">详情作为完整工作面展开，最近打开可以直接切回先前对象。</p>`;
+        $('focus-body').innerHTML = `<h2>技能概览</h2><p>${escapeHtml(current.summary)}</p><div class="line"><b>归属</b><span>小可的评测方法库</span></div><div class="line"><b>最近使用</b><span>今天 10:25</span></div><div class="line"><b>使用方式</b><span>打开任务后选择此技能；本原型不执行技能</span></div><p class="footnote">详情作为完整工作面展开，最近打开可以直接切回先前对象。</p>`;
       } else {
-        $('focus-body').innerHTML = `<h2>知识内容</h2><p>${escapeHtml(current.summary)}</p><div class="line"><b>来源</b><span>小霜·知识库</span></div><div class="line"><b>关联对象</b><span>优惠券核对会话、技能与走查任务</span></div><p class="footnote">此处仅用于验证阅读工作面的布局，规则正文未接入。</p>`;
+        $('focus-body').innerHTML = `<h2>知识内容</h2><p>${escapeHtml(current.summary)}</p><div class="line"><b>来源</b><span>交接知识库</span></div><div class="line"><b>关联对象</b><span>别名复核会话、技能与走查任务</span></div><p class="footnote">此处仅用于验证阅读工作面的布局，规则正文未接入。</p>`;
       }
     }
     function openObject(id) {
@@ -355,7 +355,7 @@
       if (desktop) { $('desktop').scrollTop = 0; return; }
       const current = objects.find(obj => obj.id === id);
       $('focus-icon').src = icon(current.icon);
-      $('focus-eyebrow').textContent = current.type.toUpperCase() + ' / 小界工作桌';
+      $('focus-eyebrow').textContent = current.type.toUpperCase() + ' / 小可工作桌';
       $('focus-title').textContent = current.title;
       $('focus-primary').textContent = current.action;
       renderBody(current);

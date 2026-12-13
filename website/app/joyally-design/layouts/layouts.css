@@ -24,6 +24,24 @@
 .koko-profile small, .koko-views small { color: var(--muted); font-size: 12px; }
 .koko-profile:hover strong { text-decoration: underline; }
 
+.koko-jumps { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 14px 0; border-block: 1px solid var(--rule); }
+.koko-jumps a, .koko-caption span { color: var(--jyd-lake); font-weight: 650; }
+.koko-jumps a:hover { text-decoration: underline; }
+.koko-collection { margin-block: clamp(32px, 5vw, 64px); }
+.koko-collection h2[id] { scroll-margin-top: 9rem; font: 600 clamp(24px, 3vw, 35px)/1.25 var(--jyd-serif); margin: 0 0 22px; }
+.koko-collection > .koko-lead { margin-bottom: 20px; }
+.koko-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.koko-card { display: flex; flex-direction: column; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.koko-card:hover, .koko-card:focus-visible { border-color: var(--jyd-lake); }
+.koko-preview { aspect-ratio: 16 / 9; background: var(--tint); border-bottom: 1px solid var(--rule); }
+.koko-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.koko-caption { flex: 1; display: flex; flex-direction: column; padding: 18px; }
+.koko-caption h3 { margin: 0; font-size: 19px; }
+.koko-caption p { margin: 8px 0 16px; line-height: 1.65; color: var(--muted); font-size: 14px; }
+.koko-caption span { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-size: 13px; }
+@media (max-width: 920px) { .koko-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 580px) { .koko-cards { grid-template-columns: minmax(0, 1fr); } }
+
 .koko-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule); margin-bottom: 20px; }
 .koko-views button { display: flex; align-items: center; gap: 13px; padding: 15px 16px; text-align: start; border: 0; border-bottom: 3px solid transparent; color: var(--muted); background: transparent; cursor: pointer; }
 .koko-views button:hover { background: var(--tint); }

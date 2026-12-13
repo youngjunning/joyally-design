@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小界 · 分场景工作区布局原型</title>
+  <title>小可 · 分场景工作区布局原型</title>
   <style>
     :root {
       color-scheme: light;
@@ -264,7 +264,7 @@
     <header class="topbar">
       <div class="brand">
         <img src="/joyally-design/xiaoke-platform/mark.svg" alt="">
-        <div><b>小界</b><small>体验治理工作台</small></div>
+        <div><b>小可</b><small>体验治理工作台</small></div>
       </div>
       <nav class="spaces" aria-label="工作空间">
         <button class="space-button active" data-space="execute" aria-current="page">执行</button>
@@ -274,7 +274,7 @@
       <div class="top-actions">
         <span class="prototype-tag">布局原型 · 演示内容</span>
         <button class="search-trigger" id="open-command" aria-label="全局搜索"><span>搜索任务、技能与页面</span><kbd>⌘ K</kbd>⌕</button>
-        <img class="avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="小界">
+        <img class="avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="小可">
       </div>
     </header>
     <div class="localbar">
@@ -285,22 +285,22 @@
 
     <main class="screen active" id="execute-screen">
       <div class="page-head">
-        <div><span class="eyebrow">EXECUTE / 01</span><h1>正在与小界协作</h1><p class="lede">把会话、行动与证据放在同一件事里。此处为布局演示内容。</p></div>
+        <div><span class="eyebrow">EXECUTE / 01</span><h1>正在与小可协作</h1><p class="lede">把会话、行动与证据放在同一件事里。此处为布局演示内容。</p></div>
         <div class="head-actions"><button class="button" data-drawer="history">会话历史</button><button class="button" data-drawer="evidence">运行证据</button><button class="button primary" id="new-conversation">＋ 新会话</button></div>
       </div>
       <section class="work-surface chat-surface" aria-label="当前会话">
-        <div class="chat-topline"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="" width="25" height="25" style="border-radius:50%"><strong>示例机票优惠券核对</strong><span class="count">当前任务</span><span class="status">核对中</span></div>
+        <div class="chat-topline"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt="" width="25" height="25" style="border-radius:50%"><strong>交接记录别名复核</strong><span class="count">当前任务</span><span class="status">核对中</span></div>
         <div class="chat-body" id="chat-body">
-          <div class="message user"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><div class="message-content"><div class="who">你 · 10:24</div><p>帮我核对机票优惠券是否生效，重点看下单页的价格变化。</p></div></div>
-          <div class="message agent"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><div class="message-content"><div class="who">小界 · 10:25</div><p>我会先确认优惠券入口与适用条件，再比较使用前后的应付金额。完成后给出页面证据和结论。</p><div class="runline"><span>识别任务</span><span>定位优惠券</span><span class="now">核对价格</span></div><div class="result-note">已记录 2 个关键页面状态。点击右上方「运行证据」查看过程。</div></div></div>
+          <div class="message user"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><div class="message-content"><div class="who">你 · 10:24</div><p>帮我复核小界昨晚的两次检索：「换班」和「交接班」为什么只命中一次？</p></div></div>
+          <div class="message agent"><img class="mini-avatar" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><div class="message-content"><div class="who">小可 · 10:25</div><p>我找到了同一班次的两条查询记录。「交接班」命中条目 K-014，「换班」返回空结果。我会核对条目别名，把建议留给早班确认。</p><div class="runline"><span>识别任务</span><span>提取查询词</span><span class="now">比对命中结果</span></div><div class="result-note">已记录两次查询的输入与结果。点击右上方「运行证据」查看过程。</div></div></div>
         </div>
-        <div class="composer-wrap"><div class="composer"><textarea id="chat-input" aria-label="给小界发送消息" placeholder="继续补充检查范围，或追问当前进展…"></textarea><div class="composer-row"><small>演示交互，不连接服务</small><button class="send" id="send-message">发送 ↑</button></div></div></div>
+        <div class="composer-wrap"><div class="composer"><textarea id="chat-input" aria-label="给小可发送消息" placeholder="继续补充检查范围，或追问当前进展…"></textarea><div class="composer-row"><small>演示交互，不连接服务</small><button class="send" id="send-message">发送 ↑</button></div></div></div>
       </section>
     </main>
 
     <main class="screen" id="assets-screen">
       <div class="page-head">
-        <div><span class="eyebrow">ASSETS / 02</span><h1>技能池</h1><p class="lede">在资产空间查找、复用和维护技能；点开一项即可从侧边查看详情。</p></div>
+        <div><span class="eyebrow">ASSETS / 02</span><h1>评测方法库</h1><p class="lede">在资产空间查找、复用和维护技能；点开一项即可从侧边查看详情。</p></div>
         <div class="head-actions"><button class="button primary" id="new-skill">＋ 新建技能</button></div>
       </div>
       <div class="section-toolbar">
@@ -313,13 +313,13 @@
       <section class="list-surface" aria-label="技能列表">
         <div class="table-head asset-grid"><span>技能 / 用途</span><span>分类</span><span>归属</span><span>最近更新</span><span style="text-align:right">操作</span></div>
         <div id="skill-list"></div>
-        <div class="summary-strip"><span>共 <b id="skill-count">0</b> 项演示技能</span><span>点开条目查看详情，不跳离当前空间</span><span class="push">技能池 · 小界资产</span></div>
+        <div class="summary-strip"><span>共 <b id="skill-count">0</b> 项演示技能</span><span>点开条目查看详情，不跳离当前空间</span><span class="push">评测方法库 · 小可资产</span></div>
       </section>
     </main>
 
     <main class="screen" id="govern-screen">
       <div class="page-head">
-        <div><span class="eyebrow">GOVERN / 03</span><h1>体验走查</h1><p class="lede">从待处理任务直接进入证据与结果；表格得到完整的横向空间。</p></div>
+        <div><span class="eyebrow">GOVERN / 03</span><h1>任务评测</h1><p class="lede">从待处理任务直接进入证据与结果；表格得到完整的横向空间。</p></div>
         <div class="head-actions"><button class="button primary" id="new-task">＋ 新建走查</button></div>
       </div>
       <p class="focus-line"><strong>今天需要处理 2 项</strong>：1 项运行异常，1 项等待复核。<button data-drawer="attention">查看待处理 →</button></p>
@@ -333,13 +333,13 @@
       <section class="list-surface" aria-label="走查任务列表">
         <div class="table-head govern-grid"><span>任务 / 检查范围</span><span>业务线</span><span>状态</span><span>最近运行</span><span>发现问题</span><span style="text-align:right">操作</span></div>
         <div id="task-list"></div>
-        <div class="summary-strip"><span>共 <b id="task-count">0</b> 项演示任务</span><span>状态使用文字与颜色共同表达</span><span class="push">体验走查 · 小界治理</span></div>
+        <div class="summary-strip"><span>共 <b id="task-count">0</b> 项演示任务</span><span>状态使用文字与颜色共同表达</span><span class="push">任务评测 · 小可治理</span></div>
       </section>
     </main>
 
     <main class="screen" id="placeholder-screen">
       <div class="page-head"><div><span class="eyebrow" id="placeholder-eyebrow">WORKSPACE</span><h1 id="placeholder-title">页面</h1><p class="lede">这一版先验证空间导航与三条核心路径。</p></div></div>
-      <div class="placeholder"><img id="placeholder-icon" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><h2>这个模块尚未展开</h2><p>入口保留在所属空间，方便判断分组是否顺手。回到「召唤小界」「技能池」或「体验走查」，可体验本轮的页面布局与侧边详情。</p></div>
+      <div class="placeholder"><img id="placeholder-icon" src="/joyally-design/xiaoke-platform/mark.svg" alt=""><h2>这个模块尚未展开</h2><p>入口保留在所属空间，方便判断分组是否顺手。回到「评测会话」「评测方法库」或「任务评测」，可体验本轮的页面布局与侧边详情。</p></div>
     </main>
   </div>
 
@@ -358,41 +358,41 @@
     const asset = {"account-object.webp":"/joyally-design/xiaoke-platform/mark.svg","benchmark-object.webp":"/joyally-design/xiaoke-platform/mark.svg","chat-object.webp":"/joyally-design/xiaoke-platform/mark.svg","evolve-object.webp":"/joyally-design/xiaoke-platform/mark.svg","experience-object.webp":"/joyally-design/xiaoke-platform/mark.svg","explore-object.webp":"/joyally-design/xiaoke-platform/mark.svg","government-object.webp":"/joyally-design/xiaoke-platform/mark.svg","joyally-skills-ink.png":"/joyally-design/xiaoke-platform/mark.svg","knowledge-object.webp":"/joyally-design/xiaoke-platform/mark.svg","rules-object.webp":"/joyally-design/xiaoke-platform/mark.svg","sandbox-object.webp":"/joyally-design/xiaoke-platform/mark.svg","service-object.webp":"/joyally-design/xiaoke-platform/mark.svg","skills-object.webp":"/joyally-design/xiaoke-platform/mark.svg"};
     const navigation = {
       execute: [
-        { label: '召唤小界', route: 'execute', icon: 'chat-object.webp' },
-        { label: '小南·链路探索', route: 'xiaonan', icon: 'explore-object.webp' },
-        { label: '小萌·自进化', route: 'evolve', icon: 'evolve-object.webp' }
+        { label: '评测会话', route: 'execute', icon: 'chat-object.webp' },
+        { label: '记录回放', route: 'xiaonan', icon: 'explore-object.webp' },
+        { label: '改进建议', route: 'evolve', icon: 'evolve-object.webp' }
       ],
       assets: [
-        { label: '技能池', route: 'assets', icon: 'skills-object.webp' },
-        { label: '小霜·知识库', route: 'knowledge', icon: 'knowledge-object.webp' },
+        { label: '评测方法库', route: 'assets', icon: 'skills-object.webp' },
+        { label: '交接知识库', route: 'knowledge', icon: 'knowledge-object.webp' },
         { label: '账号池', route: 'accounts', icon: 'account-object.webp' },
         { label: '沙箱池', route: 'sandboxes', icon: 'sandbox-object.webp' },
         { label: 'Joyally Skills', route: 'docs', icon: 'joyally-skills-ink.png' }
       ],
       govern: [
-        { label: '体验走查', route: 'govern', icon: 'experience-object.webp' },
-        { label: '平台规则巡检', route: 'rules', icon: 'rules-object.webp' },
-        { label: '客服提效', route: 'service', icon: 'service-object.webp' },
-        { label: '政府创单', route: 'government', icon: 'government-object.webp' },
-        { label: '小界的评测', route: 'benchmark', icon: 'benchmark-object.webp' }
+        { label: '任务评测', route: 'govern', icon: 'experience-object.webp' },
+        { label: '知识条目巡检', route: 'rules', icon: 'rules-object.webp' },
+        { label: '引用复核', route: 'service', icon: 'service-object.webp' },
+        { label: '交接验收', route: 'government', icon: 'government-object.webp' },
+        { label: '评测集', route: 'benchmark', icon: 'benchmark-object.webp' }
       ]
     };
     const spaceNames = { execute: '执行空间', assets: '资产空间', govern: '治理空间' };
     const skills = [
-      { name: '示例机票优惠券核对', desc: '核对机票优惠券是否生效', category: '机票', owner: '小界', date: '今天 10:25', recent: true, mine: true },
-      { name: '订单详情页价格检查', desc: '对比优惠使用前后的应付金额', category: '订单', owner: '小南', date: '昨天 17:40', recent: true, mine: false },
-      { name: '酒店入住信息核对', desc: '检查入住人、日期与房型是否一致', category: '酒店', owner: '小界', date: '11 月 11 日', recent: false, mine: true },
-      { name: '客服入口可达性走查', desc: '检查页面入口和首轮反馈', category: '客服', owner: '小界', date: '11 月 10 日', recent: false, mine: false },
-      { name: '退改签规则页面核对', desc: '确认规则展示与关键链接', category: '规则', owner: '小霜', date: '11 月 8 日', recent: false, mine: false },
-      { name: '搜索结果首屏巡检', desc: '检查首屏信息与筛选反馈', category: '搜索', owner: '小南', date: '11 月 6 日', recent: false, mine: true }
+      { name: '交接记录别名复核', desc: '比较「换班」与「交接班」的检索命中', category: '检索', owner: '小可', date: '今天 10:25', recent: true, mine: true },
+      { name: '回执字段比对', desc: '逐项比对调用记录和最终回执', category: '回执', owner: '小南', date: '昨天 17:40', recent: true, mine: false },
+      { name: '交接摘要溯源', desc: '逐句核对摘要是否附有原始记录', category: '摘要', owner: '小可', date: '11 月 11 日', recent: false, mine: true },
+      { name: '追踪引用证据', desc: '定位引用片段并验证来源', category: '引用', owner: '小可', date: '11 月 10 日', recent: false, mine: false },
+      { name: '交接字段核对', desc: '确认规则展示与关键链接', category: '规则', owner: '小霜', date: '11 月 8 日', recent: false, mine: false },
+      { name: '同义问句对照', desc: '检查首屏信息与筛选反馈', category: '搜索', owner: '小南', date: '11 月 6 日', recent: false, mine: true }
     ];
     const tasks = [
-      { name: '机票优惠券下单链路走查', desc: '优惠券入口、价格与提交前状态', team: '机票', status: '运行异常', tone: 'red', date: '今天 10:25', issues: '待确认 1', attention: true, active: false },
-      { name: '酒店详情页移动端走查', desc: '房型与入住信息核对', team: '酒店', status: '待复核', tone: 'amber', date: '今天 09:18', issues: '发现 2 项', attention: true, active: false },
-      { name: '客服咨询入口周期走查', desc: '入口可达性与首次响应', team: '客服', status: '运行中', tone: '', date: '今天 08:40', issues: '—', attention: false, active: true },
-      { name: '订单支付结果页检查', desc: '状态说明与下一步指引', team: '订单', status: '已完成', tone: '', date: '昨天 16:12', issues: '发现 0 项', attention: false, active: false },
-      { name: '机票搜索筛选项巡检', desc: '筛选结果与重置反馈', team: '机票', status: '运行中', tone: '', date: '昨天 14:30', issues: '—', attention: false, active: true },
-      { name: '退改签规则展示检查', desc: '关键条款与辅助说明', team: '规则', status: '已完成', tone: '', date: '11 月 10 日', issues: '发现 1 项', attention: false, active: false }
+      { name: '回放交接记录的两次检索', desc: '原查询、条目别名与两次命中结果', team: '检索', status: '运行异常', tone: 'red', date: '今天 10:25', issues: '待确认 1', attention: true, active: false },
+      { name: '核对交接摘要的来源', desc: '摘要中的陈述与引用来源', team: '摘要', status: '待复核', tone: 'amber', date: '今天 09:18', issues: '发现 2 项', attention: true, active: false },
+      { name: '检查引用记录可读性', desc: '引用条目和原记录对应关系', team: '引用', status: '运行中', tone: '', date: '今天 08:40', issues: '—', attention: false, active: true },
+      { name: '比对工具回执', desc: '状态说明与下一步指引', team: '回执', status: '已完成', tone: '', date: '昨天 16:12', issues: '发现 0 项', attention: false, active: false },
+      { name: '重放相近问句', desc: '筛选结果与重置反馈', team: '检索', status: '运行中', tone: '', date: '昨天 14:30', issues: '—', attention: false, active: true },
+      { name: '核验交接记录格式', desc: '关键条款与辅助说明', team: '规则', status: '已完成', tone: '', date: '11 月 10 日', issues: '发现 1 项', attention: false, active: false }
     ];
     const state = { space: 'execute', route: 'execute', skillFilter: 'all', taskFilter: 'all', skillQuery: '', taskQuery: '', skillReverse: false, drawer: null, command: false };
     const byId = id => document.getElementById(id);
@@ -481,7 +481,7 @@
       if (type === 'history') {
         eyebrow.textContent = 'EXECUTE / RECENT';
         title.textContent = '会话历史';
-        body.innerHTML = '<p>当前空间只展示与执行相关的最近工作。</p><button class="history-item" data-close-to="execute"><strong>示例机票优惠券核对</strong><small>今天 10:25 · 正在核对价格</small></button><button class="history-item" data-close-to="execute"><strong>订单详情页价格检查</strong><small>昨天 17:40 · 已完成</small></button><button class="history-item" data-close-to="execute"><strong>搜索结果首屏巡检</strong><small>11 月 11 日 · 已完成</small></button>';
+        body.innerHTML = '<p>当前空间只展示与执行相关的最近工作。</p><button class="history-item" data-close-to="execute"><strong>交接记录别名复核</strong><small>今天 10:25 · 正在比对命中结果</small></button><button class="history-item" data-close-to="execute"><strong>回执字段比对</strong><small>昨天 17:40 · 已完成</small></button><button class="history-item" data-close-to="execute"><strong>同义问句对照</strong><small>11 月 11 日 · 已完成</small></button>';
       } else if (type === 'recent') {
         eyebrow.textContent = state.space.toUpperCase() + ' / RECENT';
         title.textContent = '最近工作';
@@ -493,7 +493,7 @@
       } else if (type === 'evidence') {
         eyebrow.textContent = 'EXECUTE / EVIDENCE';
         title.textContent = '运行证据';
-        body.innerHTML = '<p>本次核对的演示过程。实际产品中这里承载页面截图、日志和结论。</p><ol class="timeline"><li><strong>识别核对目标</strong><small>10:24 · 优惠券生效与应付价格</small></li><li><strong>定位优惠券入口</strong><small>10:25 · 已记录入口页面状态</small></li><li><strong>核对下单价格</strong><small>进行中 · 等待页面结果</small></li></ol><div class="result-note">证据内容为布局演示，不代表真实执行结果。</div>';
+        body.innerHTML = '<p>本次核对的演示过程。实际产品中这里承载页面截图、日志和结论。</p><ol class="timeline"><li><strong>识别核对目标</strong><small>10:24 · 两种问法是否命中同一条目</small></li><li><strong>读取条目 K-014</strong><small>10:25 · 已找到原始交接条目</small></li><li><strong>比对两次查询</strong><small>进行中 · 核实未命中的别名</small></li></ol><div class="result-note">证据内容为布局演示，不代表真实执行结果。</div>';
       } else if (type === 'skill') {
         const skill = skills.find(entry => entry.name === itemName);
         eyebrow.textContent = 'ASSETS / SKILL';

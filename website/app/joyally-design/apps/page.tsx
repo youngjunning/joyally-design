@@ -57,7 +57,7 @@ export default function AppsPage() {
 
 
 
-      <div className="jyd-app-end"><span>想试试小可怎样复盘任务？</span><Link href="/joyally-design/layouts">体验小可的三种布局 <span aria-hidden="true">→</span></Link></div>
+      <div className="jyd-app-end"><span>想看小可的工作台怎样布局？</span><Link href="/joyally-design/layouts">浏览十种工作台布局 <span aria-hidden="true">→</span></Link></div>
     </div>
   </main>;
 }
