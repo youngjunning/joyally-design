@@ -21,7 +21,7 @@ Joyally Design 是跨平台的设计方法与实现契约：从产品目标、�
 | H5 页面 | [H5 界面](h5-ui.md)；Joyally 自有 React 新界面使用 shadcn/ui，非 React 或存量项目沿用现有组件基础 |
 | 中后台／工作台（Next.js Web） | Joyally 自有中后台与可交互 Demo 使用 Next.js App Router；读 [React 设计系统](react-design-system.md) 与[工作台](web-dashboard.md)。基础控件来自项目维护的 Joyally 组件库，使用 shadcn/ui 作为组件基线；同时按页面任务实际接入 Magic UI 组件，承担信息呈现或操作反馈的明确职责。不能只用原生 HTML、CSS、JavaScript 仿造产品界面。存量非 Next.js 项目的框架迁移单独评估 |
 | 落地页（含官网首页、产品介绍页） | [Landing page](web-landing-page.md)；按实际平台选组件基础，需要展示或交互动效时再考虑 Magic UI、React Bits；制作产品界面演示、Banner 或 Bento 展示素材时读 [StageShow 接入](stageshow.md) |
-| Chrome 扩展 | [扩展专项](chrome-extension-ui.md)；Joyally 自有新扩展默认 Manifest V3 + TypeScript + WXT，界面使用 Tailwind CSS + daisyUI；存量扩展沿用成熟技术栈与组件基础，所有面向用户的交互控件都须有完整组件样式 |
+| Chrome 扩展 | [扩展专项](chrome-extension-ui.md)；Joyally 自有新扩展默认 Manifest V3 + TypeScript + WXT，以 Web Awesome Core 承载交互控件；存量扩展沿用成熟技术栈与组件基础，所有面向用户的交互控件都须有完整组件样式 |
 | Chrome 扩展图标 | `joyally-icons`；本 Skill 只负责扩展页面视觉系统与图标在页面中的集成 |
 
 按交付场景选组件基础：Joyally Design 自有的 Next.js Web 产品界面在本地维护 shadcn/ui 基线和 Joyally 业务组合组件，中后台及其可交互 Demo 同时接入合适的 Magic UI 组件；HTML 报告、静态介绍页和 HTML PPT 仍按各自交付模式处理。H5 与 Chrome 扩展的新界面按平台路径处理触控、尺寸、CSP 和打包；存量其他项目先沿用已有组件体系并按获准范围升级。验收时核对组件源码、导入、实际渲染状态和关键交互，不把安装依赖或手写相似外观当成接入。
