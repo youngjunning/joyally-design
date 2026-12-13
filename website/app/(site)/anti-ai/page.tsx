@@ -4,13 +4,20 @@ import './anti-ai.css';
 
 export const metadata: Metadata = {
   title: '去 AI 味 · Joyally Design',
-  description: '从任务、内容、结构、交互与视觉检查模板感：七类常见问题及场景细则。',
+  description: '从任务、内容、结构、交互与视觉检查模板感：四处画面精修、七类常见问题及场景细则。',
 };
 
 const workflow = [
   { number: '01', title: '先定方向', detail: '写清谁在用、要处理什么、首屏先看什么，以及品牌、组件和设备约束；选一个有产品依据的视觉方向。' },
   { number: '02', title: '带着约束生成', detail: '把方向与界面需求一起交给 Codex，让容器、装饰和文案各有职责；先完成一个方向的首屏。' },
   { number: '03', title: '对照画面复核', detail: '保持同一内容与视口，检查下方七类问题及场景细则；发现问题后按内容、结构、交互、视觉的顺序修正。' },
+];
+
+const craftPasses = [
+  { number: '01', title: '间距与对齐', detail: '同级内容检查边界、基线和间距关系；有主次权重时保留有理由的不等宽。' },
+  { number: '02', title: '视觉降噪', detail: '彩色外框、光效和阴影逐一说明职责；保留品牌、状态和焦点所需的强调。' },
+  { number: '03', title: '图标与图表', detail: '功能图标要能识别；图表保留真实点位、单位、图例和异常，装饰不改变数据含义。' },
+  { number: '04', title: '字体与文案', detail: '口号改成对象和动作；金额、时间与指标检查位数、单位、对齐及更新时的跳动。' },
 ];
 
 const checks = [
@@ -117,6 +124,7 @@ const sources = [
   { title: 'USWDS · 卡片的使用边界', url: 'https://designsystem.digital.gov/components/card/' },
   { title: 'W3C · 不只靠颜色传达信息', url: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html' },
   { title: 'oil欧呦 · 如何使用 AI 做出有高级感的设计（文案示例）', url: 'https://www.bilibili.com/video/av117608837946786' },
+  { title: '吴哲轩 Chris · chris-skills / de-ai-ui（MIT）', url: 'https://github.com/tinydesign-wq/chris-skills/tree/16a248fb9cab6c9ebb033fe638c5f867304c4d50' },
 ];
 
 export default function AntiAiPage() {
@@ -137,6 +145,11 @@ export default function AntiAiPage() {
       <div className="jyd-section-head"><div><h2 id="jyd-anti-workflow-title">从方向到画面</h2></div><p>写界面前锁定任务，交付时用真实画面复核。</p></div>
       <ol>{workflow.map(step => <li key={step.number}><span className="jyd-anti-number">{step.number}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}</ol>
       <div className="jyd-anti-workflow-prompt"><strong>给 Codex 的约束</strong><p>谁使用、处理什么对象、首屏先看什么依据、主动作是什么？沿用项目品牌与组件，选一个有产品依据的方向；让容器、文案和装饰各有职责，再按真实画面修正。</p><a href="https://github.com/youngjunning/joyally-design/blob/main/references/anti-ai-taste.md" target="_blank" rel="noreferrer">查看反模板感检查 ↗</a></div>
+    </section>
+
+    <section className="jyd-anti-craft" aria-labelledby="jyd-anti-craft-title">
+      <div className="jyd-section-head"><div><h2 id="jyd-anti-craft-title">画面精修的四处检查</h2></div><p>借鉴 chris-skills 的四步顺序，按当前产品的任务、品牌和数据判断；不套固定色板或像素值。</p></div>
+      <ol>{craftPasses.map(pass => <li key={pass.number}><span className="jyd-anti-number">{pass.number}</span><h3>{pass.title}</h3><p>{pass.detail}</p></li>)}</ol>
     </section>
 
     <section className="jyd-anti-checks" id="checks" aria-labelledby="jyd-anti-checks-title">

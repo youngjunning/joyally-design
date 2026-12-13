@@ -15,6 +15,7 @@
 | Awesome DESIGN.md 的设计语言分析集合 | 用外部分析发现可比较的结构、角色和规则，并检查一份设计规范是否覆盖方向、颜色角色、字体、布局、深度、形状、组件、响应式与已知缺口 | 集合中的文件是对公开画面的第三方分析，不是品牌官方规范；必须回到当前网站或官方资料复核，不能复制品牌身份、商标、专有字体或整套视觉 |
 | shadcn/ui 的 open code 与 Registry | 把组件源码作为目标项目本地拥有、可读可改的实现基础；从真实组件与组合控件建立页面，再映射项目语义 tokens 与状态 | 组件库不替代页面结构、内容策略与品牌方向；安装和更新前后都读本地差异，不能用 Registry 覆盖项目已经形成的业务变体 |
 | Impeccable 的技术检测、设计评审与 `DESIGN.md` 提炼 | 把可确定检测、视觉判断和真实任务结果分开；检测命中先核对上下文，例外必须有当前产品依据；从代码、组件和渲染结果提炼规范并保留来源与缺口 | 未运行的检测不写成通过，零命中不等于设计合格；不接入上游 CLI、hooks、遥测或存储，除非用户另行要求并完成安装与隐私评估 |
+| chris-skills 的四步 UI 精修 | 在反模板感检查里补同级对齐、视觉降噪、图表语义与数值排版的可观察验收；以具体画面问题决定修订 | 不采用固定 8px 倍数、90/8/2 配色比例、全局禁用 Emoji、指定字体或强制平滑曲线；品牌、数据和平台约束优先 |
 
 ## 做成一张采用账
 
@@ -37,10 +38,11 @@
 
 ## 本轮研究快照
 
-以下提交于 2026-11-21 回读，只作为本页方法来源，不表示安装或整体采用：
+前五项于 2026-11-21 回读，chris-skills 于 2026-12-14 回读。以下提交只作为本页方法来源，不表示安装或整体采用：
 
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/f6b76575f949707b4e3c37cd86cb44b0b98643e8)，Leon Lin，MIT。
 - [Impeccable](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c)，Paul Bakaus 与贡献者，Apache-2.0；Joyally Design 既有改编来源与许可证仍见 `legal/quality-guidance/`。
 - [shadcn/ui](https://github.com/shadcn-ui/ui/tree/bfa64ff4d1cb7317d2403ecb176df6826d4caffc)，shadcn，MIT。
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/f76d1653d7467fc11fb9d9d79295a421c92ab958)，Next Level Builder，MIT。
 - [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb)，VoltAgent，MIT；其中各品牌身份仍归相应权利人。
+- [chris-skills / de-ai-ui](https://github.com/tinydesign-wq/chris-skills/tree/16a248fb9cab6c9ebb033fe638c5f867304c4d50)，吴哲轩 Chris，MIT；2026-12-14 核对，采用点见[反模板感检查](anti-ai-taste.md#借鉴-chris-skills-的四处精修)，只研究方法，不含上游代码或资产。
