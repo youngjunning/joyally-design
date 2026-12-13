@@ -22,9 +22,9 @@ Joyally 自有**新扩展**默认使用 Manifest V3、TypeScript 和 [WXT](https
 
 | UI 组织方式 | 选择条件 | 样式与交付约束 |
 | --- | --- | --- |
-| 原生 DOM + TypeScript | 少量视图、表单、状态和事件；新扩展的默认起点 | 使用下文的 Web Awesome Core 控件与项目语义 tokens；不逐页手写基础控件 |
-| [Lit](https://lit.dev/docs/) Web Components | 需要跨入口复用产品特有组件，或网页内浮层特别需要组件级样式隔离 | 优先组合已有 Web Awesome 控件；Lit 的 Shadow DOM 不会自动接收页面级样式，须核对主题变量、局部样式与真实渲染 |
-| [Svelte](https://svelte.dev/docs/svelte/overview) | 有较多相互联动的状态和组件，希望由编译器生成界面更新代码 | 使用 WXT 的 Svelte 集成，仍沿用同一 Web Awesome Core 组件基础 |
+| 原生 DOM + TypeScript | 少量视图、表单、状态和事件；新扩展的默认起点 | 先比较下文的 Preline UI 与项目已有组件，不逐页手写基础控件 |
+| [Lit](https://lit.dev/docs/) Web Components | 需要跨入口复用产品特有组件，或网页内浮层特别需要组件级样式隔离 | 自有组件使用语义 tokens；引入第三方 Web Components 前验收主题与实际画面，Shadow DOM 不会自动接收页面级样式 |
+| [Svelte](https://svelte.dev/docs/svelte/overview) | 有较多相互联动的状态和组件，希望由编译器生成界面更新代码 | 使用 WXT 的 Svelte 集成；需要可定制的完整组件时优先试 shadcn-svelte |
 
 React、Vue 等适合已有代码复用、团队现行标准或特定组件依赖；仅有一个 popup 不构成采用它们的理由。先确认当前项目的源码、维护者熟悉度和需要复用的组件，再固定选择。
 
@@ -34,11 +34,15 @@ Manifest V3 的 background 是事件驱动的 service worker，不能把持久�
 
 ## 组件基础
 
-Joyally 自有 Chrome 扩展新界面的 popup、options、side panel 和独立页默认使用 [Web Awesome Core](https://webawesome.com/docs/) 的 Web Components。按实际用到的控件引入按钮、输入、[Select](https://webawesome.com/docs/components/select/)、[Dropdown](https://webawesome.com/docs/components/dropdown)、对话框等；布局用其工具类或项目 CSS，不为基础布局额外强制引入 Tailwind。Web Awesome Core 采用 [MIT 许可](https://webawesome.com/license)，分发时保留许可声明；Pro 组件不在默认基线内。原生 DOM、Lit、Svelte、React 与 Vue 都可组合这些标准自定义元素，框架只决定页面组织方式。
+不要把“组件行为完整”等同于“外观符合品牌”，也不要替用户给所有扩展选同一套 UI。先用同一份真实长度内容，在 popup 与最长流程所在入口比较候选的按钮、表单、打开的选择器、弹层和空／错误状态；核对品牌 tokens、改造成本、安装包与许可，再定一套组件基础：
 
-这次选择组件库的关键是展开态：daisyUI 的 [Select](https://daisyui.com/components/select/)给原生 `<select>` 加样式，其系统绘制的选项面板仍可能与页面不一致；Web Awesome 的 Select 和 Dropdown 则提供由组件控制的展开面板、选值和键盘行为。使用前仍要在目标 Chrome 实测打开、滚动、焦点、表单值和视口边缘，不能只凭组件文档断言通过。需要可搜索 Combobox 时先核对 Core 组件目录；它不包含在默认基线中，不自动引入 Pro。品牌样式从项目语义 tokens 映射到 Web Awesome 主题变量和组件可定制部位，不直接采用默认皮肤作为最终设计。
+| 候选 | 适用范围 | 必须核对 |
+| --- | --- | --- |
+| [Preline UI](https://preline.co/docs/) | 原生 DOM + TypeScript，希望比 daisyUI 有更多现成的页面模式、交互插件与视觉样板 | Tailwind 构建与 JS 初始化；[Advanced Select](https://preline.co/docs/components/advanced-select.html)等插件的展开态、键盘与包体；[MIT 与 Fair Use 双许可](https://preline.co/docs/license.html)是否适合目标项目 |
+| [shadcn-svelte](https://www.shadcn-svelte.com/docs/components/select) + [Bits UI](https://bits-ui.com/docs/components/select) | 接受 Svelte，希望沿用 shadcn 风格并能改组件源码 | WXT 的 Svelte 集成、组件依赖、Popup 体积与内容脚本隔离；Select 的键盘、焦点与选值回填 |
+| [mdui 2](https://www.mdui.org/en/) | 原生 Web Components，产品视觉明确适合 Material 3 | Material 视觉是否匹配品牌；[Select](https://www.mdui.org/en/docs/2/components/select)的主题、展开态、键盘和本地打包 |
 
-存量扩展已有成熟组件体系时先沿用，不为统一名称强制迁移；本次新增或触达的控件必须继续使用该体系的组件或完整变体。只有现有基础无法满足需求且迁移范围已经确认时才切换组件库。项目已采用 Tailwind CSS + daisyUI 时可继续使用，但原生 Select 的展开态必须验收；需要统一控制选项面板时，优先采用项目现有的成熟自定义选择器，或评估 Web Awesome Core 的局部引入，避免同时建立两套完整组件基线。
+daisyUI 可继续用于存量项目或用户喜欢其外观的新项目，但它的 [Select](https://daisyui.com/components/select/)仍基于原生 `<select>`；需要统一控制选项面板时选现有成熟自定义组件或上述候选的行为组件。Web Awesome Core 也可以用于项目认可其视觉的场景，不再作为 Joyally 扩展的默认 UI。不得为了一个下拉框把两套完整组件库装进同一页面。
 
 ## 控件外观硬门禁
 
@@ -46,7 +50,7 @@ Joyally 自有 Chrome 扩展新界面的 popup、options、side panel 和独立�
 
 浏览器或操作系统拥有的内部表面不冒充可完全换肤：原生日期／时间／颜色面板、文件选择器、`select` 展开菜单、Chrome 权限弹窗和工具栏菜单可能仍由 Chrome 或系统绘制。先完整设计调用它们的外层控件；产品确实要求控制内部画面时，改用具备键盘、焦点、读屏和恢复行为的成熟自定义组件，并单独验收，不以隐藏默认箭头或 `appearance: none` 充当完成。
 
-从 npm 只引入实际使用的 Web Awesome Core 组件和样式，核对构建后的包体、字体、图标与许可文件。若存量项目使用 Tailwind，状态或变体 class 应使用可静态发现的完整字符串映射，不用 `btn-${state}`、`bg-${color}` 一类运行时拼接；生成的 CSS 随安装包本地提供。安装方式以当前组件官方文档和项目锁文件为准，不照抄旧版配置。
+从 npm 只引入实际使用的组件、插件和样式，核对构建后的包体、字体、图标与许可文件。使用 Tailwind 时，状态或变体 class 应使用可静态发现的完整字符串映射，不用 `btn-${state}`、`bg-${color}` 一类运行时拼接；生成的 CSS 随安装包本地提供。安装方式以当前组件官方文档和项目锁文件为准，不照抄旧版配置。
 
 扩展页面中的生成 CSS、脚本、字体和图标随 Manifest V3 安装包本地提供，不在运行时从 CDN 加载代码。构建产物只包含本扩展实际使用的样式与资源；核对打包清单、CSP 和相对路径。
 
