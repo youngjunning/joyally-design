@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "website/out",
+  "redirects": [
+    { "source": "/joyally-design", "destination": "/", "permanent": true },
+    { "source": "/joyally-design/:path*", "destination": "/:path*", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/grid",

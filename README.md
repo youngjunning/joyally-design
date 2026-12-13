@@ -2,7 +2,7 @@
 
 Joyally Design 是给 Codex 等编程 Agent 用的设计技能（Skill）。在自己的项目里，你可以让它做一个能操作的页面、改进一段难用的流程，或评审现有界面。手头只有文稿和数据时，也可以用它做 HTML 报告、演示稿和分享卡片。
 
-[设计官网](https://joyally-design.youngjunning.com/) · [使用手册](https://joyally-design.vercel.app/guide.html) · [按任务找示例](https://joyally-design.vercel.app/joyally-design/examples/)
+[设计官网](https://joyally-design.youngjunning.com/) · [使用手册](https://joyally-design.youngjunning.com/guide.html) · [按任务找示例](https://joyally-design.youngjunning.com/examples/)
 
 ## 快速上手
 
@@ -18,7 +18,7 @@ npx skills add youngjunning/joyally-design -g
 
 **3. 打开生成的页面，记一笔午餐费。** 先留空金额点保存，再输入 28 元、选择餐饮并保存。看看错误提示是否清楚、账单里是否出现这笔支出。想调整哪里，直接在原对话里指出来。
 
-想先体验成品，可以打开「日日有数」试记一笔。它带有虚构账单，你新加的记录保存在当前浏览器。[打开记账应用](https://joyally-design.vercel.app/joyally-design/apps/ledger-h5/index.html)
+想先体验成品，可以打开「日日有数」试记一笔。它带有虚构账单，你新加的记录保存在当前浏览器。[打开记账应用](https://joyally-design.youngjunning.com/apps/ledger-h5/index.html)
 
 ## 用在自己的项目里
 
@@ -36,9 +36,9 @@ npx skills add youngjunning/joyally-design -g
 
 ## 看成品和设计方法
 
-- **比较布局** — 打开小可的五个交互原型和五个工作台结构样例；在夜间复盘里，用同一条线索比较收件箱、证据对照台与交接看板。[工作台布局](https://joyally-design.vercel.app/joyally-design/layouts/) · [交互网格练习](https://joyally-design.vercel.app/grid)
-- **选择视觉风格** — 浏览十套主题的配色、构图和参考画面，再看组件在界面里的状态。[视觉语言](https://joyally-design.vercel.app/joyally-design/foundations/) · [组件示例](https://joyally-design.vercel.app/joyally-design/components/)
-- **把材料做成成品** — 打开客服周报核对结论与数据，或逐页播放一次项目汇报。[客服响应复盘](https://joyally-design.vercel.app/samples/report.html) · [六页演示稿](https://joyally-design.vercel.app/samples/deck.html)
+- **比较布局** — 打开小可的五个交互原型和五个工作台结构样例；在夜间复盘里，用同一条线索比较收件箱、证据对照台与交接看板。[工作台布局](https://joyally-design.youngjunning.com/layouts/) · [交互网格练习](https://joyally-design.youngjunning.com/grid)
+- **选择视觉风格** — 浏览十套主题的配色、构图和参考画面，再看组件在界面里的状态。[视觉语言](https://joyally-design.youngjunning.com/foundations/) · [组件示例](https://joyally-design.youngjunning.com/components/)
+- **把材料做成成品** — 打开客服周报核对结论与数据，或逐页播放一次项目汇报。[客服响应复盘](https://joyally-design.youngjunning.com/samples/report.html) · [六页演示稿](https://joyally-design.youngjunning.com/samples/deck.html)
 
 ## 在本地运行
 

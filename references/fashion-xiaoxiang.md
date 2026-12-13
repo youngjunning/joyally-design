@@ -11,4 +11,4 @@
 
 网站主题标识为 `fashion-tweed`，演示稿标识为 `xiaoxiang`。产品可复用[浅色与深色语义样本](../assets/xiaoxiang-theme.tokens.json)。
 
-[小可平台形象提案](https://joyally-design.youngjunning.com/joyally-design/xiaoke-platform/index.html)采用香奈儿精致风。单幅平台标记与留白构成首屏，工作台预览和形象说明沿同一阅读顺序展开。
+[小可平台形象提案](https://joyally-design.youngjunning.com/xiaoke-platform/index.html)采用香奈儿精致风。单幅平台标记与留白构成首屏，工作台预览和形象说明沿同一阅读顺序展开。
