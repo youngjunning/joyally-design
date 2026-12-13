@@ -4,10 +4,22 @@ import * as React from "react"
 import { Button } from "@/components/joyally/ui/button"
 import { Toaster } from "@/components/joyally/ui/sonner"
 import { Toaster as ShadcnToaster } from "@/components/joyally/ui/toast"
-import { componentCount, componentGroups } from "./catalog"
+import { componentGroups } from "./catalog"
 import { isSceneTheme, type SceneTheme } from "../scene-theme"
 
 const ComponentPreviews = React.lazy(() => import("./component-previews"))
+
+const additionalPreviews: Partial<Record<(typeof componentGroups)[number]["id"], readonly (readonly [string, string])[]>> = {
+  data: [["data-table", "数据表格"]],
+  form: [["date-picker", "日期选择器"]],
+  content: [["typeset", "阅读排版"]],
+}
+
+const directory = componentGroups.map(group => ({
+  ...group,
+  items: [...group.items, ...(additionalPreviews[group.id] ?? [])],
+}))
+const previewCount = directory.reduce((count, group) => count + group.items.length, 0)
 
 export default function ComponentGallery() {
   const [previewsVisible, setPreviewsVisible] = React.useState(false)
@@ -45,11 +57,9 @@ export default function ComponentGallery() {
         <div><h2 id="jyd-catalog-title">按用途浏览</h2><p>点击条目查看可操作预览和源码。</p></div>
         <div className="jyd-gallery-controls" aria-label="预览外观"><div className="jyd-appearance-control"><span id="jyd-mode-label">明暗模式</span><div className="jyd-segment" role="group" aria-labelledby="jyd-mode-label"><button type="button" aria-pressed={mode === "light"} onClick={() => setMode("light")}>浅色</button><button type="button" aria-pressed={mode === "dark"} onClick={() => setMode("dark")}>深色</button></div></div></div>
       </div>
-      <div className="jyd-catalog-grid">{componentGroups.map(group => <section className="jyd-catalog-group" key={group.id}><div className="jyd-catalog-group-head"><h3>{group.title}</h3><span>{group.items.length} 个</span></div><p>{group.description}</p><div className="jyd-catalog-items">{group.items.map(([slug, label]) => <a key={slug} href={`#preview-${slug}`}><span>{label}</span><code>{slug}</code><span aria-hidden="true">↘</span></a>)}</div></section>)}</div>
-      <div className="jyd-compositions"><strong>组合与排版</strong><a href="#preview-data-table">Data Table：搜索、排序、分页、空状态 ↘</a><a href="#preview-date-picker">Date Picker：日期选择与中文格式 ↘</a><a href="#preview-typeset">Typeset：阅读排版 ↘</a></div>
-      <p className="jyd-catalog-coverage">官方 Components 目录的 66 个条目均有对应实现；Toast 使用 Base UI 版本，Sonner 作为本站既有通知组件保留。<a href="https://ui.shadcn.com/docs/components" target="_blank" rel="noreferrer">查看官方组件目录 ↗</a></p>
+      <div className="jyd-catalog-grid">{directory.map(group => <section className="jyd-catalog-group" key={group.id}><div className="jyd-catalog-group-head"><h3>{group.title}</h3><span>{group.items.length} 个</span></div><p>{group.description}</p><div className="jyd-catalog-items">{group.items.map(([slug, label]) => <a key={slug} href={`#preview-${slug}`}><span>{label}</span><code>{slug}</code><span aria-hidden="true">↘</span></a>)}</div></section>)}</div>
     </section>
-    <section className="jyd-previews-entry" id="jyd-previews"><div><span className="jyd-overline">LIVE PREVIEWS</span><h2>逐个预览已接入组件</h2><p>{componentCount + 3} 个预览按需载入；也可以从上方目录直接进入指定组件。</p></div><Button type="button" variant="outline" aria-expanded={previewsVisible} onClick={() => setPreviewsVisible(true)}>{previewsVisible ? "预览已展开" : `展开 ${componentCount + 3} 个预览`}</Button></section>
+    <section className="jyd-previews-entry" id="jyd-previews"><div><span className="jyd-overline">LIVE PREVIEWS</span><h2>逐个预览已接入组件</h2><p>{previewCount} 个预览按需载入；也可以从上方目录直接进入指定组件。</p></div><Button type="button" variant="outline" aria-expanded={previewsVisible} onClick={() => setPreviewsVisible(true)}>{previewsVisible ? "预览已展开" : `展开 ${previewCount} 个预览`}</Button></section>
     {previewsVisible && <React.Suspense fallback={<p className="jyd-previews-loading" role="status">正在载入组件预览…</p>}><ComponentPreviews /></React.Suspense>}
   </div>
 }

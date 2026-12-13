@@ -403,7 +403,7 @@ body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option-check { color: 
   font-family: var(--font-hand), system-ui, sans-serif;
   padding: var(--ll-canvas-gutter);
 }
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(.jyd-library-catalog,.jyd-catalog-group,.jyd-preview-group,.jyd-preview-card,.jyd-previews-entry,.jyd-compositions,.jyd-workbench) {
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(.jyd-library-catalog,.jyd-catalog-group,.jyd-preview-group,.jyd-preview-card,.jyd-previews-entry,.jyd-workbench) {
   border-color: var(--ll-pencil-mark);
   border-radius: 3px 6px 2px 5px;
   background-color: var(--ll-paper);
