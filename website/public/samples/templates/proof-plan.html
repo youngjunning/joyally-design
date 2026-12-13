@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Joyally Design · SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+     复制后可修改正文、示例数据与下方样式。许可 https://polyformproject.org/licenses/noncommercial/1.0.0 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>合稿 · 团队审稿方案 · Joyally Design 模板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    h1,h2,h3,p,figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    button,input,select { font: inherit; }
+    .wrap { width: min(90%,1152px); margin-inline: auto; }
+    .mast,.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .mast { padding-block: 18px; border-bottom: 1px solid currentColor; }
+    .mast strong { font-size: 19px; }
+    .mast a,.foot { font-size: 13px; }
+    .foot { padding-block: 22px; border-top: 1px solid currentColor; }
+    .mono { font: 600 12px/1.5 ui-monospace,monospace; letter-spacing: .09em; }
+    details summary { cursor: pointer; }
+    @media (max-width: 620px) { .wrap { width: 89%; } .mast { padding-block: 12px; } }
+    body { background:#1c2928; color:#f4f4e8; }
+    .mast,.foot { border-color:#65746b; }
+    .offer { display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,105px); align-items:center; padding-block:clamp(38px,6vw,90px); }
+    h1 { font-size:clamp(42px,5.7vw,88px); line-height:1.13; letter-spacing:-.065em; }
+    .story p { max-width:27em; margin-block:22px; color:#c8d2c9; }
+    .story a { color:#d7f886; }
+    .quote { background:#dcf99c; color:#1c2928; padding:clamp(22px,3.6vw,52px); border-radius:3px; }
+    .quote h2 { font-size:19px; }
+    .amount { display:block; padding:16px 0 20px; border-bottom:1px solid #799857; font:650 clamp(38px,5.5vw,78px)/1.2 ui-monospace,monospace; letter-spacing:-.06em; overflow-wrap:anywhere; }
+    .amount small { font:500 15px/1.3 system-ui,sans-serif; letter-spacing:0; }
+    .controls { display:grid; gap:12px; margin-top:22px; }
+    .controls label { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    select { border:1px solid #536e48; background:#efffce; color:#19271a; padding:5px 10px; min-height:40px; border-radius:3px; }
+    .formula { margin-top:18px; font-size:14px; }
+    #included { padding-block:22px 48px; border-top:1px solid #65746b; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:18px; }
+    .features p { color:#c8d2c9; }
+    @media(max-width:720px){.offer,.features {grid-template-columns:1fr;}.features {gap:16px;} }
+  </style>
+</head>
+<body>
+  <header class="wrap mast"><strong>合稿 / Proofroom</strong><a href="https://joyally-design.youngjunning.com/joyally-design/landing-pages/#templates">落地页模板 ↗</a></header>
+  <main class="wrap">
+
+    <section class="offer"><div class="story"><h1>每次审稿，<br>都有定稿。</h1><p>把批注、修订和签核留在一份稿件里。先按编辑人数算一笔账，再决定采用哪种结算周期。</p><a href="#included">查看方案包含的功能 ↓</a></div>
+      <div class="quote"><h2>团队费用试算</h2><output class="amount" id="total" for="seats cycle" aria-live="polite">¥240<small> / 月</small></output>
+        <div class="controls"><label for="seats">编辑席位<select id="seats"><option value="3">3 人</option><option value="5" selected>5 人</option><option value="10">10 人</option><option value="20">20 人</option></select></label>
+        <label for="cycle">结算周期<select id="cycle"><option value="month">按月结算</option><option value="year">按年结算</option></select></label></div><p class="formula" id="formula">5 人 × ¥48 / 人月</p>
+      </div></section>
+    <section id="included"><h2>每个席位都包含</h2><div class="features">
+      <div><h3>段落批注</h3><p>把讨论留在对应的句子旁。</p></div><div><h3>版本对照</h3><p>并排查看本次修订改了什么。</p></div><div><h3>交付记录</h3><p>随时找回签核过的那一稿。</p></div></div></section>
+  </main>
+  <footer class="wrap foot"><span>Joyally Design · 团队定价模板 · 虚构示例</span><a href="https://polyformproject.org/licenses/noncommercial/1.0.0">非商业使用许可</a></footer>
+  <script>
+const seats = document.querySelector('#seats');
+    const cycle = document.querySelector('#cycle');
+    function updateQuote() {
+      const count = Number(seats.value);
+      const annual = cycle.value === 'year';
+      const rate = annual ? 40 : 48;
+      const months = annual ? 12 : 1;
+      const period = document.createElement('small');
+      period.textContent = annual ? ' / 年' : ' / 月';
+      document.querySelector('#total').replaceChildren('¥' + (count * rate * months).toLocaleString('zh-CN'), period);
+      document.querySelector('#formula').textContent = count + ' 人 × ¥' + rate + ' / 人月' + (annual ? ' × 12 个月' : '');
+    }
+    seats.addEventListener('change', updateQuote);
+    cycle.addEventListener('change', updateQuote);
+    updateQuote();
+  </script>
+</body>
+</html>

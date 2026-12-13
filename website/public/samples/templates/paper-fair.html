@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Joyally Design · SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+     复制后可修改正文、示例数据与下方样式。许可 https://polyformproject.org/licenses/noncommercial/1.0.0 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>纸上见 · 两日印刷市集 · Joyally Design 模板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    h1,h2,h3,p,figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    button,input,select { font: inherit; }
+    .wrap { width: min(90%,1152px); margin-inline: auto; }
+    .mast,.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .mast { padding-block: 18px; border-bottom: 1px solid currentColor; }
+    .mast strong { font-size: 19px; }
+    .mast a,.foot { font-size: 13px; }
+    .foot { padding-block: 22px; border-top: 1px solid currentColor; }
+    .mono { font: 600 12px/1.5 ui-monospace,monospace; letter-spacing: .09em; }
+    details summary { cursor: pointer; }
+    @media (max-width: 620px) { .wrap { width: 89%; } .mast { padding-block: 12px; } }
+    body { background:#f2e9d8; color:#211f1c; }
+    .poster { margin-top:24px; display:grid; grid-template-columns:1.35fr 1fr; border-block:3px solid; }
+    .lead { padding:clamp(30px,5vw,76px) 5% clamp(32px,4vw,64px) 0; }
+    h1 { font-size:clamp(60px,8.6vw,130px); letter-spacing:-.075em; line-height:1.12; }
+    .lead p { margin:20px 0 26px; max-width:25em; }
+    .lead a { background:#24211d; color:#fff5db; display:inline-block; padding:10px 18px; text-decoration:none; }
+    .date { background:#bd3628; color:#fff1d9; padding:clamp(24px,3.8vw,54px); display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    .date b { font:800 clamp(55px,7vw,110px)/.92 ui-monospace,monospace; letter-spacing:-.1em; }
+    .date .rules { display:block; height:32px; background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 7px,currentColor 7px 8px,transparent 8px 12px); }
+    #program { padding-block:36px 60px; }
+    .days { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4%; margin-top:16px; align-items:start; }
+    details { border-top:1px solid; }
+    summary { padding:12px 0; font-weight:650; }
+    dl { margin:0; } dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; border-top:1px solid #c8bca8; padding:9px 0; } dd { margin:0; }
+    @media(max-width:660px){.poster { grid-template-columns:1fr; }.date {display:grid; grid-template-columns:auto 1fr;align-items:center;}.date b {text-align:right;}.date .rules {grid-column:1/-1;height:13px;}.days {grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <header class="wrap mast"><strong>纸上见 ／ PRINT FAIR</strong><a href="https://joyally-design.youngjunning.com/joyally-design/landing-pages/#templates">落地页模板 ↗</a></header>
+  <main class="wrap">
+
+    <section class="poster" aria-labelledby="event"><div class="lead">
+      <h1 id="event">两日<br>印刷市集</h1>
+      <p>翻一本手工装订的小志，看双色油墨在纸上相遇。两天时间，沿着印台和长桌慢慢逛。</p><a href="#program">挑一场活动 ↓</a>
+    </div><div class="date"><span class="mono">九月 / 两日通票</span><b>09.18<br>09.19</b><span>河畔印刷所 · 一楼车间</span><i class="rules" aria-hidden="true"></i></div></section>
+    <section id="program"><h2>两天怎么逛？</h2><div class="days">
+      <details open><summary>9 月 18 日 · 从印台开始</summary><dl><div><dt>10:00</dt><dd>开场与摊位导览</dd></div><div><dt>14:00</dt><dd>双色套印公开示范</dd></div><div><dt>16:30</dt><dd>交换一张自己的版画</dd></div></dl></details>
+      <details><summary>9 月 19 日 · 从纸到书</summary><dl><div><dt>10:30</dt><dd>小志选纸与折页</dd></div><div><dt>13:30</dt><dd>线装一本口袋书</dd></div><div><dt>16:00</dt><dd>独立出版人圆桌</dd></div></dl></details>
+    </div></section>
+  </main>
+  <footer class="wrap foot"><span>Joyally Design · 活动议程模板 · 虚构示例</span><a href="https://polyformproject.org/licenses/noncommercial/1.0.0">非商业使用许可</a></footer>
+</body>
+</html>

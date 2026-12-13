@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Joyally Design · SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+     复制后可修改正文、示例数据与下方样式。许可 https://polyformproject.org/licenses/noncommercial/1.0.0 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>潮线以内 · 新书试读 · Joyally Design 模板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    h1,h2,h3,p,figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    button,input,select { font: inherit; }
+    .wrap { width: min(90%,1152px); margin-inline: auto; }
+    .mast,.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .mast { padding-block: 18px; border-bottom: 1px solid currentColor; }
+    .mast strong { font-size: 19px; }
+    .mast a,.foot { font-size: 13px; }
+    .foot { padding-block: 22px; border-top: 1px solid currentColor; }
+    .mono { font: 600 12px/1.5 ui-monospace,monospace; letter-spacing: .09em; }
+    details summary { cursor: pointer; }
+    @media (max-width: 620px) { .wrap { width: 89%; } .mast { padding-block: 12px; } }
+    body { background:#faf6eb; color:#302c26; }
+    h1,h2,h3,.extract,.book { font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; }
+    .spread { display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:clamp(30px,6vw,82px); padding-block:clamp(38px,6vw,84px); }
+    .still { background:#e6dfd0; display:grid; place-items:center; padding:clamp(24px,3vw,56px); }
+    .book { position:relative; isolation:isolate; overflow:hidden; aspect-ratio: .72; width:min(72%,285px); padding:12% 8%; background:#31566c; color:#fff3da; box-shadow:8px 9px 0 #d8ccaf,11px 13px 12px #423a2d44; transform:rotate(-5deg); border-left:6px solid #213e51; }
+    .book strong { writing-mode:vertical-rl; font-size:clamp(27px,3.3vw,54px); line-height:1; font-weight:500; letter-spacing:.13em; }
+    .book::after { content:''; position:absolute; z-index:-1; inset:42% -30% -38%; transform:rotate(-17deg); background:repeating-radial-gradient(ellipse at 45% 100%,#b9d4cd 0 2px,transparent 3px 15px); }
+    .meta { color:#645c4b; }.copy h1 { font-size:clamp(47px,6.8vw,104px); line-height:1.15; font-weight:500; margin:10px 0 18px; }
+    .copy>p:not(.meta) { max-width:26em; font-size:18px; }
+    .copy a { display:inline-block; margin-top:24px; color:#214d61; font-weight:650; }
+    .reading { width:min(100%,690px); margin:0 auto; padding-block:10px 56px; }
+    .reading h2 { font-size:30px; font-weight:550; margin-bottom:12px; }
+    details { border-top:1px solid #baaf9a; } summary { padding:14px 0; font-weight:600; }
+    .extract { margin:0 0 24px; font-size:19px; line-height:1.95; }
+    @media(max-width:680px){.spread { grid-template-columns:1fr; gap:26px; }.copy { grid-row:1; }.still { padding:22px; }.book {width:155px;padding:22px;} }
+  </style>
+</head>
+<body>
+  <header class="wrap mast"><strong>沿岸书房</strong><a href="https://joyally-design.youngjunning.com/joyally-design/landing-pages/#templates">落地页模板 ↗</a></header>
+  <main class="wrap">
+
+    <section class="spread" aria-labelledby="book-title"><figure class="still" aria-label="蓝色布纹封面与潮汐线条"><div class="book" aria-hidden="true"><strong>潮线以内</strong></div></figure>
+      <div class="copy"><p class="meta">沿岸散文集 · 林屿 著</p><h1 id="book-title">潮线以内</h1><p>一条每天被海水擦去两次的小路，一间卖旧绳子的店。十二篇海岸手记，从退潮后露出的东西写起。</p><a href="#read">翻开两段试读 ↓</a></div></section>
+    <section class="reading" id="read"><h2>书中试读</h2><details open><summary>第一章 · 石阶</summary><p class="extract">水退到第四级石阶的时候，阿琴把椅子搬了出来。她坐得很稳，脚跟还在水里。昨晚搁浅的小船靠着岸墙，船头那道新漆的蓝色，正好和她围裙上缝过的一块布一样。</p></details>
+    <details><summary>第二章 · 绳店</summary><p class="extract">绳店从不挂价签。老人把麻绳绕过手肘，一圈圈数，最后松开一截，说这一段算是送的。门槛上晒着三个红浮子，最旧的那个已经褪成了桃子的颜色。</p></details></section>
+  </main>
+  <footer class="wrap foot"><span>Joyally Design · 新书试读模板 · 虚构示例</span><a href="https://polyformproject.org/licenses/noncommercial/1.0.0">非商业使用许可</a></footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Joyally Design · SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+     复制后可修改正文、示例数据与下方样式。许可 https://polyformproject.org/licenses/noncommercial/1.0.0 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>弧灯 A1 · 桌面照明 · Joyally Design 模板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    h1,h2,h3,p,figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    button,input,select { font: inherit; }
+    .wrap { width: min(90%,1152px); margin-inline: auto; }
+    .mast,.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .mast { padding-block: 18px; border-bottom: 1px solid currentColor; }
+    .mast strong { font-size: 19px; }
+    .mast a,.foot { font-size: 13px; }
+    .foot { padding-block: 22px; border-top: 1px solid currentColor; }
+    .mono { font: 600 12px/1.5 ui-monospace,monospace; letter-spacing: .09em; }
+    details summary { cursor: pointer; }
+    @media (max-width: 620px) { .wrap { width: 89%; } .mast { padding-block: 12px; } }
+    body { background:#e8e7e0; color:#242923; }
+    .product { display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(28px,5vw,76px); align-items:center; padding-block:32px 48px; }
+    .stage { --beam:#ffc989; --room:#4c3a32; position:relative; width:100%; aspect-ratio:1.28; overflow:hidden; background:radial-gradient(ellipse at 50% 75%,var(--beam) -32%,var(--room) 68%); }
+    .stage[data-light="cool"] { --beam:#eef4ff; --room:#424e57; }
+    .desk { position:absolute; inset:77% 0 0; background:linear-gradient(168deg,var(--beam) -90%,var(--room) 85%); border-top:1px solid #fff3; }
+    .base { position:absolute; bottom:15%; left:33%; width:34%; height:6%; border-radius:50%; background:linear-gradient(#e7e2d0,#a8a492 65%,#69695f); box-shadow:9px 7px 9px #18181055; }
+    .stem { position:absolute; bottom:19%; left:49%; width:2%; height:41%; background:linear-gradient(90deg,#797d70,#e8e5d0 55%,#969b8c); }
+    .shade { position:absolute; left:24%; top:21%; width:52%; height:25%; border-radius:54% 54% 4% 4% / 100% 100% 5% 5%; background:linear-gradient(105deg,#5f675c,#adb4a4 49%,#e0e4cf 84%,#a2aa99); box-shadow:0 5px 12px -4px var(--beam); border-bottom:4px solid var(--beam); }
+    .stage figcaption { position:absolute; left:16px; bottom:10px; color:#fff; font-size:12px; }
+    .copy h1 { font-size:clamp(50px,6.5vw,100px); line-height:1.16; letter-spacing:-.055em; margin:10px 0 17px; }
+    .copy>p { max-width:25em; }.lights { margin:25px 0 18px; padding:0; border:0; }.lights legend { margin-bottom:8px; font-weight:650; }
+    .lights label { display:inline-flex; gap:6px; align-items:center; padding:8px 12px; border:1px solid #697567; cursor:pointer; }
+    .lights input { accent-color:#394b37; margin:0; }.lights label:has(:checked) { background:#d0dac6; }
+    #specs { padding:24px 0 54px; border-top:1px solid #828b7b; }
+    dl { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:18px 0 0; }
+    dt { color:#52604f; } dd { margin:4px 0 0; font-size:clamp(18px,2.3vw,30px); }
+    @media(max-width:700px){.product {grid-template-columns:1fr;gap:20px;}.stage {aspect-ratio:1.55;}.copy h1 {margin:4px 0 10px;}dl {grid-template-columns:1fr;gap:10px;}dl div {display:flex;gap:16px;align-items:baseline;} }
+  </style>
+</head>
+<body>
+  <header class="wrap mast"><strong>折光器物</strong><a href="https://joyally-design.youngjunning.com/joyally-design/landing-pages/#templates">落地页模板 ↗</a></header>
+  <main class="wrap">
+
+    <section class="product"><figure class="stage" data-light="warm"><i class="desk"></i><i class="base"></i><i class="stem"></i><i class="shade"></i><figcaption id="scene">暖光 · 桌面效果示意</figcaption></figure>
+    <div class="copy"><p class="mono">ARC / A1</p><h1>弧灯 A1</h1><p>一盏低矮的半圆桌灯。宽灯罩把光留在桌面，给睡前翻书和清晨书写各留一种光色。</p>
+      <fieldset class="lights"><legend>预览光色</legend><label><input type="radio" name="light" value="warm" checked>暖光</label> <label><input type="radio" name="light" value="cool">冷光</label></fieldset>
+      <a href="#specs">查看尺寸与材质 ↓</a></div></section>
+    <section id="specs"><h2>桌面尺寸</h2><dl><div><dt>灯罩直径</dt><dd>24 cm</dd></div><div><dt>整灯高度</dt><dd>32 cm</dd></div><div><dt>表面材质</dt><dd>雾面铝合金</dd></div></dl></section>
+  </main>
+  <footer class="wrap foot"><span>Joyally Design · 实物产品模板 · 虚构示例</span><a href="https://polyformproject.org/licenses/noncommercial/1.0.0">非商业使用许可</a></footer>
+  <script>
+const stage = document.querySelector('.stage');
+    const caption = document.querySelector('#scene');
+    function updateLight() {
+      const light = document.querySelector('input[name="light"]:checked').value;
+      stage.dataset.light = light;
+      caption.textContent = (light === 'warm' ? '暖光' : '冷光') + ' · 桌面效果示意';
+    }
+    document.querySelector('.lights').addEventListener('change', updateLight);
+    updateLight();
+  </script>
+</body>
+</html>
