@@ -32,15 +32,12 @@ export const appCategories: AppCategory[] = [
     more: { href: '/joyally-design/landing-pages/', label: '浏览落地页案例与模板' },
   },
   {
-    id: 'desktop', label: '桌面应用', summary: '桌面多栏与对象导航',
-    works: [
-      { title: '小可 · 对象桌面', category: '浏览器交互原型',
-        description: '打开交接条目 K-014，沿关联对象找到查询会话和评测方法。',
-        preview: '/previews/objectDesktop.jpg', href: '/samples/objectDesktop.html' },
-      { title: '小可 · 分场景工作区', category: '浏览器交互原型',
-        description: '在检索复核、方法库与治理空间之间切换，查看当前工作区的记录。',
-        preview: '/previews/workspace.jpg', href: '/samples/workspace.html' },
-    ],
+    id: 'desktop', label: '桌面应用', summary: '小界办公 · 对话与任务结果',
+    works: [{
+      title: '小界办公', category: '桌面应用 · 浏览器交互原型',
+      description: '把会议记录交给小界，在对话旁核对负责小组和交付日期，再导出行动清单。',
+      preview: '/previews/xiaojie-office.webp', href: '/samples/xiaojie-office.html',
+    }],
   },
   {
     id: 'enterprise', label: '企业中后台', summary: '运营监控与任务处理',

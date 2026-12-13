@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>小界办公 · 桌面应用原型</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { font: 15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color: #253831; background: #f6f7f3; --ink: #233f35; --muted: #54675f; --line: #d8dfd7; --serif: Georgia,"Songti SC","SimSun",serif }
+    body { margin: 0 } button, select { font: inherit; color: inherit } button, a, select { touch-action: manipulation }
+    a { color: inherit } button { cursor: pointer } :focus-visible { outline: 3px solid #388e80; outline-offset: 3px }
+    [hidden] { display: none !important } h1,h2,h3,p,ul,ol { margin: 0 }
+    .shell { display: grid; grid-template-columns: clamp(180px,19vw,248px) minmax(0,1fr); min-height: 100svh }
+    aside { display: flex; flex-direction: column; gap: 30px; background: #203d34; color: #f7f8f0; padding: 35px clamp(15px,2vw,30px) 22px }
+    .brand { display: flex; align-items: center; gap: 11px; font: 600 25px/1.2 var(--serif) }
+    .mark { display:grid;place-items:center;width:34px;height:34px;background:#dce9d6;color:#233f35;border-radius:9px 9px 9px 2px;font:600 20px var(--serif) }
+    .new { background: #dce9d6; color: #213f32; text-align: left; padding: 10px 14px; border: 0; border-radius: 6px; font-weight: 650 }
+    aside h2 { font-size: 12px; color: #c3d2c8; margin: 0 0 10px }
+    nav { display: grid; gap: 6px }
+    nav button { background: transparent; color: #e6eee8; border: 0; text-align: left; padding: 9px 12px; border-radius: 4px }
+    nav button:hover, nav button[aria-current="true"] { background: #38594b; color: white }
+    aside footer { margin-top: auto; border-top: 1px solid #527063; padding-top: 14px; font-size: 12px; color: #d8e2d8 }
+    main { min-width: 0 }
+    .bar { display:flex; justify-content:space-between; align-items:center; gap:14px; padding: 14px clamp(20px,3.4vw,56px); border-bottom:1px solid var(--line); color:var(--muted); font-size:13px }
+    .bar a { text-underline-offset:3px }
+    .workspace { max-width: 1450px; padding: clamp(24px,4.5vw,68px) clamp(20px,3.4vw,56px); margin:auto }
+    h1 { font: 600 clamp(31px,3.6vw,58px)/1.25 var(--serif); letter-spacing:-.035em }
+    .columns { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(18px,2.8vw,48px); margin-top:30px; align-items:start }
+    .conversation { padding-top: 4px }
+    .speaker, label { display:block; font-size:13px;font-weight:700;color:var(--muted); margin-bottom:7px }
+    .request { background:#e5ede2; padding:12px 16px; border-radius:8px 8px 2px 8px; line-height:1.65 }
+    details { border-bottom:1px solid var(--line); margin:18px 0 24px; padding-bottom:14px; font-size:14px }
+    summary { cursor:pointer; font-weight:600; color:var(--ink) }
+    .notes { list-style:none; padding:8px 0 0;color:var(--muted) } .notes li { margin:4px 0 }
+    .reply { margin-top:24px }
+    .small-action { display:inline-block; margin-top:14px; font-size:13px; text-underline-offset:3px }
+    .sheet { background:#fffef9; border:1px solid #d8dacd; border-top:4px solid #62785d; padding:clamp(18px,2.6vw,42px); box-shadow:0 4px 15px #273d2b09; min-width:0; scroll-margin-top:15px }
+    .sheet header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px }
+    .sheet h2 { font:600 clamp(24px,2.2vw,35px)/1.4 var(--serif) }
+    .sheet header span { color:var(--muted); font-size:12px }
+    .rows { padding:0; list-style:none; margin:14px 0 18px }
+    .rows li { border-top:1px solid var(--line); padding:12px 0 }
+    .rows label { display:flex; align-items:baseline; gap:9px; color:var(--ink); font-size:15px; margin:0; cursor:pointer }
+    .rows input { margin:0; accent-color:#315a45 }
+    .rows input:checked + span { text-decoration:line-through; color:var(--muted) }
+    .rows small { display:block; padding-left:22px; color:var(--muted); font-size:12px }
+    .primary { display:inline-block; background:var(--ink); color:white; border:0; border-radius:5px; padding:9px 16px; text-decoration:none; font-weight:600 }
+    select { display:block;width:100%;padding:9px;border:1px solid #8e9f91;background:white;border-radius:4px }
+    .draft { max-width:660px; margin-top:28px } .draft .request { margin:16px 0 }
+    @media(max-width:960px) { .shell { grid-template-columns:174px minmax(0,1fr) } .columns { gap:18px } .workspace { padding-inline:20px } }
+    @media(max-width:760px) {
+      .shell,.columns { display:block } aside { padding:14px 18px; display:grid; grid-template-columns:1fr auto; gap:12px }
+      aside section { grid-column:1/-1 } aside section h2, aside footer { display:none } nav {display:flex;flex-wrap:wrap}
+      nav button { padding:7px 10px } .brand { font-size:22px } .new { padding:6px 12px }
+      .bar { padding:12px 18px } .sheet { margin-top:24px } .columns { margin-top:20px }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside aria-label="小界办公工作区">
+      <div class="brand"><span class="mark" aria-hidden="true">界</span>小界办公</div>
+      <button class="new" id="new" type="button">＋ 新建任务</button>
+      <section><h2>最近对话</h2><nav id="history" aria-label="最近对话"></nav></section>
+      <footer>个人工作区</footer>
+    </aside>
+    <main>
+      <div class="bar"><a href="/joyally-design/apps/#desktop">← 桌面应用</a><span>交互原型 · 虚构示例</span></div>
+      <div class="workspace">
+        <h1 id="title" tabindex="-1">周一项目例会</h1>
+        <form class="draft" id="draft" hidden>
+          <label for="material">选择会议记录</label><select id="material"></select>
+          <p class="request" id="prompt"></p>
+          <button class="primary" type="submit">发送给小界 →</button>
+        </form>
+        <div id="result" class="columns">
+          <section class="conversation" aria-label="任务对话">
+            <p class="speaker">我</p><p class="request" id="request"></p>
+            <details id="source"><summary>查看原始会议记录</summary><ul class="notes" id="notes"></ul></details>
+            <p class="speaker reply">小界</p><p id="reply"></p>
+            <a class="small-action" href="#sheet">查看行动清单 →</a>
+          </section>
+          <section id="sheet" class="sheet" aria-labelledby="sheet-title">
+            <header><h2 id="sheet-title">行动清单</h2><span id="progress" role="status"></span></header>
+            <ul class="rows" id="rows"></ul>
+            <a class="primary" id="download" download>导出清单 ↓</a>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const meetings = [
+      { title: '周一项目例会', tasks: [
+        { what: '校对展签文字', who: '编辑组', when: '周二', note: '编辑组说周二前把三张展签的文字校一遍。' },
+        { what: '确认入口指引', who: '导览组', when: '周三', note: '周三开馆前，导览组要和场务确认入口指引。' },
+        { what: '发出试展邀请', who: '策展组', when: '周四', note: '邀请名单已经定了，策展组负责周四发出试展邀请。' },
+      ] },
+      { title: '工作坊筹备会', tasks: [
+        { what: '清点材料包', who: '物料组', when: '周四', note: '物料组周四清点材料包，检查每桌的画纸和颜料。' },
+        { what: '发送签到说明', who: '活动组', when: '周五', note: '活动组周五把签到时间和教室位置发给参与者。' },
+      ] },
+    ];
+    const byId = id => document.getElementById(id);
+    const sessions = [{ meetingId: 0, title: meetings[0].title, checked: new Set() }];
+    let active = 0;
+    function requestFor(id) {
+      return '请把《' + meetings[id].title + '》整理成行动清单，列出负责小组和交付时间。';
+    }
+    function renderHistory() {
+      const nav = byId('history');
+      nav.replaceChildren();
+      for (const id of sessions.keys()) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = sessions[id].title;
+        if (id === active) button.setAttribute('aria-current', 'true');
+        button.onclick = () => showResult(id, true);
+        nav.append(button);
+      }
+    }
+    function updateExport() {
+      const { meetingId, checked } = sessions[active];
+      const meeting = meetings[meetingId];
+      byId('progress').textContent = '已完成 ' + checked.size + ' / ' + meeting.tasks.length;
+      const lines = meeting.tasks.map((task, i) => '- [' + (checked.has(i) ? 'x' : ' ') + '] ' + task.what + ' · ' + task.who + ' · ' + task.when);
+      const file = '# ' + meeting.title + '\n\n' + lines.join('\n') + '\n';
+      byId('download').href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(file);
+      byId('download').download = meeting.title + '-行动清单.md';
+    }
+    function showResult(id, focus) {
+      active = id;
+      const session = sessions[id];
+      const meeting = meetings[session.meetingId];
+      byId('draft').hidden = true;
+      byId('result').hidden = false;
+      byId('title').textContent = session.title;
+      byId('request').textContent = requestFor(session.meetingId);
+      byId('reply').textContent = '整理好了，共 ' + meeting.tasks.length + ' 项。可以对照原始记录，逐项核对和勾选。';
+      byId('source').open = false;
+      byId('notes').replaceChildren();
+      byId('rows').replaceChildren();
+      meeting.tasks.forEach((task, i) => {
+        const note = document.createElement('li');
+        note.textContent = task.note;
+        byId('notes').append(note);
+        const row = document.createElement('li');
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = session.checked.has(i);
+        box.onchange = () => {
+          const checked = session.checked;
+          if (box.checked) checked.add(i); else checked.delete(i);
+          updateExport();
+        };
+        const title = document.createElement('span');
+        title.textContent = task.what;
+        label.append(box, title);
+        const meta = document.createElement('small');
+        meta.textContent = task.who + ' · ' + task.when;
+        row.append(label, meta);
+        byId('rows').append(row);
+      });
+      updateExport();
+      renderHistory();
+      if (focus) byId('title').focus();
+    }
+    meetings.forEach((meeting, id) => byId('material').add(new Option(meeting.title, id)));
+    byId('new').onclick = () => {
+      active = null;
+      renderHistory();
+      byId('title').textContent = '新建任务';
+      byId('result').hidden = true;
+      byId('draft').hidden = false;
+      const next = meetings.findIndex((_, id) => !sessions.some(session => session.meetingId === id));
+      byId('material').value = String(next < 0 ? 0 : next);
+      byId('prompt').textContent = requestFor(Number(byId('material').value));
+      byId('material').focus();
+    };
+    byId('material').onchange = () => {
+      byId('prompt').textContent = requestFor(Number(byId('material').value));
+    };
+    byId('draft').onsubmit = event => {
+      event.preventDefault();
+      const meetingId = Number(byId('material').value);
+      const count = sessions.filter(session => session.meetingId === meetingId).length + 1;
+      const title = meetings[meetingId].title + (count > 1 ? '（' + count + '）' : '');
+      sessions.push({ meetingId, title, checked: new Set() });
+      showResult(sessions.length - 1, true);
+    };
+    showResult(0, false);
+  </script>
+</body>
+</html>
