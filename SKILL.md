@@ -22,6 +22,7 @@ metadata:
 | --- | --- | --- |
 | **产品落地页、品牌官网或发布页** | 从[落地页专项指南](references/web-landing-page.md)开始。先找出访客要判断什么、哪份材料能证明主张、看完能做什么，再定首屏和整页。改版沿用现有品牌与有效入口；只读评审用同一指南核对现页。 | 从首屏读懂用途，沿案例找到依据，实际走到主行动的结果；在手机上复走一遍。 |
 | **新界面或新流程** | 按[完整设计流程](DESIGN_PROCESS.md#选择领域)选工作区、内容浏览或游玩领域，再用[轻路径](references/light-path.md)完成代表页。跨平台从[平台约定](references/design-contracts.md#跨平台路径)选一项。 | 打开实际入口，完成主操作；检查窄屏、键盘或原生触控及相关反馈。 |
+| **Chrome 扩展** | 从[扩展专项](references/chrome-extension-ui.md)确定 popup、side panel、options、独立窗口或网页内浮层的职责，再选 UI 组件、框架、构建方式与 Manifest V3 入口；现有扩展先核对其技术栈。 | 安装实际构建包，在涉及的入口完成操作，检查组件展开态、权限与状态恢复；核对包内资源和 CSP。 |
 | **App 微交互与手势动效** | 先按[动效](references/motion.md)确定反馈职责和手感；需要完成反馈、勾选联动、叠卡、吸附时间线、惯性滚轮或圆形转场时，按[六种 App 交互配方](references/app-interactions.md)写状态、时间线与平台实现。 | 在目标设备完成正向、反向、快速重复和中途打断操作；检查减少动态效果与辅助技术状态。 |
 | **已有界面更好用** | 点名改法的小改直接做。局部精修看[已有页面](references/existing-polish.md)，改流程看[存量项目](references/existing-project.md)，明确重做看[重设计](references/task-redesign.md)。 | 用相同内容、视口和操作前后对照，核对原有行为、异常与恢复。 |
 | **只评审界面** | 沿着真实任务做[只读评审](references/task-review.md)。 | 交付按影响排序的问题、复现条件和改法，保留项目现状。 |
