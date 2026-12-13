@@ -35,7 +35,7 @@ npx skills add youngjunning/joyally-design -g
 
 ## 看成品和设计方法
 
-- **比较布局** — 用相同的工作任务对照任务收件箱、对象桌面等方案，也可以在网格练习里切换密度。[工作台布局](https://joyally-design.vercel.app/joyally-design/layouts/) · [交互网格练习](https://joyally-design.vercel.app/grid)
+- **比较布局** — 用小可的同一批评测线索对照收件箱、证据对照台和交接看板，也可以在网格练习里切换密度。[工作台布局](https://joyally-design.vercel.app/joyally-design/layouts/) · [交互网格练习](https://joyally-design.vercel.app/grid)
 - **选择视觉风格** — 浏览十套主题的配色、构图和参考画面，再看组件在界面里的状态。[视觉语言](https://joyally-design.vercel.app/joyally-design/foundations/) · [组件示例](https://joyally-design.vercel.app/joyally-design/components/)
 - **把材料做成成品** — 打开客服周报核对结论与数据，或逐页播放一次项目汇报。[客服响应复盘](https://joyally-design.vercel.app/samples/report.html) · [六页演示稿](https://joyally-design.vercel.app/samples/deck.html)
 

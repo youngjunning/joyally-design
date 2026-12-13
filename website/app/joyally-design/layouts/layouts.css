@@ -1,12 +1,106 @@
-.jyd-workshop-page .jyd-page-head{margin-bottom:54px}
-.jyd-workshop-scope{display:flex;align-items:center;gap:9px;margin-top:28px}.jyd-workshop-scope span{padding:7px 12px;border:1px solid var(--jyd-line);border-radius:999px;background:var(--jyd-surface);color:var(--jyd-ink);font-size:11px;font-weight:700}.jyd-workshop-scope span+span{border-color:var(--jyd-lake);color:var(--jyd-lake)}.jyd-workshop-scope small{margin-left:5px;color:var(--jyd-muted);font-size:11px}
-.jyd-workshop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.jyd-workshop-card{display:flex;min-height:390px;flex-direction:column;align-items:flex-start;overflow:hidden;padding:22px 24px;border:1px solid var(--jyd-line);border-radius:13px;background:var(--jyd-surface);color:var(--jyd-ink);transition:transform .2s,border-color .2s,box-shadow .2s}
-.jyd-workshop-card:hover{transform:translateY(-3px);border-color:var(--jyd-lake);box-shadow:0 14px 30px #203f3312}.jyd-workshop-card:focus-visible{outline:3px solid var(--jyd-lake);outline-offset:3px}
-.jyd-workshop-card-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px}.jyd-workshop-card-top small{color:var(--jyd-lake);font:700 10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em}.jyd-workshop-card-top>span{font-size:21px}
-.jyd-workshop-shot{position:relative;display:block;width:100%;margin-top:14px;overflow:hidden;border:1px solid var(--jyd-line);border-radius:8px;background:var(--jyd-surface)}.jyd-workshop-shot img{display:block;width:100%;aspect-ratio:8/5;height:auto;object-fit:cover}.jyd-workshop-card-reference .jyd-workshop-shot img{object-position:center 55%}.jyd-workshop-shot>small{position:absolute;right:8px;bottom:8px;padding:5px 7px;border-radius:5px;background:var(--jyd-surface);color:var(--jyd-ink);font-size:10px}
-.jyd-workshop-card strong{margin-top:15px;font:550 25px/1.3 var(--jyd-serif)}.jyd-workshop-description{max-width:28em;margin-top:9px;color:var(--jyd-muted);font-size:12px;line-height:1.75}.jyd-workshop-action{margin-top:auto;padding-top:20px;color:var(--jyd-lake);font-size:12px;font-weight:700}
-.jyd-workshop-end{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:55px;padding-top:25px;border-top:1px solid var(--jyd-line);font-size:13px}.jyd-workshop-end a{color:var(--jyd-lake);font-weight:700}
-@media(max-width:900px){.jyd-workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.jyd-workshop-page .jyd-page-head{margin-bottom:34px}.jyd-workshop-grid{grid-template-columns:1fr}.jyd-workshop-card{min-height:0}.jyd-workshop-end{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){.jyd-workshop-card{transition:none}}
+.koko-study {
+  color: var(--jyd-ink);
+  background: var(--jyd-bg);
+  --paper: var(--jyd-surface);
+  --tint: color-mix(in srgb, var(--jyd-lake) 6%, var(--paper));
+  --wash: color-mix(in srgb, var(--jyd-lake) 12%, var(--paper));
+  --rule: var(--jyd-line);
+  --muted: var(--jyd-muted);
+  --night: #202c30;
+  --gold: #eac486;
+  padding-block: clamp(32px, 5vw, 74px) clamp(48px, 6vw, 90px);
+}
+
+.koko-wrap { max-width: 1260px; margin-inline: auto; padding-inline: clamp(18px, 5vw, 72px); }
+.koko-intro { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 32px; }
+.koko-intro > div { max-width: 690px; }
+.koko-context { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.koko-context span { opacity: .65; }
+.koko-intro h1 { margin: 13px 0 12px; font: 600 clamp(38px, 5.4vw, 72px)/1.16 var(--jyd-serif); letter-spacing: -.045em; }
+.koko-lead { font-size: clamp(14px, 1.2vw, 17px); line-height: 1.85; }
+.koko-profile { display: inline-flex; align-items: center; gap: 12px; color: inherit; padding-block: 8px; flex: none; }
+.koko-profile img { border-radius: 12px; border: 1px solid var(--rule); }
+.koko-profile span { display: grid; gap: 4px; }
+.koko-profile small, .koko-views small { color: var(--muted); font-size: 12px; }
+.koko-profile:hover strong { text-decoration: underline; }
+
+.koko-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule); margin-bottom: 20px; }
+.koko-views button { display: flex; align-items: center; gap: 13px; padding: 15px 16px; text-align: start; border: 0; border-bottom: 3px solid transparent; color: var(--muted); background: transparent; cursor: pointer; }
+.koko-views button:hover { background: var(--tint); }
+.koko-views button[aria-pressed=true] { color: var(--jyd-ink); border-bottom-color: var(--jyd-lake); background: var(--wash); }
+.koko-views button span { display: grid; gap: 4px; }
+.koko-views strong { font-size: 16px; }
+.koko-window { border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); box-shadow: 0 14px 40px #192c3020; }
+.koko-bar { display: flex; gap: 14px; align-items: center; min-height: 52px; padding: 6px 22px; background: var(--night); color: #faf6ed; border-radius: 15px 15px 0 0; }
+.koko-bar span, .koko-bar button, .koko-action button, .koko-evidence h4 { display: inline-flex; align-items: center; gap: 8px; }
+.koko-bar span svg { color: var(--gold); }
+.koko-bar strong { font-size: 15px; }
+.koko-bar small { color: #c8d1d1; font-size: 12px; }
+.koko-bar button { margin-left: auto; min-height: 38px; border: 0; padding: 4px 6px; background: transparent; color: #e1e7e6; font-size: 12px; cursor: pointer; }
+.koko-bar button:hover { text-decoration: underline; }
+.koko-view-0 { display: grid; grid-template-columns: minmax(220px, .85fr) minmax(0, 2fr); }
+.koko-queue { padding: 22px 16px; background: var(--tint); border-right: 1px solid var(--rule); border-radius: 0 0 0 15px; }
+.koko-body h3 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; font-size: 15px; }
+.koko-body h3 small { color: var(--muted); font: 500 13px ui-monospace, monospace; }
+.koko-list { display: grid; gap: 4px; }
+.koko-item { display: grid; gap: 4px; width: 100%; min-width: 0; padding: 11px 12px; text-align: start; color: var(--jyd-ink); background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.koko-item:hover { background: var(--wash); }
+.koko-item[aria-pressed=true] { background: var(--paper); border-color: var(--jyd-lake); box-shadow: 0 2px 6px #192c300c; }
+.koko-item-meta, .koko-detail-meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 12px; }
+.koko-item-meta > :first-child, .koko-detail-meta > span { font-family: ui-monospace, monospace; }
+.koko-item strong { font-size: 15px; }
+.koko-item small { color: var(--muted); font-size: 12px; }
+.koko-detail { min-width: 0; align-self: start; padding: clamp(20px, 2.8vw, 38px); }
+.koko-detail-meta { justify-content: space-between; }
+.koko-detail-meta b { padding: 3px 9px; border-radius: 5px; font-size: 12px; color: var(--jyd-ink); background: var(--wash); }
+.koko-detail h2 { margin: 12px 0 20px; font: 650 clamp(23px, 2.4vw, 34px)/1.35 var(--jyd-serif); }
+.koko-papers { display: grid; gap: 16px; }
+.koko-papers h4 { margin: 0 0 7px; font-size: 14px; }
+.koko-papers p { font-size: 15px; line-height: 1.75; }
+.koko-evidence { padding: 15px 18px; background: var(--tint); border-radius: 5px; }
+.koko-evidence small { display: block; margin-top: 9px; font-size: 12px; color: var(--muted); }
+.koko-action { display: flex; align-items: center; min-height: 44px; margin-top: 20px; }
+.koko-action button { min-height: 44px; padding: 8px 15px; border: 1px solid var(--night); border-radius: 7px; color: #fbf9f1; background: var(--night); font-size: 14px; font-weight: 650; cursor: pointer; }
+.koko-action button:hover { background: #374a4d; }
+.koko-action button[aria-disabled=true] { background: var(--tint); color: var(--jyd-ink); border-color: var(--rule); cursor: default; }
+.koko-archive { display: inline-block; padding-block: 10px; color: var(--muted); font-size: 13px; text-decoration: underline; }
+.koko-select { display: flex; align-items: center; gap: 12px; padding: 14px clamp(16px, 2.8vw, 38px); border-bottom: 1px solid var(--rule); background: var(--tint); font-size: 13px; }
+.koko-select select { max-width: 100%; min-height: 42px; padding: 6px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); color: var(--jyd-ink); font: inherit; }
+.koko-view-1 .koko-papers { grid-template-columns: 1fr 1fr; gap: 0; border-block: 1px solid var(--rule); }
+.koko-view-1 .koko-papers section { padding: 22px; border-radius: 0; }
+.koko-view-1 .koko-suggestion { border-left: 1px solid var(--rule); }
+.koko-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px; background: var(--tint); border-bottom: 1px solid var(--rule); }
+.koko-board section { min-width: 0; padding: 12px; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+.koko-board .koko-item { margin-top: 5px; background: var(--tint); }
+.koko-board .koko-item[aria-pressed=true] { background: var(--wash); }
+.koko-empty { padding-block: 12px; font-size: 13px; color: var(--muted); }
+.koko-view-2 .koko-papers { grid-template-columns: 1fr 1fr; align-items: center; }
+.koko-insight { display: grid; grid-template-columns: auto 1fr; gap: 22px; margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.8; }
+.koko-insight strong { color: var(--jyd-ink); }
+.koko-insight p { color: var(--muted); }
+.koko-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 720px) {
+  .koko-intro { align-items: start; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+  .koko-profile { gap: 8px; padding: 4px 0; font-size: 14px; }
+  .koko-profile img { width: 28px; height: 28px; border-radius: 7px; }
+  .koko-profile span { display: flex; align-items: baseline; gap: 6px; }
+  .koko-views button { flex-direction: column; gap: 6px; padding: 10px 2px; text-align: center; }
+  .koko-views strong { font-size: 13px; }
+  .koko-views small { display: none; }
+  .koko-bar { padding: 5px 12px; gap: 8px; flex-wrap: wrap; }
+  .koko-bar small { font-size: 11px; }
+  .koko-view-0 { display: block; }
+  .koko-queue { padding: 14px 12px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+  .koko-list { grid-template-columns: 1fr 1fr; }
+  .koko-item { padding: 8px; }
+  .koko-item strong { font-size: 13px; }
+  .koko-item-meta { gap: 4px; flex-wrap: wrap; }
+  .koko-board { grid-template-columns: 1fr; gap: 6px; padding: 12px; }
+  .koko-board section { padding: 9px; }
+  .koko-board .koko-item { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; }
+  .koko-view-1 .koko-papers, .koko-view-2 .koko-papers { grid-template-columns: 1fr; }
+  .koko-view-1 .koko-papers section { padding: 14px; }
+  .koko-view-1 .koko-suggestion { border-left: 0; }
+  .koko-select { flex-wrap: wrap; }
+  .koko-insight { grid-template-columns: 1fr; gap: 3px; }
+}

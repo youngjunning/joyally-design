@@ -75,7 +75,7 @@ const examples = [
     prompt: '$joyally-design 用同一组真实内容，为现有工作台做三种结构明显不同的布局方案。保持任务、对象和功能不变，放进同屏对比页，分别检查桌面与手机；说明每种方案如何找到入口、完成任务和返回。选定方向后再深化。',
     output: '可比较的方向、选择依据和可点击原型。',
     href: '#example-workspace',
-    link: '查看五种工作区布局',
+    link: '查看小可的三种布局',
   },
   {
     id: 'existing',
@@ -235,7 +235,7 @@ export default function ExamplesPage() {
 
         <SystemMapExamples />
 
-        <section className="jyd-doc-section" aria-labelledby="example-workspace"><div className="jyd-section-head"><div><span className="jyd-overline">LAYOUT STUDIES / 布局</span><h2 id="example-workspace">同一件工作，五种布局</h2></div><p>用同一件工作比较 A–E 五种空间组织方式。五种示例使用虚构任务数据。</p></div><Link className="jyd-button jyd-button-primary" href="/joyally-design/layouts">查看五种布局 <span aria-hidden="true">→</span></Link></section>
+        <section className="jyd-doc-section" aria-labelledby="example-workspace"><div className="jyd-section-head"><div><span className="jyd-overline">LAYOUT STUDIES / 布局</span><h2 id="example-workspace">用三种布局复盘小可的任务</h2></div><p>用同一批虚构线索比较收件箱、证据对照台和交接看板。</p></div><Link className="jyd-button jyd-button-primary" href="/joyally-design/layouts">体验小可工作台 <span aria-hidden="true">→</span></Link></section>
 
         <section className="jyd-doc-section" aria-labelledby="example-cli">
           <div className="jyd-section-head">
