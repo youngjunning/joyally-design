@@ -22,7 +22,7 @@ Joyally 自有**新扩展**默认使用 Manifest V3、TypeScript 和 [WXT](https
 
 | UI 组织方式 | 选择条件 | 样式与交付约束 |
 | --- | --- | --- |
-| 原生 DOM + TypeScript | 少量视图、表单、状态和事件；新扩展的默认起点 | 先比较下文的 Preline UI 与项目已有组件，不逐页手写基础控件 |
+| 原生 DOM + TypeScript | 少量视图、表单、状态和事件；新扩展的默认起点 | 同时支持下文的 daisyUI 与 Preline UI；按实际画面和交互选一套组件基础，不逐页手写基础控件 |
 | [Lit](https://lit.dev/docs/) Web Components | 需要跨入口复用产品特有组件，或网页内浮层特别需要组件级样式隔离 | 自有组件使用语义 tokens；引入第三方 Web Components 前验收主题与实际画面，Shadow DOM 不会自动接收页面级样式 |
 | [Svelte](https://svelte.dev/docs/svelte/overview) | 有较多相互联动的状态和组件，希望由编译器生成界面更新代码 | 使用 WXT 的 Svelte 集成；需要可定制的完整组件时优先试 shadcn-svelte |
 
@@ -34,15 +34,15 @@ Manifest V3 的 background 是事件驱动的 service worker，不能把持久�
 
 ## 组件基础
 
-不要把“组件行为完整”等同于“外观符合品牌”，也不要替用户给所有扩展选同一套 UI。先用同一份真实长度内容，在 popup 与最长流程所在入口比较候选的按钮、表单、打开的选择器、弹层和空／错误状态；核对品牌 tokens、改造成本、安装包与许可，再定一套组件基础：
+不要把“组件行为完整”等同于“外观符合品牌”，也不要替用户给所有扩展选同一套 UI。daisyUI、Preline UI、shadcn-svelte + Bits UI 是三条并列的实施路径。先用同一份真实长度内容，在 popup 与最长流程所在入口比较按钮、表单、打开的选择器、弹层和空／错误状态；核对品牌 tokens、改造成本、安装包与许可，再为目标项目定一套组件基础：
 
 | 候选 | 适用范围 | 必须核对 |
 | --- | --- | --- |
+| [daisyUI](https://daisyui.com/docs/install/) | 原生 DOM + TypeScript 或现有 Tailwind 项目，重视轻量、主题切换与直接使用 HTML | 原生 [Select](https://daisyui.com/components/select/) 的展开菜单可能沿用系统外观；需要统一菜单表面时补充成熟的行为组件并验证表单值，不能只给 `<select>` 加类名 |
 | [Preline UI](https://preline.co/docs/) | 原生 DOM + TypeScript，希望比 daisyUI 有更多现成的页面模式、交互插件与视觉样板 | Tailwind 构建与 JS 初始化；[Advanced Select](https://preline.co/docs/components/advanced-select.html)等插件的展开态、键盘与包体；[MIT 与 Fair Use 双许可](https://preline.co/docs/license.html)是否适合目标项目 |
 | [shadcn-svelte](https://www.shadcn-svelte.com/docs/components/select) + [Bits UI](https://bits-ui.com/docs/components/select) | 接受 Svelte，希望沿用 shadcn 风格并能改组件源码 | WXT 的 Svelte 集成、组件依赖、Popup 体积与内容脚本隔离；Select 的键盘、焦点与选值回填 |
-| [mdui 2](https://www.mdui.org/en/) | 原生 Web Components，产品视觉明确适合 Material 3 | Material 视觉是否匹配品牌；[Select](https://www.mdui.org/en/docs/2/components/select)的主题、展开态、键盘和本地打包 |
 
-daisyUI 可继续用于存量项目或用户喜欢其外观的新项目，但它的 [Select](https://daisyui.com/components/select/)仍基于原生 `<select>`；需要统一控制选项面板时选现有成熟自定义组件或上述候选的行为组件。Web Awesome Core 也可以用于项目认可其视觉的场景，不再作为 Joyally 扩展的默认 UI。不得为了一个下拉框把两套完整组件库装进同一页面。
+三套可分别用于不同扩展，也可用于同一需求的并排方案对比；单个正式页面只采用定稿的一套组件基础。产品明确要 Material 3 时再评估 [mdui 2](https://www.mdui.org/en/)；Web Awesome Core 不作为默认 UI。不得为了一个下拉框把两套完整组件库装进同一页面。
 
 ## 控件外观硬门禁
 
