@@ -14,7 +14,6 @@ const introductions: Record<SceneTheme, { name: string; text: string }> = {
   'orbital-horizon': { name: '太空', text: '以真实行星影像、深空底色和轨道弧线呈现尺度；操作仍落在清晰表面。' },
   'paper-notebook': { name: '手绘', text: '直接采用 Looseleaf 的纸笔语法与 shadcn 接口，让组件像铺在桌面上的纸张、便签与墨迹。' },
   'quiet-plain': { name: '素境', text: '让留白成为内容的间隔，以疏密分组、纸木石质感和清晰的操作层级形成安静的界面。' },
-  'xiaoke-style': { name: '小可风格', text: '单幅时装主视觉与黑白暖金保留编辑气质；银白层次、悬浮导航和精确的交互反馈带来科技感。' },
 };
 
 export default function HeroThemeIntro() {

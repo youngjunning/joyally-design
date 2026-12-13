@@ -109,17 +109,6 @@ const themes: ThemeShowcase[] = [
     actionLabel: '查看组件状态',
   },
   {
-    id: 'xiaoke-style', name: '小可风格', en: 'KOKO STYLE',
-    idea: '高定留白，精密交互', detail: '以黑白暖金时装摄影、轻盈控件和疏密留白组织信息。首屏聚焦一幅包袋主视觉，导航保持银白透光，任务内容落在清晰的实色表面；图片沿用现有 AI 视觉示意。',
-    primary: '银白 × 石墨 × 细金', structure: '单幅主视觉 × 悬浮导航', count: 0,
-    images: [
-      { src: '/illustrations/chanel-bag.webp', alt: 'AI 生成的黑色菱格包袋视觉示意' },
-      { src: '/illustrations/chanel-camellia.webp', alt: 'AI 生成的白色山茶花和珍珠视觉示意' },
-    ],
-    actionHref: '/joyally-design/components',
-    actionLabel: '查看组件状态',
-  },
-  {
     id: 'british-heritage', name: '英伦老钱风', en: 'COUNTRY LIBRARY',
     idea: '书脊为界，扉页展开', detail: '深绿书布与酒红皮革配合衬线标题，细双线沿页边划分章节。藏书与粗花呢静物为 AI 生成的视觉示意。',
     primary: '墨绿 × 酒红 × 羊皮纸', structure: '书脊 × 扉页双线', count: 0,
@@ -158,15 +147,15 @@ export default function SceneShowcase() {
   }
 
   return <section className="jyd-scene-section jyd-wrap" id="scenes" aria-labelledby="jyd-scene-title">
-    <div className="jyd-section-head"><div><span className="jyd-overline">VISUAL THEMES / 视觉方向</span><h2 id="jyd-scene-title">不同灵感，同一套清晰的操作语言。</h2></div><p>{themes.length} 套并列主题中，七套有参考画面，手绘主题来自 Looseleaf 的完整 shadcn registry；素境与小可风格从明确的设计原则组织空间。每套主题都用结构、路径与语义检验最终界面。</p></div>
+    <div className="jyd-section-head"><div><span className="jyd-overline">VISUAL THEMES / 视觉方向</span><h2 id="jyd-scene-title">不同灵感，同一套清晰的操作语言。</h2></div><p>{themes.length} 套并列主题中，七套有参考画面，手绘主题来自 Looseleaf 的完整 shadcn registry；素境从留白与疏密组织空间，英伦老钱风从书房的装帧与用材取意。每套主题都用结构、路径与语义检验最终界面。</p></div>
     <div className="jyd-scene-contract" aria-label="视觉体系共同规则">{sharedRules.map((rule, index) => <div key={rule.name}><small>0{index + 1}</small><strong>{rule.name}</strong><span>{rule.detail}</span></div>)}</div>
-    <div className="jyd-theme-definition"><div><span className="jyd-overline">THEMES / 视觉主题</span><h3>灵感入画，主题成形。</h3></div><p>景观、时尚与太空主题从参考画面提炼构图和质感；手绘主题使用 Looseleaf 的纸笔语法；素境以留白和疏密组织空间，小可风格将时装细节收进单幅主视觉。主题各有气质，内容层级、操作反馈和可读性沿用同一套设计语言。</p></div>
+    <div className="jyd-theme-definition"><div><span className="jyd-overline">THEMES / 视觉主题</span><h3>灵感入画，主题成形。</h3></div><p>景观、时尚与太空主题从参考画面提炼构图和质感；手绘主题使用 Looseleaf 的纸笔语法；素境以留白和疏密组织空间，英伦老钱风用书脊与扉页组织章节。主题各有气质，内容层级、操作反馈和可读性沿用同一套设计语言。</p></div>
     <div className="jyd-scene-grid">{themes.map((theme, index) => <article className={`jyd-scene-card jyd-scene-${theme.id}`} id={`scene-${theme.id}`} key={theme.id}>
       <div className="jyd-scene-image">{theme.id === 'quiet-plain' && <div className="jyd-quiet-composition" aria-hidden="true"><span className="jyd-quiet-composition-rule" /><span className="jyd-quiet-composition-title">素</span><span className="jyd-quiet-composition-lines"><i /><i /><i /></span><span className="jyd-quiet-composition-stone" /></div>}{theme.images.map((picture, pictureIndex) => <div className="jyd-scene-image-cell" key={picture.src}><Image src={picture.src} alt={picture.alt} fill sizes="(max-width: 700px) 70vw, 22vw" unoptimized /><span className="jyd-scene-image-number">0{pictureIndex + 1}</span>{picture.season && <span className="jyd-scene-image-season">{picture.season}</span>}</div>)}{theme.id === 'sparse-grove' && <div className="jyd-scene-season-tile"><strong>秋 · 杉铜</strong><span>配色示意</span></div>}<span className="jyd-scene-image-index">THEME {String(index + 1).padStart(2, '0')} / {theme.en}</span></div>
       <div className="jyd-scene-card-body"><span className="jyd-overline">VISUAL THEME / 视觉主题</span><h3>{theme.name}</h3><strong>{theme.idea}</strong><p>{theme.detail}</p><div className="jyd-scene-card-rules"><span>{theme.primary}</span><span>{theme.structure}</span></div><div className="jyd-scene-materials"><span>主题材质</span><div>{materialsForTheme(theme.id).map(({ material, role }) => <a key={material.id} href={`/joyally-design/materials#material-${material.id}`}>{role === 'primary' ? '首选 · ' : ''}{material.name} ↗</a>)}</div></div></div>
-      <div className="jyd-scene-card-bottom"><div className="jyd-scene-card-actions"><button type="button" aria-pressed={previewTheme === theme.id} onClick={() => applySceneTheme(theme.id)}>{previewTheme === theme.id ? '当前预览' : '预览此主题'} <span aria-hidden="true">↗</span></button>{theme.actionHref ? <Link className="jyd-scene-card-action" href={theme.actionHref}>{theme.actionLabel} <span aria-hidden="true">↗</span></Link> : <button type="button" onClick={() => showAlbum(index)}>查看 {theme.count} 张画面与说明 <span aria-hidden="true">↗</span></button>}</div></div>
+      <div className="jyd-scene-card-bottom"><div className="jyd-scene-card-actions"><button type="button" aria-pressed={previewTheme === theme.id} onClick={() => applySceneTheme(theme.id)}>{previewTheme === theme.id ? '当前预览' : '预览此主题'} <span aria-hidden="true">↗</span></button>{theme.id === 'fashion-tweed' && <a className="jyd-scene-card-action" href="/joyally-design/xiaoke-platform/index.html">小可站点案例 ↗</a>}{theme.actionHref ? <Link className="jyd-scene-card-action" href={theme.actionHref}>{theme.actionLabel} <span aria-hidden="true">↗</span></Link> : <button type="button" onClick={() => showAlbum(index)}>查看 {theme.count} 张画面与说明 <span aria-hidden="true">↗</span></button>}</div></div>
     </article>)}</div>
     <SceneAlbum selectedAlbum={selectedAlbum} onSelectAlbum={setSelectedAlbum} />
-    <p className="jyd-scene-footnote">{themes.length} 种主题都可在本站切换预览。七套参考画面主题、素境、小可风格与英伦老钱风可查看浅色与深色状态；Looseleaf 官方目前提供完整浅色纸张体系，本站手绘主题的 Dark 切换保留该纸面。青山湖画册区分已核实拍摄日期与按画面推定的季节，太空画册单独标明多帧拼接和科学波段着色；素境以 CSS 示意空间规则，小可风格沿用现有 AI 视觉示意。</p>
+    <p className="jyd-scene-footnote">{themes.length} 种主题都可在本站切换预览。七套参考画面主题、素境与英伦老钱风可查看浅色与深色状态；Looseleaf 官方目前提供完整浅色纸张体系，本站手绘主题的 Dark 切换保留该纸面。青山湖画册区分已核实拍摄日期与按画面推定的季节，太空画册单独标明多帧拼接和科学波段着色；素境以 CSS 示意空间规则。</p>
   </section>;
 }

@@ -15,7 +15,7 @@ export default function MaterialsPage() {
         <div><span className="jyd-overline">MATERIAL ATLAS / 材质图鉴</span><h1>材质有归处，<br /><em>也有更多可能。</em></h1><p>每套主题都有最能代表自己的材质，也可以采用其他材质；同一种材质还可以服务多个主题。这里先把现有选择和独立样本放在一起展示。</p></div>
         <div className="jyd-material-hero-count" aria-label={`${materials.length} 种材质、${sceneThemes.length} 套主题`}><strong>{String(materials.length).padStart(2, '0')}</strong><span>种材质<br />跨 {sceneThemes.length} 套主题</span></div>
       </header>
-      <section className="jyd-material-intro" aria-label="材质关系说明"><span>主题首选</span><p>每个主题至少有一种代表性材质；“也适配”表示同一材质可以进入其他主题。小可风格的磨砂玻璃只进入导航与控件，内容保持清晰实色。</p><Link href="/joyally-design#scenes">查看全部主题 ↗</Link></section>
+      <section className="jyd-material-intro" aria-label="材质关系说明"><span>主题首选</span><p>每个主题至少有一种代表性材质；“也适配”表示同一材质可以进入其他主题。</p><Link href="/joyally-design#scenes">查看全部主题 ↗</Link></section>
       <section className="jyd-material-grid" aria-label="全部材质">
         {materials.map((material, index) => <article className="jyd-material-card" id={`material-${material.id}`} key={material.id}>
           <div className={`jyd-material-stage jyd-material-stage--${material.id}`} aria-hidden="true"><span className="jyd-material-stage-number">{String(index + 1).padStart(2, '0')} / {material.en}</span><span className="jyd-material-form"><i /><i /><i /></span><span className="jyd-material-stage-caption">JOYALLY / MATERIAL STUDY</span></div>

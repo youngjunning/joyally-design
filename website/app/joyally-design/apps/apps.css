@@ -66,7 +66,7 @@
 .jyd-koko-window-review b{color:#2d2e31;font-size:12px}.jyd-koko-window-review small{font-size:10px}.jyd-koko-window-review em{color:#806540;font-size:10px;font-style:normal;font-weight:700}
 @media(max-width:600px){.jyd-koko-window{min-height:250px}.jyd-koko-window-side{width:83px;padding:14px 6px}.jyd-koko-window-side b{font-size:11px}.jyd-koko-window-side i{font-size:9px}.jyd-koko-window-main{padding:15px}.jyd-koko-window-main strong{font-size:19px}.jyd-koko-window-cards{gap:4px}.jyd-koko-window-cards span{min-height:63px;padding:7px;font-size:9px}.jyd-koko-window-cards b{font-size:16px}.jyd-koko-window-review{padding:10px}}
 
-/* 小可主题在广场保留编辑式留白，并让预览对应真实工作台。 */
+/* 小可案例在广场保留编辑式留白，并让预览对应真实工作台。 */
 .jyd-koko-feature{grid-template-columns:minmax(310px,1fr) minmax(0,1.08fr);border-color:#c7c8cb;background:#f7f7f6;color:#242427}
 .jyd-koko-copy{position:relative;padding-top:clamp(36px,5vw,70px);padding-bottom:clamp(36px,5vw,70px)}
 .jyd-koko-copy::before{content:"";position:absolute;top:0;left:clamp(28px,4vw,60px);width:42px;height:3px;background:#ad8d5b}

@@ -75,13 +75,6 @@ export const photoPalettes: Record<SceneTheme, readonly ColorFamily[]> = {
     { name: '墨色', anchor: '#343A35' },
     { name: '苔绿', anchor: '#536B5C' },
   ],
-  'xiaoke-style': [
-    { name: '银白', anchor: '#F3F5F8' },
-    { name: '墨黑', anchor: '#1C2027' },
-    { name: '冷光蓝', anchor: '#3D68C8' },
-    { name: '细金', anchor: '#9A7A4A' },
-    { name: '山茶白', anchor: '#E8E3DA' },
-  ],
 };
 
 function blend(hex: string, target: number, amount: number) {

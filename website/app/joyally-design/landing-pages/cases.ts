@@ -17,7 +17,7 @@ export const landingPages = [
   },
   {
     title: '小可 · 平台形象提案',
-    category: '品牌介绍',
+    category: '品牌介绍 · 香奈儿精致风',
     description: '用白天执行、夜间复盘两段时间介绍小可与小界的分工，再用一扇开着的门和一条折线解释平台标记。',
     preview: '/previews/koko-identity.webp',
     href: '/joyally-design/xiaoke-platform/index.html',

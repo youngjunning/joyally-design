@@ -10,7 +10,6 @@ export const sceneThemes = [
   { id: 'orbital-horizon', label: '太空', description: '轨道弧线 · 行星地平线', tags: ['轨道弧线', '实色观测面'] },
   { id: 'paper-notebook', label: '手绘', description: 'Looseleaf · 纸笔工作台', tags: ['完整 shadcn', '123 组件'] },
   { id: 'quiet-plain', label: '素境', description: '疏密有序 · 留白成景', tags: ['纸木石', '虚实相生'] },
-  { id: 'xiaoke-style', label: '小可风格', description: '黑白暖金 · 精密交互', tags: ['单幅聚焦', '银白层次'] },
   { id: 'british-heritage', label: '英伦老钱风', description: '乡间书房 · 书布与皮革', tags: ['藏书扉页', '墨绿酒红'] },
 ] as const;
 
@@ -18,6 +17,12 @@ export type SceneTheme = (typeof sceneThemes)[number]['id'];
 
 export function isSceneTheme(value: string | null): value is SceneTheme {
   return sceneThemes.some(theme => theme.id === value);
+}
+
+export function restoreSceneTheme(saved: string | null) {
+  if (saved === 'xiaoke-style') return 'fashion-tweed';
+  if (saved === 'layered-corridor') return 'framed-court';
+  return isSceneTheme(saved) ? saved : null;
 }
 
 export function applySceneTheme(theme: SceneTheme) {

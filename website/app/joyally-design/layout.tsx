@@ -13,7 +13,6 @@ import './space.css';
 import './hand-drawn.css';
 import './scene-layouts.css';
 import './quiet-plain.css';
-import './xiaoke-style.css';
 import './fashion-tweed.css';
 import './british-heritage.css';
 import './editorial-themes.css';

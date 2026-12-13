@@ -9,7 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/joyally/ui/dropdown-menu';
-import { applySceneTheme, isSceneTheme, sceneThemeKey, sceneThemes, type SceneTheme } from './scene-theme';
+import { applySceneTheme, isSceneTheme, restoreSceneTheme, sceneThemeKey, sceneThemes, type SceneTheme } from './scene-theme';
 import { transitionAppearance } from './appearance-transition';
 
 const themeImages: Partial<Record<SceneTheme, string>> = {
@@ -19,7 +19,6 @@ const themeImages: Partial<Record<SceneTheme, string>> = {
   'coral-atoll': '/references/maldives/island-aerial.jpg',
   'alpine-snow': '/references/alpine-snow-mountains/eiger-moench-jungfrau-distant.jpg',
   'fashion-tweed': '/illustrations/chanel-camellia.webp',
-  'xiaoke-style': '/illustrations/chanel-bag.webp',
   'british-heritage': '/illustrations/british-library.webp',
   'orbital-horizon': '/references/space/research-03.jpg',
 };
@@ -32,9 +31,8 @@ export default function SceneThemeSwitcher() {
     const site = document.querySelector('.jyd-site');
     if (!site) return;
     try {
-      const saved = window.localStorage.getItem(sceneThemeKey);
-      const restored = saved === 'layered-corridor' ? 'framed-court' : saved;
-      if (isSceneTheme(restored)) applySceneTheme(restored);
+      const restored = restoreSceneTheme(window.localStorage.getItem(sceneThemeKey));
+      if (restored) applySceneTheme(restored);
     } catch {
       // The default scene remains available.
     }

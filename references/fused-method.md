@@ -1,6 +1,6 @@
 # Joyally Design 完整设计方法
 
-Joyally Design 按任务明确范围与页面领域，再完成方向、实现、截图和走查。语义 tokens、跨平台状态、主题资产、报告与交互图表能力按实际需要使用；现有主题只在适合当前品牌与任务时使用。景观主题按[景观视觉规则](visual-language.md)取材，香奈儿精致风按[山茶花、织物与编辑排版参考](fashion-xiaoxiang.md)取材，太空主题按[轨道与地平线规则](space.md)取材，手绘主题按 [Looseleaf 完整组件路径](hand-drawn.md)落地，[英伦老钱风](british-heritage.md)、素境与小可风格分别按各自主题规则和语义 token 样本接入。
+Joyally Design 按任务明确范围与页面领域，再完成方向、实现、截图和走查。语义 tokens、跨平台状态、主题资产、报告与交互图表能力按实际需要使用；现有主题只在适合当前品牌与任务时使用。景观主题按[景观视觉规则](visual-language.md)取材，香奈儿精致风按[山茶花、织物与编辑排版参考](fashion-xiaoxiang.md)取材，太空主题按[轨道与地平线规则](space.md)取材，手绘主题按 [Looseleaf 完整组件路径](hand-drawn.md)落地，[英伦老钱风](british-heritage.md)与素境分别按各自主题规则和语义 token 样本接入。
 
 本文件写设计方法的选择规则。具体做法按 [能力路由](capability-routing.md)读取本机安装目录中的参考与工具。用户当前任务与项目规则决定范围、许可和发布。
 

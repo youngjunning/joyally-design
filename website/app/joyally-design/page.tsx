@@ -18,7 +18,6 @@ export default function JoyallyDesignHome() {
   return <main id="main">
     <section className="jyd-hero">
       <HeroScene />
-      <div className="jyd-xiaoke-editorial" aria-hidden="true"><span className="jyd-xiaoke-editorial-label">NO. 10 <i /> XIAOKE EDITION</span></div>
       <div className="jyd-hero-content"><span className="jyd-kicker">JOYALLY DESIGN / 设计体系</span><h1>让界面有远近，<br /><em>让操作在眼前。</em></h1><p>每套主题从可追溯的参考或明确的设计原则提炼构图、色彩与质感。我们再从不断增加的主题中寻找共性：以留白承载内容，以远近建立层级，以路径组织阅读，让操作和状态始终清楚。</p><div className="jyd-actions"><Link className="jyd-button jyd-button-primary" href="#scenes">探索主题 <span aria-hidden="true">↗</span></Link><a className="jyd-button jyd-button-quiet" href="/guide.html">安装与首次使用 <span aria-hidden="true">→</span></a></div></div>
       <HeroThemeIntro />
     </section>
