@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { appCategories } from './apps/catalog';
 import HeroScene from './hero-scene';
 import HeroThemeIntro from './hero-theme-intro';
 import SceneShowcase from './scene-showcase';
@@ -26,6 +27,17 @@ export default function JoyallyDesignHome() {
 
     <SceneShowcase />
 
+    <section className="jyd-wrap jyd-section" aria-labelledby="home-apps">
+      <div className="jyd-section-head"><h2 id="home-apps">应用广场</h2><Link href="/joyally-design/apps/">浏览全部应用 <span aria-hidden="true">→</span></Link></div>
+      <div className="jyd-plaza-index">
+        {appCategories.map(group => <Link key={group.id} href={'/joyally-design/apps/#' + group.id}>
+          <div className={'jyd-plaza-preview jyd-plaza-preview-' + group.id}><img src={group.works[0].preview} alt="" loading="lazy" /></div>
+          <h3>{group.label} <ArrowRight size={17} aria-hidden="true" /></h3>
+          <p>{group.summary}</p>
+        </Link>)}
+      </div>
+    </section>
+
     <section className="jyd-wrap jyd-section" aria-labelledby="home-landing-pages">
       <div className="jyd-section-head">
         <h2 id="home-landing-pages">落地页案例</h2>
@@ -38,8 +50,6 @@ export default function JoyallyDesignHome() {
         </a>
       ))}</div>
     </section>
-
-    <section className="jyd-wrap jyd-section jyd-home-apps"><div className="jyd-section-head"><div><span className="jyd-overline">APPLICATIONS / 应用广场</span><h2>从设计语言，走进真实应用。</h2></div><p>打开可操作的作品，看看视觉、内容与交互如何在同一个任务里落地。</p></div><Link className="jyd-home-apps-card" href="/joyally-design/apps"><span className="jyd-home-apps-copy"><small>01 / H5 · 个人记账</small><strong>日日有数</strong><span>记下收支，回看月度统计和预算。</span><b>进入应用广场 ↗</b></span><span className="jyd-home-apps-image"><Image src="/joyally-design/apps/ledger-h5/cover-mobile.png" width={390} height={844} alt="日日有数记账应用手机界面" unoptimized /></span></Link></section>
 
     <section className="jyd-wrap jyd-section"><div className="jyd-section-head"><div><span className="jyd-overline">EXPLORE THE SYSTEM</span><h2>一套语言，四个入口</h2></div><span>从视觉到可验证的交付</span></div><div className="jyd-path-grid">{sections.map(section => <Link href={section.href} className="jyd-path-card" key={section.number}><span className="jyd-path-top"><small>{section.number} / {section.en}</small><b aria-hidden="true">↗</b></span><span className="jyd-path-mark" aria-hidden="true">{section.mark}</span><h3>{section.title}</h3><p>{section.text}</p></Link>)}</div></section>
 
