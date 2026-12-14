@@ -39,6 +39,7 @@ npx skills add youngjunning/joyally-design -g
 
 - **比较布局** — 打开小可的五个交互原型和五个工作台结构样例；在夜间复盘里，用同一条线索比较收件箱、证据对照台与交接看板。[工作台布局](https://joyally-design.youngjunning.com/layouts/) · [交互网格练习](https://joyally-design.youngjunning.com/grid)
 - **选择视觉风格** — 浏览十套主题的配色、构图和参考画面，再看组件在界面里的状态。[视觉语言](https://joyally-design.youngjunning.com/foundations/) · [组件示例](https://joyally-design.youngjunning.com/components/)
+- **比较扩展 UI** — 在[应用广场](https://joyally-design.youngjunning.com/apps/#extension)打开 Chrome 扩展分类，用同一条网页收藏任务，对照 daisyUI、Preline UI 与 shadcn-svelte + Bits UI 的弹窗视觉和交互样稿。
 - **把材料做成成品** — 打开客服周报核对结论与数据，或逐页播放一次项目汇报。[客服响应复盘](https://joyally-design.youngjunning.com/samples/report.html) · [六页演示稿](https://joyally-design.youngjunning.com/samples/deck.html)
 
 ## 在本地运行

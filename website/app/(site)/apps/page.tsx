@@ -6,7 +6,7 @@ import './apps.css';
 
 export const metadata: Metadata = {
   title: '应用广场 · Joyally Design',
-  description: '按 App、落地页、桌面应用和企业中后台浏览 Joyally Design 的作品与交互原型。',
+  description: '按 App、落地页、桌面应用、Chrome 扩展和企业中后台浏览 Joyally Design 的作品与交互原型。',
 };
 
 export default function AppsPage() {

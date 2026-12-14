@@ -40,6 +40,14 @@ export const appCategories: AppCategory[] = [
     }],
   },
   {
+    id: 'extension', label: 'Chrome 扩展', summary: '同一任务 · 三套弹窗 UI',
+    works: [{
+      title: '网页收藏 · 三方案对照', category: 'Chrome 扩展 · 可点击样稿',
+      description: '用同一条网页收藏任务，比较 daisyUI、Preline UI 与 shadcn-svelte + Bits UI 的弹窗方向。可展开分类选择器并查看保存反馈。',
+      preview: '/previews/chrome-extension-ui.svg', href: '/chrome-extension-ui/',
+    }],
+  },
+  {
     id: 'enterprise', label: '企业中后台', summary: '运营监控与任务处理',
     works: [
       { title: '小可 · 运行面板', category: '工作台布局示例',

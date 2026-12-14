@@ -2,7 +2,7 @@
   display: grid;
   gap: clamp(18px, 2.4vw, 36px);
 }
-.jyd-plaza-index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.jyd-plaza-index { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .jyd-plaza-works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .jyd-plaza-work, .jyd-plaza-index a {
   display: block;
@@ -96,6 +96,9 @@
 }
 @media (max-width: 900px) {
   .jyd-plaza-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .jyd-plaza-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
   .jyd-plaza-works, .jyd-plaza-work:only-child { grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" role="img" aria-labelledby="title desc">
+  <title id="title">Chrome 扩展弹窗三方案对照</title>
+  <desc id="desc">紫色、蓝色和灰黑色三种网页收藏弹窗并列展示</desc>
+  <rect width="1120" height="630" fill="#f1f3ef"/>
+  <g font-family="Arial,'PingFang SC',sans-serif">
+    <text x="48" y="62" fill="#526862" font-size="17" font-weight="700" letter-spacing="3">CHROME EXTENSION / UI STUDY</text>
+    <text x="48" y="112" fill="#273a37" font-size="37" font-weight="700">同一件事，三种界面</text>
+    <g transform="translate(48 154)">
+      <rect width="324" height="422" rx="16" fill="#fff" stroke="#dedce3"/>
+      <rect x="1" y="1" width="322" height="60" rx="15" fill="#f5f0fc"/>
+      <text x="23" y="39" fill="#3e3655" font-size="19" font-weight="700">daisyUI</text>
+      <rect x="23" y="85" width="40" height="40" rx="12" fill="#7059c7"/>
+      <text x="37" y="113" fill="#fff" font-size="21" font-weight="700">J</text>
+      <text x="76" y="102" fill="#29243d" font-size="16" font-weight="700">网页收藏</text>
+      <text x="76" y="121" fill="#787286" font-size="11">保存值得再看的内容</text>
+      <text x="23" y="170" fill="#787286" font-size="12">当前页面</text>
+      <rect x="23" y="184" width="278" height="64" rx="12" fill="#f8f6fc" stroke="#e5e0ee"/>
+      <text x="39" y="211" fill="#29243d" font-size="13" font-weight="700">给复杂项目留一条线索</text>
+      <text x="39" y="231" fill="#787286" font-size="10">design.example.com/notes/field-guide</text>
+      <text x="23" y="286" fill="#787286" font-size="12">保存到</text>
+      <rect x="23" y="299" width="278" height="44" rx="10" fill="#fff" stroke="#cfc9dc"/>
+      <text x="39" y="327" fill="#29243d" font-size="13">设计参考</text>
+      <path d="m279 318 5 5 5-5" fill="none" stroke="#4f475f" stroke-width="2"/>
+      <rect x="23" y="362" width="278" height="43" rx="10" fill="#7059c7"/>
+      <text x="39" y="389" fill="#fff" font-size="13" font-weight="700">收藏页面</text>
+      <text x="282" y="389" fill="#fff" font-size="18">→</text>
+    </g>
+    <g transform="translate(398 154)">
+      <rect width="324" height="422" rx="9" fill="#fff" stroke="#dce3ea"/>
+      <rect x="1" y="1" width="322" height="60" rx="8" fill="#eef3f8"/>
+      <text x="23" y="39" fill="#294569" font-size="19" font-weight="700">Preline UI</text>
+      <rect x="23" y="85" width="40" height="40" rx="6" fill="#2563d9"/>
+      <text x="37" y="113" fill="#fff" font-size="21" font-weight="700">J</text>
+      <text x="76" y="102" fill="#202c3b" font-size="16" font-weight="700">网页收藏</text>
+      <text x="76" y="121" fill="#687787" font-size="11">保存值得再看的内容</text>
+      <text x="23" y="170" fill="#687787" font-size="12">当前页面</text>
+      <rect x="23" y="184" width="278" height="64" rx="6" fill="#fff" stroke="#e0e6ed"/>
+      <text x="39" y="211" fill="#202c3b" font-size="13" font-weight="700">给复杂项目留一条线索</text>
+      <text x="39" y="231" fill="#687787" font-size="10">design.example.com/notes/field-guide</text>
+      <text x="23" y="286" fill="#687787" font-size="12">保存到</text>
+      <rect x="23" y="299" width="278" height="44" rx="6" fill="#fff" stroke="#cbd3de"/>
+      <text x="39" y="327" fill="#202c3b" font-size="13">设计参考</text>
+      <path d="m279 318 5 5 5-5" fill="none" stroke="#4e5f72" stroke-width="2"/>
+      <rect x="23" y="362" width="278" height="43" rx="6" fill="#2563d9"/>
+      <text x="39" y="389" fill="#fff" font-size="13" font-weight="700">收藏页面</text>
+      <text x="282" y="389" fill="#fff" font-size="18">→</text>
+    </g>
+    <g transform="translate(748 154)">
+      <rect width="324" height="422" rx="12" fill="#fff" stroke="#e3e5df"/>
+      <rect x="1" y="1" width="322" height="60" rx="11" fill="#f1f1e9"/>
+      <text x="23" y="39" fill="#363e38" font-size="17" font-weight="700">shadcn-svelte + Bits UI</text>
+      <rect x="23" y="85" width="40" height="40" rx="7" fill="#e9ebe5" stroke="#d6ddd1"/>
+      <text x="37" y="113" fill="#303933" font-size="21" font-weight="700">J</text>
+      <text x="76" y="102" fill="#262b29" font-size="16" font-weight="700">网页收藏</text>
+      <text x="76" y="121" fill="#747b77" font-size="11">保存值得再看的内容</text>
+      <text x="23" y="170" fill="#747b77" font-size="12">当前页面</text>
+      <rect x="23" y="184" width="278" height="64" rx="8" fill="#f7f7f3"/>
+      <text x="39" y="211" fill="#262b29" font-size="13" font-weight="700">给复杂项目留一条线索</text>
+      <text x="39" y="231" fill="#747b77" font-size="10">design.example.com/notes/field-guide</text>
+      <text x="23" y="286" fill="#747b77" font-size="12">保存到</text>
+      <rect x="23" y="299" width="278" height="44" rx="8" fill="#fff" stroke="#d7dbd3"/>
+      <text x="39" y="327" fill="#262b29" font-size="13">设计参考</text>
+      <path d="m279 318 5 5 5-5" fill="none" stroke="#59635b" stroke-width="2"/>
+      <rect x="23" y="362" width="278" height="43" rx="8" fill="#292b2a"/>
+      <text x="39" y="389" fill="#fff" font-size="13" font-weight="700">收藏页面</text>
+      <text x="282" y="389" fill="#fff" font-size="18">→</text>
+    </g>
+  </g>
+</svg>
