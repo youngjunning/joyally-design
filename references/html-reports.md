@@ -35,3 +35,9 @@ The lake report uses an editorial hierarchy: a Song-style display title, a decis
 - Preserve natural scrolling, headings, landmarks, anchors, evidence links, and print behavior.
 - Keep external media or CDN availability separate from local report correctness. Provide a visible fallback for critical media.
 - Render representative report regions and inspect desktop, narrow-screen, and print output. Static validation alone does not prove visual acceptance.
+
+## Hosted solution reports
+
+- Place the system relationship diagram near the start when it anchors the proposal. Use heading anchors for a collapsible table of contents. Keep the directory beside the report on wide screens and make it reachable while reading on narrow screens. Highlight the current section and keep the directory usable by keyboard.
+- Publish approved static figures as separate CDN assets. Use the verified CDN URL for both the inline image and its full-size link. Use descriptive alt text and keep the original readable at full size. Reserve image data URIs for an explicitly self-contained offline artifact.
+- Publish and verify the figures before updating the report. Keep the shared report URL stable for revisions and use versioned image URLs when figures change. Open the published report and verify both image rendering and the full-size links. Keep a static figure available when the interactive diagram cannot run.
