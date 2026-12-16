@@ -17,6 +17,20 @@ Do not claim completion from source inspection or a successful build alone.
 11. For rounded interactive containers such as report disclosures, inspect all four corners in default, hover, keyboard focus, and expanded states. The fill must remain clipped inside one continuous border; use the bundled `report-disclosure` pattern for generated reports.
 12. For every new or changed layout, complete the [post-implementation spacing acceptance](layout.md#实现后间距验收): inspect the real page and adjacent module boundaries at supported viewports, fix spacing at its owning container, and recheck the same content states. Keep viewport, state, findings, and screenshot references; source tokens and automated checks alone do not pass this gate.
 
+## Button state contrast
+
+When changing buttons, shared styles, themes or toolbar placement, check each affected action with the real component library loaded. Include secondary actions and fixed footers. A library can invert the hover background while a more specific rule keeps the resting text color. Set the surface and foreground together for each state. Check the actual label and SVG paint separately, including a positioned sibling icon that inherits a different `currentColor`.
+
+Run this from the skill directory for Web UI. Use the actual target widths and repeat for each supported theme.
+
+```sh
+node scripts/shoot.mjs page.html --gates --size 390x720,1280x800 --out button-check
+```
+
+- Inspect `buttonStates` in each row of `report.json`. The probe uses Chrome CSS pseudo-states on visible `button`, `[role="button"]` and `a.btn` elements in the current viewport. It checks resting, hover, pressed and keyboard focus, or the rendered disabled state. It enables mouse hover even in narrow windows. It does not click, submit forms or trigger JavaScript event handlers.
+- `buttonStateContrast` is a Floor failure. Fix the failing pair and rerun with the same content and viewport. Normal labels require 4.5:1. Large text, disabled labels and functional icons require 3:1. Include a regression where the resting pair passes and a library state fails.
+- Treat `unmeasured` as pending. Check gradients, image backgrounds, overlays, complex icons and state transitions against rendered pixels. Bring hidden or offscreen actions into view and repeat. Exercise real pointer and keyboard input on a safe fixture for event-driven changes, loading, selection and disabled variants. For native UI, verify the same matrix with platform tools. Record the weakest pair, its state and any gaps.
+
 ## Style gate
 
 - The screen expresses the product's own brand without relying on a literal scenic image.

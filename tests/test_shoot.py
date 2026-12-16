@@ -1265,6 +1265,41 @@ h1{font-size:48px;margin:0 0 24px;background:linear-gradient(90deg,#7c3aed,#06b6
             self.assertNotIn(removed, rules)
         self.assertIn("质量门禁提示", result.stdout)
 
+    def test_gates_check_button_states_and_overlaid_icons_without_clicking(self):
+        html = '''<!doctype html><html lang="en"><meta charset="utf-8"><title>Toolbar</title>
+<meta name="description" content="Button states"><meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,"><style>
+body{background:white;color:#17405a}span{display:inline-flex;position:relative}
+svg{position:absolute;left:6px;top:8px;pointer-events:none}
+button{padding:8px 12px 8px 30px;background:white;color:#17405a;font:16px sans-serif;transition:background-color .06s}
+#busy{color:#888}
+@media(hover:hover){#tool:hover{background:#17405a}}
+#other:focus-visible,#other:active{background:#17405a}
+</style><body onclick="document.body.replaceChildren()">
+<span><svg width="18" height="18" stroke="currentColor"><path d="M1 1L16 16"/></svg>
+<button id="tool">Edit</button></span>
+<button id="other">Save</button><button disabled id="busy">Wait</button><button hidden>Hide</button></body></html>'''
+        self.page.write_text(html, encoding='utf-8')
+        args = ('--size', '390x240', '--gates')
+        out = self.folder / 'bad-colors'
+        self.run_failure(out, *args)
+        row = json.loads((out / 'report.json').read_text(encoding='utf-8'))[0]
+        self.assertTrue(any(h['rule'] == 'buttonStateContrast' and h['tier'] == 'floor' for h in row['lint']))
+        states = {(r['name'], r['state']): r for r in row['buttonStates']}
+        self.assertEqual(len(states), 9)
+        self.assertEqual(states['#tool', 'resting']['status'], 'passed')
+        self.assertEqual(states['#busy', 'disabled']['status'], 'passed')
+        self.assertEqual({s['kind'] for s in states['#tool', 'hover']['samples'] if s['status'] == 'failed'},
+                         {'text', 'icon'})
+        for key in ('pressed', 'focusVisible'):
+            self.assertEqual(states['#other', key]['status'], 'failed')
+        self.page.write_text(html.replace('background:#17405a', 'background:#e2f1ff'), encoding='utf-8')
+        out = self.folder / 'good-colors'
+        self.shoot(out, *args)
+        checked = json.loads((out / 'report.json').read_text(encoding='utf-8'))[0]['buttonStates']
+        self.assertEqual(len(checked), 9)
+        self.assertTrue(all(r['status'] == 'passed' for r in checked))
+
     def test_quality_gates_require_reflex_waivers_and_accept_explained_ones(self):
         self.page.write_text('''<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>门禁</title>
 <meta name="description" content="门禁测试"><link rel="icon" href="data:,"><style>

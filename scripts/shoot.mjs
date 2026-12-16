@@ -40,7 +40,7 @@ const HELP = `常用命令：
   --motion              探测首次进入、动作反馈、首屏滚动和从头滚到底的动效；单屏跳过滚动
   --evidence            一次取齐状态截图、并排图和遮字并排图、首状态 2 倍图、动效探测、
                         首次出场录屏和每组动作录屏；显式 --zoom 按倍数截每个状态；一项失败仍继续
-  --gates               启用 Joyally 三级门禁；未解释的 Floor 或 Reflex 使命令返回 1，Finish 只提示
+  --gates               启用 Joyally 三级门禁，逐个测量视口内按钮的交互态；未解释的 Floor 或 Reflex 使命令返回 1，Finish 只提示
   --before <文件>       把当前页面的链接、表单、字段、ID、测试钩子、标题与媒体写成存量基线 JSON
   --kept <文件>         对照 --before 基线；链接、表单、字段、ID 或测试钩子缺失时返回 1
   --materials <文件>    核对真实素材清单与页面 data-joyally-material 接线；配 --gates 执行门禁
@@ -405,7 +405,7 @@ const captureMotion = flags.has("record") || opt.frames !== undefined;
 if (opt.columns !== undefined && (!/^\d+$/.test(opt.columns) || !Number.isSafeInteger(+opt.columns) || +opt.columns < 1)) fail(`--columns 需要正整数，收到 ${opt.columns}；例如 --stitch before.png --stitch after.png --columns 2`);
 if (opt.columns !== undefined && !stitching && opt.frames === undefined) fail(`--columns 需要配合 --stitch 或 --frames，收到 --columns ${opt.columns}；例如 page.html --record --frames 8 --columns 4`);
 if (flags.has("thumb")) {
-  const badThumb = [...["full", "mask", "record", "motion", "entry", "evidence"].filter((k) => flags.has(k)).map((k) => "--" + k), ...(opt.frames !== undefined ? ["--frames"] : []), ...(opt.mark ? ["--mark"] : []), ...(opt.compare ? ["--compare"] : [])];
+  const badThumb = [...["gates", "full", "mask", "record", "motion", "entry", "evidence"].filter((k) => flags.has(k)).map((k) => "--" + k), ...(opt.frames !== undefined ? ["--frames"] : []), ...(opt.mark ? ["--mark"] : []), ...(opt.compare ? ["--compare"] : [])];
   if (badThumb.length) fail(`--thumb 只用于快速缩略图，不和 ${badThumb.join("、")} 一起用，收到 ${badThumb.join("、")}；例如 page.html --size desktop --thumb --out shots`);
   if (!suppliedOptions.has("wait")) opt.wait = "150";
 }
@@ -839,9 +839,9 @@ async function check() {
 
 // ---------- 三级质量门禁：基础故障、默认风险与交付回答 ----------
 // 在页面里运行，不能引用外层变量。
-function lintPage() {
+function lintPage(button) {
   const RULES = {
-    contrastLow: { tier: "floor", label: "文字对比度不达标（普通文字和占位文字低于 4.5:1，大字低于 3:1）" },
+    contrastLow: { tier: "floor", label: "文字对比度不达标（普通文字和占位文字低于 4.5:1，大字和禁用按钮低于 3:1）" },
     stuck: { tier: "floor", label: "首屏有内容停在透明状态（出场动画没触发？）" },
     smallText: { tier: "reflex", label: "文字小于 11px" },
     tightLeading: { tier: "reflex", label: "多行正文行高过紧" },
@@ -979,11 +979,6 @@ function lintPage() {
     }
     return layers.reverse().reduce((base, c) => over(c, base), { r: 255, g: 255, b: 255, a: 1 });
   };
-  const all = [document.body, ...document.body.querySelectorAll("*")]
-    .filter((el) => !el.closest("svg,script,style,noscript,template,head,[aria-hidden='true'],#joyally-mark"));
-  const nonTextInputs = new Set(["hidden", "checkbox", "radio", "range", "color", "file", "button", "submit", "reset", "image"]);
-  const textControl = (el) => el.matches("textarea,select") || (el.tagName === "INPUT" && !nonTextInputs.has(el.type));
-  const texts = all.filter((el) => (ownText(el).length >= 2 || textControl(el)) && shown(el));
   const containingRect = (node, pos) => {
     if (pos === "fixed") return { left: 0, top: 0 };
     for (let p = node; p && p.nodeType === 1; p = p.parentElement) {
@@ -1009,6 +1004,46 @@ function lintPage() {
     return false;
   };
 
+  // Reuse the page sampler without rechecking the entire page per button and state.
+  if (button) {
+    const disabled = button.matches(":disabled,[aria-disabled=true]");
+    const samples = [];
+    const measure = (kind, el, color, bg, minimum) => {
+      const fg = rgba(color);
+      const value = bg ? ratio(over({ ...fg, a: fg.a * opacity(el) }, bg), bg) : null;
+      samples.push({ kind, minimum, ratio: value == null ? null : Number(value.toFixed(3)),
+        status: value == null ? "unmeasured" : value < minimum ? "failed" : "passed" });
+    };
+    for (const el of [button, ...button.querySelectorAll("*")]) {
+      if (!shown(el) || el.closest("svg") || !ownText(el)) continue;
+      const rect = textRect(el), style = css(el), size = parseFloat(style.fontSize);
+      if (!rect || !size) continue;
+      const large = size >= 24 || (size >= 18.66 && parseInt(style.fontWeight, 10) >= 700);
+      const hit = style.pointerEvents === "none" ? button : el;
+      measure("text", el, style.webkitTextFillColor || style.color, backdrop(hit, rect), disabled || large ? 3 : 4.5);
+    }
+    // Include overlaid sibling icons. Their currentColor may come from a different parent.
+    const icons = [...button.querySelectorAll("svg"), ...button.parentElement.querySelectorAll(":scope > svg")];
+    for (const icon of icons) {
+      if (!shown(icon)) continue;
+      const rect = icon.getBoundingClientRect();
+      if (!document.elementsFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2).includes(button)) continue;
+      const bg = backdrop(button, rect);
+      for (const shape of icon.querySelectorAll("path,circle,rect,line,polyline,polygon,ellipse,use")) {
+        if (shape.closest("defs,symbol,clipPath,mask") || css(shape).visibility === "hidden") continue;
+        const style = css(shape);
+        const paint = style.stroke !== "none" && parseFloat(style.strokeWidth) > 0 ? style.stroke : style.fill;
+        if (paint && paint !== "none") measure("icon", shape, paint, paint.startsWith("url(") ? null : bg, 3);
+      }
+    }
+    return samples;
+  }
+
+  const all = [document.body, ...document.body.querySelectorAll("*")]
+    .filter((el) => !el.closest("svg,script,style,noscript,template,head,[aria-hidden='true'],#joyally-mark"));
+  const nonTextInputs = new Set(["hidden", "checkbox", "radio", "range", "color", "file", "button", "submit", "reset", "image"]);
+  const textControl = (el) => el.matches("textarea,select") || (el.tagName === "INPUT" && !nonTextInputs.has(el.type));
+  const texts = all.filter((el) => (ownText(el).length >= 2 || textControl(el)) && shown(el));
   for (const el of texts) {
     const s = css(el), r = el.getBoundingClientRect();
     const control = textControl(el);
@@ -1041,8 +1076,7 @@ function lintPage() {
       // 伪元素不在命中栈里，沿用底板免误报；兄弟底板已按绘制顺序采到，极低对比度也照常报。
       // 可交互控件不能借叠层豁免：按钮、链接的文字必须按当前可计算背景直接过门禁。
       if (!(contrast < 1.5 && hasOverlayPlate(el, sample) && !interactive)) {
-        // Joyally 的正文与占位文字保持 4.5:1；只有大字放宽到 3:1。
-        const floor = large ? 3.0 : 4.5;
+        const floor = large || interactive?.matches("button:disabled,[aria-disabled=true]") ? 3 : 4.5;
         if (contrast < floor) add("contrastLow", el, contrast.toFixed(2) + ":1");
       }
     }
@@ -1310,6 +1344,75 @@ function lintSvgGeometry() {
     } catch (error) { add("svgGeometryUnmeasured", text, error.message); row.status = "failed"; }
   }
   return { findings: [...findings.values()], coverage };
+}
+
+// Force CSS states without sending clicks, submitting forms or changing keyboard focus.
+async function checkButtonStates(touch, hints) {
+  const selector = 'button,[role="button"],a.btn';
+  const results = [];
+  await cdp("DOM.enable");
+  await cdp("CSS.enable");
+  const group = "joyally-button-check";
+  try {
+    // A narrow extension panel still has a mouse. Re-enable desktop hover media queries.
+    if (touch) await cdp("Emulation.setTouchEmulationEnabled", { enabled: false });
+    const { root } = await cdp("DOM.getDocument", { depth: 0 });
+    const { nodeIds } = await cdp("DOM.querySelectorAll", { nodeId: root.nodeId, selector });
+    const buttons = await evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(selector)}), (el, index) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom <= 0 || r.right <= 0 || r.left >= innerWidth || r.top >= innerHeight ||
+          !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return null;
+      return { index, name: el.id ? "#" + el.id : el.localName + "[" + index + "]",
+        disabled: el.matches(":disabled,[aria-disabled=true]") };
+    }).filter(Boolean)`);
+    for (const { index, name, disabled } of buttons) {
+      const nodeId = nodeIds[index];
+      const { object } = await cdp("DOM.resolveNode", { nodeId, objectGroup: group });
+      const states = disabled ? { disabled: [] } : {
+        resting: [], hover: ["hover"], pressed: ["hover", "active"], focusVisible: ["focus", "focus-visible"]
+      };
+      try {
+        for (const [state, forcedPseudoClasses] of Object.entries(states)) {
+          await cdp("CSS.forcePseudoState", { nodeId, forcedPseudoClasses });
+          const response = await cdp("Runtime.callFunctionOn", {
+            objectId: object.objectId, awaitPromise: true, returnByValue: true,
+            functionDeclaration: `async function () {
+              const transitions = this.getAnimations({subtree: true}).filter(a => a instanceof CSSTransition);
+              if (transitions.length) {
+                await Promise.race([Promise.allSettled(transitions.map(a => a.finished)),
+                  new Promise(resolve => setTimeout(resolve, 800))]);
+                if (transitions.some(a => a.playState === "running" || a.pending)) return [];
+              }
+              return (${lintPage.toString()})(this);
+            }`
+          });
+          if (response.exceptionDetails) throw new Error("无法读取按钮交互态 " + name);
+          const samples = response.result.value;
+          const failures = samples.filter(sample => sample.status === "failed");
+          const status = failures.length ? "failed" :
+            !samples.length || samples.some(sample => sample.status === "unmeasured") ? "unmeasured" : "passed";
+          results.push({ name, state, status, samples });
+          if (failures.length) hints.push({
+            rule: "buttonStateContrast", tier: "floor", status: "open", label: "按钮交互态对比度不足",
+            count: failures.length, examples: failures.slice(0, 3).map(s => name + " " + state + " " + s.kind + " " + s.ratio + ":1")
+          });
+        }
+      } finally {
+        await cdp("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] });
+      }
+    }
+  } finally {
+    await cdp("Runtime.releaseObjectGroup", { objectGroup: group });
+    await cdp("CSS.disable");
+    await cdp("DOM.disable");
+    if (touch) await cdp("Emulation.setTouchEmulationEnabled", { enabled: true });
+  }
+  const pending = results.filter(row => row.status === "unmeasured");
+  if (pending.length) hints.push({
+    rule: "buttonStateUnmeasured", tier: "finish", status: "open", label: "按钮配色需人工复核",
+    count: pending.length, examples: pending.slice(0, 3).map(row => row.name + " " + row.state)
+  });
+  return results;
 }
 
 let svgGeometryCoverage = [];
@@ -2474,6 +2577,7 @@ async function captureBatch(selectedStates, selectedZooms, selectedGroups, useMa
         const note = flags.has("full") && !selector ? await fullPageNote() : "";
         await screenshot(file, flags.has("full"), selector ? await selectorClip() : thumb ? { x: 0, y: 0, width: w, height: h, scale: 0.5 } : null);
         const issues = await check(), hints = thumb ? [] : await lint();
+        const buttonStates = flags.has("gates") ? await checkButtonStates(w < 600, hints) : [];
         const openGates = hints.filter((hint) => hint.status === "open" && (hint.tier === "floor" || hint.tier === "reflex"));
         let preservation, materials;
         if (beforeContractPath || keptContractPath) {
@@ -2493,7 +2597,7 @@ async function captureBatch(selectedStates, selectedZooms, selectedGroups, useMa
         const gateCount = openGates.length + preservationGates.length + materialGates.length;
         entry = { file: basename(file), ...meta, ...(thumb ? { thumb: true } : {}), animationWaitMs, issues, lint: hints,
           ...(!thumb ? { svgGeometry: svgGeometryCoverage } : {}), ...(note ? { note } : {}),
-          ...(flags.has("gates") ? { gates: { open: gateCount, passed: gateCount === 0 } } : {}),
+          ...(flags.has("gates") ? { buttonStates, gates: { open: gateCount, passed: gateCount === 0 } } : {}),
           ...(preservation ? { preservation } : {}), ...(materials ? { materials } : {}) };
         if (flags.has("gates") && gateCount) process.exitCode = 1;
         lines.push(`${basename(file)}${issues.length ? "  ⚠ " + issues.join("；") : ""}${hints.length ? "  ◇ 质量门禁：" + lintLine(hints) : ""}` +
