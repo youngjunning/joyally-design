@@ -11,7 +11,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 1. 读取项目指令、当前页面与用户目标，选择本次交付物和改动范围。读取 `../DESIGN_PROCESS.md` 的任务路由，再按下表读取本次领域与专项文件；不把整个 `references/` 目录一次性装入上下文。
 2. 先按[融合方法](fused-method.md#选择依据)从产品事实决定方向和组件基础，再按[token 契约](token-contract.md)与[颜色体系](color-system.md)固定语义、双模式角色、状态和可读性。Joyally 品牌的现有主题是可选资产；选用景观主题时读[景观视觉规则](visual-language.md)，选用雪山时再读[雪山主题细则](alpine-snow-mountains.md)；选用香奈儿精致风时读[香奈儿精致风主题](fashion-xiaoxiang.md)及[20 张参考图](../assets/references/xiaoxiang/README.md)；选用太空时读[太空主题](space.md)；选用手绘时读[手绘主题](hand-drawn.md)及其 Looseleaf 来源记录；选用英伦老钱风时读[主题规则](british-heritage.md)；选用素境时读其主题规则与语义 token 样本。随包平台 token 完整实现青山湖预设，其他已提供样本的主题仍须在具体产品中映射组件并检查对比度。每轮留下结构、tokens、组件状态和验收证据。其他品牌沿用其现有设计系统。
 3. 用户本轮要求、项目现有约束和平台行为决定可改范围、确认点、构建与发布。阶段确认点只在确有必要时使用；用户已授权的工作继续完成。用户已授权直接实施时完成到验收；需要独立评审且当前环境允许时可按对应评审材料与派发方法执行。
-4. Web/HTML 的对比页、截图、素材与规范校验可使用本目录工具；macOS、iOS、Android、React Native 的画面与交互验收仍用对应平台工具。报告与 HTML PPT 用 Joyally Design 的 `report`、`deck` 命令；图表使用 `joyally-charts`。工具输出是证据，需亲自看画面并核对真实操作。
+4. Web/HTML 的对比页、截图、素材与规范校验可使用本目录工具；macOS、iOS、Android、React Native 的画面与交互验收仍用对应平台工具。报告与 HTML PPT 用 Joyally Design 的 `report`、`deck` 命令；数据图表使用 `joyally-charts`，结构化图示使用 `joyally-diagrams`。工具输出是证据，需亲自看画面并核对真实操作。
 
 
 
@@ -61,9 +61,9 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 | --- | --- | --- |
 | 生成 HTML 报告 | `report` → [HTML 报告](html-reports.md) | 核对离线打开、阅读与打印 |
 | 制作 HTML PPT | `deck`、`deck-gallery`、`deck-render`、`deck-bundle` → [演示文稿](presentations.md) | 核对逐页播放、讲稿、主题、PNG/PDF 和离线资源 |
-| 生成自包含交互图表 | `joyally-charts` → [交互图表](https://github.com/youngjunning/joyally-skills/blob/main/skills/design/joyally-charts/references/interactive-diagram.md) | 校验输入、图表内容和关键交互 |
-| 制作可编辑思维导图 | `joyally-charts` → [思维导图](https://github.com/youngjunning/joyally-skills/blob/main/skills/design/joyally-charts/references/mindmaps.md) | 核对主题层级、折叠缩放、桌面与窄屏可读性 |
-| 制作分层架构图 | `joyally-charts` → [分层架构图](https://github.com/youngjunning/joyally-skills/blob/main/skills/design/joyally-charts/references/layered-architecture.md) | 核对职责层、横向平台、状态标签、桌面与窄屏可读性 |
+| 生成自包含交互结构图 | `joyally-diagrams` → [交互图](https://github.com/youngjunning/joyally-skills/blob/main/skills/design/joyally-diagrams/references/interactive-diagram.md) | 校验输入、图表内容和关键交互 |
+| 制作可编辑思维导图 | `joyally-diagrams` → [思维导图](https://github.com/youngjunning/joyally-skills/blob/main/skills/design/joyally-diagrams/references/mindmaps.md) | 核对主题层级、折叠缩放、桌面与窄屏可读性 |
+| 制作分层架构图 | `joyally-diagrams` → [分层架构图](https://github.com/youngjunning/joyally-skills/blob/main/skills/design/joyally-diagrams/references/layered-architecture.md) | 核对职责层、横向平台、状态标签、桌面与窄屏可读性 |
 | 把 HTML、图片或本机页面组装成同屏对比页 | `explore` → `scripts/build_explorer.py` | 看每个候选实际画面；选定方向后继续完整页面 |
 | 截图、交互状态、前后拼图、动效帧与可读性提示 | `shoot` → `scripts/shoot.mjs` | 桌面与窄屏、关键状态、真实点击路径；截图成功仍要亲自看 |
 | 查找并下载有来源说明的图片、纹理或参考 | `media` → `scripts/curate-media.mjs` | 核对原始来源、用途、许可、尺寸与实际画面 |

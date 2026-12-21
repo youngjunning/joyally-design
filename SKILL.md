@@ -35,7 +35,7 @@ metadata:
 
 新建或重排界面时，用[网格方法](references/grid-systems.md)决定阅读顺序和布局。对照[反模板感检查](references/anti-ai-taste.md)判断每个视觉元素的职责。使用现成主题、跨平台 tokens 或多个专业技能时，才展开[主题与交付约定](references/design-contracts.md)。整套主题设计另用 `joyally-theme` 核对同内容下的状态与差异。
 
-按用户请求的成品选一个负责人。Joyally Design 负责页面、版式与交互。需要改写文稿时用 `joyally-writing`，生成或编辑像素素材用 `joyally-image`，图表和结构图用 `joyally-charts`，独立图标用 `joyally-icons`。需要时查找对应技能并说明缺少的能力，已有材料可以直接使用。
+按用户请求的成品选一个负责人。Joyally Design 负责页面、版式与交互。需要改写文稿时用 `joyally-writing`，生成或编辑像素素材用 `joyally-image`，数据图表用 `joyally-charts`，架构图、流程图、思维导图和交互结构图用 `joyally-diagrams`，独立图标用 `joyally-icons`。需要时查找对应技能并说明缺少的能力，已有材料可以直接使用。
 
 ## 工具与进一步参考
 
