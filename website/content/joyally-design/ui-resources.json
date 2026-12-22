@@ -355,6 +355,20 @@
       ]
     },
     {
+      "id": "c2dc6108b096cc6d",
+      "title": "21st.dev Community",
+      "url": "https://21st.dev/community/components",
+      "summary": "面向 React 和 Next.js 的社区 UI 案例库。可在线试用侧栏、表单和后台布局等示例，并将选中的组件作为提示交给编码 Agent，参考其布局与交互。",
+      "tags": [
+        "UI",
+        "组件库",
+        "设计参考",
+        "React",
+        "Next.js",
+        "AI 辅助开发"
+      ]
+    },
+    {
       "id": "9005d098dc844cdb",
       "title": "Lucian UXUI：交互元素检索与适配 Skill",
       "url": "https://github.com/Seokwoooo/lucian-uxui",
