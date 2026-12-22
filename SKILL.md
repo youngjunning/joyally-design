@@ -35,6 +35,8 @@ metadata:
 
 新建或重排界面时，用[网格方法](references/grid-systems.md)决定阅读顺序和布局。对照[反模板感检查](references/anti-ai-taste.md)判断每个视觉元素的职责。使用现成主题、跨平台 tokens 或多个专业技能时，才展开[主题与交付约定](references/design-contracts.md)。整套主题设计另用 `joyally-theme` 核对同内容下的状态与差异。
 
+使用 Joyally Design 新建或改造 Web 后台（含可交互 Demo）时，必须组合使用 shadcn/ui 和 Magic UI。shadcn/ui 提供布局与操作控件，Magic UI 组件须在代表流程中实际渲染并承担信息呈现或操作反馈。21st.dev Community 可用于选型，Lucian UX/UI 可按需参考局部交互。页面结构由业务任务决定。
+
 按用户请求的成品选一个负责人。Joyally Design 负责页面、版式与交互。需要改写文稿时用 `joyally-writing`，生成或编辑像素素材用 `joyally-image`，图表和结构图用 `joyally-charts`，独立图标用 `joyally-icons`。需要时查找对应技能并说明缺少的能力，已有材料可以直接使用。
 
 ## 工具与进一步参考
