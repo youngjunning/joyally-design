@@ -1,6 +1,13 @@
 {
   "favorites": [
     {
+      "id": "e829e0d3cab08b23",
+      "title": "仓耳今楷 02 W05",
+      "url": "https://tsanger.cn/product/34",
+      "summary": "仓耳字库为屏幕阅读设计的中文楷体。W05 可用于短标题和按钮文案，字形可在官网预览。官方提供个人非商业使用，商业用途请查看官网授权。",
+      "tags": ["字体", "中文楷体", "W05"]
+    },
+    {
       "id": "d0da800340042252",
       "title": "Answer me with HTML：复杂回答的一页 HTML Skill",
       "url": "https://github.com/QingYunA/answer-me-with-html",
