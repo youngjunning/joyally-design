@@ -44,6 +44,15 @@ node scripts/shoot.mjs page.html --gates --size 390x720,1280x800 --out button-ch
 - Decorative patterns serve hierarchy and meaning rather than filling empty space.
 - Custom styling preserves the platform's semantics and input behavior.
 
+## Theme consistency gate
+
+Treat every supported theme and appearance as a runtime contract. Use the active theme's semantic roles for surface, text, border, focus, and feedback. Semantic variants may look different within a theme, but the same variant should keep its theme roles and state behavior in a toolbar, a composite trigger, and a portaled action.
+
+- Keep theme styling attached to the shared component. A primitive such as Radix `asChild` may replace `data-slot` with its own interaction slot. Use the component's styles or a stable styling hook that survives composition. Check that tokens also reach controls mounted by a portal outside the workspace container.
+- For Web controls, verify that the browser's default paint cannot leak through when a control is composed or moved into a portal. Check computed appearance, border, surface, text, and icon, then verify the visible result. Preserve a distinct keyboard focus indicator.
+- On a representative route, switch between supported themes and light/dark modes. Exercise a closed and expanded trigger and a portaled dialog or drawer with close, secondary and primary actions. Cover resting, hover, pressed, keyboard focus and disabled where available. Check theme persistence after reload and repeat the affected flow in the target narrow viewport.
+- A contrast pass does not establish theme consistency. A readable browser-default button still fails this gate. Fix missing styling in the shared component or token scope, then rerun the rendered flow. For a regression in a shared primitive, keep a browser check that would fail on the original rendering.
+
 ## Token gate
 
 Run:
