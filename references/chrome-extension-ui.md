@@ -16,6 +16,10 @@
 
 交付前写明本次涉及哪些入口、各自唯一的主任务，以及 popup、页面和后台之间传递什么状态。
 
+### 侧栏底部导航
+
+悬浮在滚动列表上的底部 Tab 使用接近不透明的主题背景，保留轻微透底。背景不透明度可从 94% 起调，只调整背景层。滚动内容经过导航栏下方时，在浅色和深色主题下分别检查文字、图标、激活态和键盘焦点是否清楚。
+
 ## 技术栈决策
 
 Joyally 自有**新扩展**默认使用 Manifest V3、TypeScript 和 [WXT](https://wxt.dev/guide/essentials/entrypoints.html) 管理 popup、options、side panel、background 与 content script 入口。WXT 负责扩展构建和入口，不是 UI 框架；UI 仍按下表选择，不因入口数量增加就默认引入 React 或 Vue。
