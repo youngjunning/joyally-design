@@ -1,7 +1,7 @@
 export const sceneThemeKey = 'joyally-design-scene';
 
 export const sceneThemes = [
-  { id: 'sparse-grove', label: '青山湖', description: '四季树列 · 湖面与雾', tags: ['四季树列', '青瓷釉'] },
+  { id: 'sparse-grove', label: '青山湖', description: '四季树列 · 湖面与雾', tags: ['青瓷釉', '磨砂玻璃'] },
   { id: 'long-bridge', label: '西湖', description: '长堤远山 · 开阔湖面', tags: ['水平长轴', '纤维纸面'] },
   { id: 'framed-court', label: '苏州园林', description: '拙政园 · 留园', tags: ['框景曲廊', '瓦灰石面'] },
   { id: 'coral-atoll', label: '马尔代夫', description: '环礁浅海 · 白沙岛缘', tags: ['弧形岛缘', '白沙颗粒'] },

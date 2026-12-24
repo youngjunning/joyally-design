@@ -1,0 +1,104 @@
+/* Joyally Design · Qingshan Lake. Apply scene, mode and finish on the same host. */
+:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]) {
+  --lake-paper: #fffefa;
+  --lake-mist: #edf7ee;
+  --lake-ink: #23393d;
+  --lake-line: #708887;
+  --lake-action: #b4dbc3;
+  --lake-action-hover: #cce5d5;
+  --lake-action-down: #98c7aa;
+  --lake-on-action: #23393d;
+  --lake-selected: #bedfcb;
+  --lake-rim: rgb(255 255 255 / 92%);
+  --lake-shade: rgb(28 65 59 / 14%);
+  --lake-focus: #3c746e;
+
+  /* Celadon: a continuous body, rolled lip and denser pool at the foot. */
+  --lake-chrome: linear-gradient(155deg, var(--lake-paper) 16%, var(--lake-mist) 94%);
+  --lake-edge: color-mix(in srgb, var(--lake-line) 46%, var(--lake-paper));
+  --lake-filter: none;
+  --lake-lift: inset 0 1px 1px var(--lake-rim), inset 0 -3px 5px var(--lake-shade),
+    0 3px 9px var(--lake-shade);
+  --lake-item: linear-gradient(145deg, var(--lake-paper), var(--lake-selected));
+  --lake-bevel: inset 0 1px var(--lake-rim), inset 0 -2px 3px var(--lake-shade);
+  --lake-specular: radial-gradient(ellipse 84% 88% at 35% -22%, #ffffffa8, transparent 81%),
+    linear-gradient(180deg, transparent 55%, #2c59451a);
+}
+:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])[data-mode="dark"] {
+  --lake-paper: #253a40;
+  --lake-mist: #304a50;
+  --lake-ink: #f4f8f6;
+  --lake-line: #7c999d;
+  --lake-action: #a8d8cf;
+  --lake-action-hover: #b8e2da;
+  --lake-action-down: #91c8be;
+  --lake-on-action: #1d3036;
+  --lake-selected: #315a56;
+  --lake-rim: rgb(216 255 246 / 26%);
+  --lake-shade: rgb(1 18 23 / 36%);
+  --lake-focus: #a8d8cf;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])[data-finish="glass"] {
+    --lake-chrome: linear-gradient(116deg, color-mix(in srgb, var(--lake-paper) 86%, transparent),
+      color-mix(in srgb, var(--lake-mist) 68%, transparent));
+    --lake-edge: var(--lake-rim);
+    --lake-filter: blur(22px) saturate(135%);
+    --lake-lift: inset 0 1px var(--lake-rim), 0 14px 38px var(--lake-shade);
+    --lake-item: linear-gradient(110deg, color-mix(in srgb, var(--lake-paper) 60%, transparent),
+      color-mix(in srgb, var(--lake-selected) 78%, transparent));
+    --lake-bevel: inset 0 1px var(--lake-rim), 0 4px 12px var(--lake-shade);
+    --lake-specular: linear-gradient(116deg, transparent 12%, #ffffff50 43%, transparent 69%);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])[data-finish] {
+    --lake-chrome: var(--lake-paper);
+    --lake-item: var(--lake-selected);
+    --lake-edge: var(--lake-line);
+    --lake-filter: none;
+    --lake-lift: none;
+    --lake-bevel: none;
+    --lake-specular: none;
+  }
+}
+
+/* A nested scene owns its controls, even when the outer lake variables are inherited. */
+@scope (:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])) to ([data-scene], [data-joyally-theme], [data-theme]) {
+  [data-lake="chrome"] {
+    color: var(--lake-ink);
+    background: var(--lake-chrome);
+    border-color: var(--lake-edge);
+    box-shadow: var(--lake-lift);
+    -webkit-backdrop-filter: var(--lake-filter);
+    backdrop-filter: var(--lake-filter);
+  }
+  [data-lake="selected"] {
+    color: var(--lake-ink);
+    background: var(--lake-item);
+    box-shadow: var(--lake-bevel);
+  }
+  [data-lake="reading"] {
+    background: var(--lake-paper);
+    color: var(--lake-ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-lake="action"] {
+    background: var(--lake-specular), var(--lake-action);
+    color: var(--lake-on-action);
+    border: 1px solid var(--lake-line);
+    box-shadow: var(--lake-bevel), 0 5px 13px var(--lake-shade);
+  }
+  [data-lake="action"]:hover { background-color: var(--lake-action-hover); }
+  [data-lake="action"]:active {
+    background-color: var(--lake-action-down);
+    box-shadow: inset 0 2px 4px var(--lake-shade);
+  }
+  [data-lake="action"]:is(:disabled, [aria-disabled="true"]) {
+    color: var(--lake-ink);
+    background: var(--lake-mist);
+    box-shadow: none;
+  }
+  [data-lake]:focus-visible { outline: 2px solid var(--lake-focus); outline-offset: 3px; }
+}
