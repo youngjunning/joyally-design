@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const skillDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const commands = {
+  themes: 'project-themes.py',
   explore: 'build_explorer.py',
   shoot: 'shoot.mjs',
   media: 'curate-media.mjs',
@@ -43,6 +44,7 @@ Preview and export:
   social-render <index.html> [--out <image.png>]
 
 Design tools:
+  themes [project]                     Inspect theme bindings; --record, --check or --list
   explore, cards                       Build style comparisons or card previews
   shoot, measure                       Capture a page or measure a reference
   media, prep-image                    Curate or prepare image assets

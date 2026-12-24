@@ -1,14 +1,10 @@
 /* Each scene maps the same semantic roles. Material and mode remain independent. */
 .jyd-site[data-scene=sparse-grove]{--qingshan-spring:#9ebc8b;--qingshan-summer:#397b61;--qingshan-autumn:#a66a48;--qingshan-winter:#82999a;--jyd-bg:#f5f4ef;--jyd-surface:#fffdfa;--jyd-ink:#29393c;--jyd-muted:#586a6a;--jyd-line:#c9d3d2;--jyd-lake:#316878;--jyd-lake-dark:#245662;--jyd-leaf:#397b61}
-.jyd-site[data-scene=sparse-grove] .jyd-header{background:#f6f6f2ed;border-color:#cad7da}
 .jyd-site[data-scene=sparse-grove] .jyd-mark{background:#dce9ed;border-color:#9db6bc}
 .jyd-site[data-scene=sparse-grove] .jyd-mark i:first-child{background:#9ebc8b}
 .jyd-site[data-scene=sparse-grove] .jyd-mark i:nth-child(2){background:#a66a48}
 .jyd-site[data-scene=sparse-grove] .jyd-mark i:nth-child(3){background:#397b61}
 .jyd-site[data-scene=sparse-grove] .jyd-hero{background:radial-gradient(ellipse at 10% 18%,#dfead5 0,transparent 43%),radial-gradient(circle at 81% 20%,#f2dcc8 0,transparent 34%),radial-gradient(ellipse at 78% 82%,#d7e7ec 0,transparent 48%),linear-gradient(145deg,#f8f7ef 3%,#e9eeec 60%,#dce8ec 100%)}
-.jyd-site[data-scene=sparse-grove] .jyd-hero .jyd-button-primary{background:#397b61;color:#fff!important}
-.jyd-site[data-scene=sparse-grove] .jyd-hero .jyd-button-primary:hover{background:#2c654e}
-.jyd-site[data-scene=sparse-grove] .jyd-hero-theme-intro{background:#e5eef0ed;border-color:#a9c2c8}
 .jyd-site[data-scene=sparse-grove] .jyd-hero-ridge{fill:#b8cbb5}
 .jyd-site[data-scene=sparse-grove] .jyd-hero-shore{fill:#b88b6c}
 .jyd-site[data-scene=sparse-grove] .jyd-hero-water{fill:#779fa0}
@@ -22,10 +18,6 @@
 .jyd-site[data-scene=sparse-grove] .jyd-band-stack span:nth-child(3){background:#f5e6d8}
 .jyd-site[data-scene=sparse-grove] .jyd-band-stack span:nth-child(4){background:#dfecef}
 .jyd-site[data-scene=sparse-grove][data-mode=dark]{--qingshan-spring:#b5d2a2;--qingshan-summer:#8dc6a5;--qingshan-autumn:#dfab83;--qingshan-winter:#a9c4c8;--jyd-bg:#172326;--jyd-surface:#223134;--jyd-ink:#edf3ed;--jyd-muted:#bdd0ca;--jyd-line:#4a6466;--jyd-lake:#a9c4c8;--jyd-lake-dark:#c3dadd;--jyd-leaf:#8dc6a5}
-.jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-header{background:#1c2d31ed;border-color:#49656a}
-.jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-hero .jyd-button-primary{background:#8dc6a5;color:#172326!important}
-.jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-hero .jyd-button-primary:hover{background:#b5d2a2}
-.jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-hero-theme-intro{background:#284148e8;border-color:#68878a}
 .jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-path-card:first-child{background:#2c4234}
 .jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-path-card:nth-child(2){background:#29424a}
 .jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-path-card:nth-child(3){background:#483831}

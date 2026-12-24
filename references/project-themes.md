@@ -1,0 +1,43 @@
+# 项目主题一致性
+
+Joyally Design 在界面任务开始和交付前核对同一项目使用的整组主题。项目目录指当前应用的根目录。一个仓库有多个独立应用时逐个检查，保留各自的默认主题。项目自己的主题、品牌和用户选择优先。
+
+## 识别与复查
+
+在 Skill 目录运行，项目路径使用绝对路径。
+
+```sh
+node scripts/design-engine.mjs themes "$project"
+node scripts/design-engine.mjs themes "$project" --check
+node scripts/design-engine.mjs themes --list --theme qingshan-lake
+node scripts/design-engine.mjs themes --check --theme qingshan-lake
+```
+
+1. 先看 `themes`、`bindings`、`candidates` 和 `materials`。沿着入口、主题菜单、持久化恢复、根节点和局部作用域核对每一项。只出现在样式表里的候选需要实际入口证据。脚本读源码线索，动态主题、原生主题或不同命名可由项目根的可选声明补充。例如 `.joyally-themes.json` 内容为 `{"themes":["qingshan-lake","west-lake"],"default":"west-lake"}`。声明确定支持清单，声明外的线索单列待核。主题名用小写字母、数字和连字符。保留产品自有主题。明暗、材质、季节分别归属外观维度。
+2. 共用导航、按钮、表单、弹层或样式变更，按每套主题复测同一内容的默认、悬停、按下、焦点、禁用和选中，核对移动端、刷新恢复及弹层继承。主题专属改动再切到另一套，检查覆盖是否泄漏，切回时输入、滚动位置和选择保持。用 [渲染验收](validation.md) 和 `shoot --gates` 检查实际结果。未运行的组合逐项说明。
+3. `--check` 在没有基线、主题或材质变化、关联源码变化、公共契约更新、同名青山湖 CSS 副本失配时返回非零。先核对差异和默认项，再修正绑定或确认有意的项目差异。源码指纹变化只表示需要复查。渲染结果单独验收。
+4. 首次核实或完成复查后，运行 `node scripts/design-engine.mjs themes "$project" --record --default qingshan-lake`，用真实默认主题替换示例值，再运行 `--check`。禁止为了消除差异直接重录。公共主题更新后，使用 `--list --theme` 反查已登记应用，分别运行检查，在获准的项目中更新，其他项目报告待同步。旧记录只反映上次核实状态。
+5. 登记信息只保存在本机 `~/.local/share/joyally-design/themes/`，可通过 `JOYALLY_THEME_HOME` 指定专用目录。每个应用独立保存根目录、相对文件名、主题、默认项、材质及指纹。项目路径和内部项目清单留在本机。
+
+## 青山湖 Web
+
+公共主题改动前后各运行一次上面的批量检查。命令会逐个复扫已登记的应用，路径失效、没有登记项目或有待复查差异均以非零状态退出。保留差异清单，未核实的应用不得标为已同步。
+
+从 [统一 tokens](../assets/joyally-design.tokens.json) 和 [公共 CSS](../assets/qingshan-lake.css) 接入。布局让杉林或其他有来源的画面形成远景，在正文一侧留雾白和稳定的阅读面，近景的操作区用材质表达可触及的边界。紧凑工作台可缩减景观面积。保留产品已有季节偏好作为局部色彩与素材变体，公共主题不另加季节开关。
+
+```html
+<div data-joyally-theme="qingshan-lake" data-mode="light" data-finish="celadon-glaze">
+  <nav data-lake="chrome"><a data-lake="selected" aria-current="page" href="/">概览</a></nav>
+  <main data-lake="reading"><button data-lake="action">保存</button></main>
+</div>
+```
+
+已有 `data-scene="sparse-grove"` 的应用可沿用原名。把明暗、材质属性放在同一个主题根上，弹层挂载到根内或显式传递外观。项目优先导入公共文件。独立分发时以原文件名保留同一份内容，用局部适配层映射现有组件。对已有自研材质，按下表核对等效行为，登记差异，不强制改掉产品的配色和 API。
+
+| 角色 | 青瓷釉（默认） | 磨砂玻璃 |
+| --- | --- | --- |
+| 导航、边缘、定位浮层 | 实色釉面、上缘高光、下缘积色、短接触阴影 | 背景透色、22px 模糊、亮边与宽柔投影 |
+| 选中项、主按钮 | 浅湖青底配深字，按下时高光内收 | 选中项透色，主按钮保留稳定底色与斜向反光 |
+| 正文、输入、表格、证据 | 实色，保留轮廓与焦点 | 同样实色，避免多层叠透 |
+
+检查浅色与深色、减少透明度、强制颜色和缺少模糊支持的情况。玻璃回退要有实底。每个区域只保留一道材质边界，避免在文字上叠滤镜。

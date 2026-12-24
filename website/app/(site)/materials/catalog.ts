@@ -67,8 +67,8 @@ export const materials: {
   {
     id: 'glass', name: '磨砂玻璃', en: 'FROSTED GLASS',
     description: '半透明表面、背景模糊与细亮边缘。',
-    detail: '在香奈儿精致风里，轻透材质可用于导航和切换控件。正文与表单落在实色表面。',
-    adoptions: [{ theme: 'fashion-tweed', role: 'supporting' }],
+    detail: '青山湖与香奈儿精致风可在导航与定位控件透出背景。正文、表单和证据保持实色。',
+    adoptions: [{ theme: 'sparse-grove', role: 'supporting' }, { theme: 'fashion-tweed', role: 'supporting' }],
   },
 ];
 

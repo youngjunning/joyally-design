@@ -23,7 +23,10 @@ const themeImages: Partial<Record<SceneTheme, string>> = {
   'orbital-horizon': '/references/space/research-03.jpg',
 };
 
+const finishKey = 'joyally-design-qingshan-finish';
+
 export default function SceneThemeSwitcher() {
+  const [finish, setFinish] = useState('celadon-glaze');
   const [theme, setTheme] = useState<SceneTheme>('sparse-grove');
   const currentTheme = sceneThemes.find(item => item.id === theme) ?? sceneThemes[0];
 
@@ -31,6 +34,11 @@ export default function SceneThemeSwitcher() {
     const site = document.querySelector('.jyd-site');
     if (!site) return;
     try {
+      const savedFinish = window.localStorage.getItem(finishKey);
+      if (savedFinish === 'glass') {
+        setFinish(savedFinish);
+        site.setAttribute('data-finish', savedFinish);
+      }
       const restored = restoreSceneTheme(window.localStorage.getItem(sceneThemeKey));
       if (restored) applySceneTheme(restored);
     } catch {
@@ -53,6 +61,17 @@ export default function SceneThemeSwitcher() {
       <ChevronDown className="jyd-scene-trigger-chevron" size={15} aria-hidden="true" />
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" sideOffset={10} collisionPadding={12} className="jyd-theme-menu">
+      {theme === 'sparse-grove' && <>
+        <div className="jyd-theme-menu-head">青山湖材质</div>
+        <DropdownMenuRadioGroup aria-label="青山湖材质" className="jyd-finishes" value={finish} onValueChange={value => {
+          setFinish(value);
+          document.querySelector('.jyd-site')?.setAttribute('data-finish', value);
+          try { window.localStorage.setItem(finishKey, value); } catch { /* Session only. */ }
+        }}>
+          <DropdownMenuRadioItem value="celadon-glaze">青瓷釉</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="glass">磨砂玻璃</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </>}
       <div className="jyd-theme-menu-head"><span><Palette size={15} aria-hidden="true" /> 视觉主题</span></div>
       <DropdownMenuRadioGroup value={theme} onValueChange={value => { if (isSceneTheme(value) && value !== theme) transitionAppearance(() => applySceneTheme(value)); }}>
         {sceneThemes.map(item => {

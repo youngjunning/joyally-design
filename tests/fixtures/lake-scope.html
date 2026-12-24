@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Lake role isolation</title>
+<meta name="description" content="Check role isolation on scene changes and nested content.">
+<style>button { background: maroon; color: white; } article { backdrop-filter: blur(4px); }</style>
+<link rel="stylesheet" href="../../assets/qingshan-lake.css">
+<main data-scene="sparse-grove">
+  <button data-lake="action">Save</button>
+  <div data-scene="long-bridge">
+    <button data-lake="action">Nested action</button>
+    <article data-lake="reading">Nested article</article>
+  </div>
+</main>
+<output>Pending</output>
+<script>
+  const host = document.querySelector('main');
+  const [button, nested] = document.querySelectorAll('button');
+  const read = el => getComputedStyle(el).backgroundColor;
+  const before = read(button);
+  const isolated = read(nested) === 'rgb(128, 0, 0)' &&
+    getComputedStyle(document.querySelector('article')).backdropFilter === 'blur(4px)';
+  host.dataset.scene = 'long-bridge';
+  const switched = read(button) === 'rgb(128, 0, 0)';
+  host.dataset.scene = 'sparse-grove';
+  const output = document.querySelector('output');
+  const pass = before === 'rgb(180, 219, 195)' && isolated && switched && read(button) === before;
+  output.textContent = pass ? 'Pass' : 'Fail';
+  output.dataset.result = pass ? 'pass' : 'fail';
+</script>
+</html>
