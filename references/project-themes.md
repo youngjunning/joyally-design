@@ -23,7 +23,7 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 
 公共主题改动前后各运行一次上面的批量检查。命令会逐个复扫已登记的应用，路径失效、没有登记项目或有待复查差异均以非零状态退出。保留差异清单，未核实的应用不得标为已同步。
 
-从 [统一 tokens](../assets/joyally-design.tokens.json) 和 [公共 CSS](../assets/qingshan-lake.css) 接入。布局让杉林或其他有来源的画面形成远景，在正文一侧留雾白和稳定的阅读面，近景的操作区用材质表达可触及的边界。紧凑工作台可缩减景观面积。保留产品已有季节偏好作为局部色彩与素材变体，公共主题不另加季节开关。
+从 [统一 tokens](../assets/joyally-design.tokens.json) 和 [公共 CSS](../assets/qingshan-lake.css) 接入。布局让杉林或其他有来源的画面形成远景，在正文一侧留雾白和稳定的阅读面，近景的操作区用材质表达可触及的边界。紧凑工作台可缩减景观面积。青山湖是一套主题，四季用于景观素材和画册分类。应用沿用同一组语义 tokens，移除季节切换及旧季节偏好的读取和写入，继续独立保存材质和明暗偏好。
 
 ```html
 <div data-joyally-theme="qingshan-lake" data-mode="light" data-finish="clear-glass">
