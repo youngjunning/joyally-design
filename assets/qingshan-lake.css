@@ -9,23 +9,42 @@
   --lake-action-down: #98c7aa;
   --lake-on-action: #23393d;
   --lake-selected: #bedfcb;
-  --lake-rim: rgb(255 255 255 / 92%);
   --lake-shade: rgb(28 65 59 / 14%);
   --lake-focus: #3c746e;
 
-  /* Celadon: a continuous body, rolled lip and denser pool at the foot. */
-  --lake-chrome: linear-gradient(155deg, var(--lake-paper) 16%, var(--lake-mist) 94%);
-  --lake-edge: color-mix(in srgb, var(--lake-line) 46%, var(--lake-paper));
+  /* Opaque by default when the browser cannot isolate the backdrop. */
+  --lake-chrome: var(--lake-paper);
+  --lake-on-chrome: var(--lake-ink);
+  --lake-header: var(--lake-paper);
+  --lake-edge: var(--lake-line);
   --lake-filter: none;
-  --lake-lift: inset 0 1px 1px var(--lake-rim), inset 0 -3px 5px var(--lake-shade),
-    0 3px 9px var(--lake-shade);
-  --lake-item: linear-gradient(145deg, var(--lake-paper), var(--lake-selected));
-  --lake-bevel: inset 0 1px var(--lake-rim), inset 0 -2px 3px var(--lake-shade);
-  --lake-specular: radial-gradient(ellipse 84% 88% at 35% -22%, #ffffffa8, transparent 81%),
-    linear-gradient(180deg, transparent 55%, #2c59451a);
+  --lake-lift: none;
+  --lake-item: var(--lake-selected);
+  --lake-bevel: none;
+  --lake-selection-shadow: var(--lake-bevel);
+  --lake-coat: none;
+  --lake-press: inset 0 2px 4px var(--lake-shade);
+  --lake-secondary: color-mix(in srgb, var(--lake-ink) 6%, var(--lake-paper));
+  --lake-corner: 24px;
+  --lake-control: 999px;
+  --lake-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23777' opacity='.17' filter='url(%23grain)' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
+  --lake-celadon: #cee4d9;
+  --lake-pool: #81b4a6;
+  --lake-mineral: #e2e9e3;
+  --lake-stone-action: #154e46;
+  --lake-stone-hover: #206357;
+  --lake-stone-down: #103832;
+  --lake-stone-label: #f6fff9;
 }
-:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])[data-mode="dark"] {
+:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-mode="dark"]) {
   --lake-paper: #253a40;
+  --lake-celadon: #254941;
+  --lake-pool: #133831;
+  --lake-mineral: #253c3a;
+  --lake-stone-action: #c2e4d4;
+  --lake-stone-hover: #daf2e6;
+  --lake-stone-down: #99ceba;
+  --lake-stone-label: #12332e;
   --lake-mist: #304a50;
   --lake-ink: #f4f8f6;
   --lake-line: #7c999d;
@@ -34,49 +53,98 @@
   --lake-action-down: #91c8be;
   --lake-on-action: #1d3036;
   --lake-selected: #315a56;
-  --lake-rim: rgb(216 255 246 / 26%);
   --lake-shade: rgb(1 18 23 / 36%);
   --lake-focus: #a8d8cf;
 }
+/* A clear perimeter over scenery. Dense scrolling content has its own backing. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])[data-finish="glass"] {
-    --lake-chrome: linear-gradient(116deg, color-mix(in srgb, var(--lake-paper) 86%, transparent),
-      color-mix(in srgb, var(--lake-mist) 68%, transparent));
-    --lake-edge: var(--lake-rim);
-    --lake-filter: blur(22px) saturate(135%);
-    --lake-lift: inset 0 1px var(--lake-rim), 0 14px 38px var(--lake-shade);
-    --lake-item: linear-gradient(110deg, color-mix(in srgb, var(--lake-paper) 60%, transparent),
-      color-mix(in srgb, var(--lake-selected) 78%, transparent));
-    --lake-bevel: inset 0 1px var(--lake-rim), 0 4px 12px var(--lake-shade);
-    --lake-specular: linear-gradient(116deg, transparent 12%, #ffffff50 43%, transparent 69%);
+  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where(:not([data-finish]), [data-finish="clear-glass"]) {
+    --lake-chrome: rgb(3 33 34 / 62%);
+    --lake-on-chrome: #fff;
+    --lake-header: color-mix(in srgb, var(--lake-paper) 94%, transparent);
+    --lake-edge: transparent;
+    --lake-filter: blur(1px) saturate(112%);
+    --lake-lift: 0 5px 14px var(--lake-shade);
+    --lake-bevel: 0 2px 5px var(--lake-shade);
+  }
+  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-finish="glass"]) {
+    --lake-chrome: color-mix(in srgb, var(--lake-paper) 74%, transparent);
+    --lake-header: color-mix(in srgb, var(--lake-paper) 94%, transparent);
+    --lake-edge: transparent;
+    --lake-filter: blur(16px) saturate(115%);
+    --lake-lift: 0 8px 26px var(--lake-shade);
+    --lake-bevel: 0 3px 10px var(--lake-shade);
+    --lake-corner: 18px;
+    --lake-control: 13px;
   }
 }
+/* The glaze pools at the foot. A broad off-axis reflection fades before the rim. */
+:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-finish="celadon-glaze"]) {
+  --lake-chrome: radial-gradient(ellipse 68% 115% at 28% 8%, #faffed38, transparent 72%),
+    linear-gradient(176deg, var(--lake-celadon) 35%, color-mix(in srgb, var(--lake-celadon) 82%, var(--lake-pool)) 77%, var(--lake-pool));
+  --lake-header: var(--lake-chrome);
+  --lake-edge: transparent;
+  --lake-lift: 0 3px 6px var(--lake-shade), 0 9px 21px var(--lake-shade);
+  --lake-coat: radial-gradient(ellipse 58% 65% at 32% 19%, #fcfff24a, transparent 85%),
+    linear-gradient(175deg, transparent 45%, #11635a18 76%, #0b594e4a);
+  --lake-item: var(--lake-coat), var(--lake-selected);
+  --lake-bevel: inset 0 -3px 5px #12564e26, 0 3px 6px var(--lake-shade);
+  --lake-press: inset 0 3px 6px #124c4642;
+  --lake-action: #90cabe;
+  --lake-action-hover: #a9ddd1;
+  --lake-action-down: #7db8ad;
+  --lake-on-action: #102f2c;
+  --lake-secondary: color-mix(in srgb, var(--lake-paper) 70%, var(--lake-celadon));
+  --lake-corner: 28px;
+  --lake-control: 17px;
+}
+:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-finish="matte-stone"]) {
+  --lake-chrome: var(--lake-grain), var(--lake-mineral);
+  --lake-header: var(--lake-chrome);
+  --lake-edge: transparent;
+  --lake-lift: 0 2px 0 var(--lake-shade), 0 4px 6px var(--lake-shade);
+  --lake-item: color-mix(in srgb, var(--lake-ink) 8%, var(--lake-mineral));
+  --lake-bevel: inset 0 -2px var(--lake-shade);
+  --lake-selection-shadow: inset 0 -2px var(--lake-focus);
+  --lake-corner: 8px;
+  --lake-control: 6px;
+  --lake-action: var(--lake-stone-action);
+  --lake-action-hover: var(--lake-stone-hover);
+  --lake-action-down: var(--lake-stone-down);
+  --lake-on-action: var(--lake-stone-label);
+}
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])[data-finish] {
+  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]) {
     --lake-chrome: var(--lake-paper);
+    --lake-header: var(--lake-paper);
+    --lake-on-chrome: var(--lake-ink);
     --lake-item: var(--lake-selected);
     --lake-edge: var(--lake-line);
     --lake-filter: none;
     --lake-lift: none;
     --lake-bevel: none;
-    --lake-specular: none;
+    --lake-selection-shadow: none;
+    --lake-coat: none;
+    --lake-press: none;
   }
 }
 
 /* A nested scene owns its controls, even when the outer lake variables are inherited. */
 @scope (:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])) to ([data-scene], [data-joyally-theme], [data-theme]) {
   [data-lake="chrome"] {
-    color: var(--lake-ink);
+    color: var(--lake-on-chrome);
+    border-radius: var(--lake-corner);
     background: var(--lake-chrome);
     border-color: var(--lake-edge);
     box-shadow: var(--lake-lift);
     -webkit-backdrop-filter: var(--lake-filter);
     backdrop-filter: var(--lake-filter);
   }
+  :is([data-lake="action"], [data-lake="secondary"], [data-lake="selected"]) { border-radius: var(--lake-control); }
   [data-lake="selected"] {
     color: var(--lake-ink);
     background: var(--lake-item);
-    box-shadow: var(--lake-bevel);
+    box-shadow: var(--lake-selection-shadow);
   }
   [data-lake="reading"] {
     background: var(--lake-paper);
@@ -85,17 +153,22 @@
     backdrop-filter: none;
   }
   [data-lake="action"] {
-    background: var(--lake-specular), var(--lake-action);
+    background: var(--lake-coat), var(--lake-action);
     color: var(--lake-on-action);
-    border: 1px solid var(--lake-line);
-    box-shadow: var(--lake-bevel), 0 5px 13px var(--lake-shade);
+    border: 1px solid var(--lake-edge);
+    box-shadow: var(--lake-bevel);
   }
+  [data-lake="secondary"] {
+    background: var(--lake-secondary);
+    color: var(--lake-ink);
+    border: 0;
+    box-shadow: none;
+  }
+  [data-lake="secondary"]:hover { background: var(--lake-item); }
   [data-lake="action"]:hover { background-color: var(--lake-action-hover); }
-  [data-lake="action"]:active {
-    background-color: var(--lake-action-down);
-    box-shadow: inset 0 2px 4px var(--lake-shade);
-  }
-  [data-lake="action"]:is(:disabled, [aria-disabled="true"]) {
+  [data-lake="action"]:active { background: var(--lake-action-down); }
+  :is([data-lake="action"], [data-lake="secondary"]):active { box-shadow: var(--lake-press); }
+  :is([data-lake="action"], [data-lake="secondary"]):is(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
     color: var(--lake-ink);
     background: var(--lake-mist);
     box-shadow: none;

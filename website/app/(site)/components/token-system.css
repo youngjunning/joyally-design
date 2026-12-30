@@ -85,6 +85,42 @@ body:has(.jyd-gallery[data-scene=sparse-grove][data-mode=dark]) {
   --jyd-seed-error: #f1aaa2;
 }
 
+/* Resolve the active lake finish on this nested scene without tinting form fields. */
+.jyd-site .jyd-gallery[data-scene=sparse-grove][data-finish] {
+  --component-panel-radius: var(--lake-corner);
+  --component-elevation: var(--lake-lift);
+  --jyd-button-bg: var(--lake-action);
+  --jyd-button-bg-hover: var(--lake-action-hover);
+  --jyd-button-bg-active: var(--lake-action-down);
+  --jyd-button-fg: var(--lake-on-action);
+}
+.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button]:is([data-variant=default], [data-variant=secondary]) {
+  border-radius: var(--lake-control);
+  transition: background-color .14s, box-shadow .14s;
+}
+.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant=default] {
+  background-image: var(--lake-coat);
+  box-shadow: var(--lake-bevel);
+}
+.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant=secondary] {
+  background: var(--lake-secondary);
+  color: var(--lake-ink);
+}
+.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant=secondary]:hover {
+  background: var(--lake-item);
+}
+.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button]:is([data-variant=default], [data-variant=secondary]):active {
+  background-image: none;
+  box-shadow: var(--lake-press);
+}
+.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button]:is([data-variant=default], [data-variant=secondary]):is(:disabled, [aria-busy=true]) {
+  background: var(--lake-mist);
+  color: var(--lake-ink);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant] { transition: none; }
+}
 .jyd-site .jyd-gallery [data-slot=button][data-variant=default],
 body:has(.jyd-gallery) [data-slot=alert-dialog-action] {
   background-color: var(--jyd-button-bg);

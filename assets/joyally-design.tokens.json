@@ -31,12 +31,14 @@
       ]
     },
     "materialPresets": [
+      "clear-glass",
+      "glass",
       "celadon-glaze",
-      "glass"
+      "matte-stone"
     ],
     "currentAppearance": {
       "mode": "light",
-      "material": "celadon-glaze"
+      "material": "clear-glass"
     },
     "languageAxes": [
       "style",
@@ -107,27 +109,51 @@
         "focus": "{color.focus}"
     },
     "materialTokens": {
-      "celadon-glaze": {
+      "matte-stone": {
         "surfaceAlpha": 1,
         "surfaceStrongAlpha": 1,
         "surfaceMutedAlpha": 1,
-        "borderAlpha": 0.92,
-        "quietBorderAlpha": 0.58,
+        "borderAlpha": 0,
+        "quietBorderAlpha": 0,
         "blur": "0px",
-        "selectedItemTreatment": "opaque-theme-neutral-fill-with-inset-fired-edge",
-        "actionTreatment": "opaque-theme-action-with-glaze-highlight-and-inset-fired-edge",
+        "selectedItemTreatment": "opaque-mineral-fill-with-baseline",
+        "actionTreatment": "solid-ink-with-cut-corners",
         "fallback": "opaque-surface",
         "atmosphere": "restrained"
       },
       "glass": {
-        "surfaceAlpha": 0.68,
-        "surfaceStrongAlpha": 0.86,
-        "surfaceMutedAlpha": 0.6,
-        "borderAlpha": 0.78,
-        "quietBorderAlpha": 0.52,
-        "blur": "22px",
-        "selectedItemTreatment": "translucent-theme-neutral-fill-with-specular-edge-and-backdrop-blur",
-        "actionTreatment": "theme-action-with-soft-specular-edge-and-translucent-secondary-control",
+        "surfaceAlpha": 0.74,
+        "surfaceStrongAlpha": 1,
+        "surfaceMutedAlpha": 0.94,
+        "borderAlpha": 0,
+        "quietBorderAlpha": 0,
+        "blur": "16px",
+        "selectedItemTreatment": "soft-opaque-tint",
+        "actionTreatment": "solid-lake-action-with-diffuse-shadow",
+        "fallback": "opaque-surface",
+        "atmosphere": "peripheral-only"
+      },
+      "celadon-glaze": {
+        "surfaceAlpha": 1,
+        "surfaceStrongAlpha": 1,
+        "surfaceMutedAlpha": 1,
+        "borderAlpha": 0,
+        "quietBorderAlpha": 0,
+        "blur": "0px",
+        "selectedItemTreatment": "celadon-with-pooled-pigment",
+        "actionTreatment": "curved-glaze-with-diffuse-reflection",
+        "fallback": "opaque-surface",
+        "atmosphere": "restrained"
+      },
+      "clear-glass": {
+        "surfaceAlpha": 0.62,
+        "surfaceStrongAlpha": 1,
+        "surfaceMutedAlpha": 0.94,
+        "borderAlpha": 0,
+        "quietBorderAlpha": 0,
+        "blur": "1px",
+        "selectedItemTreatment": "opaque-lake-fill",
+        "actionTreatment": "solid-lake-action-with-contact-shadow",
         "fallback": "opaque-surface",
         "atmosphere": "peripheral-only"
       }

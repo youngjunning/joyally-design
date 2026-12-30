@@ -1,4 +1,4 @@
-import type { SceneTheme } from '../scene-theme';
+import type { lakeFinishes, SceneTheme } from '../scene-theme';
 
 type Adoption = { theme: SceneTheme; role: 'primary' | 'supporting' };
 
@@ -6,15 +6,34 @@ export const materials: {
   id: string;
   name: string;
   en: string;
+  lakeFinish?: keyof typeof lakeFinishes;
   description: string;
   detail: string;
   adoptions: Adoption[];
 }[] = [
   {
-    id: 'celadon', name: '青瓷釉', en: 'CELADON GLAZE',
-    description: '温润的湖青釉光，边缘有轻微积色。',
-    detail: '从青山湖的水色取意；只与中国风主题建立关联。',
-    adoptions: [{ theme: 'sparse-grove', role: 'primary' }, { theme: 'framed-court', role: 'supporting' }],
+    id: 'clear-glass', lakeFinish: 'clear-glass', name: '清玻璃', en: 'CLEAR GLASS',
+    description: '树影穿过淡青色的玻璃，轮廓只留一道柔和的落影。',
+    detail: '用在景观上的导航与定位浮层。文字下方压暗，阅读区留实底。',
+    adoptions: [{ theme: 'sparse-grove', role: 'primary' }],
+  },
+  {
+    id: 'glass', lakeFinish: 'glass', name: '磨砂玻璃', en: 'FROSTED GLASS',
+    description: '杉林和船影融成柔和色块，文字清楚地浮在前面。',
+    detail: '用于画面较杂的导航和定位浮层。正文与输入区保持实色。',
+    adoptions: [{ theme: 'sparse-grove', role: 'supporting' }, { theme: 'fashion-tweed', role: 'supporting' }],
+  },
+  {
+    id: 'matte-stone', lakeFinish: 'matte-stone', name: '哑光青石', en: 'MATTE BLUESTONE',
+    description: '细小的矿物颗粒散在青灰石面，切边平直，落影很短。',
+    detail: '用在工具栏与操作面板。实色块和底线标出选中项。',
+    adoptions: [{ theme: 'sparse-grove', role: 'supporting' }],
+  },
+  {
+    id: 'celadon', lakeFinish: 'celadon-glaze', name: '青瓷釉', en: 'CELADON GLAZE',
+    description: '温青底色上浮着一片柔光，釉色在下缘渐深。',
+    detail: '用于主操作和近景面板。按下按钮时，柔光退去，釉色加深。',
+    adoptions: [{ theme: 'sparse-grove', role: 'supporting' }, { theme: 'framed-court', role: 'supporting' }],
   },
   {
     id: 'paper', name: '纤维纸面', en: 'FIBROUS PAPER',
@@ -69,12 +88,6 @@ export const materials: {
     description: '不透光的深色面，承载文字与操作。',
     detail: '以清晰对比组织深空信息。',
     adoptions: [{ theme: 'orbital-horizon', role: 'primary' }],
-  },
-  {
-    id: 'glass', name: '磨砂玻璃', en: 'FROSTED GLASS',
-    description: '半透明表面、背景模糊与细亮边缘。',
-    detail: '青山湖与香奈儿精致风可在导航与定位控件透出背景。正文、表单和证据保持实色。',
-    adoptions: [{ theme: 'sparse-grove', role: 'supporting' }, { theme: 'fashion-tweed', role: 'supporting' }],
   },
 ];
 

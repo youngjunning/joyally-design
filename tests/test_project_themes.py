@@ -88,8 +88,26 @@ class ThemeChecks(unittest.TestCase):
         for token in ("primaryAction", "primaryHover", "primaryPressed", "darkPrimary",
                       "darkPrimaryHover", "darkPrimaryPressed", "surface", "darkSurface"):
             self.assertIn(tokens["color"][token].lower(), css)
-        blur = tokens["appearanceContract"]["materialTokens"]["glass"]["blur"]
-        self.assertIn(f"blur({blur})", css)
+        finishes = tokens["appearanceContract"]["materialTokens"]
+        self.assertEqual(tokens["architecture"]["currentAppearance"]["material"], "clear-glass")
+        self.assertEqual(set(tokens["architecture"]["materialPresets"]), set(finishes))
+        for name, blur in {"clear-glass": "1px", "glass": "16px",
+                           "celadon-glaze": "0px", "matte-stone": "0px"}.items():
+            self.assertEqual(finishes[name]["blur"], blur)
+            self.assertIn(f'[data-finish="{name}"]', css)
+            if "glass" in name:
+                self.assertIn(f"blur({blur})", css)
+                self.assertEqual(finishes[name]["borderAlpha"], 0)
+        self.assertIn('[data-lake="secondary"]', css)
+        self.assertIn("prefers-reduced-transparency", css)
+
+    def test_lake_presets_are_materials_not_scenes(self):
+        names = ["celadon-glaze", "clear-glass", "glass", "matte-stone"]
+        (self.project / "theme.ts").write_text(
+            'const themes = ' + json.dumps(["sparse-grove", *names]) + ';')
+        result = self.invoke()
+        self.assertEqual(result["themes"], ["qingshan-lake"])
+        self.assertEqual(result["materials"], names)
 
 
 if __name__ == "__main__":

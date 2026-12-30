@@ -26,7 +26,7 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 从 [统一 tokens](../assets/joyally-design.tokens.json) 和 [公共 CSS](../assets/qingshan-lake.css) 接入。布局让杉林或其他有来源的画面形成远景，在正文一侧留雾白和稳定的阅读面，近景的操作区用材质表达可触及的边界。紧凑工作台可缩减景观面积。保留产品已有季节偏好作为局部色彩与素材变体，公共主题不另加季节开关。
 
 ```html
-<div data-joyally-theme="qingshan-lake" data-mode="light" data-finish="celadon-glaze">
+<div data-joyally-theme="qingshan-lake" data-mode="light" data-finish="clear-glass">
   <nav data-lake="chrome"><a data-lake="selected" aria-current="page" href="/">概览</a></nav>
   <main data-lake="reading"><button data-lake="action">保存</button></main>
 </div>
@@ -34,10 +34,15 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 
 已有 `data-scene="sparse-grove"` 的应用可沿用原名。把明暗、材质属性放在同一个主题根上，弹层挂载到根内或显式传递外观。项目优先导入公共文件。独立分发时以原文件名保留同一份内容，用局部适配层映射现有组件。对已有自研材质，按下表核对等效行为，登记差异，不强制改掉产品的配色和 API。
 
-| 角色 | 青瓷釉（默认） | 磨砂玻璃 |
+默认清玻璃。材质选择独立于主题和明暗，保留已保存的 `glass` 和 `celadon-glaze`。玻璃靠透光形成轮廓，不叠白描边或内侧亮线。固定在滚动内容上方的玻璃导航采用 94% 衬底。正文、输入、表格、证据都用实色。
+
+| 材质 | 景观上的浮层 | 按钮与选中项 |
 | --- | --- | --- |
-| 导航、边缘、定位浮层 | 实色釉面、上缘高光、下缘积色、短接触阴影 | 背景透色、22px 模糊、亮边与宽柔投影 |
-| 选中项、主按钮 | 浅湖青底配深字，按下时高光内收 | 选中项透色，主按钮保留稳定底色与斜向反光 |
-| 正文、输入、表格、证据 | 实色，保留轮廓与焦点 | 同样实色，避免多层叠透 |
+| 清玻璃 `clear-glass` | 62% 深湖青衬白字，1px 模糊，能分辨水上杉林 | 圆润实色块与轻落影 |
+| 磨砂玻璃 `glass` | 74% 纸色，16px 模糊，杂乱景物融成色块 | 较小圆角和扩散投影 |
+| 青瓷釉 `celadon-glaze` | 不透明，偏心柔光，釉色在底部积深 | 反光只落在主操作，按下时退去 |
+| 哑光青石 `matte-stone` | 青灰实底、细颗粒和短落影 | 小圆角、深浅反转的主按钮和选中底线 |
+
+主次操作分别接 `data-lake="action"` 和 `data-lake="secondary"`，同组对照见 [Button 实作](react-design-system.md#button-实作)。
 
 检查浅色与深色、减少透明度、强制颜色和缺少模糊支持的情况。玻璃回退要有实底。每个区域只保留一道材质边界，避免在文字上叠滤镜。

@@ -18,7 +18,10 @@ export default function MaterialsPage() {
       <section className="jyd-material-intro" aria-label="材质关系说明"><span>主题首选</span><p>每个主题至少有一种代表性材质；“也适配”表示同一材质可以进入其他主题。</p><Link href="/#scenes">查看全部主题 ↗</Link></section>
       <section className="jyd-material-grid" aria-label="全部材质">
         {materials.map((material, index) => <article className="jyd-material-card" id={`material-${material.id}`} key={material.id}>
-          <div className={`jyd-material-stage jyd-material-stage--${material.id}`} aria-hidden="true"><span className="jyd-material-stage-number">{String(index + 1).padStart(2, '0')} / {material.en}</span><span className="jyd-material-form"><i /><i /><i /></span><span className="jyd-material-stage-caption">JOYALLY / MATERIAL STUDY</span></div>
+          <div className={`jyd-material-stage jyd-material-stage--${material.id}`}
+            data-joyally-theme={material.lakeFinish ? 'qingshan-lake' : undefined}
+            data-finish={material.lakeFinish}
+            aria-hidden="true"><span className="jyd-material-stage-number">{String(index + 1).padStart(2, '0')} / {material.en}</span><span className="jyd-material-form"><i /><i /><i /></span><span className="jyd-material-stage-caption">JOYALLY / MATERIAL STUDY</span></div>
           <div className="jyd-material-card-copy"><div className="jyd-material-card-title"><span>{String(index + 1).padStart(2, '0')}</span><h2>{material.name}</h2></div><p>{material.description}</p><small>{material.detail}</small></div>
           <div className="jyd-material-adoptions"><span className="jyd-material-adoptions-label">主题关系</span><div>{material.adoptions.length ? material.adoptions.map(adoption => {
             const theme = sceneThemes.find(item => item.id === adoption.theme);

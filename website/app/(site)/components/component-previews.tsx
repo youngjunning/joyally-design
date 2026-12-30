@@ -92,8 +92,38 @@ function DatePickerPreview() {
   return <DatePicker value={date} onChange={setDate} />
 }
 
+function ButtonPreview() {
+  const [feedback, setFeedback] = React.useState("选择按钮，查看操作反馈。")
+  const [busy, setBusy] = React.useState(false)
+  React.useEffect(() => {
+    if (!busy) return
+    const timer = window.setTimeout(() => {
+      setBusy(false)
+      setFeedback("示例已保存")
+    }, 1200)
+    return () => window.clearTimeout(timer)
+  }, [busy])
+  return <div className="grid gap-3">
+    <div className="flex flex-wrap gap-2">
+      <Button size="sm" className="min-w-[6.5em]" disabled={busy} aria-busy={busy} onClick={() => {
+        setBusy(true)
+        setFeedback("正在保存示例…")
+      }}>{busy ? "保存中" : "保存示例"}</Button>
+      <Button size="sm" variant="secondary" onClick={() => {
+        setBusy(false)
+        setFeedback("已取消")
+      }}>取消</Button>
+      <Button size="sm" variant="outline" onClick={() => setFeedback("预览内容：青山湖按钮示例")} disabled={busy}>预览</Button>
+      <Button size="sm" variant="ghost" onClick={() => setFeedback("此处只演示按钮状态，不写入数据。")} disabled={busy}>说明</Button>
+      <Button size="sm" variant="destructive" onClick={() => setFeedback("已清空示例")} disabled={busy}>清空</Button>
+      <Button size="sm" disabled>不可操作</Button>
+    </div>
+    <span className="text-xs" role="status">{feedback}</span>
+  </div>
+}
+
 const previews: Record<ComponentSlug, React.ReactNode> = {
-  button: <div className="flex flex-wrap gap-2"><Button size="sm">主要操作</Button><Button size="sm" variant="secondary">辅助操作</Button><Button size="sm" variant="outline">次要操作</Button><Button size="sm" variant="destructive">危险操作</Button><Button size="sm" variant="ghost">弱化操作</Button><Button size="sm" disabled>不可操作</Button></div>,
+  button: <ButtonPreview />,
   "button-group": <ButtonGroup><Button variant="outline" size="sm">上一步</Button><ButtonGroupSeparator /><Button variant="outline" size="sm">下一步</Button></ButtonGroup>,
   toggle: <Toggle aria-label="切换粗体" defaultPressed>加粗</Toggle>,
   "toggle-group": <ToggleGroup type="single" defaultValue="list" variant="outline"><ToggleGroupItem value="list">列表</ToggleGroupItem><ToggleGroupItem value="grid">网格</ToggleGroupItem></ToggleGroup>,
