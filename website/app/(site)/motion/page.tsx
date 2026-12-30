@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import MotionPreview from './preview';
 import BottomNavigationDemo from './bottom-navigation-demo';
+import BottomTabSelection from './bottom-tab-selection';
 import PointerHoverLab from './pointer-hover-lab';
 import ShapePhysics from '@/components/joyally/shape-physics';
 import './motion.css';
@@ -14,6 +15,7 @@ export default function MotionPage() {
         <header className="jyd-page-head"><h1>Motion</h1><p>查看操作反馈与物理动效，体验暂停、拖拽和减少动态效果时的状态。</p></header>
         <MotionPreview />
         <BottomNavigationDemo />
+        <BottomTabSelection />
         <PointerHoverLab />
         <ShapePhysics />
       </div>
