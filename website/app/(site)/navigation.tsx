@@ -13,6 +13,7 @@ const groups = [
   ] },
   { label: '设计指南', links: [
     { label: '视觉语言', href: '/foundations' },
+    { label: '字体', href: '/fonts' },
     { label: '材质', href: '/materials' },
     { label: '设计方法', href: '/method' },
     { label: '去 AI 味', href: '/anti-ai' },

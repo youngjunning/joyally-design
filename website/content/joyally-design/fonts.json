@@ -1,0 +1,45 @@
+[
+  {
+    "id": "506e3cadcdb7b1ec",
+    "title": "阿里妈妈方圆体 VF",
+    "specimen": "alimama-fangyuan",
+    "setting": "字重 600 · 圆角轴 75",
+    "summary": "阿里妈妈的简体中文双轴可变字体。字重和方圆程度可分别调节，适合带角色头像的品牌字标与短标题。可从中等偏粗试起，让品牌名和业务名形成轻微字重差。",
+    "url": "https://www.yuque.com/alimama_ai-font/vfse9w/ovb47aepa5atv03d",
+    "licenseUrl": "https://www.yuque.com/alimama_ai-font/vfse9w/fco5g1gifud8lls2"
+  },
+  {
+    "id": "667242011744595d",
+    "title": "HarmonyOS Sans SC Bold",
+    "specimen": "harmonyos-sans",
+    "setting": "Bold · 简体中文",
+    "summary": "华为鸿蒙黑体的简体中文粗体。结构紧凑、笔画清晰，适合管理台侧栏的短字标和高密度界面标题。",
+    "url": "https://developer.huawei.com/consumer/cn/doc/design-guides/font-0000001828772001/",
+    "licenseUrl": "https://github.com/openharmony/global_system_resources/blob/master/LICENSE_Fonts"
+  },
+  {
+    "id": "1b3b9b96abed351e",
+    "title": "思源黑体 SC Bold",
+    "specimen": "source-han-sans",
+    "setting": "Bold · Adobe 2.005R",
+    "summary": "Adobe 思源黑体的简体中文粗体，字形端正，适合需要明确层级的中文标题和搭配独立图形的字标。上游提供静态和可变字体，使用 SIL OFL 1.1。",
+    "url": "https://github.com/adobe-fonts/source-han-sans/releases/tag/2.005R",
+    "licenseUrl": "https://github.com/adobe-fonts/source-han-sans/blob/2.005R/LICENSE.txt"
+  },
+  {
+    "id": "4b12716d766ba800",
+    "title": "MiSans 600",
+    "specimen": "misans",
+    "setting": "可变字重 600",
+    "summary": "小米 MiSans 字面舒展，适合轻量的横版字标和短标题。官网下载页提供字体与许可，其中写明 Logo 成品的分发和软件内使用时的署名要求。",
+    "url": "https://hyperos.mi.com/font/download"
+  },
+  {
+    "id": "e829e0d3cab08b23",
+    "title": "仓耳今楷 02 W05",
+    "specimen": "tsanger-jinkai",
+    "setting": "楷体 · W05",
+    "summary": "仓耳字库为屏幕阅读设计的中文楷体。W05 可用于短标题和按钮文案，字形可在官网预览。官方提供个人非商业使用，商业用途请查看官网授权。",
+    "url": "https://tsanger.cn/product/34"
+  }
+]
