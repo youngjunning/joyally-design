@@ -1,0 +1,79 @@
+/* Load beside qingshan-lake.css. Paths resolve against this optional sheet. */
+@keyframes lake-ink-arrive {
+  0% { transform: translateY(1px) scale(.94); }
+  55% { transform: translateY(-1px) scale(1.04); }
+  100% { transform: none; }
+}
+@keyframes lake-swim {
+  from { transform: translateX(calc(-100% - 2px)); }
+  to { transform: translateX(30px); }
+}
+@keyframes lake-bob {
+  50% { translate: 0 -1px; }
+}
+
+@scope (:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])) to ([data-scene], [data-joyally-theme], [data-theme]) {
+  [data-lake-icon="cloud"] { --ink-rest: url("./cloud.webp"); --ink-active: url("./cloud-active.webp"); }
+  [data-lake-icon="book"] { --ink-rest: url("./book.webp"); --ink-active: url("./book-active.webp"); }
+  [data-lake-icon="scroll"] { --ink-rest: url("./scroll.webp"); --ink-active: url("./scroll-active.webp"); }
+  [data-lake-icon="lens"] { --ink-rest: url("./lens.webp"); --ink-active: url("./lens-active.webp"); }
+  [data-lake-icon="window"] { --ink-rest: url("./window.webp"); --ink-active: url("./window-active.webp"); }
+  [data-lake-icon="bamboo"] { --ink-rest: url("./bamboo.webp"); --ink-active: url("./bamboo-active.webp"); }
+  [data-lake-icon="tea"] { --ink-rest: url("./tea.webp"); --ink-active: url("./tea-active.webp"); }
+  [data-lake-icon="sprout"] { --ink-rest: url("./sprout.webp"); --ink-active: url("./sprout-active.webp"); }
+  [data-lake-icon="seal"] { --ink-rest: url("./seal.webp"); --ink-active: url("./seal-active.webp"); }
+  [data-lake-icon="scales"] { --ink-rest: url("./scales.webp"); --ink-active: url("./scales-active.webp"); }
+  [data-lake-icon="tray"] { --ink-rest: url("./tray.webp"); --ink-active: url("./tray-active.webp"); }
+  [data-lake-icon="key"] { --ink-rest: url("./key.webp"); --ink-active: url("./key-active.webp"); }
+
+  [data-lake-icon] {
+    display: inline-grid;
+    inline-size: var(--lake-icon-size, 30px);
+    block-size: var(--lake-icon-size, 30px);
+    flex: none;
+    pointer-events: none;
+    vertical-align: middle;
+    forced-color-adjust: none;
+  }
+  [data-lake-icon]::before, [data-lake-icon]::after {
+    content: "";
+    grid-area: 1 / 1;
+    background: var(--ink-rest) center / contain no-repeat;
+    transition: opacity 180ms ease;
+  }
+  [data-lake-icon]::after { opacity: 0; background-image: var(--ink-active); }
+  [data-lake="nav-item"]:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"]) > [data-lake-icon]::before { opacity: 0; }
+  [data-lake="nav-item"]:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"]) > [data-lake-icon]::after {
+    opacity: 1;
+    animation: lake-ink-arrive 420ms ease-out;
+  }
+
+  /* The duck marks a featured destination, independently of selection. */
+  [data-lake="nav-item"][data-lake-swim] {
+    position: relative;
+    overflow: hidden;
+  }
+  [data-lake="nav-item"][data-lake-swim]:where(:not(:hover, [aria-current]:not([aria-current="false"]), [aria-pressed="true"])) {
+    color: var(--lake-nav-ink);
+    background: radial-gradient(ellipse at center, var(--lake-divider), transparent 75%), var(--lake-nav-paper);
+    box-shadow: var(--lake-nav-depth);
+  }
+  [data-lake-swim="male"] { --lake-duck: url("./wigeon-male.webp"); --lake-delay: -2s; }
+  [data-lake-swim="female"] { --lake-duck: url("./wigeon-female.webp"); --lake-delay: -6.5s; }
+  [data-lake="nav-item"][data-lake-swim]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 1px;
+    height: 12px;
+    pointer-events: none;
+    background: var(--lake-duck) right center / auto 100% no-repeat;
+    opacity: .85;
+    animation: lake-swim 9s linear var(--lake-delay) infinite, lake-bob 2.2s ease-in-out var(--lake-delay) infinite;
+  }
+  :is([data-collapsible="icon"], [data-lake="sidebar"][data-collapsed="true"]) [data-lake="nav-item"][data-lake-swim]::after,
+  [data-lake="nav-item"][data-lake-swim]:is(:disabled, [aria-disabled="true"])::after { display: none; }
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    [data-lake-icon]::before, [data-lake-icon]::after { transition: none; animation: none !important; }
+    [data-lake="nav-item"][data-lake-swim]::after { display: none; }
+  }
+}

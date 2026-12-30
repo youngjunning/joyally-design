@@ -52,6 +52,27 @@ class ThemeChecks(unittest.TestCase):
         self.assertIn("outdated shared stylesheet: qingshan-lake.css",
                       self.invoke("--check", status=1)["changes"])
 
+    def test_navigation_pack(self):
+        import shutil
+        source = BASE / "assets/references/qingshan-lake/navigation"
+        folder = self.project / "public/qingshan/navigation"
+        shutil.copytree(source, folder)
+        sheet = (folder / "qingshan-navigation.css").read_text()
+        self.assertEqual(len(list(folder.glob("*-active.webp"))), 12)
+        self.assertEqual(len(list(folder.glob("*.webp"))), 26)
+        for image in folder.glob("*.webp"):
+            self.assertIn(f'url("./{image.name}")', sheet)
+            if image.stem.endswith("-active"):
+                self.assertNotEqual(image.read_bytes(), image.with_name(image.name.replace("-active", "")).read_bytes())
+        (self.project / "app.tsx").write_text('<main data-joyally-theme="qingshan-lake"/>')
+        self.invoke("--record")
+        self.invoke("--check")
+        (folder / "cloud-active.webp").unlink()
+        (folder / "wigeon-female.webp").write_bytes(b"stale")
+        changes = self.invoke("--check", status=1)["changes"]
+        for name in ("cloud-active.webp", "wigeon-female.webp"):
+            self.assertIn(f"missing or outdated lake navigation asset: public/qingshan/navigation/{name}", changes)
+
     def test_unbound_project(self):
         self.invoke("--record", status=2)
         self.assertEqual(self.invoke()["themes"], [])
