@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import QingshanConversation from './qingshan-conversation';
-import './qingshan-conversation.css';
+import QingshanWorkbench from './qingshan-workbench';
+import './qingshan-workbench.css';
 
 export const metadata: Metadata = {
-  title: '青山湖对话工作台 · Joyally Design',
-  description: '用同一个场景体验案例入口、对话输入与任务接续。',
+  title: '青山湖案例与任务 · Joyally Design',
+  description: '用同一个场景体验案例介绍与任务接续。',
 };
 
-export default function QingshanConversationPage() {
+export default function QingshanWorkbenchPage() {
   return <main id="main">
-    <QingshanConversation />
+    <QingshanWorkbench />
   </main>;
 }
