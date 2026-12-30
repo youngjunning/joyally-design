@@ -51,6 +51,39 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 
 检查浅色与深色、减少透明度、强制颜色和缺少模糊支持的情况。玻璃回退要有实底。每个区域只保留一道材质边界，避免在文字上叠滤镜。
 
+### 水墨导航
+
+[侧栏实作](https://joyally-design.youngjunning.com/components/#preview-sidebar)复用 shadcn/ui 的 SidebarMenuButton。选择青山湖后可在示例内滚动查看 12 组图标。其他主题保留各自的控件外观。
+
+在公共 CSS 后按需加载[水墨导航样式](../assets/references/qingshan-lake/navigation/qingshan-navigation.css)。单独分发时整目录复制到静态资源路径，保留相对文件名。没有插画的管理台只用公共 CSS 的导航底色和字重。
+
+```html
+<link rel="stylesheet" href="/qingshan/navigation/qingshan-navigation.css">
+<style>
+  .lake-links > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 4px 12px 12px;
+    box-sizing: border-box;
+  }
+</style>
+<nav class="lake-links" data-lake="sidebar" data-layout="docked" aria-label="湖畔">
+  <a data-lake="nav-item" data-lake-swim="male" href="/letters" aria-current="page">
+    <span data-lake-icon="cloud" aria-hidden="true"></span>湖畔来信
+  </a>
+  <a data-lake="nav-item" href="/books">
+    <span data-lake-icon="book" aria-hidden="true"></span>藏书阁
+  </a>
+</nav>
+```
+
+- 导航项放在青山湖主题根内，图标是其直接子元素。图标默认 30px，紧凑布局用 `--lake-icon-size: 28px`。云、卷轴、书、放大镜、窗、茶盏对应 `cloud`、`scroll`、`book`、`lens`、`window`、`tea`。新芽、竹简、沙盘、天平、印章、钥匙对应 `sprout`、`bamboo`、`tray`、`scales`、`seal`、`key`。
+- 当前页用 `aria-current="page"`，页内位置用 `location`，切换按钮用 `aria-pressed`。把同一状态传给 shadcn 的 `isActive`。选中时换成另一张水墨图，短动效结束后保留图形差异。悬停不换图，焦点单独描边。折叠时保留控件可访问名称。
+- 游鸭只点缀一到两个重点入口。为两项分别设置 `data-lake-swim="male"` 和 `"female"`，在底部留出水线。两只鸭子匀速游动，错开半圈。折叠时给侧栏设置 `data-collapsed="true"`，或沿用 shadcn 的 `data-collapsible="icon"`。减少动态效果及强制颜色下隐藏游鸭，保持选中状态可辨。
+- 素材为原创生成的透明 WebP 插画，包含 12 对普通与选中图及两只游鸭。它们独立于四季实拍画册。主题提供图形和交互表现，路由、权限和菜单次序由应用决定。
+
 ### 青山湖布局
 
 青山湖的三种参考布局共用语义 tokens、操作状态和场景素材。根据页面的任务和信息密度选用布局。

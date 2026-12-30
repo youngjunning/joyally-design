@@ -8,6 +8,8 @@ import re
 import tempfile
 
 BASE = Path(__file__).resolve().parents[1]
+LAKE_NAV = BASE / "assets/references/qingshan-lake/navigation"
+NAV_SHEET = "qingshan-navigation.css"
 STORE = Path(os.environ.get("JOYALLY_THEME_HOME", Path.home() / ".local/share/joyally-design/themes"))
 ALIASES = {
     "sparse-grove": "qingshan-lake", "qingshan": "qingshan-lake",
@@ -41,7 +43,7 @@ def sources(root):
         folders[:] = sorted(name for name in folders if name not in SKIP and not name.startswith("."))
         static = "public" in Path(directory).relative_to(root).parts
         for name in sorted(files):
-            if static and name != "qingshan-lake.css":
+            if static and name not in {"qingshan-lake.css", NAV_SHEET}:
                 continue
             path = Path(directory) / name
             if path.suffix not in SOURCE or path.is_symlink() or path.stat().st_size > 2_000_000:
@@ -86,6 +88,15 @@ def inspect(root):
             ids -= OTHER_AXES
         if "qingshan-lake.css" in source or "qingshan-primary-action" in source or "/qingshan/" in source:
             ids.add("qingshan-lake")
+        if Path(path).name == NAV_SHEET:
+            ids.add("qingshan-lake")
+            for asset in sorted(LAKE_NAV.iterdir()):
+                if asset.suffix not in {".webp", ".css"}:
+                    continue
+                copy = Path(path).with_name(asset.name)
+                target = root / copy
+                if target.is_symlink() or not target.is_file() or target.stat().st_size != asset.stat().st_size or target.read_bytes() != asset.read_bytes():
+                    issues.append(f"missing or outdated lake navigation asset: {copy}")
         if Path(path).name == "qingshan-lake.css":
             ids.add("qingshan-lake")
             if (root / path).read_bytes() != shared:

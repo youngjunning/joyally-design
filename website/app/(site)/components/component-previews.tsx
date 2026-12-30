@@ -75,6 +75,41 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from "@/components/joyally/ui/trace"
 import { toast as shadcnToast } from "@/components/joyally/ui/toast"
 
+const lakeItems = [
+  ["cloud", "湖畔来信", "male"], ["scroll", "游记"], ["book", "藏书阁"], ["lens", "寻景", "female"],
+  ["window", "借景窗"], ["tea", "茶室"], ["sprout", "新芽"], ["bamboo", "竹简"],
+  ["tray", "沙盘"], ["scales", "衡量"], ["seal", "印记"], ["key", "钥匙"],
+] as const
+
+function SidebarPreview({ lake }: { lake: boolean }) {
+  const [active, setActive] = React.useState("cloud")
+  const offset = React.useRef(0)
+  const restore = React.useCallback((menu: HTMLUListElement | null) => {
+    if (menu) menu.scrollTop = offset.current
+  }, [])
+  if (!lake) return previews.sidebar
+  return <SidebarProvider className="min-h-0 w-full">
+    <link rel="stylesheet" href="/references/qingshan-lake/navigation/qingshan-navigation.css" precedence="lake-navigation" />
+    <div className="jyd-lake-nav" data-lake="sidebar" data-layout="floating">
+      <SidebarGroup>
+        <SidebarGroupLabel>青山湖 · 水墨导航（12 项）</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu ref={restore} onScroll={event => { offset.current = event.currentTarget.scrollTop }}>
+            {lakeItems.map(([icon, label, duck]) => (
+              <SidebarMenuItem key={icon}>
+                <SidebarMenuButton type="button" data-lake="nav-item" data-lake-swim={duck}
+                  isActive={active === icon} aria-pressed={active === icon} onClick={() => setActive(icon)}>
+                  <span data-lake-icon={icon} aria-hidden="true" /><span>{label}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </div>
+  </SidebarProvider>
+}
+
 function FormPreview() {
   const form = useForm<{ name: string }>({ defaultValues: { name: "" } })
   return <Form {...form}><form onSubmit={form.handleSubmit(() => toast.success("示例已提交"))} className="grid w-full gap-3"><FormField control={form.control} name="name" rules={{ required: "请输入项目名称" }} render={({ field }) => <FormItem><FormLabel>项目名称</FormLabel><FormControl><Input placeholder="输入项目名称" {...field} /></FormControl><FormMessage /></FormItem>} /><Button type="submit" size="sm">提交</Button></form></Form>
@@ -190,7 +225,7 @@ const previews: Record<ComponentSlug, React.ReactNode> = {
   "code-block": <CodeBlock className="w-full"><CodeBlockHeader><CodeBlockTitle>theme.ts</CodeBlockTitle><CodeBlockActions><CodeBlockCopyButton value={'const theme = "joyally"'} /></CodeBlockActions></CodeBlockHeader><CodeBlockContent lineNumbers>{'const theme = "joyally"'}</CodeBlockContent></CodeBlock>,
 }
 
-export default function ComponentPreviews() {
+export default function ComponentPreviews({ lake }: { lake: boolean }) {
   React.useEffect(() => {
     if (!window.location.hash.startsWith("#preview-")) return
     const targetId = window.location.hash.slice(1)
@@ -208,7 +243,7 @@ export default function ComponentPreviews() {
   }, [])
   return <section className="jyd-component-previews" aria-labelledby="jyd-previews-title">
     <div className="jyd-library-catalog-head"><div><span className="jyd-overline">LIVE PREVIEWS</span><h2 id="jyd-previews-title">逐个预览已接入组件</h2><p>这里展示 {componentCount} 个基础控件、两个组合与 Typeset 排版。控件可直接操作，并附源码入口。</p></div><Badge variant="outline">{componentCount + 3} 个预览</Badge></div>
-    {componentGroups.map(group => <section className="jyd-preview-group" key={group.id} aria-labelledby={`preview-group-${group.id}`}><div className="jyd-preview-group-head"><div><span className="jyd-overline">{group.id.toUpperCase()}</span><h3 id={`preview-group-${group.id}`}>{group.title}</h3><p>{group.description}</p></div><span>{group.items.length} 个组件</span></div><div className="jyd-preview-grid">{group.items.map(([slug, label]) => <article className="jyd-preview-card" id={`preview-${slug}`} key={slug}><div className="jyd-preview-card-head"><h4>{label}</h4><code>{slug}</code></div><div className="jyd-preview-stage">{previews[slug]}</div><a href={componentSourceUrl(slug)} target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a></article>)}</div></section>)}
+    {componentGroups.map(group => <section className="jyd-preview-group" key={group.id} aria-labelledby={`preview-group-${group.id}`}><div className="jyd-preview-group-head"><div><span className="jyd-overline">{group.id.toUpperCase()}</span><h3 id={`preview-group-${group.id}`}>{group.title}</h3><p>{group.description}</p></div><span>{group.items.length} 个组件</span></div><div className="jyd-preview-grid">{group.items.map(([slug, label]) => <article className="jyd-preview-card" id={`preview-${slug}`} key={slug}><div className="jyd-preview-card-head"><h4>{label}</h4><code>{slug}</code></div><div className="jyd-preview-stage">{slug === "sidebar" ? <SidebarPreview lake={lake} /> : previews[slug]}</div><a href={lake && slug === "sidebar" ? "https://github.com/youngjunning/joyally-design/tree/main/assets/references/qingshan-lake/navigation" : componentSourceUrl(slug)} target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a></article>)}</div></section>)}
     <section className="jyd-preview-group" aria-labelledby="preview-group-composition"><div className="jyd-preview-group-head"><div><span className="jyd-overline">COMPOSITION</span><h3 id="preview-group-composition">组合与排版</h3><p>以基础组件组成完整操作，并用 Typeset 处理阅读内容。</p></div><span>3 个示例</span></div><div className="jyd-preview-grid"><article className="jyd-preview-card jyd-preview-card-wide" id="preview-data-table"><div className="jyd-preview-card-head"><h4>数据表格</h4><code>data-table</code></div><div className="jyd-preview-stage jyd-preview-stage-table"><DataTable columns={tableColumns} data={tableRows} searchColumn="name" searchPlaceholder="搜索任务名称" pageSize={2} /></div><a href="https://github.com/youngjunning/joyally-design/blob/main/website/components/joyally/data-table.tsx" target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a></article><article className="jyd-preview-card" id="preview-date-picker"><div className="jyd-preview-card-head"><h4>日期选择器</h4><code>date-picker</code></div><div className="jyd-preview-stage"><DatePickerPreview /></div><a href="https://github.com/youngjunning/joyally-design/blob/main/website/components/joyally/date-picker.tsx" target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a></article><article className="jyd-preview-card" id="preview-typeset"><div className="jyd-preview-card-head"><h4>Typeset 排版</h4><code>typeset.css</code></div><div className="jyd-preview-stage"><article className="typeset jyd-typeset-preview"><h3>阅读中的信息层级</h3><p>标题、正文与链接使用同一节奏。切换主题和明暗模式，观察文字的可读性。</p><ul><li>保留明确的段落间距</li><li><a href="https://ui.shadcn.com/docs/typeset" target="_blank" rel="noreferrer">查看官方 Typeset 指南</a></li></ul></article></div><a href="https://github.com/youngjunning/joyally-design/blob/main/website/app/%28site%29/components/typeset.css" target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a></article></div></section>
   </section>
 }
