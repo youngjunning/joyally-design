@@ -41,7 +41,7 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 | 清玻璃 `clear-glass` | 62% 深湖青衬白字，1px 模糊，能分辨水上杉林 | 圆润实色块与轻落影 |
 | 磨砂玻璃 `glass` | 74% 纸色，16px 模糊，杂乱景物融成色块 | 较小圆角和扩散投影 |
 | 青瓷釉 `celadon-glaze` | 不透明，偏心柔光，釉色在底部积深 | 反光只落在主操作，按下时退去 |
-| 哑光青石 `matte-stone` | 青灰实底、细颗粒和短落影 | 小圆角、深浅反转的主按钮和选中底线 |
+| 哑光青石 `matte-stone` | 青灰实底、细颗粒和短落影 | 主按钮浅色模式用石墨灰配白字，深色模式用浅岩灰配深字。选中项保留底线 |
 
 主次操作分别接 `data-lake="action"` 和 `data-lake="secondary"`，同组对照见 [Button 实作](react-design-system.md#button-实作)。
 

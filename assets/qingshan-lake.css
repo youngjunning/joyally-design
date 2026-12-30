@@ -31,20 +31,20 @@
   --lake-celadon: #cee4d9;
   --lake-pool: #81b4a6;
   --lake-mineral: #e2e9e3;
-  --lake-stone-action: #154e46;
-  --lake-stone-hover: #206357;
-  --lake-stone-down: #103832;
-  --lake-stone-label: #f6fff9;
+  --lake-stone-action: #39454f;
+  --lake-stone-hover: #4b5964;
+  --lake-stone-down: #26333d;
+  --lake-stone-label: #ffffff;
 }
 :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-mode="dark"]) {
   --lake-paper: #253a40;
   --lake-celadon: #254941;
   --lake-pool: #133831;
   --lake-mineral: #253c3a;
-  --lake-stone-action: #c2e4d4;
-  --lake-stone-hover: #daf2e6;
-  --lake-stone-down: #99ceba;
-  --lake-stone-label: #12332e;
+  --lake-stone-action: #d2dbe2;
+  --lake-stone-hover: #e7edf2;
+  --lake-stone-down: #b4c1cb;
+  --lake-stone-label: #202b34;
   --lake-mist: #304a50;
   --lake-ink: #f4f8f6;
   --lake-line: #7c999d;
