@@ -68,7 +68,7 @@
 .qsc-intro-copy p { margin: 13px 0 0; color: var(--qsc-muted); font-size: 15px; line-height: 1.65; }
 .qsc-sample [data-slot='button'] { min-height: 44px; height: auto; padding: 8px 13px; white-space: normal; }
 .qsc-sample[data-joyally-theme='qingshan-lake'] button[data-lake='action'] { color: var(--lake-on-action); }
-.qsc-sample[data-joyally-theme='qingshan-lake'] button[data-lake='selected'] { color: var(--lake-ink); }
+.qsc-sample[data-joyally-theme='qingshan-lake'] button[data-lake='secondary'] { color: var(--lake-ink); }
 .qsc-demo-note { margin: 0; padding-block: 12px; border-top: 1px solid var(--qsc-line); color: var(--qsc-muted); font-size: 12px; }
 
 .qsc-intro-copy [data-lake='action'] { margin-top: 22px; }
@@ -77,20 +77,26 @@
 .qsc-case p, .qsc-task p { max-width: 42em; color: var(--qsc-muted); line-height: 1.65; }
 .qsc-case .qsc-records { margin-top: 16px; }
 
-.qsc-workbench {
-  display: grid;
-  grid-template-columns: minmax(160px, .8fr) minmax(0, 2fr);
-  gap: clamp(22px, 5vw, 62px);
-  padding-block: clamp(30px, 5vw, 66px);
-  align-items: start;
-}
-
-.qsc-recent, .qsc-task { min-width: 0; padding: 14px; }
-.qsc-recent h2 { margin: 0 0 10px; font-size: 17px; }
-.qsc-recent [data-slot='button'] { display: grid; width: 100%; justify-items: start; margin-top: 8px; text-align: left; box-shadow: none; }
-.qsc-recent strong, .qsc-task h2 { min-width: 0; overflow-wrap: anywhere; }
-.qsc-recent small { color: inherit; }
-.qsc-task { border-left: 1px solid var(--qsc-line); padding-inline-start: clamp(18px, 4vw, 40px); }
+.qsc-workbench { min-width: 0; padding-bottom: 30px; }
+.qsc-layout { display: flex; justify-content: end; gap: 5px; margin: 16px 0; }
+.qsc-layout button { display: flex; gap: 7px; align-items: center; padding: 10px 15px; font-size: 14px; }
+.qsc-desk { display: grid; grid-template-columns: clamp(230px, 22vw, 282px) minmax(0, 1fr); background: var(--lake-paper); }
+.qsc-desk[data-layout='floating'] { background: transparent; gap: 24px; align-items: start; }
+.qsc-recent { padding: 22px 12px; min-width: 0; }
+.qsc-recent h2 { margin: 0 12px 16px; font-size: 14px; font-weight: 600; }
+.qsc-recent button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 10px; width: 100%; margin-top: 6px; padding: 11px 12px; text-align: left; font-size: 15px; }
+.qsc-recent svg { grid-row: span 2; }
+.qsc-recent small { font-size: 12px; font-weight: 400; }
+.qsc-task { min-width: 0; padding: clamp(22px, 3.5vw, 48px); }
+.qsc-desk[data-layout='floating'] .qsc-task { border-radius: min(20px, var(--lake-corner)); }
+.qsc-note { margin-top: 24px; padding: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.qsc-note textarea { flex: 1 0 100%; width: 100%; min-width: 0; font-size: 16px; resize: vertical; border: 0; color: inherit; background: transparent; }
+.qsc-note textarea::placeholder { color: var(--qsc-muted); }
+@supports selector(:has(*)) { .qsc-note textarea:focus-visible { outline: none; } }
+.qsc-note span { margin-right: auto; font-size: 12px; color: var(--qsc-muted); }
+.qsc-sample[data-joyally-theme] .qsc-note button:disabled { color: var(--qsc-muted); opacity: 1; }
+.qsc-task h2 + p { margin-top: 12px; }
+.qsc-task h2 { overflow-wrap: anywhere; }
 .qsc-task h2 { margin: 0; scroll-margin-top: 8rem; font: 600 clamp(24px, 3vw, 37px)/1.2 var(--jyd-serif); }
 .qsc-task .qsc-status { margin: 8px 0 0; font-size: 13px; }
 .qsc-evidence { max-width: 38em; margin-top: 18px; border-top: 1px solid var(--qsc-line); }
@@ -103,8 +109,15 @@
 .qsc-sample [role='tabpanel'][data-state='inactive'] { display: none; }
 
 @media (max-width: 740px) {
-  .qsc-workbench, .qsc-intro { grid-template-columns: minmax(0, 1fr); }
-  .qsc-task { padding-inline-start: 14px; border-left: 0; border-top: 1px solid var(--qsc-line); }
+  .qsc-desk, .qsc-intro { grid-template-columns: minmax(0, 1fr); }
+  .qsc-recent[data-layout='docked'] { border: 0; border-bottom: 1px solid var(--qsc-line); }
+  .qsc-recent { padding: 12px; }
+  .qsc-recent h2 { margin-bottom: 6px; }
+  .qsc-recent button { grid-template-columns: auto minmax(0, 1fr) auto; min-height: 44px; font-size: 14px; padding: 7px; }
+  .qsc-recent svg { grid-row: auto; }
+  .qsc-task { padding: 18px 12px; }
+  .qsc-note span:not(:empty) { flex-basis: 100%; }
+  .qsc-note [data-slot='button'] { padding-inline: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
