@@ -9,6 +9,17 @@
   --lake-action-down: #98c7aa;
   --lake-on-action: #23393d;
   --lake-selected: #bedfcb;
+  /* Navigation stays quiet next to the primary action. */
+  --lake-nav-paper: #fcfaf4;
+  --lake-nav-ink: #60694e;
+  --lake-nav-current: #475630;
+  --lake-nav-wash: #eff1df;
+  --lake-nav-hover: #eff3ea;
+  --lake-nav-active: linear-gradient(135deg,
+    color-mix(in srgb, var(--lake-nav-wash) 38%, var(--lake-nav-paper)),
+    color-mix(in srgb, var(--lake-nav-wash) 82%, var(--lake-nav-paper)));
+  --lake-nav-depth: inset 0 -2px 3px var(--lake-shade);
+  --lake-divider: color-mix(in srgb, var(--lake-nav-ink) 19%, transparent);
   --lake-shade: rgb(28 65 59 / 14%);
   --lake-focus: #3c746e;
 
@@ -53,6 +64,11 @@
   --lake-action-down: #91c8be;
   --lake-on-action: #1d3036;
   --lake-selected: #315a56;
+  --lake-nav-paper: #213539;
+  --lake-nav-ink: #c1cec4;
+  --lake-nav-current: #f1f6df;
+  --lake-nav-wash: #435a4e;
+  --lake-nav-hover: #2d4445;
   --lake-shade: rgb(1 18 23 / 36%);
   --lake-focus: #a8d8cf;
 }
@@ -126,11 +142,62 @@
     --lake-selection-shadow: none;
     --lake-coat: none;
     --lake-press: none;
+    --lake-nav-active: var(--lake-nav-wash);
+    --lake-nav-depth: none;
   }
 }
 
 /* A nested scene owns its controls, even when the outer lake variables are inherited. */
 @scope (:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])) to ([data-scene], [data-joyally-theme], [data-theme]) {
+  [data-lake="sidebar"] {
+    color: var(--lake-nav-ink);
+    background: var(--lake-nav-paper);
+    border-inline-end: 1px solid var(--lake-divider);
+  }
+  [data-lake="sidebar"][data-layout="floating"] {
+    background: var(--lake-header);
+    color: var(--lake-ink);
+    -webkit-backdrop-filter: var(--lake-filter);
+    backdrop-filter: var(--lake-filter);
+    border: 0;
+    border-radius: var(--lake-corner);
+    box-shadow: var(--lake-lift);
+  }
+  [data-lake="nav-item"] {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: min(11px, var(--lake-control));
+    box-shadow: none;
+  }
+  [data-lake="nav-item"]:hover {
+    color: var(--lake-nav-current);
+    background: var(--lake-nav-hover);
+  }
+  [data-lake="nav-item"]:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"]) {
+    color: var(--lake-nav-current);
+    background: var(--lake-nav-active);
+    box-shadow: var(--lake-nav-depth);
+    font-weight: 600;
+  }
+  @media (forced-colors: active) {
+    [data-lake="nav-item"]:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"]) {
+      text-decoration: underline;
+    }
+  }
+  [data-lake="composer"] {
+    color: var(--lake-ink);
+    background: var(--lake-paper);
+    border-radius: min(18px, var(--lake-corner));
+    box-shadow: 0 0 0 1px var(--lake-divider), 0 4px 16px color-mix(in srgb, var(--lake-shade) 45%, transparent);
+  }
+  :scope:where(:not([data-mode="dark"])):where(:not([data-finish]), [data-finish="clear-glass"], [data-finish="glass"]) [data-lake="composer"] {
+    --lake-action: #56663e;
+    --lake-action-hover: #475630;
+    --lake-action-down: #394528;
+    --lake-on-action: #fffefa;
+  }
+  [data-lake="composer"]:has(textarea:focus-visible) { outline: 2px solid var(--lake-focus); }
   [data-lake="chrome"] {
     color: var(--lake-on-chrome);
     border-radius: var(--lake-corner);
