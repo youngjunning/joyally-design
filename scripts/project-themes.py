@@ -23,9 +23,9 @@ SOURCE = {".css", ".scss", ".less", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".vue"
 BINDING = re.compile(r"""(?:\bdata-(?:scene|theme|joyally-theme)|\bdataset\.(?:scene|theme|joyallyTheme))\s*=\s*\{?\s*['"]([a-z][a-z0-9-]*)['"]""")
 CSS_BINDING = re.compile(r"""\[data-(?:scene|theme|joyally-theme)\s*=\s*([a-z][a-z0-9-]*)\s*\]""")
 NAME = re.compile(r"[a-z][a-z0-9-]*")
-FINISH = re.compile(r"""(?:data-(?:joyally-material|finish)\s*=\s*['"]?|['"])(celadon-glaze|glass)['"\]]""")
+FINISH = re.compile(r"""(?:data-(?:joyally-material|finish)\s*=\s*['"]?|['"])(celadon-glaze|clear-glass|glass|matte-stone)['"\]]""")
 OTHER_AXES = {"light", "dark", "system", "auto", "default", "summer", "autumn",
-              "spring", "winter", "celadon-glaze", "glass"}
+              "spring", "winter", "celadon-glaze", "glass", "clear-glass", "matte-stone"}
 
 
 def digest(data):
@@ -92,7 +92,7 @@ def inspect(root):
                 issues.append(f"outdated shared stylesheet: {path}")
         for name in ids:
             bindings.setdefault(canonical(name), set()).add(path)
-        if ids or theme_source or re.search(r"data-(?:joyally-material|finish|lake|theme|scene|joyally-theme)\b|dataset\.(?:theme|scene|joyallyTheme|joyallyMaterial)\b|--(?:lake|qingshan)-|celadon-glaze", source):
+        if ids or theme_source or re.search(r"data-(?:joyally-material|finish|lake|theme|scene|joyally-theme)\b|dataset\.(?:theme|scene|joyallyTheme|joyallyMaterial)\b|--(?:lake|qingshan)-|celadon-glaze|clear-glass|matte-stone", source):
             finishes.update(FINISH.findall(source))
             tracked[path] = digest(source.encode())
     candidates = sorted(name for name, paths in bindings.items()

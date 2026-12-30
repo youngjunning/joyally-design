@@ -9,7 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/joyally/ui/dropdown-menu';
-import { applySceneTheme, isSceneTheme, restoreSceneTheme, sceneThemeKey, sceneThemes, type SceneTheme } from './scene-theme';
+import { applySceneTheme, defaultLakeFinish, isSceneTheme, lakeFinishes, restoreSceneTheme, sceneThemeKey, sceneThemes, type SceneTheme } from './scene-theme';
 import { transitionAppearance } from './appearance-transition';
 
 const themeImages: Partial<Record<SceneTheme, string>> = {
@@ -26,7 +26,7 @@ const themeImages: Partial<Record<SceneTheme, string>> = {
 const finishKey = 'joyally-design-qingshan-finish';
 
 export default function SceneThemeSwitcher() {
-  const [finish, setFinish] = useState('celadon-glaze');
+  const [finish, setFinish] = useState<string>(defaultLakeFinish);
   const [theme, setTheme] = useState<SceneTheme>('sparse-grove');
   const currentTheme = sceneThemes.find(item => item.id === theme) ?? sceneThemes[0];
 
@@ -35,7 +35,7 @@ export default function SceneThemeSwitcher() {
     if (!site) return;
     try {
       const savedFinish = window.localStorage.getItem(finishKey);
-      if (savedFinish === 'glass') {
+      if (savedFinish && Object.hasOwn(lakeFinishes, savedFinish)) {
         setFinish(savedFinish);
         site.setAttribute('data-finish', savedFinish);
       }
@@ -68,8 +68,12 @@ export default function SceneThemeSwitcher() {
           document.querySelector('.jyd-site')?.setAttribute('data-finish', value);
           try { window.localStorage.setItem(finishKey, value); } catch { /* Session only. */ }
         }}>
-          <DropdownMenuRadioItem value="celadon-glaze">青瓷釉</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="glass">磨砂玻璃</DropdownMenuRadioItem>
+          {Object.entries(lakeFinishes).map(([value, label]) =>
+            <DropdownMenuRadioItem key={value} value={value}>
+              <span className="jyd-finish-swatch" data-joyally-theme="qingshan-lake" data-finish={value} aria-hidden="true" />
+              {label}
+            </DropdownMenuRadioItem>
+          )}
         </DropdownMenuRadioGroup>
       </>}
       <div className="jyd-theme-menu-head"><span><Palette size={15} aria-hidden="true" /> 视觉主题</span></div>

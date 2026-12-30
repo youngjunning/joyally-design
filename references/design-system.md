@@ -31,7 +31,7 @@ Empty work surfaces may use visible but soft neutral gray-white mist at their ed
 | Low sun and water sparkle | Small localized highlights | Never a page-wide color wash |
 | Warm mist-white paper | `#FCFAF3` / `#FFFEFA` | Canvas, cards, readable content surfaces |
 
-Primary actions, selected navigation, Chat rows and other active controls use clear lake-teal fills with dark text. The light theme does not use deep lake green as a seed or a large interaction surface. A stronger teal may support small links, icons and focus boundaries. Red cypress is reserved for error and destructive feedback, yellow cypress for warning, each paired with an icon or label. Keep these semantic colors off large interactive surfaces; success remains green and the rest of the interface stays quiet.
+Clear glass uses light lake-teal actions with dark text. Matte stone uses deep ink on compact primary buttons and reverses the pair in dark mode. The light theme does not use deep lake green as a seed or a large interaction surface. A stronger teal may support small links, icons and focus boundaries. Red cypress is reserved for error and destructive feedback, yellow cypress for warning, each paired with an icon or label. Keep these semantic colors off large interactive surfaces; success remains green and the rest of the interface stays quiet.
 
 Status colors keep the same meaning in every mode: use cypress red `#A7472D` for error text and icons with `#FBEAE2` / `#D9A28E` for the light fill and border; use cypress yellow's darker readable tone `#96620F` for warning text and icons with `#FFF2D9` / `#E5B663` for the fill and border. The brighter sampled foliage colors are source hues, not small-text colors.
 
@@ -43,7 +43,7 @@ Style and mood are peer-level design decisions, but they answer different questi
 
 | Dimension | Answers | Examples |
 | --- | --- | --- |
-| Style | How does the interface look and behave? | Contemporary Chinese cues, celadon-glaze material, glass material, compact density, restrained motion |
+| Style | How does the interface look and behave? | Contemporary Chinese cues, matte stone, clear glass, compact density, restrained motion |
 | Mood / 意境 | What feeling, spatial distance, and narrative temperature should the interface leave? | Quiet distance, understated warmth, light time-worn texture, clear and youthful calm |
 
 For the bundled lake-landscape preset, the mood / 意境 is a quiet, youthful sense of distance and time. Its references may include the cool object-focus and spacious composition associated with *青花瓷*, and the restrained seasonal/time feeling associated with *东风破*. Use those as high-level atmosphere references only: do not quote lyrics, reproduce song copy, or imitate a musical work. For any brand, `mood` means emotional atmosphere plus spatial distance, temporal feeling, and narrative restraint. Derive it from the product brief and express it through pacing, contrast, section rhythm, imagery selection, and visual silence; it never overrides hierarchy, readability, accessibility, or evidence.
@@ -96,42 +96,42 @@ Design language and runtime appearance are related but not interchangeable. 青�
 | Design language | `style` | `contemporary-chinese-cues` | Visual grammar: form, cultural references, typography, icon treatment, and motion restraint | Current luminance |
 | Design language | `mood` | `quiet-youthful-distance` (baseline) | 意境：emotional atmosphere, spatial distance, temporal feeling, and narrative restraint | Semantic state meaning or task hierarchy |
 | Appearance | `mode` | `light` / `dark` | Luminance, contrast, foreground/background pairing, and elevated-surface behavior | Theme identity or surface texture |
-| Implementation preset | `material` | `celadon-glaze` / `glass` (extensible) | Surface treatment, translucency, border, highlight, and shadow expression | Semantic meaning, content hierarchy, or state color |
+| Implementation preset | `material` | `clear-glass` / `glass` / `celadon-glaze` / `matte-stone` (extensible) | Surface treatment, translucency, border, highlight, and shadow expression | Semantic meaning, content hierarchy, or state color |
 
-The four seasons are reference categories, not selectable token sets. Their observed colors and structures resolve into one Alias and Component contract. Shared dimensions, typography, interaction states, accessibility, and density stay single-source. The default is `mode=light`, `material=celadon-glaze`.
+The four seasons are reference categories, not selectable token sets. Their observed colors and structures resolve into one Alias and Component contract. Shared dimensions, typography, interaction states, accessibility, and density stay single-source. The default is `mode=light`, `material=clear-glass`.
 
 The executable appearance contract lives in `joyally-design.tokens.json.appearanceContract`:
 
 - `themeTokens` contains the semantic color slots supplied by the 青山湖 theme.
-- `materialTokens` contains surface alpha, quiet-border alpha, blur and fallback behavior for each material. `celadon-glaze` is the more opaque, glaze-like surface; `glass` is more translucent and is restricted to perimeter/orientation surfaces.
+- `materialTokens` contains surface alpha, quiet-border alpha, blur and fallback behavior for each material. Stone and celadon are opaque. Clear and frosted glass are restricted to perimeter and orientation surfaces.
 - `materialRules` is a hard boundary: `surfaceRoles` names material-bearing chrome and opaque reading areas; transparency is forbidden behind evidence/table/code/log/long text, and `semanticColorsUnaffected` must remain `true`.
 
 When changing theme tokens or material, update the JSON first and run `python3 scripts/validate-joyally-tokens.py` from the Joyally Design directory. Do not add a CSS selector or page-local variable without a corresponding contract entry. If a browser cannot support `backdrop-filter`, or the user requests reduced transparency, remove the effect and use the declared opaque fallback; do not lower text contrast to preserve the material.
 
 ### Element coverage and material boundaries
 
-Material support is a coverage contract, not a single panel style. The theme supplies the canvas, foliage palette, semantic colors, and selected-state meaning. Material changes only the optical treatment of surfaces: alpha, blur, border, highlight, and shadow. Both materials derive their subtle tint from the theme; switching material preserves success, warning, error and focus colors. Every shared surface must choose one of the following roles before implementation:
+Material support is a coverage contract, not a single panel style. The theme supplies the canvas, foliage palette, semantic colors, and selected-state meaning. Material changes only the optical treatment of surfaces: alpha, blur, border, radius, grain, action contrast pair, and shadow. All four materials derive their subtle tint from the theme; switching material preserves success, warning, error and focus colors. Every shared surface must choose one of the following roles before implementation:
 
-| Element group | 青瓷釉 (`celadon-glaze`) | 玻璃拟态 (`glass`) | Required fallback and checks |
+| Element group | Opaque (stone / celadon) | Translucent (clear / frosted) | Required fallback and checks |
 | --- | --- | --- | --- |
-| App shell and outer header | Opaque, lightly theme-tinted glaze with a soft fired edge | Translucent perimeter with blur, bright edge, and lifted shadow | Page canvas keeps the same theme color in both materials; keep labels readable |
-| Sidebar, navigation item, tab, selected conversation item, interactive skill card | Solid glaze and inset edge | Translucent tile or shell, visible specular edge and blur | Selected state keeps its theme-derived tint and geometry in both materials; apply treatment to highlighted items even when inactive |
-| Page frame and supporting panel | Solid outer frame with a quiet glaze gradient | Translucent outer frame that reveals the theme canvas | The table or document inside stays opaque; audit page-specific CSS that may cover the shared frame rule |
-| Toolbar shell, filters, compact controls | Opaque or near-opaque glaze | Glass on surrounding chrome; editable controls stay opaque | Preserve 32–36px control height and visible focus, hover, pressed, disabled states |
-| Primary and outline actions | Keep the theme's semantic action color, add a thin glazed highlight and inset fired edge; outline actions use an opaque tinted surface | Keep the same action meaning with a quieter specular edge; outline actions may use translucent chrome | Check default, hover, pressed, focus, disabled and reduced-transparency states; the material must not change success or danger semantics |
-| Card shell, Chat status tile, Chat document header and footer | One solid glazed shell with a single visible edge | One translucent shell with blur and specular edge | Keep the document body opaque; avoid nested preview rectangles or multiple competing material layers |
+| App shell and outer header | Mineral grain or pooled glaze | Borderless tinted glass, 1px or 16px blur over scenery, near-opaque backing over scrolling content | Check contrast over the brightest and darkest content |
+| Sidebar, navigation item, tab, selected conversation item, interactive skill card | Solid fill with baseline or curved glaze | Rounded solid selection | Keep selected state clear even when inactive |
+| Page frame and supporting panel | Solid frame | A single translucent perimeter | Keep documents opaque |
+| Toolbar shell, filters, compact controls | Opaque, cut or rounded corners | Round controls, clear outer chrome | Preserve size, focus, hover and disabled states |
+| Primary and outline actions | Ink or glazed primary and quiet secondary surface | Solid lake action and secondary fill, no white rim or inset light | Preserve focus and danger semantics |
+| Card shell, Chat status tile, Chat document header and footer | Opaque stone or glaze | One tinted shell | Keep the document body opaque |
 | Dialogs, popovers, drawers | Solid readable surface | Glass may appear on the outer chrome; reading and form areas stay opaque | Keep overlay contrast, Escape/focus behavior, and an opaque fallback |
 | Tables, form fields, editors, composer input, Chat document body, logs, code, long text, screenshots, evidence | Always `surfaceStrong` and opaque | Always `surfaceStrong` and opaque | Local scrolling is preferred to shrinking text; semantic severity needs text/icon/shape |
 | Empty, loading, error, success states | Use the same surface role as the parent and explicit semantic colors | Glass can frame the state but cannot reduce message contrast | Keep final layout footprint during loading; provide recovery for errors |
 | Input, editor, composer | Opaque enough to distinguish editable area from its shell | Glass may surround but not replace the editable surface | Focus ring and placeholder contrast must remain visible in both materials |
 
-The migration order is shell → navigation and emphasis markers → page frames → controls → cards and overlays → opaque reading surfaces → state variants. Audit both materials on the same page and mode at desktop and narrow widths, then repeat with `prefers-reduced-transparency` or an equivalent low-transparency setting. Include at least one selected navigation tile, a page frame with a table, and a Chat document card with header, body, and footer. Compare computed background alpha, blur, border, and shadow as well as screenshots; a changed border alone is not a perceptible material switch. A material is complete only when all groups have an explicit treatment, a fallback, and a contrast check; a page that styles only its hero or main card is incomplete.
+The migration order is shell → navigation and emphasis markers → page frames → controls → cards and overlays → opaque reading surfaces → state variants. Audit all four materials on the same page and mode at desktop and narrow widths, then repeat with `prefers-reduced-transparency` or an equivalent low-transparency setting. Include at least one selected navigation tile, a page frame with a table, and a Chat document card with header, body, and footer. Compare computed background alpha, blur, border, and shadow as well as screenshots; a changed border alone is not a perceptible material switch. A material is complete only when all groups have an explicit treatment, a fallback, and a contrast check; a page that styles only its hero or main card is incomplete.
 
 For contrast checks, read the computed text color and its effective background in the rendered page, including the theme canvas beneath translucent chrome. Compare normal text and its background against the token contract's 4.5:1 minimum; run the bundled token validator for the declared semantic pairs. Repeat after reduced transparency removes blur and replaces translucent surfaces with opaque fills. Check focus and selected states for a visible shape, edge, or text cue in addition to color, and inspect long text, table cells, form fields, and evidence against their own opaque backgrounds.
 
 In a material picker, show one swatch per material. Each swatch is one surface with its own theme-derived color and optical treatment. A second inner rectangle reads as another layer or an unrelated preview and hides the actual difference.
 
-In product language, call `celadon-glaze` **青瓷釉** or a **surface material**, not a “celadon base.” “Texture” or “质感” describes the visual result; it is not the token axis.
+Use 清玻璃, 磨砂玻璃, 青瓷釉 and 哑光青石 in the picker. Preserve saved material keys and check [each finish](project-themes.md#青山湖-web).
 
 | Report meaning | Semantic role | Typical use |
 | --- | --- | --- |

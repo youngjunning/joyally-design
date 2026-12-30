@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { defaultLakeFinish } from './scene-theme';
 import Navigation from './navigation';
 import styles from './navigation.module.css';
 import AppearanceToggle from './appearance-toggle';
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default function JoyallyDesignLayout({ children }: { children: React.ReactNode }) {
-  return <div className="jyd-site" data-mode="light" data-scene="sparse-grove">
+  return <div className="jyd-site" data-mode="light" data-scene="sparse-grove" data-finish={defaultLakeFinish}>
     <a className="jyd-skip" href="#main">跳到正文</a>
     <header className={`jyd-header ${styles.header}`}>
       <Link href="/" className="jyd-brand" aria-label="Joyally Design 首页"><span className="jyd-mark" aria-hidden="true"><i /><i /><i /></span><span><strong>Joyally</strong><small>DESIGN</small></span></Link>

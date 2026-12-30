@@ -5,7 +5,7 @@ import { Button } from "@/components/joyally/ui/button"
 import { Toaster } from "@/components/joyally/ui/sonner"
 import { Toaster as ShadcnToaster } from "@/components/joyally/ui/toast"
 import { componentGroups } from "./catalog"
-import { isSceneTheme, type SceneTheme } from "../scene-theme"
+import { defaultLakeFinish, isSceneTheme, type SceneTheme } from "../scene-theme"
 
 const ComponentPreviews = React.lazy(() => import("./component-previews"))
 
@@ -24,6 +24,7 @@ const previewCount = directory.reduce((count, group) => count + group.items.leng
 export default function ComponentGallery() {
   const [previewsVisible, setPreviewsVisible] = React.useState(false)
   const [mode, setMode] = React.useState<"light" | "dark">("light")
+  const [finish, setFinish] = React.useState<string>(defaultLakeFinish)
   const [scene, setScene] = React.useState<SceneTheme>("sparse-grove")
 
   React.useEffect(() => {
@@ -39,17 +40,18 @@ export default function ComponentGallery() {
     const site = document.querySelector(".jyd-site")
     if (!site) return
     const syncAppearance = () => {
+      setFinish(site.getAttribute("data-finish") ?? defaultLakeFinish)
       setMode(site.getAttribute("data-mode") === "dark" ? "dark" : "light")
       const selected = site.getAttribute("data-scene")
       if (isSceneTheme(selected)) setScene(selected)
     }
     syncAppearance()
     const observer = new MutationObserver(syncAppearance)
-    observer.observe(site, { attributes: true, attributeFilter: ["data-mode", "data-scene"] })
+    observer.observe(site, { attributes: true, attributeFilter: ["data-mode", "data-scene", "data-finish"] })
     return () => observer.disconnect()
   }, [])
 
-  return <div className="jyd-gallery" data-mode={mode} data-scene={scene}>
+  return <div className="jyd-gallery" data-mode={mode} data-scene={scene} data-finish={scene === "sparse-grove" ? finish : undefined}>
     <Toaster theme={mode} position="top-right" />
     <ShadcnToaster />
     <section className="jyd-library-catalog" aria-labelledby="jyd-catalog-title">
