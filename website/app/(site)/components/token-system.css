@@ -85,7 +85,8 @@ body:has(.jyd-gallery[data-scene=sparse-grove][data-mode=dark]) {
   --jyd-seed-error: #f1aaa2;
 }
 
-/* Resolve the active lake finish on this nested scene without tinting form fields. */
+/* Keep portal and inline controls on the same finish. */
+body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]),
 .jyd-site .jyd-gallery[data-scene=sparse-grove][data-finish] {
   --component-panel-radius: var(--lake-corner);
   --component-elevation: var(--lake-lift);
@@ -94,29 +95,76 @@ body:has(.jyd-gallery[data-scene=sparse-grove][data-mode=dark]) {
   --jyd-button-bg-active: var(--lake-action-down);
   --jyd-button-fg: var(--lake-on-action);
 }
-.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button]:is([data-variant=default], [data-variant=secondary]) {
-  border-radius: var(--lake-control);
-  transition: background-color .14s, box-shadow .14s;
+/* Scope portaled controls to the preview while excluding other scenes. */
+:is(.jyd-site .jyd-gallery[data-scene=sparse-grove], body[data-joyally-theme=qingshan-lake] > :is([role=dialog],[role=alertdialog],[data-radix-popper-content-wrapper])) {
+  & :is([data-slot=button]:is([data-variant=default],[data-variant=secondary],[data-variant=outline]),[data-slot=alert-dialog-action],[data-slot=alert-dialog-cancel]) {
+    border-radius: var(--lake-control);
+    transition: background-color .14s, box-shadow .14s;
+  }
+  & :is([data-slot=button][data-variant=default],[data-slot=alert-dialog-action]) {
+    background-color: var(--lake-action);
+    background-image: var(--lake-coat);
+    background-origin: border-box;
+    color: var(--lake-on-action);
+    box-shadow: var(--lake-bevel);
+    -webkit-backdrop-filter: var(--lake-filter);
+    backdrop-filter: var(--lake-filter);
+  }
+  & :is([data-slot=button][data-variant=default],[data-slot=alert-dialog-action]):hover { background-color: var(--lake-action-hover); }
+  & :is([data-slot=button][data-variant=default],[data-slot=alert-dialog-action]):active { background-color: var(--lake-action-down); }
+  & :is([data-slot=button]:is([data-variant=secondary],[data-variant=outline]),[data-slot=alert-dialog-cancel]) {
+    background: var(--lake-quiet);
+    background-origin: border-box;
+    color: var(--lake-ink);
+    box-shadow: var(--lake-soft-shadow);
+  }
+  & :is([data-slot=button]:is([data-variant=secondary],[data-variant=outline]),[data-slot=alert-dialog-cancel]):hover {
+    background: var(--lake-item);
+    background-origin: border-box;
+  }
+  & :is([data-slot=button]:is([data-variant=default],[data-variant=secondary],[data-variant=outline]),[data-slot=alert-dialog-action],[data-slot=alert-dialog-cancel]):active {
+    background-image: var(--lake-down-coat);
+    background-origin: border-box;
+    box-shadow: var(--lake-press);
+  }
+  & :is([data-slot=button]:is([data-variant=default],[data-variant=secondary],[data-variant=outline]),[data-slot=alert-dialog-action],[data-slot=alert-dialog-cancel]):is(:disabled,[aria-disabled=true],[aria-busy=true]) {
+    background: var(--lake-mist);
+    color: var(--lake-ink);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  & :is([data-slot=input],[data-slot=textarea],[data-slot=native-select],[data-slot=input-group],[data-slot=input-otp-slot],[data-slot=select-trigger]):not([data-slot=input-group] *) {
+    background: var(--lake-field);
+    background-origin: border-box;
+    border-radius: min(12px, var(--lake-control));
+  }
+  & :is([data-slot=input],[data-slot=textarea],[data-slot=native-select],[data-slot=input-group],[data-slot=select-trigger]):not(:focus-within,[aria-invalid=true],[data-slot=input-group] *) {
+    box-shadow: var(--lake-field-shadow);
+  }
+  & :is([data-slot=tabs-trigger][data-state=active],[data-slot=toggle][data-state=on],[data-slot=toggle-group-item][data-state=on],[data-slot=select-item][data-state=checked]) {
+    background: var(--lake-item);
+    background-origin: border-box;
+    color: var(--lake-ink);
+    box-shadow: var(--lake-selection-shadow);
+  }
+  & :is([data-slot=checkbox],[data-slot=switch],[data-slot=radio-group-item])[data-state=checked],
+  & :is([data-slot=progress-indicator],[data-slot=slider-range]) {
+    background: var(--lake-coat), var(--lake-action);
+    background-origin: border-box;
+    color: var(--lake-on-action);
+  }
+  & [data-slot=radio-group-indicator] svg { fill: currentColor; }
+  & [data-slot=switch][data-state=checked] [data-slot=switch-thumb] { background: var(--lake-on-action); }
+  & :is([data-slot=card],[data-slot=menubar],[data-slot=command],[data-slot=tabs-list],[data-slot=table-header]) {
+    background-image: var(--lake-surface-coat);
+  }
 }
-.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant=default] {
-  background-image: var(--lake-coat);
-  box-shadow: var(--lake-bevel);
-}
-.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant=secondary] {
-  background: var(--lake-secondary);
+body[data-joyally-theme=qingshan-lake] :is([data-slot=dialog-content],[data-slot=alert-dialog-content],[data-slot=popover-content],[data-slot=select-content],[data-slot=dropdown-menu-content],[data-slot=sheet-content],[data-slot=context-menu-content]) {
+  background: var(--lake-panel);
+  background-origin: border-box;
   color: var(--lake-ink);
-}
-.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant=secondary]:hover {
-  background: var(--lake-item);
-}
-.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button]:is([data-variant=default], [data-variant=secondary]):active {
-  background-image: none;
-  box-shadow: var(--lake-press);
-}
-.jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button]:is([data-variant=default], [data-variant=secondary]):is(:disabled, [aria-busy=true]) {
-  background: var(--lake-mist);
-  color: var(--lake-ink);
-  box-shadow: none;
+  box-shadow: var(--lake-lift);
 }
 @media (prefers-reduced-motion: reduce) {
   .jyd-site .jyd-gallery[data-scene=sparse-grove] [data-slot=button][data-variant] { transition: none; }

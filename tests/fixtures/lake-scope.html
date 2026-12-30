@@ -7,6 +7,13 @@
 <link rel="stylesheet" href="../../assets/qingshan-lake.css">
 <main data-scene="sparse-grove">
   <button data-lake="action">Save</button>
+  <section data-lake="panel">
+    <input data-lake="field" aria-label="Title">
+    <button data-lake="secondary">Cancel</button>
+    <button data-lake="selected">Selected</button>
+    <button data-lake="action" disabled>Disabled</button>
+    <article data-lake="reading">Read</article>
+  </section>
   <div data-scene="long-bridge">
     <button data-lake="action">Nested action</button>
     <article data-lake="reading">Nested article</article>
@@ -15,16 +22,40 @@
 <output>Pending</output>
 <script>
   const host = document.querySelector('main');
-  const [button, nested] = document.querySelectorAll('button');
+  const button = host.querySelector('button');
+  const nested = host.querySelector(':scope > [data-scene] button');
   const read = el => getComputedStyle(el).backgroundColor;
   const before = read(button);
   const isolated = read(nested) === 'rgb(128, 0, 0)' &&
-    getComputedStyle(document.querySelector('article')).backdropFilter === 'blur(4px)';
+    getComputedStyle(host.querySelector(':scope > [data-scene] article')).backdropFilter === 'blur(4px)';
   host.dataset.scene = 'long-bridge';
   const switched = read(button) === 'rgb(128, 0, 0)';
   host.dataset.scene = 'sparse-grove';
   const output = document.querySelector('output');
-  const pass = before === 'rgb(180, 219, 195)' && isolated && switched && read(button) === before;
+  const restored = before !== read(nested) && read(button) === before;
+  const forced = matchMedia('(forced-colors: active)').matches;
+  const reduced = matchMedia('(prefers-reduced-transparency: reduce)').matches || forced;
+  const roles = ['action', 'secondary', 'selected', 'field', 'panel'];
+  const paint = node => getComputedStyle(node).backgroundImage;
+  let finishes = true;
+  for (const mode of ['light', 'dark']) {
+    host.dataset.mode = mode;
+    const images = roles.map(() => new Set());
+    for (const finish of ['clear-glass', 'glass', 'celadon-glaze', 'matte-stone']) {
+      host.dataset.finish = finish;
+      roles.forEach((role, i) => images[i].add(paint(host.querySelector('[data-lake="' + role + '"]'))));
+      finishes &&= ['action', 'secondary', 'selected'].every(role =>
+        !getComputedStyle(host.querySelector('[data-lake="' + role + '"]')).boxShadow.includes('inset'));
+      finishes &&= getComputedStyle(button).backgroundOrigin.split(', ').every(value => value === 'border-box');
+      finishes &&= paint(host.querySelector(':disabled')) === 'none'
+        && paint(host.querySelector('[data-lake="reading"]')) === 'none';
+    }
+    finishes &&= images.every(group => reduced ? [...group].every(value => /^none(, none)*$/.test(value))
+      : group.size === 4 && !group.has('none'));
+  }
+  delete host.dataset.mode;
+  delete host.dataset.finish;
+  const pass = (forced || (isolated && switched && restored)) && finishes;
   output.textContent = pass ? 'Pass' : 'Fail';
   output.dataset.result = pass ? 'pass' : 'fail';
 </script>

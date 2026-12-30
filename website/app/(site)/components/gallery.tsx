@@ -51,6 +51,20 @@ export default function ComponentGallery() {
     return () => observer.disconnect()
   }, [])
 
+  // Radix mounts the gallery's menus and dialogs outside the scene.
+  React.useLayoutEffect(() => {
+    if (scene !== "sparse-grove") return
+    const host = document.body.dataset
+    const previous = { joyallyTheme: host.joyallyTheme, mode: host.mode, finish: host.finish }
+    Object.assign(host, { joyallyTheme: "qingshan-lake", mode, finish })
+    return () => {
+      for (const [key, value] of Object.entries(previous)) {
+        if (value === undefined) delete host[key]
+        else host[key] = value
+      }
+    }
+  }, [scene, mode, finish])
+
   return <div className="jyd-gallery" data-mode={mode} data-scene={scene} data-finish={scene === "sparse-grove" ? finish : undefined}>
     <Toaster theme={mode} position="top-right" />
     <ShadcnToaster />
