@@ -45,4 +45,6 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 
 主次操作分别接 `data-lake="action"` 和 `data-lake="secondary"`，同组对照见 [Button 实作](react-design-system.md#button-实作)。
 
+侧栏选中项优先用底色和字重表示当前位置。按[选中态的重复强调](anti-ai-taste.md#选中态的重复强调)检查窄屏、折叠导航及键盘焦点。
+
 检查浅色与深色、减少透明度、强制颜色和缺少模糊支持的情况。玻璃回退要有实底。每个区域只保留一道材质边界，避免在文字上叠滤镜。
