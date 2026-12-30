@@ -13,6 +13,7 @@ const introductions: Record<SceneTheme, { name: string; text: string }> = {
   'british-heritage': { name: '英伦老钱风', text: '从乡间书房的布面藏书取意，用墨绿书脊、酒红皮面与扉页双线安排阅读顺序。' },
   'orbital-horizon': { name: '太空', text: '以真实行星影像、深空底色和轨道弧线呈现尺度；操作仍落在清晰表面。' },
   'paper-notebook': { name: '手绘', text: '直接采用 Looseleaf 的纸笔语法与 shadcn 接口，让组件像铺在桌面上的纸张、便签与墨迹。' },
+  'pencil-draft': { name: '铅笔稿', text: '从 Sketchbook UI 的纸面和铅笔轮廓取意。方格留在校样区，纸面承载内容，墨蓝标记下一步。' },
   'quiet-plain': { name: '素境', text: '让留白成为内容的间隔，以疏密分组、纸木石质感和清晰的操作层级形成安静的界面。' },
 };
 
@@ -34,7 +35,8 @@ export default function HeroThemeIntro() {
 
   const current = introductions[theme];
   return <aside className="jyd-hero-theme-intro" aria-label="当前视觉主题介绍">
-    <span><small>THEME / 当前主题</small><strong>{current.name}</strong></span>
+    <span>{theme !== 'pencil-draft' && <small>THEME / 当前主题</small>}<strong>{current.name}</strong></span>
+    {theme === 'pencil-draft' && <div className="jyd-draft-proof" aria-hidden="true"><i /><i /><i /></div>}
     <p>{current.text}</p>
   </aside>;
 }

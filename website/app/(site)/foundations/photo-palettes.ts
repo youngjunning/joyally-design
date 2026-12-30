@@ -68,6 +68,13 @@ export const photoPalettes: Record<SceneTheme, readonly ColorFamily[]> = {
     { name: '荧光黄', anchor: '#F8DC4C' },
     { name: '桌面绿', anchor: '#A8C8BB' },
   ],
+  'pencil-draft': [
+    { name: '方格底纸', anchor: '#F1EDE3' },
+    { name: '石墨', anchor: '#292923' },
+    { name: '墨蓝', anchor: '#28476C' },
+    { name: '校样朱红', anchor: '#A14638' },
+    { name: '铅灰', anchor: '#8B8275' },
+  ],
   'quiet-plain': [
     { name: '素纸', anchor: '#F1EDE3' },
     { name: '木褐', anchor: '#8D745E' },

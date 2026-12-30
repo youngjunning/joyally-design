@@ -21,6 +21,7 @@ import './foundations/foundations.css';
 import './materials/materials.css';
 import '../../../assets/qingshan-lake.css';
 import './qingshan.css';
+import './pencil-draft.css';
 
 export const metadata: Metadata = {
   title: 'Joyally Design · 设计语言与组件',
