@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import QingshanWorkbench from './qingshan-workbench';
-import './qingshan-workbench.css';
+import QingshanLanding from './qingshan-landing';
+import './qingshan-landing.css';
 
 export const metadata: Metadata = {
-  title: '青山湖案例与任务 · Joyally Design',
-  description: '用同一个场景体验案例介绍与任务接续。',
+  title: '青山湖落地页示例 · Joyally Design',
+  description: '用活动报名案例展示青山湖主题的落地页布局。',
 };
 
-export default function QingshanWorkbenchPage() {
+export default function QingshanLandingPage() {
   return <main id="main">
-    <QingshanWorkbench />
+    <QingshanLanding />
   </main>;
 }
