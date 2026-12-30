@@ -8,6 +8,10 @@ Private product artwork, deployment adapters and historical installation or acce
 
 Reference photographs under `assets/references/` retain their original authors' rights and licenses; each location's README records sources and use conditions. The Qingshan Lake directory currently contains six research photographs with Wikimedia Commons or Unsplash sources, not the earlier video screenshots. These photographs are excluded from Joyally Design's PolyForm license.
 
+## Typeface specimens
+
+The typography page uses original sample copy rendered as PNG images with Alimama FangYuanTi VF, HarmonyOS Sans SC Bold, Source Han Sans SC Bold 2.005R, MiSans Variable at weight 600, and Tsanger JinKai 02 W05. Each entry links to the publisher's font and licensing information in `website/content/joyally-design/fonts.json`. The font software retains its original publisher terms.
+
 ## Design quality guidance
 
 `references/design-quality.md` includes adapted guidance under Apache-2.0. The pinned source commit and adaptation details are recorded in `legal/quality-guidance/UPSTREAM.json`; the required upstream license and notice remain in `legal/quality-guidance/LICENSE` and `legal/quality-guidance/NOTICE.md`.

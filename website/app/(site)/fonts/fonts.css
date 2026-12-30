@@ -1,0 +1,110 @@
+.jyd-fonts-page {
+  padding-block: clamp(32px, 5vw, 64px) 90px;
+}
+
+.jyd-fonts-page .jyd-page-head {
+  margin-bottom: 24px;
+}
+
+.jyd-fonts-page .jyd-page-head h1 {
+  margin-block: 0 12px;
+  font-size: clamp(46px, 5.5vw, 72px);
+}
+
+.jyd-fonts-page .jyd-page-head p,
+.jyd-font-info p,
+.jyd-font-specimen figcaption {
+  color: var(--jyd-muted);
+}
+
+.jyd-fonts-page a {
+  color: var(--jyd-lake);
+  text-underline-offset: 4px;
+}
+
+.jyd-fonts-page a:focus-visible {
+  outline: 2px solid var(--jyd-lake);
+  outline-offset: 4px;
+}
+
+.jyd-font-jumps,
+.jyd-font-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.jyd-font-jumps {
+  margin-bottom: 32px;
+  font-size: 13px;
+}
+
+.jyd-font-jumps a {
+  padding-block: 6px;
+}
+
+.jyd-font-list {
+  border-top: 1px solid var(--jyd-line);
+}
+
+.jyd-font-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(18px, 5vw, 64px);
+  padding-block: clamp(22px, 4vw, 36px);
+  border-bottom: 1px solid var(--jyd-line);
+  scroll-margin-top: 120px;
+}
+
+.jyd-font-info h2 {
+  margin: 0 0 10px;
+  font: 550 clamp(21px, 2.4vw, 32px)/1.25 var(--jyd-serif);
+}
+
+.jyd-font-info p {
+  max-width: 39ch;
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.jyd-font-links,
+.jyd-font-specimen figcaption {
+  font-size: 12px;
+}
+
+.jyd-font-specimen {
+  display: grid;
+  justify-items: start;
+  margin: 0;
+  padding: 4px clamp(12px, 4vw, 30px) 13px;
+  border: 1px solid var(--jyd-line);
+  border-radius: 8px;
+  background: var(--jyd-surface);
+}
+
+.jyd-font-specimen img {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+}
+
+.jyd-site[data-mode="dark"] .jyd-font-specimen img {
+  filter: invert(1);
+}
+
+.jyd-font-specimen figcaption {
+  margin-top: 2px;
+  padding-left: 13px;
+}
+
+.jyd-font-resource-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .jyd-font-entry { grid-template-columns: minmax(0, 1fr); }
+}
