@@ -38,6 +38,7 @@ export default function LandingPages() {
       </section>
       <section id="works" className={styles.collection} aria-labelledby="works-heading">
         <h2 id="works-heading">完整案例</h2>
+        <p className={styles.note}><a href="/ai-elements/qingshan/">青山湖主题落地页示例</a></p>
         <div className={styles.gallery}>
           {landingPages.map((item, index) => (
             <article key={item.href}>
