@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function QingshanConversationPage() {
-  return <main id="main" className="qsc-page jyd-wrap">
+  return <main id="main">
     <QingshanConversation />
   </main>;
 }
