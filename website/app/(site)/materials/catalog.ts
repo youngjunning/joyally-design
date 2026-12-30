@@ -23,6 +23,12 @@ export const materials: {
     adoptions: [{ theme: 'british-heritage', role: 'supporting' }, { theme: 'long-bridge', role: 'primary' }, { theme: 'framed-court', role: 'supporting' }, { theme: 'paper-notebook', role: 'primary' }, { theme: 'quiet-plain', role: 'primary' }, { theme: 'fashion-tweed', role: 'supporting' }],
   },
   {
+    id: 'draft-grid', name: '方格校样纸', en: 'DRAFT GRAPH PAPER',
+    description: '细方格提供对齐参照，朱红页边区分批注与工作区。',
+    detail: '铅笔稿把方格用于样张与组件预览的外缘，正文、输入区和弹窗使用不透明表面。',
+    adoptions: [{ theme: 'pencil-draft', role: 'primary' }],
+  },
+  {
     id: 'stone', name: '瓦灰石面', en: 'STONE & TILE',
     description: '细密的灰色石纹与明确的框景边界。',
     detail: '苏州园林取瓦与山石，西湖取桥与岸。',

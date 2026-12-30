@@ -9,6 +9,7 @@ export const sceneThemes = [
   { id: 'fashion-tweed', label: '香奈儿精致风', description: '山茶白 · 珍珠灰与花呢', tags: ['杂志排版', '细密织纹'] },
   { id: 'orbital-horizon', label: '太空', description: '轨道弧线 · 行星地平线', tags: ['轨道弧线', '实色观测面'] },
   { id: 'paper-notebook', label: '手绘', description: 'Looseleaf · 纸笔工作台', tags: ['完整 shadcn', '123 组件'] },
+  { id: 'pencil-draft', label: '铅笔稿', description: 'Sketchbook UI 灵感 · 设计校样', tags: ['方格纸', '石墨描边'] },
   { id: 'quiet-plain', label: '素境', description: '疏密有序 · 留白成景', tags: ['纸木石', '虚实相生'] },
   { id: 'british-heritage', label: '英伦老钱风', description: '乡间书房 · 书布与皮革', tags: ['藏书扉页', '墨绿酒红'] },
 ] as const;

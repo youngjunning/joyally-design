@@ -20,6 +20,7 @@ type ThemeShowcase = {
   images: { src: string; alt: string; season?: string }[];
   actionHref?: string;
   actionLabel?: string;
+  sourceHref?: string;
 };
 
 const themes: ThemeShowcase[] = [
@@ -101,6 +102,16 @@ const themes: ThemeShowcase[] = [
     actionLabel: '查看 123 个手绘组件',
   },
   {
+    id: 'pencil-draft', name: '铅笔稿', en: 'PENCIL DRAFT',
+    idea: '方格校样，笔线标重点',
+    detail: '从 Sketchbook UI 提炼纸面和铅笔描边。本站用校样边栏和纵向索引组织内容，表单、浮层与正文落在实色纸面。',
+    primary: '暖纸 × 石墨 × 墨蓝', structure: '校样边栏 × 组件索引', count: 0,
+    images: [],
+    actionHref: '/components#preview-button',
+    actionLabel: '操作组件预览',
+    sourceHref: '/resources#7effb83123fa8cfc',
+  },
+  {
     id: 'quiet-plain', name: '素境', en: 'QUIET PLAIN',
     idea: '疏处可读，密处有序', detail: '从留白、虚实与朴素的设计原则出发：标题独处一侧，任务沿清晰的纵向顺序展开；素纸承载正文，木与石只在边缘留下轻微质感。主题示意由 CSS 绘制。',
     primary: '素纸 × 墨色 × 苔绿', structure: '静区 × 纵向次序', count: 0,
@@ -153,9 +164,9 @@ export default function SceneShowcase() {
     <div className="jyd-scene-grid">{themes.map((theme, index) => <article className={`jyd-scene-card jyd-scene-${theme.id}`} id={`scene-${theme.id}`} key={theme.id}>
       <div className="jyd-scene-image">{theme.id === 'quiet-plain' && <div className="jyd-quiet-composition" aria-hidden="true"><span className="jyd-quiet-composition-rule" /><span className="jyd-quiet-composition-title">素</span><span className="jyd-quiet-composition-lines"><i /><i /><i /></span><span className="jyd-quiet-composition-stone" /></div>}{theme.images.map((picture, pictureIndex) => <div className="jyd-scene-image-cell" key={picture.src}><Image src={picture.src} alt={picture.alt} fill sizes="(max-width: 700px) 70vw, 22vw" unoptimized /><span className="jyd-scene-image-number">0{pictureIndex + 1}</span>{picture.season && <span className="jyd-scene-image-season">{picture.season}</span>}</div>)}{theme.id === 'sparse-grove' && <div className="jyd-scene-season-tile"><strong>秋 · 杉铜</strong><span>配色示意</span></div>}<span className="jyd-scene-image-index">THEME {String(index + 1).padStart(2, '0')} / {theme.en}</span></div>
       <div className="jyd-scene-card-body"><span className="jyd-overline">VISUAL THEME / 视觉主题</span><h3>{theme.name}</h3><strong>{theme.idea}</strong><p>{theme.detail}</p><div className="jyd-scene-card-rules"><span>{theme.primary}</span><span>{theme.structure}</span></div><div className="jyd-scene-materials"><span>主题材质</span><div>{materialsForTheme(theme.id).map(({ material, role }) => <a key={material.id} href={`/materials#material-${material.id}`}>{role === 'primary' ? '首选 · ' : ''}{material.name} ↗</a>)}</div></div></div>
-      <div className="jyd-scene-card-bottom"><div className="jyd-scene-card-actions"><button type="button" aria-pressed={previewTheme === theme.id} onClick={() => applySceneTheme(theme.id)}>{previewTheme === theme.id ? '当前预览' : '预览此主题'} <span aria-hidden="true">↗</span></button>{theme.id === 'fashion-tweed' && <a className="jyd-scene-card-action" href="/xiaoke-platform/index.html">小可站点案例 ↗</a>}{theme.actionHref ? <Link className="jyd-scene-card-action" href={theme.actionHref}>{theme.actionLabel} <span aria-hidden="true">↗</span></Link> : <button type="button" onClick={() => showAlbum(index)}>查看 {theme.count} 张画面与说明 <span aria-hidden="true">↗</span></button>}</div></div>
+      <div className="jyd-scene-card-bottom"><div className="jyd-scene-card-actions"><button type="button" aria-pressed={previewTheme === theme.id} onClick={() => applySceneTheme(theme.id)}>{previewTheme === theme.id ? '当前预览' : '预览此主题'} <span aria-hidden="true">↗</span></button>{theme.id === 'fashion-tweed' && <a className="jyd-scene-card-action" href="/xiaoke-platform/index.html">小可站点案例 ↗</a>}{theme.actionHref ? <Link className="jyd-scene-card-action" href={theme.actionHref} onClick={theme.id === 'pencil-draft' ? () => applySceneTheme(theme.id) : undefined}>{theme.actionLabel} <span aria-hidden="true">↗</span></Link> : <button type="button" onClick={() => showAlbum(index)}>查看 {theme.count} 张画面与说明 <span aria-hidden="true">↗</span></button>}{theme.sourceHref && <Link className="jyd-scene-card-action" href={theme.sourceHref}>设计来源 <span aria-hidden="true">↗</span></Link>}</div></div>
     </article>)}</div>
     <SceneAlbum selectedAlbum={selectedAlbum} onSelectAlbum={setSelectedAlbum} />
-    <p className="jyd-scene-footnote">{themes.length} 种主题都可在本站切换预览。七套参考画面主题、素境与英伦老钱风可查看浅色与深色状态；Looseleaf 官方目前提供完整浅色纸张体系，本站手绘主题的 Dark 切换保留该纸面。青山湖画册区分已核实拍摄日期与按画面推定的季节，太空画册单独标明多帧拼接和科学波段着色；素境以 CSS 示意空间规则。</p>
+    <p className="jyd-scene-footnote">{themes.length} 种主题都可在本站切换预览。七套参考画面主题、铅笔稿、素境与英伦老钱风可查看浅色与深色状态；Looseleaf 官方目前提供完整浅色纸张体系，本站手绘主题的 Dark 切换保留该纸面。青山湖画册区分已核实拍摄日期与按画面推定的季节，太空画册单独标明多帧拼接和科学波段着色；素境以 CSS 示意空间规则。</p>
   </section>;
 }
