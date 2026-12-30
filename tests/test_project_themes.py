@@ -101,6 +101,15 @@ class ThemeChecks(unittest.TestCase):
         self.assertIn('[data-lake="secondary"]', css)
         self.assertIn("prefers-reduced-transparency", css)
 
+    def test_stone_action_palette_matches_each_mode(self):
+        colors = json.loads((BASE / "assets/joyally-design.tokens.json").read_text())["color"]
+        sheet = (BASE / "assets/qingshan-lake.css").read_text()
+        light, dark = sheet.split(':where([data-mode="dark"]) {', 1)
+        for block, prefix in ((light, "stone"), (dark.split("}", 1)[0], "darkStone")):
+            for state, token in (("action", "Action"), ("hover", "Hover"),
+                                 ("down", "Pressed"), ("label", "Label")):
+                self.assertIn(f"--lake-stone-{state}: {colors[prefix + token].lower()};", block)
+
     def test_lake_presets_are_materials_not_scenes(self):
         names = ["celadon-glaze", "clear-glass", "glass", "matte-stone"]
         (self.project / "theme.ts").write_text(

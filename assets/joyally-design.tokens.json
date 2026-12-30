@@ -226,6 +226,14 @@
     "primaryHover": "#CCE5D5",
     "primaryPressed": "#98C7AA",
     "primaryAction": "#B4DBC3",
+    "stoneAction": "#39454F",
+    "stoneHover": "#4B5964",
+    "stonePressed": "#26333D",
+    "stoneLabel": "#FFFFFF",
+    "darkStoneAction": "#D2DBE2",
+    "darkStoneHover": "#E7EDF2",
+    "darkStonePressed": "#B4C1CB",
+    "darkStoneLabel": "#202B34",
     "primaryContainer": "#BEDFCB",
     "primarySubtle": "#EDF7EE",
     "focus": "#57958E",
@@ -473,6 +481,12 @@
     "toast": "80"
   },
   "contrastPairs": [
+    { "foreground": "color.stoneLabel", "background": "color.stoneAction", "minimum": 4.5 },
+    { "foreground": "color.stoneLabel", "background": "color.stoneHover", "minimum": 4.5 },
+    { "foreground": "color.stoneLabel", "background": "color.stonePressed", "minimum": 4.5 },
+    { "foreground": "color.darkStoneLabel", "background": "color.darkStoneAction", "minimum": 4.5 },
+    { "foreground": "color.darkStoneLabel", "background": "color.darkStoneHover", "minimum": 4.5 },
+    { "foreground": "color.darkStoneLabel", "background": "color.darkStonePressed", "minimum": 4.5 },
     { "foreground": "semantic.text", "background": "semantic.lakePanel", "minimum": 4.5 },
     { "foreground": "semantic.lakeData", "background": "semantic.surfaceMuted", "minimum": 3 },
     {
