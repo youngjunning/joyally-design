@@ -44,7 +44,8 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 
 | 出现的问题 | 按需读取的专项参考 |
 | --- | --- |
-| 视觉层级、字体、色彩、表面或细节粗糙 | [通用视觉规则](visual-craft.md)、`visual-polish.md`；选用景观主题时再读[景观视觉规则](visual-language.md) |
+| 字体选型、文字样式、中英混排或文本可读性 | [字体与排版](typography.md)；从真实文案和现有样式出发，核对回退、文字缩放和最终画面 |
+| 视觉层级、色彩、表面或细节粗糙 | [通用视觉规则](visual-craft.md)、`visual-polish.md`；选用景观主题时再读[景观视觉规则](visual-language.md) |
 | 新建或重排出版物、报告、卡片、内容页或多模块工作区 | [网格系统](grid-systems.md)；从真实内容量与目标媒介确定版心、栏、模块、图文关系和重排顺序，再执行 `layout.md` 的间距契约 |
 | 状态、表单、列表、错误恢复或操作层级 | `interaction-and-state.md` |
 | Tooltip、Cursor tip、Popover、Popconfirm、弹窗、抽屉、多栏、独立滚动、窄屏或截图比例 | `layout-surfaces.md`、`layout-and-viewport.md` |
