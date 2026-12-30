@@ -15,10 +15,10 @@
   --lake-nav-current: #475630;
   --lake-nav-wash: #eff1df;
   --lake-nav-hover: #eff3ea;
-  --lake-nav-active: linear-gradient(135deg,
+  --lake-nav-active: var(--lake-soft-coat), linear-gradient(135deg,
     color-mix(in srgb, var(--lake-nav-wash) 38%, var(--lake-nav-paper)),
     color-mix(in srgb, var(--lake-nav-wash) 82%, var(--lake-nav-paper)));
-  --lake-nav-depth: inset 0 -2px 3px var(--lake-shade);
+  --lake-nav-depth: 0 2px 6px var(--lake-shade);
   --lake-divider: color-mix(in srgb, var(--lake-nav-ink) 19%, transparent);
   --lake-shade: rgb(28 65 59 / 14%);
   --lake-focus: #3c746e;
@@ -30,7 +30,16 @@
   --lake-edge: var(--lake-line);
   --lake-filter: none;
   --lake-lift: none;
-  --lake-item: var(--lake-selected);
+  --lake-item: var(--lake-soft-coat), var(--lake-selected);
+  /* The same illumination at three scales: raised controls, quiet controls and opaque surfaces. */
+  --lake-soft-coat: none;
+  --lake-surface-coat: none;
+  --lake-down-coat: none;
+  --lake-soft-shadow: none;
+  --lake-field-shadow: inset 0 1px 3px var(--lake-shade);
+  --lake-field: var(--lake-surface-coat), color-mix(in srgb, var(--lake-mist) 24%, var(--lake-paper));
+  --lake-panel: var(--lake-surface-coat), var(--lake-paper);
+  --lake-quiet: var(--lake-soft-coat), var(--lake-secondary);
   --lake-bevel: none;
   --lake-selection-shadow: var(--lake-bevel);
   --lake-coat: none;
@@ -81,7 +90,20 @@
     --lake-edge: transparent;
     --lake-filter: blur(1px) saturate(112%);
     --lake-lift: 0 5px 14px var(--lake-shade);
-    --lake-bevel: 0 2px 5px var(--lake-shade);
+    --lake-action: rgb(161 215 207 / var(--lake-density, 85%));
+    --lake-action-hover: rgb(180 228 220 / var(--lake-density, 90%));
+    --lake-action-down: #8cbeb8;
+    --lake-on-action: #173539;
+    --lake-coat: radial-gradient(ellipse 62% 102% at 25% -14%, #f8ffffa8, transparent 78%),
+      linear-gradient(119deg, transparent 24%, #ecffff47 38%, transparent 42% 67%, #ebffff52 81%, transparent 86%),
+      linear-gradient(172deg, #27868612 18%, transparent 50%, #276d762e 88%, #a4e9da4d);
+    --lake-soft-coat: linear-gradient(118deg, #7fbecc2b, transparent 32%, #bbded929 65%, transparent 72%, #55959724);
+    --lake-surface-coat: linear-gradient(124deg, #85c9c814, transparent 31% 68%, #77bccc0f);
+    --lake-down-coat: linear-gradient(160deg, #26697425, transparent 56%, #edfff74d);
+    --lake-bevel: 0 2px 3px #1b5c631c, 0 6px 13px #24746e20;
+    --lake-soft-shadow: 0 2px 5px var(--lake-shade);
+    --lake-press: inset 0 2px 5px #103c4640;
+    --lake-field-shadow: inset 0 2px 5px #17606920;
   }
   :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-finish="glass"]) {
     --lake-chrome: color-mix(in srgb, var(--lake-paper) 74%, transparent);
@@ -89,7 +111,19 @@
     --lake-edge: transparent;
     --lake-filter: blur(16px) saturate(115%);
     --lake-lift: 0 8px 26px var(--lake-shade);
-    --lake-bevel: 0 3px 10px var(--lake-shade);
+    --lake-action: rgb(192 215 226 / var(--lake-density, 94%));
+    --lake-action-hover: #d2e4ed;
+    --lake-action-down: #a4c0d1;
+    --lake-on-action: #1b3342;
+    --lake-coat: var(--lake-grain), radial-gradient(ellipse 90% 145% at 16% 0%, #f6ffffab, transparent 76%),
+      linear-gradient(154deg, transparent 45%, #57759930);
+    --lake-soft-coat: var(--lake-grain), linear-gradient(160deg, #bbdaee12, #709db826);
+    --lake-surface-coat: var(--lake-grain), linear-gradient(150deg, transparent, #7197b514);
+    --lake-down-coat: var(--lake-grain), linear-gradient(#3b607622, transparent);
+    --lake-bevel: 0 5px 14px #3b597128;
+    --lake-soft-shadow: 0 3px 9px #37566e1f;
+    --lake-press: inset 0 2px 7px #31557142;
+    --lake-field-shadow: inset 0 2px 7px #37566e24;
     --lake-corner: 18px;
     --lake-control: 13px;
   }
@@ -101,10 +135,16 @@
   --lake-header: var(--lake-chrome);
   --lake-edge: transparent;
   --lake-lift: 0 3px 6px var(--lake-shade), 0 9px 21px var(--lake-shade);
-  --lake-coat: radial-gradient(ellipse 58% 65% at 32% 19%, #fcfff24a, transparent 85%),
-    linear-gradient(175deg, transparent 45%, #11635a18 76%, #0b594e4a);
-  --lake-item: var(--lake-coat), var(--lake-selected);
-  --lake-bevel: inset 0 -3px 5px #12564e26, 0 3px 6px var(--lake-shade);
+  --lake-coat: radial-gradient(ellipse 29% 32% at 27% 19%, #fffff9a6, transparent 84%),
+    radial-gradient(ellipse 60% 112% at 64% 20%, #e4ffd747, transparent 80%),
+    linear-gradient(177deg, #0c655a2b, transparent 30% 50%, #27684b26 72%, #07524678);
+  --lake-soft-coat: radial-gradient(ellipse 60% 68% at 30% 18%, #ecffe833, transparent 80%),
+    linear-gradient(175deg, #a4d4b716, transparent 52%, #1e736231);
+  --lake-surface-coat: linear-gradient(175deg, #65b99511, transparent 46%, #21897918);
+  --lake-down-coat: radial-gradient(ellipse 68% 72% at 58% 84%, #ceffdf5c, transparent 83%), linear-gradient(#0b4b3f42, transparent);
+  --lake-bevel: 0 2px 2px #15433824, 0 5px 10px var(--lake-shade);
+  --lake-soft-shadow: 0 2px 5px var(--lake-shade);
+  --lake-field-shadow: inset 0 2px 5px #1e635735;
   --lake-press: inset 0 3px 6px #124c4642;
   --lake-action: #90cabe;
   --lake-action-hover: #a9ddd1;
@@ -118,10 +158,16 @@
   --lake-chrome: var(--lake-grain), var(--lake-mineral);
   --lake-header: var(--lake-chrome);
   --lake-edge: transparent;
-  --lake-lift: 0 2px 0 var(--lake-shade), 0 4px 6px var(--lake-shade);
-  --lake-item: color-mix(in srgb, var(--lake-ink) 8%, var(--lake-mineral));
-  --lake-bevel: inset 0 -2px var(--lake-shade);
-  --lake-selection-shadow: inset 0 -2px var(--lake-focus);
+  --lake-lift: 0 4px 10px var(--lake-shade);
+  --lake-coat: var(--lake-grain), linear-gradient(145deg, #d7dcde18, transparent 45%, #0b1e2833);
+  --lake-soft-coat: var(--lake-grain), linear-gradient(155deg, transparent, #4155651c);
+  --lake-surface-coat: var(--lake-grain);
+  --lake-down-coat: var(--lake-grain);
+  --lake-item: var(--lake-soft-coat), color-mix(in srgb, var(--lake-ink) 8%, var(--lake-mineral));
+  --lake-bevel: 0 3px 7px var(--lake-shade);
+  --lake-soft-shadow: 0 2px 5px var(--lake-shade);
+  --lake-field-shadow: inset 0 2px 2px var(--lake-shade);
+  --lake-selection-shadow: none;
   --lake-corner: 8px;
   --lake-control: 6px;
   --lake-action: var(--lake-stone-action);
@@ -131,6 +177,7 @@
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]) {
+    --lake-density: 100%;
     --lake-chrome: var(--lake-paper);
     --lake-header: var(--lake-paper);
     --lake-on-chrome: var(--lake-ink);
@@ -141,6 +188,11 @@
     --lake-bevel: none;
     --lake-selection-shadow: none;
     --lake-coat: none;
+    --lake-soft-coat: none;
+    --lake-surface-coat: none;
+    --lake-down-coat: none;
+    --lake-soft-shadow: none;
+    --lake-field-shadow: none;
     --lake-press: none;
     --lake-nav-active: var(--lake-nav-wash);
     --lake-nav-depth: none;
@@ -151,7 +203,7 @@
 @scope (:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"])) to ([data-scene], [data-joyally-theme], [data-theme]) {
   [data-lake="sidebar"] {
     color: var(--lake-nav-ink);
-    background: var(--lake-nav-paper);
+    background: var(--lake-surface-coat), var(--lake-nav-paper);
     border-inline-end: 1px solid var(--lake-divider);
   }
   [data-lake="sidebar"][data-layout="floating"] {
@@ -187,15 +239,10 @@
   }
   [data-lake="composer"] {
     color: var(--lake-ink);
-    background: var(--lake-paper);
+    background: var(--lake-panel);
+    background-origin: border-box;
     border-radius: min(18px, var(--lake-corner));
     box-shadow: 0 0 0 1px var(--lake-divider), 0 4px 16px color-mix(in srgb, var(--lake-shade) 45%, transparent);
-  }
-  :scope:where(:not([data-mode="dark"])):where(:not([data-finish]), [data-finish="clear-glass"], [data-finish="glass"]) [data-lake="composer"] {
-    --lake-action: #56663e;
-    --lake-action-hover: #475630;
-    --lake-action-down: #394528;
-    --lake-on-action: #fffefa;
   }
   [data-lake="composer"]:has(textarea:focus-visible) { outline: 2px solid var(--lake-focus); }
   [data-lake="chrome"] {
@@ -211,7 +258,22 @@
   [data-lake="selected"] {
     color: var(--lake-ink);
     background: var(--lake-item);
+    background-origin: border-box;
     box-shadow: var(--lake-selection-shadow);
+  }
+  [data-lake="panel"] {
+    color: var(--lake-ink);
+    background: var(--lake-panel);
+    background-origin: border-box;
+    border-radius: var(--lake-corner);
+    box-shadow: var(--lake-lift);
+  }
+  [data-lake="field"] {
+    color: var(--lake-ink);
+    background: var(--lake-field);
+    background-origin: border-box;
+    border-radius: min(12px, var(--lake-control));
+    box-shadow: var(--lake-field-shadow);
   }
   [data-lake="reading"] {
     background: var(--lake-paper);
@@ -221,24 +283,31 @@
   }
   [data-lake="action"] {
     background: var(--lake-coat), var(--lake-action);
+    background-origin: border-box;
     color: var(--lake-on-action);
     border: 1px solid var(--lake-edge);
     box-shadow: var(--lake-bevel);
+    -webkit-backdrop-filter: var(--lake-filter);
+    backdrop-filter: var(--lake-filter);
   }
   [data-lake="secondary"] {
-    background: var(--lake-secondary);
+    background: var(--lake-quiet);
+    background-origin: border-box;
     color: var(--lake-ink);
     border: 0;
-    box-shadow: none;
+    box-shadow: var(--lake-soft-shadow);
   }
-  [data-lake="secondary"]:hover { background: var(--lake-item); }
+  [data-lake="secondary"]:hover { background: var(--lake-item); background-origin: border-box; }
+  [data-lake="secondary"]:active { background: var(--lake-down-coat), var(--lake-secondary); background-origin: border-box; }
   [data-lake="action"]:hover { background-color: var(--lake-action-hover); }
-  [data-lake="action"]:active { background: var(--lake-action-down); }
+  [data-lake="action"]:active { background: var(--lake-down-coat), var(--lake-action-down); background-origin: border-box; }
   :is([data-lake="action"], [data-lake="secondary"]):active { box-shadow: var(--lake-press); }
   :is([data-lake="action"], [data-lake="secondary"]):is(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
     color: var(--lake-ink);
     background: var(--lake-mist);
     box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   [data-lake]:focus-visible { outline: 2px solid var(--lake-focus); outline-offset: 3px; }
 }

@@ -68,6 +68,7 @@
 .jyd-site[data-scene=sparse-grove] .jyd-album-tabs small { opacity: 1; }
 .jyd-site[data-scene=sparse-grove] .jyd-album-tabs button[aria-pressed=true] {
   background: var(--lake-item);
+  background-origin: border-box;
   color: var(--lake-ink);
   border-color: transparent;
   box-shadow: var(--lake-selection-shadow);
@@ -125,14 +126,18 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   border-bottom: 3px solid var(--lake-focus);
 }
 .jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-quiet {
-  background: var(--lake-secondary);
+  background: var(--lake-quiet);
+  background-origin: border-box;
   color: var(--lake-ink);
   border-color: transparent;
-  box-shadow: none;
+  box-shadow: var(--lake-soft-shadow);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-quiet:hover { background: var(--lake-item); }
+.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-quiet:hover { background: var(--lake-item); background-origin: border-box; }
 .jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-primary {
   background: var(--lake-coat), var(--lake-action);
+  background-origin: border-box;
+  -webkit-backdrop-filter: var(--lake-filter);
+  backdrop-filter: var(--lake-filter);
   color: var(--lake-on-action) !important;
   border: 1px solid transparent;
   box-shadow: var(--lake-bevel);
@@ -141,7 +146,13 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   background-color: var(--lake-action-hover);
 }
 .jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-primary:active {
-  background: var(--lake-action-down);
+  background: var(--lake-down-coat), var(--lake-action-down);
+  background-origin: border-box;
+  box-shadow: var(--lake-press);
+}
+.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-quiet:active {
+  background: var(--lake-down-coat), var(--lake-secondary);
+  background-origin: border-box;
   box-shadow: var(--lake-press);
 }
 .jyd-site[data-scene=sparse-grove] .jyd-button:focus-visible {
@@ -159,8 +170,9 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   width: 22px;
   height: 22px;
   border-radius: calc(var(--lake-corner) / 3);
-  background: var(--lake-chrome);
-  box-shadow: var(--lake-lift);
+  background: var(--lake-coat), var(--lake-action);
+  background-origin: border-box;
+  box-shadow: var(--lake-bevel);
 }
 .jyd-finishes [role=menuitemradio] {
   display: flex;
