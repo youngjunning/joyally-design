@@ -4,6 +4,7 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 public/references/
+public/licenses/noto-sans-sc.txt
 public/samples/report.html
 public/samples/report-base.css
 public/samples/joyally-report-theme.css

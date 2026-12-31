@@ -12,6 +12,8 @@ Reference photographs under `assets/references/` retain their original authors' 
 
 The typography page uses original sample copy rendered as PNG images with Alimama FangYuanTi VF, HarmonyOS Sans SC Bold, Source Han Sans SC Bold 2.005R, MiSans Variable at weight 600, and Tsanger JinKai 02 W05. Each entry links to the publisher's font and licensing information in `website/content/joyally-design/fonts.json`. The font software retains its original publisher terms.
 
+The Qingshan Lake landing page example uses Noto Sans SC, distributed under the SIL Open Font License 1.1 via `@fontsource-variable/noto-sans-sc`. The license from that package is published at `/licenses/noto-sans-sc.txt`. The Alibaba PuHuiTi option uses fonts installed on the device.
+
 ## Design quality guidance
 
 `references/design-quality.md` includes adapted guidance under Apache-2.0. The pinned source commit and adaptation details are recorded in `legal/quality-guidance/UPSTREAM.json`; the required upstream license and notice remain in `legal/quality-guidance/LICENSE` and `legal/quality-guidance/NOTICE.md`.

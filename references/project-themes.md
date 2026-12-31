@@ -64,6 +64,10 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 
 应用接入时，按[字体与排版](typography.md#字体来源与加载)核对字体版本、授权和各字重的来源。普惠体未能加载时回退到系统无衬线字体，并复查窄屏标题、导航和表格的换行。
 
+[青山湖落地页示例](https://joyally-design.youngjunning.com/ai-elements/qingshan/)支持在同一组内容中切换阿里巴巴普惠体、Noto Sans SC 和系统无衬线。示例读取设备已安装的普惠体，并为 Noto Sans SC 提供网页字体。字体偏好在当前浏览器保存，独立于主题明暗和材质。
+
+Web 应用可导入[青山湖公共字体样式](../assets/qingshan-fonts.css)，在主题根设置 `data-font`（`puhuiti`、`noto-sans`、`system`），让界面文字继承 `--lake-font-ui`。提供 Noto Sans SC 选项时，一并加载 Noto Sans SC 可变字体。页面、弹窗、表格和普通数值共用界面字体，技术内容继续使用系统等宽字体。
+
 ### 水墨导航
 
 [侧栏实作](https://joyally-design.youngjunning.com/components/#preview-sidebar)复用 shadcn/ui 的 SidebarMenuButton。选择青山湖后可在示例内滚动查看 12 组图标。其他主题保留各自的控件外观。

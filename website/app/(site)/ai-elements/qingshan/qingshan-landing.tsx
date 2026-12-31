@@ -1,6 +1,14 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+
+const fontPresets = [
+  ['puhuiti', '阿里巴巴普惠体'],
+  ['noto-sans', 'Noto Sans SC'],
+  ['system', '系统无衬线'],
+] as const;
+type FontPreset = (typeof fontPresets)[number][0];
+const fontStorageKey = 'joyally-design-qingshan-font';
 
 function subscribeAppearance(onChange: () => void) {
   const site = document.querySelector('.jyd-site');
@@ -20,10 +28,40 @@ function initialMode() {
 
 export default function QingshanLanding() {
   const mode = useSyncExternalStore(subscribeAppearance, readMode, initialMode);
+  const [font, setFont] = useState<FontPreset>('puhuiti');
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(fontStorageKey);
+      const preset = fontPresets.find(([id]) => id === saved);
+      if (preset) setFont(preset[0]);
+    } catch {
+      // The default font stays available without storage.
+    }
+  }, []);
+
+  function selectFont(id: FontPreset) {
+    setFont(id);
+    try { window.localStorage.setItem(fontStorageKey, id); } catch { /* Session only. */ }
+  }
 
   return (
-    <section className="qsc-sample" data-joyally-theme="qingshan-lake" data-mode={mode} aria-labelledby="qsc-title">
-      <header className="qsc-bar"><h1 id="qsc-title">青山湖落地页示例</h1></header>
+    <section className="qsc-sample" data-joyally-theme="qingshan-lake" data-mode={mode} data-font={font} aria-labelledby="qsc-title">
+      <header className="qsc-bar">
+        <h1 id="qsc-title">青山湖落地页示例</h1>
+        <div className="qsc-font-picker">
+          <div className="qsc-font-options" role="group" aria-label="示例字体" aria-describedby={font === 'puhuiti' ? 'qsc-font-note' : undefined}>
+            {fontPresets.map(([id, label]) => (
+              <button key={id} type="button" data-lake="nav-item" aria-pressed={id === font} onClick={() => selectFont(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <p id="qsc-font-note" className="qsc-font-note">
+            {font === 'puhuiti' && '普惠体使用本机字库，未安装时显示系统字体。'}
+          </p>
+        </div>
+      </header>
       <div className="qsc-intro">
         <div className="qsc-intro-copy">
           <h2>活动报名到底<br />几点截止？</h2>
