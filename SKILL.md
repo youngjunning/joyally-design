@@ -16,7 +16,7 @@ metadata:
 
 **Web 控件的焦点只画一层。** 接入或更新 shadcn/ui、主题和组合控件时，按[单层焦点指示](references/interaction-and-state.md#单层焦点指示)清理重复光环并验证键盘焦点。
 
-**Web 操作反馈与动效。** 新建或修改提交、通知、展开、切换等交互，或用户希望界面更灵动时，按[反馈与动效选型](references/feedback-and-motion.md)确定信息位置、停留时间、恢复路径和实现方式。后台优先保持工作区稳定，验收快速重复操作和减少动态效果。
+**后台默认检查动效与反馈选型。** 所有 Web 管理后台和运营控制台任务，包括单页、局部精修、交互 Demo 和只读评审，都按[动效与反馈选型](references/admin-workspace.md#动效与反馈选型)检查本次涉及的操作，无需用户点名。其他 Web 界面涉及操作反馈或过渡时按[场景指南](references/feedback-and-motion.md)选型。
 
 涉及项目界面时，先运行 `node <本 Skill 目录>/scripts/design-engine.mjs themes <项目根目录>`。按[项目主题一致性](references/project-themes.md)核对全部主题、默认值、作用区域和现有差异。共享控件逐主题验收，改公共主题时反查受影响项目。青山湖 Web 使用[公共材质](assets/qingshan-lake.css)。
 
@@ -30,7 +30,7 @@ metadata:
 | 用户想要的结果 | 从哪里做起 | 怎样验收 |
 | --- | --- | --- |
 | **产品落地页、品牌官网或发布页** | 从[落地页专项指南](references/web-landing-page.md)开始。先找出访客要判断什么、哪份材料能证明主张、看完能做什么，再定首屏和整页。改版沿用现有品牌与有效入口；只读评审用同一指南核对现页。 | 从首屏读懂用途，沿案例找到依据，实际走到主行动的结果；在手机上复走一遍。 |
-| **Web 管理后台或运营控制台** | 按[后台实现要求](references/admin-workspace.md#后台实现要求)先定任务区块、网格和窄屏行为。按[控件选型](references/admin-workspace.md#控件选型)让整套可见交互沿用项目组件库。代表页能完成主要任务后，再复用到其他模块。 | 按[后台实现审查](references/admin-workspace.md#后台实现审查)核对组件来源，在实际页面检查展开和操作状态，测量对齐与关键区域，记录未验证项。 |
+| **Web 管理后台或运营控制台** | 确定代表任务时同步完成[动效与反馈选型](references/admin-workspace.md#动效与反馈选型)。按[后台实现要求](references/admin-workspace.md#后台实现要求)确定布局和窄屏行为，按[控件选型](references/admin-workspace.md#控件选型)复用项目组件。 | 按[后台实现审查](references/admin-workspace.md#后台实现审查)核对组件来源、对齐和尺寸，复走操作、失败恢复和减少动态效果下的反馈，记录未验证项。 |
 | **新界面或新流程** | 按[完整设计流程](DESIGN_PROCESS.md#选择领域)选工作区、内容浏览或游玩领域，再用[轻路径](references/light-path.md)完成代表页。跨平台从[平台约定](references/design-contracts.md#跨平台路径)选一项。 | 打开实际入口，完成主操作；检查窄屏、键盘或原生触控及相关反馈。 |
 | **Chrome 扩展** | 从[扩展专项](references/chrome-extension-ui.md)确定 popup、side panel、options、独立窗口或网页内浮层的职责，再选 UI 组件、框架、构建方式与 Manifest V3 入口；现有扩展先核对其技术栈。 | 安装实际构建包，在涉及的入口完成操作，检查组件展开态、权限与状态恢复；核对包内资源和 CSP。 |
 | **App 微交互与手势动效** | 先按[动效](references/motion.md)确定反馈职责和手感；需要完成反馈、勾选联动、叠卡、吸附时间线、惯性滚轮或圆形转场时，按[六种 App 交互配方](references/app-interactions.md)写状态、时间线与平台实现。 | 在目标设备完成正向、反向、快速重复和中途打断操作；检查减少动态效果与辅助技术状态。 |
