@@ -51,6 +51,19 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 
 检查浅色与深色、减少透明度、强制颜色和缺少模糊支持的情况。玻璃回退要有实底。每个区域只保留一道材质边界，避免在文字上叠滤镜。
 
+### 青山湖字体与字重
+
+青山湖主题默认使用阿里巴巴普惠体作为中文界面字体。落地页、管理后台和会话工作台共用同一套文字层级，浅色、深色和各材质沿用相同的字重分工。
+
+| 文字用途 | 字体与字重 |
+| --- | --- |
+| 品牌字标 | 阿里巴巴普惠体 Bold（700） |
+| 页面标题、区块标题 | 阿里巴巴普惠体 Medium（500） |
+| 导航、正文、普通表格内容 | 阿里巴巴普惠体 Regular（400） |
+| SQL、代码、原始日志 | 系统等宽字体，Web 优先 `ui-monospace`，回退到 `monospace` |
+
+应用接入时，按[字体与排版](typography.md#字体来源与加载)核对字体版本、授权和各字重的来源。普惠体未能加载时回退到系统无衬线字体，并复查窄屏标题、导航和表格的换行。
+
 ### 水墨导航
 
 [侧栏实作](https://joyally-design.youngjunning.com/components/#preview-sidebar)复用 shadcn/ui 的 SidebarMenuButton。选择青山湖后可在示例内滚动查看 12 组图标。其他主题保留各自的控件外观。
