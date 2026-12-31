@@ -64,9 +64,9 @@ node scripts/design-engine.mjs themes --check --theme qingshan-lake
 
 应用接入时，按[字体与排版](typography.md#字体来源与加载)核对字体版本、授权和各字重的来源。普惠体未能加载时回退到系统无衬线字体，并复查窄屏标题、导航和表格的换行。
 
-[青山湖落地页示例](https://joyally-design.youngjunning.com/ai-elements/qingshan/)支持在同一组内容中切换四套字体方案。阿里巴巴普惠体为默认，另可选择 Noto Sans SC、[仓耳今楷 02 W05](https://tsanger.cn/product/34)和系统无衬线。今楷方案把首屏及区块展示标题交给楷体，导航、正文和表格使用普惠体。示例从设备读取普惠体和今楷，并为 Noto Sans SC 提供网页字体。字体偏好在当前浏览器保存，独立于主题明暗和材质。
+[青山湖落地页示例](https://joyally-design.youngjunning.com/ai-elements/qingshan/)提供阿里巴巴普惠体和仓耳今楷 02 两个选项。普惠体为默认。今楷方案使用[仓耳今楷 02 W05](https://tsanger.cn/product/34)排首屏及区块展示标题，导航、正文和表格使用普惠体。示例从设备读取两套字体，系统无衬线和系统楷体提供字体回退。字体偏好在当前浏览器保存，独立于主题明暗和材质。
 
-Web 应用可导入[青山湖公共字体样式](../assets/qingshan-fonts.css)，在主题根设置 `data-font`（`puhuiti`、`noto-sans`、`jinkai-02`、`system`）。正文、弹窗、表格和普通数值继承 `--lake-font-ui`，展示标题使用 `var(--lake-font-display, var(--lake-font-ui))`，技术内容继续使用系统等宽字体。提供 Noto Sans SC 选项时一并加载其可变字体。仓耳今楷的优先项是本机 02 W05，随后回退到系统楷体和界面字体。
+Web 应用可导入[青山湖公共字体样式](../assets/qingshan-fonts.css)，在主题根设置 `data-font`（`puhuiti` 或 `jinkai-02`）。正文、弹窗、表格和普通数值继承 `--lake-font-ui`，展示标题使用 `var(--lake-font-display, var(--lake-font-ui))`，技术内容继续使用系统等宽字体。已保存的旧选项按默认方案显示。
 
 ### 水墨导航
 

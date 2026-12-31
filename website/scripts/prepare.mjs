@@ -6,9 +6,6 @@ import { execFileSync } from 'node:child_process';
 
 const assets = fileURLToPath(new URL('../../assets/', import.meta.url));
 const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
-const fontLicenses = join(publicDir, 'licenses');
-await mkdir(fontLicenses, { recursive: true });
-await cp(new URL('../node_modules/@fontsource-variable/noto-sans-sc/LICENSE', import.meta.url), join(fontLicenses, 'noto-sans-sc.txt'));
 await cp(join(assets, 'references'), join(publicDir, 'references'), {
   recursive: true, filter: path => !path.split('/').some(part => part.startsWith('.')),
 });

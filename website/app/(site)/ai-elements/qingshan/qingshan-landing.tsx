@@ -4,9 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 
 const fontPresets = [
   ['puhuiti', '阿里巴巴普惠体', '普惠体使用本机字库，未安装时显示系统字体。'],
-  ['noto-sans', 'Noto Sans SC', null],
-  ['jinkai-02', '仓耳今楷 02 W05', '今楷用于展示标题。未安装时依次回退到系统楷体和界面字体。'],
-  ['system', '系统无衬线', null],
+  ['jinkai-02', '仓耳今楷 02', '展示标题使用 W05。未安装时依次回退到系统楷体和界面字体。'],
 ] as const;
 type FontPreset = (typeof fontPresets)[number][0];
 const fontStorageKey = 'joyally-design-qingshan-font';

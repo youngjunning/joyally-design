@@ -24,20 +24,9 @@
 
 :where([data-joyally-theme='qingshan-lake']) {
   --lake-font-system: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-}
-
-:where([data-joyally-theme='qingshan-lake']:is([data-font='puhuiti'], [data-font='jinkai-02'])) {
   --lake-font-ui: 'Qingshan PuHuiTi', var(--lake-font-system);
 }
 
 :where([data-joyally-theme='qingshan-lake'][data-font='jinkai-02']) {
   --lake-font-display: 'Qingshan JinKai', 'Kaiti SC', 'STKaiti', 'KaiTi', var(--lake-font-ui);
-}
-
-:where([data-joyally-theme='qingshan-lake'][data-font='noto-sans']) {
-  --lake-font-ui: 'Noto Sans SC Variable', var(--lake-font-system);
-}
-
-:where([data-joyally-theme='qingshan-lake'][data-font='system']) {
-  --lake-font-ui: var(--lake-font-system);
 }

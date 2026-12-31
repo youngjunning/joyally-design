@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import '@fontsource-variable/noto-sans-sc';
 import '../../../../../assets/qingshan-fonts.css';
 import QingshanLanding from './qingshan-landing';
 import './qingshan-landing.css';
