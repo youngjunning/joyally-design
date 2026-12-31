@@ -87,9 +87,9 @@
 落地页的滚动动效必须用成熟的动效库，不手写滚动监听和逐帧计算：
 
 - **没有框架的页面**：GSAP，滚动用 ScrollTrigger（`scrub` 做滑动驱动，`once` 做滑动触发，`pin` 固定舞台），大标题拆字用 SplitText，元素换位置用 Flip。平滑滚动用 Lenis，并接进 GSAP 的时钟：`lenis.on('scroll', ScrollTrigger.update)`、`gsap.ticker.add((t) => lenis.raf(t * 1000))`、`gsap.ticker.lagSmoothing(0)`。GSAP 和它的插件都可以免费使用。
-- **React、Vue 等项目**：沿用项目已有的动效库（Motion、GSAP 等）；没有时加 GSAP，不另外手写一套。
+- **React、Vue 等项目**沿用已有的动效库。缺少时根据[动效选型表](feedback-and-motion.md#动效用什么实现)判断，React 的局部滚动联动可用 Motion，多段固定舞台与时间线同步再评估 GSAP ScrollTrigger。
 - **需要离线打开的作品**：把库文件按固定版本放进作品目录，从本地引用，不依赖 CDN。
-- **减少动态效果**：用 `gsap.matchMedia()` 分开两套：减少时不固定、不缩放，所有区块直接到位，主叙事排成按顺序的静止画面。
+- **减少动态效果**时不固定、不缩放，所有区块直接到位，主叙事排成按顺序的静止画面。GSAP 可用 `gsap.matchMedia()`，Motion for React 可用 `useReducedMotion`。
 - 只动变换、透明度和滤镜。固定舞台的外层高度就是这段的滚动距离；离屏的动画由库自动暂停。窄屏可以缩短距离、降低幅度，但选定的手法都要保留。
 
 ## 检查

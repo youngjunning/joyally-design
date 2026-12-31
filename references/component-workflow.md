@@ -9,6 +9,8 @@
 
 **选型优先级。** 基础交互优先复用项目组件。后台必须实际组合 shadcn/ui 与 Magic UI，按[后台设计候选](admin-workspace.md#后台设计候选)确定 Magic UI 的任务职责，可按需参考案例。React Web 展示页可查 Magic UI 的展示和反馈组件，React Bits 可按需补充微交互。选中的组件在代表页验证内容、密度、键盘操作和性能后再推广。
 
+处理通知、操作结果或过渡时，先按[反馈与动效选型](feedback-and-motion.md)核对场景，再决定是否需要新增依赖。展示站的[反馈示例](../website/app/%28site%29/components/component-previews.tsx)分别演示持续状态和两种短时通知。
+
 实现后台页面前按[后台实现要求](admin-workspace.md#后台实现要求)确定共享组件、间距、表格列和窄屏策略，并按[控件选型](admin-workspace.md#控件选型)接入交互。交付验证见[后台实现审查](admin-workspace.md#后台实现审查)。
 
 给编码 Agent 的任务可以这样写：

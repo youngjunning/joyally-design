@@ -1,6 +1,6 @@
 ---
 name: joyally-design
-description: 设计产品落地页、品牌官网和发布页。新建、精修或评审 Web、macOS、iOS、Android 和 React Native 界面。把现有材料排成可打印的 HTML 报告、可播放的 HTML 演示稿或社交卡片。按用户想拿到的结果选择实现和验收方式。
+description: 设计产品落地页、品牌官网和发布页。新建、精修或评审 Web、macOS、iOS、Android 和 React Native 界面，按场景选择通知、操作反馈和动效。把现有材料排成可打印的 HTML 报告、可播放的 HTML 演示稿或社交卡片。按用户想拿到的结果选择实现和验收方式。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -15,6 +15,8 @@ metadata:
 **单选菜单不显示对号。** 主题、材质、环境等选择器用底色和字重标明当前项。移除组件库默认的对号和占位，保留选中语义和独立的键盘焦点。交付前展开菜单，按[选中态检查](references/anti-ai-taste.md#选中态的重复强调)验收。
 
 **Web 控件的焦点只画一层。** 接入或更新 shadcn/ui、主题和组合控件时，按[单层焦点指示](references/interaction-and-state.md#单层焦点指示)清理重复光环并验证键盘焦点。
+
+**Web 操作反馈与动效。** 新建或修改提交、通知、展开、切换等交互，或用户希望界面更灵动时，按[反馈与动效选型](references/feedback-and-motion.md)确定信息位置、停留时间、恢复路径和实现方式。后台优先保持工作区稳定，验收快速重复操作和减少动态效果。
 
 涉及项目界面时，先运行 `node <本 Skill 目录>/scripts/design-engine.mjs themes <项目根目录>`。按[项目主题一致性](references/project-themes.md)核对全部主题、默认值、作用区域和现有差异。共享控件逐主题验收，改公共主题时反查受影响项目。青山湖 Web 使用[公共材质](assets/qingshan-lake.css)。
 
