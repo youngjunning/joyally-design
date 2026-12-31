@@ -41,6 +41,7 @@ const HELP = `常用命令：
   --evidence            一次取齐状态截图、并排图和遮字并排图、首状态 2 倍图、动效探测、
                         首次出场录屏和每组动作录屏；显式 --zoom 按倍数截每个状态；一项失败仍继续
   --gates               启用 Joyally 三级门禁，逐个测量视口内按钮的交互态；未解释的 Floor 或 Reflex 使命令返回 1，Finish 只提示
+  --admin-controls      后台截图遇到可见原生下拉时返回 1；可与 --gates 同用
   --before <文件>       把当前页面的链接、表单、字段、ID、测试钩子、标题与媒体写成存量基线 JSON
   --kept <文件>         对照 --before 基线；链接、表单、字段、ID 或测试钩子缺失时返回 1
   --materials <文件>    核对真实素材清单与页面 data-joyally-material 接线；配 --gates 执行门禁
@@ -269,7 +270,7 @@ if (!args.length || args.includes("--help") || args.includes("-h")) { console.lo
 const opt = { out: "shots", size: "390x844", param: "state", zoom: "1", hold: "1200", wait: "400" };
 const options = [...HELP.matchAll(/^  (--\S+)/gm)].map((m) => m[1]);
 options.push("--label", "--columns", "--frames");
-const booleanOptions = new Set(["full", "thumb", "mask", "sheet", "record", "motion", "entry", "evidence", "gates", "dry-run", "force", "no-sheet"]);
+const booleanOptions = new Set(["full", "thumb", "mask", "sheet", "record", "motion", "entry", "evidence", "gates", "admin-controls", "dry-run", "force", "no-sheet"]);
 const flags = new Set(), stepsInputs = [], positional = [], suppliedOptions = new Set(), stitchInputs = [];
 let lastFlag = null;
 for (let i = 0; i < args.length; i++) {
@@ -402,10 +403,13 @@ if (stitching) {
 }
 if (opt.frames !== undefined && (!/^\d+$/.test(opt.frames) || !Number.isSafeInteger(+opt.frames) || +opt.frames < 2 || +opt.frames > 120)) fail(`--frames 需要 2–120 的整数，收到 ${opt.frames}；例如 page.html --record --frames 8`);
 const captureMotion = flags.has("record") || opt.frames !== undefined;
+if (flags.has("admin-controls") && (stitching || captureMotion)) {
+  fail("--admin-controls 需要页面截图，不能用于拼图或录帧");
+}
 if (opt.columns !== undefined && (!/^\d+$/.test(opt.columns) || !Number.isSafeInteger(+opt.columns) || +opt.columns < 1)) fail(`--columns 需要正整数，收到 ${opt.columns}；例如 --stitch before.png --stitch after.png --columns 2`);
 if (opt.columns !== undefined && !stitching && opt.frames === undefined) fail(`--columns 需要配合 --stitch 或 --frames，收到 --columns ${opt.columns}；例如 page.html --record --frames 8 --columns 4`);
 if (flags.has("thumb")) {
-  const badThumb = [...["gates", "full", "mask", "record", "motion", "entry", "evidence"].filter((k) => flags.has(k)).map((k) => "--" + k), ...(opt.frames !== undefined ? ["--frames"] : []), ...(opt.mark ? ["--mark"] : []), ...(opt.compare ? ["--compare"] : [])];
+  const badThumb = [...["gates", "admin-controls", "full", "mask", "record", "motion", "entry", "evidence"].filter((k) => flags.has(k)).map((k) => "--" + k), ...(opt.frames !== undefined ? ["--frames"] : []), ...(opt.mark ? ["--mark"] : []), ...(opt.compare ? ["--compare"] : [])];
   if (badThumb.length) fail(`--thumb 只用于快速缩略图，不和 ${badThumb.join("、")} 一起用，收到 ${badThumb.join("、")}；例如 page.html --size desktop --thumb --out shots`);
   if (!suppliedOptions.has("wait")) opt.wait = "150";
 }
@@ -839,7 +843,7 @@ async function check() {
 
 // ---------- 三级质量门禁：基础故障、默认风险与交付回答 ----------
 // 在页面里运行，不能引用外层变量。
-function lintPage(button) {
+function lintPage(button, adminControls = false) {
   const RULES = {
     contrastLow: { tier: "floor", label: "文字对比度不达标（普通文字和占位文字低于 4.5:1，大字和禁用按钮低于 3:1）" },
     stuck: { tier: "floor", label: "首屏有内容停在透明状态（出场动画没触发？）" },
@@ -857,6 +861,7 @@ function lintPage(button) {
     arrowSuffix: { tier: "reflex", label: "链接或按钮把箭头字符粘在文字末尾" },
     headingSkip: { tier: "finish", label: "标题层级发生跳级" },
     missingMeta: { tier: "finish", label: "页面缺少语言、标题或摘要元数据" },
+    nativeAdminSelect: { tier: "floor", label: "后台仍有可见原生下拉；使用 shadcn Select 或 Combobox" },
   };
   const found = new Map();
   const describe = (el) => {
@@ -894,6 +899,15 @@ function lintPage(button) {
     const r = el.getBoundingClientRect(), s = css(el);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   };
+  if (adminControls) {
+    for (const select of document.querySelectorAll("select")) {
+      const box = select.getBoundingClientRect();
+      // Radix keeps a clipped 1 px select for form integration.
+      if (box.width > 1 && box.height > 1 && select.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+        add("nativeAdminSelect", select);
+      }
+    }
+  }
   // 颜色统一画到画布上再读回，oklch、color-mix 这类写法也能比较。
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;
@@ -1418,7 +1432,7 @@ async function checkButtonStates(touch, hints) {
 let svgGeometryCoverage = [];
 async function lint() {
   try {
-    const result = await evaluate(`(() => ({ page: (${lintPage.toString()})(), svg: (${lintSvgGeometry.toString()})() }))()`);
+    const result = await evaluate(`(() => ({ page: (${lintPage.toString()})(undefined, ${flags.has("admin-controls")}), svg: (${lintSvgGeometry.toString()})() }))()`);
     svgGeometryCoverage = result.svg.coverage;
     return [...result.page, ...result.svg.findings];
   } catch (error) {
@@ -2600,6 +2614,9 @@ async function captureBatch(selectedStates, selectedZooms, selectedGroups, useMa
           ...(flags.has("gates") ? { buttonStates, gates: { open: gateCount, passed: gateCount === 0 } } : {}),
           ...(preservation ? { preservation } : {}), ...(materials ? { materials } : {}) };
         if (flags.has("gates") && gateCount) process.exitCode = 1;
+        if (flags.has("admin-controls") && openGates.some(({ rule }) => rule === "nativeAdminSelect" || rule === "lintError")) {
+          process.exitCode = 1;
+        }
         lines.push(`${basename(file)}${issues.length ? "  ⚠ " + issues.join("；") : ""}${hints.length ? "  ◇ 质量门禁：" + lintLine(hints) : ""}` +
           (preservation?.missing.length ? `  ⚠ 存量契约变化 ${preservation.missing.length} 项` : preservation ? "  ✓ 存量契约保持" : "") +
           (materials?.findings.length ? `  ⚠ 素材证据 ${materials.findings.length} 项待处理` : materials ? "  ✓ 素材证据完整" : ""));

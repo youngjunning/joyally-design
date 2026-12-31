@@ -1,4 +1,4 @@
-# 手绘主题
+# Looseleaf 手绘主题
 
 手绘主题把产品界面组织成真实的纸上工作空间：桌面承载页面，纸张、便签、索引卡、胶带、印章和笔迹表达层级与状态。它不是线框稿，也不是在标准卡片外加一圈抖动边框。内容顺序、业务动作、键盘行为和语义状态继续遵守 Joyally Design；React Web 的组件实现直接采用 [Looseleaf](https://github.com/kevintngo/looseleaf) 对 shadcn/ui 的完整手绘实现。
 
@@ -6,7 +6,7 @@
 
 Joyally Design 的 React Web 主组件体系是 shadcn/ui。选择手绘主题时，完整基线切换为 Looseleaf umbrella registry：它保持 shadcn/ui 的 parts、props 与 `data-slot`，并以 Radix 保留组件语义。2026-11-17 核对的官方仓库提交 `4bdb647940e2fefb3cebb394f3bad25c766a27d2` 包含 123 个 `registry:ui` 组件；来源与许可证见[核对记录](../assets/references/looseleaf/README.md)。
 
-先检查目标项目的 `components.json`、Tailwind 版本、现有 `components/ui` 和未提交改动。新建 Joyally React Web 且明确选择本主题时，把官方 registry 加入 `components.json`，再安装完整入口：
+Looseleaf 仅用于明确选定的手绘主题。主题未定时，Joyally 自有新 React Web 项目使用 shadcn/ui，存量项目沿用已有组件体系。接入手绘主题前，先检查目标项目的 `components.json`、Tailwind 版本、现有 `components/ui` 和未提交改动。新建项目可把官方 registry 加入 `components.json`，再安装完整入口：
 
 ```json
 {

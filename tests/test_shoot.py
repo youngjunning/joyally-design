@@ -1300,6 +1300,29 @@ button{padding:8px 12px 8px 30px;background:white;color:#17405a;font:16px sans-s
         self.assertEqual(len(checked), 9)
         self.assertTrue(all(r['status'] == 'passed' for r in checked))
 
+    def test_admin_controls_reject_visible_native_selects_but_allow_hidden_form_bridge(self):
+        page = '''<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>后台</title></head><body>
+<form><button type="button" role="combobox" aria-expanded="false">青山湖</button>
+<select id="form-bridge" aria-hidden="true" tabindex="-1"
+style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0)">
+<option>青山湖</option></select>
+<div hidden><select id="hidden"><option>未显示</option></select></div>
+<select id="theme" data-slot="native-select" disabled><option>青山湖</option></select>
+</form></body></html>'''
+        self.page.write_text(page, encoding='utf-8')
+        output = self.folder / 'native-select'
+        failed = self.run_failure(output, '--size', 'desktop', '--admin-controls')
+        lint = json.loads((output / 'report.json').read_text(encoding='utf-8'))[0]['lint']
+        violations = [item for item in lint if item['rule'] == 'nativeAdminSelect']
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]['count'], 1)
+        self.assertIn('#theme', violations[0]['examples'][0])
+        self.assertIn('可见原生下拉', failed.stdout)
+
+        self.shoot(self.folder / 'outside-admin', '--size', 'desktop')
+        self.page.write_text(page.replace('<select id="theme"', '<select hidden id="theme"'), encoding='utf-8')
+        self.shoot(self.folder / 'form-bridge', '--size', 'desktop', '--admin-controls')
+
     def test_quality_gates_require_reflex_waivers_and_accept_explained_ones(self):
         self.page.write_text('''<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>门禁</title>
 <meta name="description" content="门禁测试"><link rel="icon" href="data:,"><style>

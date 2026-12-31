@@ -28,6 +28,7 @@ metadata:
 | 用户想要的结果 | 从哪里做起 | 怎样验收 |
 | --- | --- | --- |
 | **产品落地页、品牌官网或发布页** | 从[落地页专项指南](references/web-landing-page.md)开始。先找出访客要判断什么、哪份材料能证明主张、看完能做什么，再定首屏和整页。改版沿用现有品牌与有效入口；只读评审用同一指南核对现页。 | 从首屏读懂用途，沿案例找到依据，实际走到主行动的结果；在手机上复走一遍。 |
+| **Web 管理后台或运营控制台** | 按[后台实现要求](references/admin-workspace.md#后台实现要求)先定任务区块、网格和窄屏行为。按[控件选型](references/admin-workspace.md#控件选型)让整套可见交互沿用项目组件库。代表页能完成主要任务后，再复用到其他模块。 | 按[后台实现审查](references/admin-workspace.md#后台实现审查)核对组件来源，在实际页面检查展开和操作状态，测量对齐与关键区域，记录未验证项。 |
 | **新界面或新流程** | 按[完整设计流程](DESIGN_PROCESS.md#选择领域)选工作区、内容浏览或游玩领域，再用[轻路径](references/light-path.md)完成代表页。跨平台从[平台约定](references/design-contracts.md#跨平台路径)选一项。 | 打开实际入口，完成主操作；检查窄屏、键盘或原生触控及相关反馈。 |
 | **Chrome 扩展** | 从[扩展专项](references/chrome-extension-ui.md)确定 popup、side panel、options、独立窗口或网页内浮层的职责，再选 UI 组件、框架、构建方式与 Manifest V3 入口；现有扩展先核对其技术栈。 | 安装实际构建包，在涉及的入口完成操作，检查组件展开态、权限与状态恢复；核对包内资源和 CSP。 |
 | **App 微交互与手势动效** | 先按[动效](references/motion.md)确定反馈职责和手感；需要完成反馈、勾选联动、叠卡、吸附时间线、惯性滚轮或圆形转场时，按[六种 App 交互配方](references/app-interactions.md)写状态、时间线与平台实现。 | 在目标设备完成正向、反向、快速重复和中途打断操作；检查减少动态效果与辅助技术状态。 |
@@ -43,6 +44,8 @@ metadata:
 
 新建或重排界面时，用[网格方法](references/grid-systems.md)决定阅读顺序和布局。对照[反模板感检查](references/anti-ai-taste.md)判断每个视觉元素的职责。使用现成主题、跨平台 tokens 或多个专业技能时，才展开[主题与交付约定](references/design-contracts.md)。整套主题设计另用 `joyally-theme` 核对同内容下的状态与差异。
 
+其他 React Web 场景按[组件工作流](references/component-workflow.md)选型并验收。[Looseleaf 手绘](references/hand-drawn.md)是可选主题，明确选定后启用。
+
 使用 Joyally Design 新建或改造 Web 后台（含可交互 Demo）时，必须组合使用 shadcn/ui 和 Magic UI。shadcn/ui 提供布局与操作控件，Magic UI 组件须在代表流程中实际渲染并承担信息呈现或操作反馈。21st.dev Community 可用于选型，Lucian UX/UI 可按需参考局部交互。页面结构由业务任务决定。
 
 按用户请求的成品选一个负责人。Joyally Design 负责页面、版式与交互。需要改写文稿时用 `joyally-writing`，生成或编辑像素素材用 `joyally-image`，数据图表用 `joyally-charts`，架构图、流程图、思维导图和交互结构图用 `joyally-diagrams`，独立图标用 `joyally-icons`。需要时查找对应技能并说明缺少的能力，已有材料可以直接使用。
@@ -51,4 +54,4 @@ metadata:
 
 - [任务与工具索引](references/capability-routing.md)列出各平台、组件、主题、截图和校验工具。已知目标时只读对应项。
 - 在 Skill 目录运行 `node scripts/design-engine.mjs --help` 查看命令；从其他目录调用时使用脚本的实际路径。生成产物放进新的输出目录。
-- 按[验收约定](references/validation.md)分别记录已检查的源码、实际画面、交互和导出格式。涉及选择器时必须展开菜单检查实际渲染、键盘操作和选值回填；闭合态截图不能证明菜单合格。需托管时使用用户已配置并授权的渠道，上传后回读并比对文件。
+- 按[验收约定](references/validation.md)分别记录已检查的源码、实际画面、交互和导出格式。交互控件须在实际操作中验证渲染、键盘行为和结果回读。需托管时使用用户已配置并授权的渠道，上传后回读并比对文件。

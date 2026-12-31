@@ -4,13 +4,15 @@
 
 ## 视觉主题与角色
 
-Joyally Design 是跨平台的设计方法与实现契约：从产品目标、读者、品牌和使用情境出发，形成语义 tokens、组件行为、内容层级和可验证的交付。现有并列主题包括「青山湖」「西湖」「苏州园林」「马尔代夫」「阿尔卑斯雪山」、[香奈儿精致风](fashion-xiaoxiang.md)、[太空](space.md)、[手绘](hand-drawn.md)、[素境](quiet-plain.md)与[英伦老钱风](british-heritage.md)。青山湖正在按四季各 5 张授权实拍重建参考画册，已核实数量和缺口见[参考目录](../assets/references/qingshan-lake/README.md)；西湖、苏州园林、马尔代夫、阿尔卑斯雪山、香奈儿精致风与太空各有 20 张可追溯参考画面。前五套按[景观视觉规则](visual-language.md)观察地点，香奈儿精致风观察包袋、山茶花、巴黎夜景、服装细节与编辑呈现；太空主题从真实拍摄与观测影像中的轨道、行星地平线和空间关系建立视觉方向；多帧拼接或科学波段着色需说明。手绘主题以 [Looseleaf](https://github.com/kevintngo/looseleaf) 的完整 shadcn registry、纸笔视觉语法和可访问状态为实现来源，核对记录见[来源目录](../assets/references/looseleaf/README.md)。各主题共用操作语义、组件状态与可读性契约。既有参考画面位于[青山湖](../assets/references/qingshan-lake/README.md)、[西湖](../assets/references/west-lake/README.md)、[苏州园林](../assets/references/suzhou-gardens/README.md)、[马尔代夫](../assets/references/maldives/README.md)、[阿尔卑斯雪山](../assets/references/alpine-snow-mountains/README.md)、[香奈儿精致风](../assets/references/xiaoxiang/README.md)与[太空](../assets/references/space/README.md)；苏州园林同时包含[留园画面](../assets/references/lingering-garden/README.md)。服务其他品牌时保留设计方法和语义契约，视觉按该品牌派生。三位角色的参考素材随包保留，产品服务和上传配置由使用项目管理。
+Joyally Design 是跨平台的设计方法与实现契约：从产品目标、读者、品牌和使用情境出发，形成语义 tokens、组件行为、内容层级和可验证的交付。现有并列主题包括「青山湖」「西湖」「苏州园林」「马尔代夫」「阿尔卑斯雪山」、[香奈儿精致风](fashion-xiaoxiang.md)、[太空](space.md)、[Looseleaf 手绘](hand-drawn.md)、[素境](quiet-plain.md)与[英伦老钱风](british-heritage.md)。青山湖正在按四季各 5 张授权实拍重建参考画册，已核实数量和缺口见[参考目录](../assets/references/qingshan-lake/README.md)；西湖、苏州园林、马尔代夫、阿尔卑斯雪山、香奈儿精致风与太空各有 20 张可追溯参考画面。前五套按[景观视觉规则](visual-language.md)观察地点，香奈儿精致风观察包袋、山茶花、巴黎夜景、服装细节与编辑呈现；太空主题从真实拍摄与观测影像中的轨道、行星地平线和空间关系建立视觉方向；多帧拼接或科学波段着色需说明。手绘主题以 [Looseleaf](https://github.com/kevintngo/looseleaf) 的完整 shadcn registry、纸笔视觉语法和可访问状态为实现来源，核对记录见[来源目录](../assets/references/looseleaf/README.md)。各主题共用操作语义、组件状态与可读性契约。既有参考画面位于[青山湖](../assets/references/qingshan-lake/README.md)、[西湖](../assets/references/west-lake/README.md)、[苏州园林](../assets/references/suzhou-gardens/README.md)、[马尔代夫](../assets/references/maldives/README.md)、[阿尔卑斯雪山](../assets/references/alpine-snow-mountains/README.md)、[香奈儿精致风](../assets/references/xiaoxiang/README.md)与[太空](../assets/references/space/README.md)；苏州园林同时包含[留园画面](../assets/references/lingering-garden/README.md)。服务其他品牌时保留设计方法和语义契约，视觉按该品牌派生。三位角色的参考素材随包保留，产品服务和上传配置由使用项目管理。
 
 当用户明确需要小界、小萌或小南时，按[角色参考素材](character-assets.md)取用随包全身像、上半身图与头像；通用设计不默认植入角色。
 
 ## 跨平台路径
 
 先盘点产品任务、既有 tokens、共享组件、输入方式和信息密度，保留平台原生导航。交付界面先确定组件来源：已有项目使用现行组件库和样式体系；没有组件基础时按目标平台选定并记录，不把逐页手写原生控件样式当作默认方案。Joyally Design 管理语义 tokens、共享组件变体、交互状态和页面组合，具体控件由所选平台组件基础承载。所有平台先读 [统一 token 契约](token-contract.md) 与 [验收](validation.md)，再选择对应参考：
+
+新建 Joyally React Web 项目默认使用 shadcn/ui 组件基线。视觉主题按产品品牌与任务选择，[Looseleaf 手绘](hand-drawn.md)是其中一个可选主题。
 
 | 目标 | 参考 |
 | --- | --- |
@@ -19,8 +21,8 @@ Joyally Design 是跨平台的设计方法与实现契约：从产品目标、�
 | Android 原生 App / Compose | [Android](android.md)；使用 Jetpack Compose Material 3 |
 | React Native / Expo | [React Native](react-native.md) |
 | H5 页面 | [H5 界面](h5-ui.md)；Joyally 自有 React 新界面使用 shadcn/ui，非 React 或存量项目沿用现有组件基础 |
-| 中后台／工作台（Next.js Web） | Joyally 自有中后台与可交互 Demo 使用 Next.js App Router；读 [React 设计系统](react-design-system.md) 与[工作台](web-dashboard.md)。基础控件来自项目维护的 Joyally 组件库，使用 shadcn/ui 作为组件基线；同时按页面任务实际接入 Magic UI 组件，承担信息呈现或操作反馈的明确职责。不能只用原生 HTML、CSS、JavaScript 仿造产品界面。存量非 Next.js 项目的框架迁移单独评估 |
-| 落地页（含官网首页、产品介绍页） | [Landing page](web-landing-page.md)；按实际平台选组件基础，需要展示或交互动效时再考虑 Magic UI、React Bits；制作产品界面演示、Banner 或 Bento 展示素材时读 [StageShow 接入](stageshow.md) |
+| 中后台／工作台（Next.js Web） | 从[后台工作台](admin-workspace.md)确定框架、组件和代表流程。需要详细的组件语义、密度及状态实现时读 [React 设计系统](react-design-system.md) |
+| 落地页（含官网首页、产品介绍页） | [Landing page](web-landing-page.md)；按实际平台选组件基础，React Web 的展示与操作反馈优先选合适的 Magic UI 组件，React Bits 按微交互需要补充；制作产品界面演示、Banner 或 Bento 展示素材时读 [StageShow 接入](stageshow.md) |
 | Chrome 扩展 | [扩展专项](chrome-extension-ui.md)；Joyally 自有新扩展默认 Manifest V3 + TypeScript + WXT，daisyUI、Preline UI、shadcn-svelte + Bits UI 三条 UI 路径均受支持，按入口、品牌和交互实测选定；存量扩展沿用成熟技术栈与组件基础，所有面向用户的交互控件都须有完整组件样式 |
 | Chrome 扩展图标 | `joyally-icons`；本 Skill 只负责扩展页面视觉系统与图标在页面中的集成 |
 

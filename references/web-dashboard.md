@@ -2,6 +2,8 @@
 
 Use this reference for professional web apps, admin tools, data consoles, settings, and Agent workspaces.
 
+For the end-to-end workflow for management consoles, start with [后台工作台](admin-workspace.md). Use this reference for density, responsive layout, and Web interaction details.
+
 For a new admin or workspace project using Joyally Design, use Next.js App Router. Keep the actual product's existing framework for refinements; treat a framework migration as a separate engineering task. Follow the [official Next.js installation and App Router guide](https://nextjs.org/docs/app/getting-started/installation) for current setup requirements.
 
 ## Information architecture
@@ -13,7 +15,7 @@ For a new admin or workspace project using Joyally Design, use Next.js App Route
 
 ## Joyally Design application
 
-- For a new Joyally-owned admin system, build the operational foundation on shadcn/ui. For other products, reuse their component foundation and select additions for the actual workflow. Magic UI components can serve admin tasks such as activity lists, code or file views, metrics, and focused actions; React Bits can add purposeful text, background, and micro-interaction motion. Map selected components to the same semantic tokens and verify keyboard, state, and reduced-motion behavior.
+- For an admin system built or redesigned under Joyally Design, pair shadcn/ui operational components with a Magic UI component rendered in the representative workflow. Use Magic UI where it supports a task such as reading metrics, scanning activity, or confirming an action. Follow the [component workflow](component-workflow.md) and verify keyboard, state, and reduced-motion behavior.
 - Build the page from a clear canvas and readable surfaces. For a Joyally landscape theme, map its lake and cypress colors to semantic roles; other brands use their own palette.
 - Use CSS `backdrop-filter` only when content remains legible without it. Supply an opaque fallback.
 - Keep tables and long-form content more opaque than navigation or transient overlays.

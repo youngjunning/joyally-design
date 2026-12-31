@@ -41,7 +41,8 @@
 | 页面实际任务 | 领域入口 |
 | --- | --- |
 | 让访客了解产品、信任品牌、参与发布或参观展览 | [落地页专项指南](references/web-landing-page.md)。先确定主张、证据与主行动，再按材料选首屏构图；需要比较创意时才展开概念。 |
-| 反复处理对象和状态：SaaS 产品、后台、控制台、编辑器 | [工作区骨架](references/direction-workspace.md) |
+| 管理对象、变更配置或处理异常的 Web 后台 | [后台工作台](references/admin-workspace.md) |
+| 反复处理对象和状态的 SaaS 产品、编辑器 | [工作区骨架](references/direction-workspace.md) |
 | 浏览与挑选内容：画廊、商店、信息流、文档站 | [内容浏览](references/direction-content.md) |
 | 小游戏、抽奖、计时养成或强手感操控 | [游玩](references/play.md) 和 [游玩：骨架、视觉与验收](references/play-craft.md) |
 

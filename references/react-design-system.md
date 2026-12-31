@@ -189,7 +189,7 @@ Use semantic HTML without allowing browser defaults to destabilize compact layou
 
 ### Magic UI component rules
 
-1. Use Magic UI for suitable admin or presentation components, including activity lists, metrics, file or code views, and focused actions. Map color, typography, spacing, states, and focus treatment to project tokens; verify operational controls against the same keyboard, feedback, and recovery contract as the project's component baseline.
+1. Pair shadcn/ui with a rendered Magic UI component in the representative admin workflow. Choose a component that serves the task, for example an activity list, metric, file or code view, or focused action. Presentation surfaces can use Magic UI where appropriate. Use the [component workflow](component-workflow.md) to assess visual fit and behavior. Map color, typography, spacing, states, and focus treatment to project tokens, and verify keyboard operation, feedback, and recovery.
 2. Restrict shine/beam/shimmer/aurora effects to primary emphasis or an intentional brand moment; never animate every card, table row, sidebar item, or status badge.
 3. Keep the effect outside the content reading surface so text and evidence remain opaque and stable.
 4. Provide `prefers-reduced-motion`, `prefers-reduced-transparency`, and low-power fallbacks. The component must still communicate its state when animation is removed.
