@@ -3,9 +3,10 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
 const fontPresets = [
-  ['puhuiti', '阿里巴巴普惠体'],
-  ['noto-sans', 'Noto Sans SC'],
-  ['system', '系统无衬线'],
+  ['puhuiti', '阿里巴巴普惠体', '普惠体使用本机字库，未安装时显示系统字体。'],
+  ['noto-sans', 'Noto Sans SC', null],
+  ['jinkai-02', '仓耳今楷 02 W05', '今楷用于展示标题。未安装时依次回退到系统楷体和界面字体。'],
+  ['system', '系统无衬线', null],
 ] as const;
 type FontPreset = (typeof fontPresets)[number][0];
 const fontStorageKey = 'joyally-design-qingshan-font';
@@ -29,6 +30,7 @@ function initialMode() {
 export default function QingshanLanding() {
   const mode = useSyncExternalStore(subscribeAppearance, readMode, initialMode);
   const [font, setFont] = useState<FontPreset>('puhuiti');
+  const fontNote = fontPresets.find(([id]) => id === font)?.[2];
 
   useEffect(() => {
     try {
@@ -50,16 +52,14 @@ export default function QingshanLanding() {
       <header className="qsc-bar">
         <h1 id="qsc-title">青山湖落地页示例</h1>
         <div className="qsc-font-picker">
-          <div className="qsc-font-options" role="group" aria-label="示例字体" aria-describedby={font === 'puhuiti' ? 'qsc-font-note' : undefined}>
+          <div className="qsc-font-options" role="group" aria-label="示例字体" aria-describedby={fontNote ? 'qsc-font-note' : undefined}>
             {fontPresets.map(([id, label]) => (
               <button key={id} type="button" data-lake="nav-item" aria-pressed={id === font} onClick={() => selectFont(id)}>
                 {label}
               </button>
             ))}
           </div>
-          <p id="qsc-font-note" className="qsc-font-note">
-            {font === 'puhuiti' && '普惠体使用本机字库，未安装时显示系统字体。'}
-          </p>
+          <p id="qsc-font-note" className="qsc-font-note">{fontNote}</p>
         </div>
       </header>
       <div className="qsc-intro">

@@ -16,12 +16,22 @@
   font-weight: 700;
 }
 
+@font-face {
+  font-family: 'Qingshan JinKai';
+  src: local('TsangerJinKai02-W05'), local('TsangerJinKai02 W05'), local('仓耳今楷02 W05');
+  font-weight: 500;
+}
+
 :where([data-joyally-theme='qingshan-lake']) {
   --lake-font-system: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-:where([data-joyally-theme='qingshan-lake'][data-font='puhuiti']) {
+:where([data-joyally-theme='qingshan-lake']:is([data-font='puhuiti'], [data-font='jinkai-02'])) {
   --lake-font-ui: 'Qingshan PuHuiTi', var(--lake-font-system);
+}
+
+:where([data-joyally-theme='qingshan-lake'][data-font='jinkai-02']) {
+  --lake-font-display: 'Qingshan JinKai', 'Kaiti SC', 'STKaiti', 'KaiTi', var(--lake-font-ui);
 }
 
 :where([data-joyally-theme='qingshan-lake'][data-font='noto-sans']) {

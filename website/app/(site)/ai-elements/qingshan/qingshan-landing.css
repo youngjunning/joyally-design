@@ -48,7 +48,7 @@
 
 .qsc-intro h2 {
   margin: 0;
-  font: 500 clamp(34px, 4.25vw, 57px)/1.15 var(--lake-font-ui);
+  font: 500 clamp(34px, 4.25vw, 57px)/1.15 var(--lake-font-display, var(--lake-font-ui));
   letter-spacing: -.042em;
 }
 
