@@ -18,7 +18,7 @@ const directories = [
     ['落地页模板','/landing-pages'],['Chrome 扩展','/chrome-extension-ui'],
   ]},
   { label:'Skill 指南', items:[
-    ['安装与使用','/guide'],['任务示例','/examples'],['设计方法','/method'],['去 AI 味','/anti-ai'],
+    ['安装与使用','/guide'],['任务示例','/examples'],['设计方法','/method'],['UI 技术与设计分层','/ui-layers','shadcn/ui AI Elements Lucian Magic UI 组件 分层'],['去 AI 味','/anti-ai'],
   ]},
 ]
 const entries=[...sections,...directories.flatMap(g=>g.items),...apps.map(item=>[item.name+' · '+item.description,item.href,item.brand+' '+item.category.label])]

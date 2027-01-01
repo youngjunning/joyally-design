@@ -1,17 +1,29 @@
 # React 组件工作流
 
-涉及 shadcn/ui、Magic UI 或 Motion 时，按[内置官方 Skill](official-skills.md)读取对应的实现规则。
+按[UI 技术与设计分层](ui-layers.md)先确定任务、内容顺序和操作结果，再决定复用什么、组合什么、哪些部分值得原创。涉及 shadcn/ui、Magic UI 或 Motion 实现时，按[内置官方 Skill](official-skills.md)读取对应规则。
 
-用于编码 Agent 在 Next.js Web 的中后台、展示页，以及 H5 与 Chrome 扩展中选择、安装和组合组件。Joyally 自有中后台及可交互 Demo 使用 Next.js App Router，基础控件来自项目维护的 Joyally 组件库，外部组件应在代表页面中承担明确的视觉或交互职责。Joyally Design 负责设计语义、状态和页面组合；React Bits 仍按需选用。静态报告、一次性介绍页与 HTML PPT 走各自交付模式，H5 和扩展也须读取平台参考；React Native 沿原生路径。
+## 选择组件和组合方式
 
-1. **检查项目。** 先读项目指令、`components.json`、现有 `components/ui`、主题变量和包管理器。列出本次界面需要的操作、输入、数据、导航与反馈部件，以及项目已有实现。完成条件：每个部件有现成组件、待安装组件或明确的组合方案。
-2. **选组件。** 在 [shadcn/ui 组件目录](https://ui.shadcn.com/docs/components)按基础部件检索，用项目内 Joyally 组件源码承载按钮、输入、列表、反馈等操作；后台按[后台设计候选](admin-workspace.md#后台设计候选)查找针对具体任务的案例和组件。文字、背景与微交互可按需查 [React Bits 组件目录](https://www.reactbits.dev/)。Magic UI 借鉴 shadcn/ui；两库均可通过 shadcn CLI 按组件接入，但每个依赖、样式、行为与许可仍须逐项核对。已安装组件直接读项目源码与用例。Joyally 自有新界面用官方 CLI 的 `add --all` 建立完整 shadcn/ui 基础；选择[手绘主题](hand-drawn.md)时改用 `@looseleaf/looseleaf` umbrella registry，避免混装默认外观。其他项目沿用现有组件，局部功能只安装选中的组件。先运行当前 CLI 的 `--help` 核对命令和包管理器，再执行安装；安装或更新后逐文件审查本地差异，保留业务变体、可访问行为和项目 tokens。对 Data Table、Date Picker 等组合控件，分别确定底层依赖及数据契约。完成条件：组件来源、文件路径、页面导入与组合依赖可回查；手绘主题另须核对完整 registry coverage。
-3. **落地 Joyally。** 读 [React 设计系统](react-design-system.md)与 [token 契约](token-contract.md)，将目标主题的 seed、map、alias、component 角色接入项目。基础控件保留官方键盘和可访问性行为；业务术语、路由、校验和数据源沿用目标项目。已有品牌使用项目品牌派生 tokens，不照搬 Joyally 展示站的色值。完成条件：代表性页面上的基础控件与组合控件共用语义角色。
-4. **验收。** 在真实页面检查默认、hover、focus、disabled、loading、empty、error 和 success，以及桌面、窄屏、键盘和 reduced motion。逐个核对本次新增或修改的交互控件是否真正加载所选组件样式与语义 tokens；若仍呈现浏览器默认外观，修复样式接入或改用对应组件后再交付。手绘主题还要扫描同类组件是否残留默认 shadcn 外观，并检查 seed 生成的 SVG 在 SSR 与 hydration 后一致。在实际页面走完相关控件的操作，检查显示、键盘和焦点行为、状态反馈及结果回读。源码存在、构建通过和页面可用分别记录证据；目录链接也要点击确认目标可读。完成条件：本次涉及的每个组件都有可见预览或实际页面状态，且关键操作有结果。
+1. **确认项目基础。** 读项目指令、`components.json`、实际组件目录、主题变量与包管理器。先查真实页面的用例，保留现有 API、业务变体、路由和数据契约。H5 和 [Chrome 扩展](chrome-extension-ui.md)先按平台选技术，采用 React Web 后再走本流程。React Native、静态报告与 HTML 演示稿沿各自路径。
+2. **补齐基础控件。** Joyally 自有新中后台与交互 Demo 使用 Next.js App Router。新建 Joyally React Web 项目用官方 CLI 的 `add --all` 建立完整 [shadcn/ui 基础](https://ui.shadcn.com/docs/components)，选定[手绘主题](hand-drawn.md)时改用 `@looseleaf/looseleaf` 完整 registry。存量项目优先复用，仅补缺项。安装前查看项目对应 CLI 的 `--help`，更新后逐文件审查差异。
+3. **按业务组合。** 例如用 Table 组合筛选、排序与空状态，用 Calendar 和 Popover 组合日期选择。对话或 Agent 任务按需采用 [shadcn/ui AI Elements](https://ui.shadcn.com/docs/ai-elements) 模式，用本地组件组合消息、来源和工具状态。由业务数据决定可显示的引用、操作和进度，保留取消、失败与恢复路径。
+4. **完成页面设计。** 按[项目主题与组件状态](react-design-system.md)和 [token 契约](token-contract.md)统一颜色、密度、排版与焦点。模型可依任务原创布局、内容层级和交互，复用成熟控件的键盘与辅助技术行为。处理[反馈与动效](feedback-and-motion.md)先明确状态和恢复方式。状态清楚可直接更新，需要过渡先看内置行为与 CSS，再按需选 Motion。
 
-**选型优先级。** 基础交互优先复用项目组件。后台必须实际组合 shadcn/ui 与 Magic UI，按[后台设计候选](admin-workspace.md#后台设计候选)确定 Magic UI 的任务职责，可按需参考案例。React Web 展示页可查 Magic UI 的展示和反馈组件，React Bits 可按需补充微交互。选中的组件在代表页验证内容、密度、键盘操作和性能后再推广。
+## 参考与接入分开判断
 
-处理通知、操作结果或过渡时，先按[反馈与动效选型](feedback-and-motion.md)核对场景，再决定是否需要新增依赖。展示站的[反馈示例](../website/app/%28site%29/components/component-previews.tsx)分别演示持续状态和两种短时通知。
+[后台设计候选](admin-workspace.md#后台设计候选)中的 Magic UI、Lucian UX/UI 等，以及 [React Bits](https://www.reactbits.dev/) 都可提供局部设计参考。后台、交互 Demo 和展示页均可完全用项目已有组件完成。
+
+| 本次选择 | 交付时核对 |
+| --- | --- |
+| 借鉴交互或视觉 | 说明借鉴了哪个细节、如何适配项目。用现有组件实现即可。 |
+| 采用或移植外部源码 | 核对上游链接、版本、许可与署名，记录目标文件、改动和实际渲染位置。 |
+| 引入运行时依赖 | 另查现有能力能否覆盖，核对引入包、版本、构建与性能影响。 |
+
+例如参考活动列表的逐项呈现后，可让现有列表用 CSS 高亮新到记录。时间顺序和状态文字在关闭动画后仍清晰，且无需安装示例库。
+
+## 在使用入口验收
+
+在真实页面检查桌面、窄屏、键盘和减少动态效果。核对主题样式及默认、悬停、聚焦、禁用、加载、空态、失败与成功等适用状态。手绘主题另核对 registry 覆盖、同类控件外观和 seed 生成的 SVG 在 SSR 与 hydration 后的一致性。分别记录源码、构建、实际操作和结果回查，验证目录链接可读。展示站的[反馈示例](../website/app/%28site%29/components/component-previews.tsx)分别演示持续状态和两种短时通知。
 
 实现后台页面前按[后台实现要求](admin-workspace.md#后台实现要求)确定共享组件、间距、表格列和窄屏策略，并按[控件选型](admin-workspace.md#控件选型)接入交互。交付验证见[后台实现审查](admin-workspace.md#后台实现审查)。
 
@@ -19,4 +31,4 @@
 
 > `$joyally-design 在这个 React 中后台实现任务列表。先检查现有组件与主题；选用 Button、Input、Select、Table 和反馈组件，在现有数据层上组合搜索、筛选、分页与空状态。保留项目业务逻辑，验证窄屏、键盘和错误恢复，并列出实际使用的组件源码路径。`
 
-展示站点用于选型参考。编码 Agent 从目标项目中已安装组件、shadcn/ui 官方 CLI、[Magic UI 安装入口](https://magicui.design/docs/installation)或 [React Bits 安装入口](https://www.reactbits.dev/get-started/installation)获取所选组件源码，并在目标项目的真实页面中验收。记录组件名称、上游链接、变体、引入的依赖和许可声明；[React Bits 许可](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md)使用 MIT + Commons Clause，组件源码留在使用它的应用内，不随 Joyally Design 技能或独立组件包再分发。
+选用外部源码时查阅 [Magic UI 安装入口](https://magicui.design/docs/installation)或 [React Bits 安装入口](https://www.reactbits.dev/get-started/installation)，保留对应许可。[React Bits 许可](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md)使用 MIT + Commons Clause，组件源码留在使用它的应用内，不随 Joyally Design 技能或独立组件包再分发。

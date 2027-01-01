@@ -12,7 +12,7 @@ Joyally Design 是跨平台的设计方法与实现契约：从产品目标、�
 
 先盘点产品任务、既有 tokens、共享组件、输入方式和信息密度，保留平台原生导航。交付界面先确定组件来源：已有项目使用现行组件库和样式体系；没有组件基础时按目标平台选定并记录，不把逐页手写原生控件样式当作默认方案。Joyally Design 管理语义 tokens、共享组件变体、交互状态和页面组合，具体控件由所选平台组件基础承载。所有平台先读 [统一 token 契约](token-contract.md) 与 [验收](validation.md)，再选择对应参考：
 
-新建 Joyally React Web 项目默认使用 shadcn/ui 组件基线。视觉主题按产品品牌与任务选择，[Looseleaf 手绘](hand-drawn.md)是其中一个可选主题。
+按 [UI 技术与设计分层](ui-layers.md)组织 Web 界面。新建 Joyally React Web 项目默认采用 shadcn/ui，Agent 界面按需选用其中的 AI Elements 组合模式。视觉主题按产品品牌与任务选择，[Looseleaf 手绘](hand-drawn.md)是其中一个可选主题。
 
 | 目标 | 参考 |
 | --- | --- |
@@ -22,11 +22,11 @@ Joyally Design 是跨平台的设计方法与实现契约：从产品目标、�
 | React Native / Expo | [React Native](react-native.md) |
 | H5 页面 | [H5 界面](h5-ui.md)；Joyally 自有 React 新界面使用 shadcn/ui，非 React 或存量项目沿用现有组件基础 |
 | 中后台／工作台（Next.js Web） | 从[后台工作台](admin-workspace.md)确定框架、组件和代表流程。需要详细的组件语义、密度及状态实现时读 [React 设计系统](react-design-system.md) |
-| 落地页（含官网首页、产品介绍页） | [Landing page](web-landing-page.md)；按实际平台选组件基础，React Web 的展示与操作反馈优先选合适的 Magic UI 组件，React Bits 按微交互需要补充；制作产品界面演示、Banner 或 Bento 展示素材时读 [StageShow 接入](stageshow.md) |
+| 落地页（含官网首页、产品介绍页） | [Landing page](web-landing-page.md)。按实际平台选组件基础，围绕产品证据和主行动组织页面。制作产品界面演示、Banner 或 Bento 展示素材时读 [StageShow 接入](stageshow.md) |
 | Chrome 扩展 | [扩展专项](chrome-extension-ui.md)；Joyally 自有新扩展默认 Manifest V3 + TypeScript + WXT，daisyUI、Preline UI、shadcn-svelte + Bits UI 三条 UI 路径均受支持，按入口、品牌和交互实测选定；存量扩展沿用成熟技术栈与组件基础，所有面向用户的交互控件都须有完整组件样式 |
 | Chrome 扩展图标 | `joyally-icons`；本 Skill 只负责扩展页面视觉系统与图标在页面中的集成 |
 
-按交付场景选组件基础：Joyally Design 自有的 Next.js Web 产品界面在本地维护 shadcn/ui 基线和 Joyally 业务组合组件，中后台及其可交互 Demo 同时接入合适的 Magic UI 组件；HTML 报告、静态介绍页和 HTML PPT 仍按各自交付模式处理。H5 与 Chrome 扩展的新界面按平台路径处理触控、尺寸、CSP 和打包；存量其他项目先沿用已有组件体系并按获准范围升级。验收时核对组件源码、导入、实际渲染状态和关键交互，不把安装依赖或手写相似外观当成接入。
+Joyally 自有的 Next.js Web 产品和可交互 Demo 在项目内维护基础控件和业务组合组件。HTML 报告、静态介绍页和 HTML PPT 按各自交付模式处理。H5 与 Chrome 扩展按平台路径处理触控、尺寸、CSP 和打包。存量项目沿用已有组件体系并按获准范围升级。验收时从实际页面核对组件源码、导入、渲染状态和关键交互，仅作设计参考的来源单列。
 
 移动端保留原生触控热区与字体缩放；桌面根据任务选择信息密度。先布局与层级，再语义颜色、表面、组件状态，最后加入品牌氛围与动效。原生示例和随包湖色预设见 [平台视觉参考](native-visual-system.md)。
 
@@ -36,7 +36,7 @@ Joyally Design 是跨平台的设计方法与实现契约：从产品目标、�
 
 新建界面在写 UI 或生成效果图前，先按[反模板感检查](anti-ai-taste.md)的“生成前约束”锁定产品对象、首屏主角与动作、视觉方向和要避免的无职责模板元素；将这些约束与界面需求一起交给生成工具。精修时先从实际画面定位问题，不凭风格标签重起方向。交付前再按同一检查核对任务焦点、内容顺序、容器职责、装饰语义、示例数据与状态反馈。把“AI 味”当作需要定位的可观察问题，不用颜色、圆角或渐变推断界面来源；具体问题和改法对照同一内容与视口验证。
 
-语义 tokens 分为 seed、map、alias、component。Ant Design 提供分层与密度参考，Material 3 提供语义状态角色，Radix 提供无障碍行为，shadcn/ui 是 Joyally Design 的 React Web 主组件体系。Joyally 自有 React 新界面以完整 shadcn/ui 基础组件集建立组件库；手绘主题使用接口兼容的 Looseleaf 完整 registry 替换该基线，而不是只给部分控件加装饰。其他项目先沿用现有组件并按任务补齐。Data Table、Date Picker 等可由基础组件组合，保留升级路径。Magic UI 借鉴 shadcn/ui，React Bits 提供可定制动画与微交互；两者都可通过 shadcn CLI 按组件接入 React 项目，官网与中后台均按任务选用。安装、许可、操作状态和动效验收见 [React 组件工作流](component-workflow.md)。
+语义 tokens 分为 seed、map、alias、component。Ant Design 提供分层与密度参考，Material 3 提供语义状态角色。Data Table、Date Picker 等由项目基础控件组合，沿用其键盘和无障碍行为。官网与中后台都可参考 Magic UI、Lucian UX/UI 或 React Bits，按目标产品的主题、状态和密度统一呈现。实际引入源码时按 [React 组件工作流](component-workflow.md)核对依赖、许可和交互。
 
 页面按任务组织上下文、局部工具、主要内容与支持信息。多模块新布局先按[网格系统](grid-systems.md)确定内容量、对齐轴线、跨度和窄屏阅读顺序，再落实[间距契约](layout.md)；不以固定格数代替内容判断。只保留一个稳定标题层；selected、focus、loading 不推动布局。组件覆盖 default、hover、pressed、selected、focus、disabled、loading、empty、error、success，以及窄屏、reduced motion 和打印状态。
 

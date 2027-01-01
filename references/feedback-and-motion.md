@@ -22,12 +22,12 @@
 - 短提示按[停留与键盘约定](interaction-and-state.md#有数字的底线)设置时长。鼠标悬停或键盘焦点进入通知时暂停计时。内容多到来不及读时，保留简短结果并提供详情入口。
 - 先查目标项目现有组件、挂载位置和调用方式。已有通知系统就复用。缺少时，Radix 体系可用 [shadcn/ui Sonner](https://ui.shadcn.com/docs/components/radix/sonner)，Base UI 体系可用 [shadcn/ui Toast](https://ui.shadcn.com/docs/components/base/toast)。两者都能承载短反馈，按项目体系选一套。展示站并列展示两种实现便于比较。
 - 提交结果在有关视图卸载后仍需可见时，把通知宿主放在稳定的应用布局中。新模态打开时，旧通知不能挡住操作。模态内必须马上处理的信息留在模态内。窄屏检查底栏、软键盘和安全区。
-- Magic UI 用来帮助观察变化。例如活动流用 [Animated List](https://magicui.design/docs/components/animated-list) 逐项呈现，预检完成可用一次边框强调。优先保证时间顺序、状态文字和记录入口。通知队列、可访问播报和错误恢复由实际反馈组件负责。
+- 活动流先保证时间顺序、状态文字和记录入口。新增事项难以发现时，可参考 Magic UI 的 [Animated List](https://magicui.design/docs/components/animated-list) 逐项呈现。已有状态足够清楚时直接更新。通知队列、可访问播报和错误恢复由项目反馈组件负责。
 - 普通结果温和播报，紧急且需要立即处理的异常才使用打断式播报。检查组件已有的 live region，避免重复朗读。不要把必须阅读的内容只放在 Tooltip 或仅靠颜色、动效表达。
 
 ## 动效用什么实现
 
-需要核对 Motion 的实现时，从[内置官方 Skill](official-skills.md)进入本地动画指南，按目标框架读取规则。
+按 [UI 技术与设计分层](ui-layers.md)独立选择动效实现。例如只借鉴活动列表的出现顺序时，项目已有的 CSS 过渡即可完成，无需引入案例依赖。需要核对 Motion 的实现时，从[内置官方 Skill](official-skills.md)进入本地动画指南。
 
 多数 React 工作区用组件内置过渡和 CSS 就能完成基础反馈。需要元素之间的连续关系时，优先检查项目已有能力。若要选一个通用 React 动效库，[Motion for React](https://motion.dev/docs/react) 通常足够。安装包名为 `motion`，React 导入路径为 `motion/react`。下列方案按需选择，避免多个引擎同时驱动同一元素的同一属性。
 

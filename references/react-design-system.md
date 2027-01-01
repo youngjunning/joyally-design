@@ -1,10 +1,14 @@
 # Joyally Design React design system reference
 
-Joyally Design 在 React Web 项目中提供可复用的语义与状态约束，页面视觉先由当前产品决定。shadcn/ui 是 Joyally Design 的 React Web 主组件体系，覆盖中后台、展示页和 H5；Chrome 扩展单独按[扩展专项](chrome-extension-ui.md)选择 UI，不套用 React Web 的组件默认值。新建中后台使用 Next.js App Router，按[官方安装文档](https://nextjs.org/docs/app/getting-started/installation)核对当前要求，其他 React Web 载体沿用适合其构建与发布环境的框架。Joyally 自有 React 新界面以完整的 [shadcn/ui 官方组件集](https://ui.shadcn.com/docs/components)为基础，使用 CLI 的 `add --all` 获取本地源码，再接入自身语义 tokens、状态与页面组合；[手绘主题](hand-drawn.md)改用 Looseleaf 完整 registry 提供同接口组件。其他项目先沿用已有组件，仅按任务补齐；不因使用 Joyally 方法而迁移整套组件。Data Table、Date Picker 等复合控件可在选定基础上组合，不从零重写已有输入、弹窗和导航。中后台必须组合使用 shadcn/ui 与 Magic UI，React Bits 和展示页的 Magic UI 按需选用。具体组件需满足所在页面的操作、状态和可访问性要求；来源与许可按 [React 组件工作流](component-workflow.md)核对。保留项目原有的品牌、业务术语、路由和交互合同。非 React 页面和 React Native 按各自平台路径选择组件。
+先按[UI 技术与设计分层](ui-layers.md)明确产品规范和任务。模型可按真实内容设计页面结构、阅读顺序和交互。基础控件与 AI 组合模式统一遵循项目主题、状态和可访问性约定。
+
+- **新建 Joyally React Web。** 中后台与交互 Demo 使用 Next.js App Router，按[官方安装文档](https://nextjs.org/docs/app/getting-started/installation)核对要求。展示页和 React H5 按各自构建环境选择框架。用 CLI 的 `add --all` 建立完整 [shadcn/ui 基础](https://ui.shadcn.com/docs/components)，[手绘主题](hand-drawn.md)改用 Looseleaf 完整 registry。
+- **存量与其他平台。** 保留目标项目的品牌、组件、业务术语、路由及交互契约，仅补缺项。Chrome 扩展按[扩展专项](chrome-extension-ui.md)选择 UI，非 React 页面和 React Native 按各自平台处理。
+- **按任务组合。** Data Table、Date Picker 等复合控件复用本地基础。对话与 Agent 流程按需组合 [AI Elements](https://ui.shadcn.com/docs/ai-elements)。Magic UI、Lucian UX/UI、React Bits 等提供可选参考。采用源码或新增依赖按[React 组件工作流](component-workflow.md)单独核对。
 
 下文的湖景配色、清玻璃、磨砂玻璃、青瓷釉、哑光青石和固定尺寸是 Joyally 青山湖预设的实现样本。其他 Joyally 主题和外部产品复用语义层级、组件状态与验收方法，具体色彩、材质、布局和组件范围由目标项目决定。
 
-Ant Design informs token derivation, component states, hierarchy, and density. Material 3 informs semantic roles; Radix Primitives and shadcn/ui supply accessible base controls and open composition; Tailwind CSS implements theme utilities; Magic UI supplies optional components and motion for suitable application and presentation surfaces. In the Qingshan Lake preset, lake-landscape and contemporary Chinese visual cues form the brand layer. The rules below translate that preset into Alias tokens, layout rhythm, and responsive behavior; other brands derive their own visual layer.
+In the Qingshan Lake preset, lake-landscape and contemporary Chinese cues form the brand layer. The rules below translate that preset into Alias tokens, layout rhythm, and responsive behavior. Other brands derive their own visual layer.
 
 ## Reference architecture for the current stack
 
@@ -15,7 +19,7 @@ Ant Design informs token derivation, component states, hierarchy, and density. M
 | Alias | `background`, `surface`, `text`, `primary`, `focus`, `success`, `warning`, `error` | CSS variables consumed by Tailwind `@theme`; stored as `semantic` for compatibility |
 | Component | Button, Input, Card, Table, Dialog, Sidebar, Empty, Toast and state variants | `components/ui`, `cva` variants and composable slots |
 
-The project composes a reference-system matrix: Ant Design informs token derivation and enterprise density, Material 3 informs semantic roles and state layers, Radix Primitives informs accessible behavior, shadcn/ui and Tailwind CSS 4 own open implementation, and Magic UI supplies optional components and motion where the workflow supports them. These roles must stay visible in source so an AI or engineer can change one layer without hunting through generated CSS.
+Keep the mapping from primitive values to component states visible in source. Check that page layouts and third-party components use the same semantic roles when the theme changes.
 
 ## Design language and appearance axes
 
@@ -59,12 +63,14 @@ Style and mood are separate peer-level creative descriptors layered above these 
 | --- | --- | --- |
 | Token derivation and component tokens | Ant Design + Material 3 | Keep `Seed → Map → Alias → Component` with semantic roles; do not style directly from scenic names |
 | Semantic roles, state layers, and tonal surfaces | Material 3 | Make selected, hover, pressed, disabled, and focus states explicit and composable |
-| Keyboard, focus, overlay, and WAI-ARIA behavior | Radix Primitives | Preserve primitive behavior and accessible names before adding brand styling |
-| Source ownership and composition | shadcn/ui | Keep primitives open in `components/ui`; use `cn` and `cva` for variants |
+| Keyboard, focus, overlay, and WAI-ARIA behavior | Project primitives such as Radix or Base UI | Preserve primitive behavior and accessible names before adding brand styling |
+| Source ownership and composition | shadcn/ui | Use the local UI path configured in `components.json` and the project's variant conventions |
 | Complete hand-drawn component baseline | Looseleaf | Replace the full shadcn/ui baseline through the umbrella registry; keep APIs and local source ownership |
 | Token-to-utility implementation | Tailwind CSS 4 | Use `@theme` namespaces and semantic utilities; document measured exceptions |
-| Middle/back office component baseline | shadcn/ui CLI | Install the full available component set, then validate inventory, token mapping and interaction states |
-| Task-specific components and emphasis motion | Magic UI + React Bits | Select suitable admin or display components from their registries; map tokens and verify states, dependencies, licensing, and reduced-motion fallback |
+| New Joyally React Web baseline | shadcn/ui CLI | Verify the complete inventory, token mapping and interaction states |
+| AI interaction patterns | shadcn/ui AI Elements | Compose local controls and bind them to real message, source and tool events |
+| Transitions and gestures | Built-in behavior, CSS, optional Motion | Choose the simplest implementation that preserves feedback through interruptions and reduced motion |
+| Visual and interaction references | Magic UI, Lucian UX/UI, React Bits and other examples | Borrow a useful detail or design an original solution. Check licensing, dependencies and behavior when adopting source code |
 | Brand and cultural expression | Joyally Design | For the Qingshan Lake preset, apply lake-landscape and contemporary Chinese cues through Alias tokens and bounded artwork; other themes use their own references |
 
 These references are complementary. Do not merge their APIs into a new abstraction layer or install a library only to imitate its look.
@@ -180,7 +186,7 @@ Use semantic HTML without allowing browser defaults to destabilize compact layou
 ### Tailwind and shadcn rules
 
 1. Put shared semantic variables in the global theme and expose them through `@theme`; use utilities such as `bg-background`, `text-foreground`, `ring-ring`, and `border-border` at call sites.
-2. Keep reusable primitives in `components/ui`. Prefer `cva` for finite variants and `cn` for safe composition; do not encode business terms in a base primitive.
+2. Keep reusable primitives in the project's configured UI directory. Prefer `cva` for finite variants and `cn` for safe composition. Keep business terms in the application layer.
 3. A component may accept `className` and slots, but its default state, focus ring, disabled state, and size must remain correct without page-specific overrides.
 4. Use component tokens for local density or geometry changes. Do not fork a global semantic token to fix one page.
 5. Arbitrary Tailwind values are reserved for measured one-off geometry, imported media, or a documented visual exception; repeated values graduate into tokens.
@@ -189,7 +195,7 @@ Use semantic HTML without allowing browser defaults to destabilize compact layou
 
 ### Magic UI component rules
 
-1. Pair shadcn/ui with a rendered Magic UI component in the representative admin workflow. Choose a component that serves the task, for example an activity list, metric, file or code view, or focused action. Presentation surfaces can use Magic UI where appropriate. Use the [component workflow](component-workflow.md) to assess visual fit and behavior. Map color, typography, spacing, states, and focus treatment to project tokens, and verify keyboard operation, feedback, and recovery.
+1. When adopting a Magic UI component, follow the [component workflow](component-workflow.md). Map color, typography, spacing, states, and focus treatment to project tokens. Verify keyboard operation, feedback, and recovery in a representative task.
 2. Restrict shine/beam/shimmer/aurora effects to primary emphasis or an intentional brand moment; never animate every card, table row, sidebar item, or status badge.
 3. Keep the effect outside the content reading surface so text and evidence remain opaque and stable.
 4. Provide `prefers-reduced-motion`, `prefers-reduced-transparency`, and low-power fallbacks. The component must still communicate its state when animation is removed.

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 const skillDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const commands = {
   apps: 'apps.mjs',
+  layers: 'ui-layers.mjs',
   themes: 'project-themes.py',
   explore: 'build_explorer.py',
   shoot: 'shoot.mjs',
@@ -32,6 +33,7 @@ Usage: node scripts/design-engine.mjs <command> [arguments]
 Plan an interface from the application catalog:
   apps [type|slug] [--mode new|redesign|review] [--json]
   node scripts/design-engine.mjs apps dispatch --mode review
+  layers [order|answer|landing] [--json]  Inspect UI responsibilities and examples
 
 Create a first editable report (choose a new output directory):
   node scripts/design-engine.mjs report my-report --title "Weekly review"

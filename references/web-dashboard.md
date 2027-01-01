@@ -15,7 +15,7 @@ For a new admin or workspace project using Joyally Design, use Next.js App Route
 
 ## Joyally Design application
 
-- For an admin system built or redesigned under Joyally Design, pair shadcn/ui operational components with a Magic UI component rendered in the representative workflow. Use Magic UI where it supports a task such as reading metrics, scanning activity, or confirming an action. Follow the [component workflow](component-workflow.md) and verify keyboard, state, and reduced-motion behavior.
+- Follow the [UI layers](ui-layers.md) and [component workflow](component-workflow.md). Reuse the project's controls. New Joyally React dashboards default to shadcn/ui with AI Elements patterns for agent tasks. Magic UI and Lucian are optional design references. Verify the controls users actually operate, including keyboard access, state changes, and reduced motion.
 - Build the page from a clear canvas and readable surfaces. For a Joyally landscape theme, map its lake and cypress colors to semantic roles; other brands use their own palette.
 - Use CSS `backdrop-filter` only when content remains legible without it. Supply an opaque fallback.
 - Keep tables and long-form content more opaque than navigation or transient overlays.

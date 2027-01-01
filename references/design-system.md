@@ -1,6 +1,6 @@
 # Joyally Design: design system and bundled preset
 
-Joyally Design supplies a cross-platform method for hierarchy, semantic tokens, component behavior, and evidence-rich reports. Chinese-inspired, landscape, fashion-led, [space-inspired](space.md), and [hand-drawn](hand-drawn.md) aesthetics may coexist or be combined for a product. The documented [landscape direction](visual-language.md) includes Qingshan Lake, West Lake, Suzhou Gardens, Lingering Garden, Maldives, and [Alpine Snow Mountains](alpine-snow-mountains.md) as equal scene themes. The bundled [tokens](../assets/joyally-design.tokens.json) and HTML theme currently implement a Qingshan Lake preset; other themes and directions need their own mapping while retaining semantic roles and validation. Another brand may provide its own token values and theme. shadcn/ui is the React Web main component system; Ant Design, Material 3, Radix Primitives, Tailwind CSS, Looseleaf and Magic UI each contribute a bounded implementation strength.
+Joyally Design supplies a cross-platform method for hierarchy, semantic tokens, component behavior, and evidence-rich reports. Chinese-inspired, landscape, fashion-led, [space-inspired](space.md), and [hand-drawn](hand-drawn.md) aesthetics may coexist or be combined for a product. The documented [landscape direction](visual-language.md) includes Qingshan Lake, West Lake, Suzhou Gardens, Lingering Garden, Maldives, and [Alpine Snow Mountains](alpine-snow-mountains.md) as equal scene themes. The bundled [tokens](../assets/joyally-design.tokens.json) and HTML theme currently implement a Qingshan Lake preset; other themes and directions need their own mapping while retaining semantic roles and validation. Another brand may provide its own token values and theme. The [UI layers guide](ui-layers.md) explains how to apply these decisions when composing pages and choosing implementation tools.
 
 ## Design character
 
@@ -50,21 +50,23 @@ For the bundled lake-landscape preset, the mood / 意境 is a quiet, youthful se
 
 ## Reference system matrix
 
-Joyally Design uses a multi-reference approach. Each reference system contributes a bounded capability; none is treated as the complete brand or as a reason to add another visual theme.
+Start with the product's existing conventions. Map each reference to a specific decision. A new Joyally React Web project uses the [React baseline](react-design-system.md), while native apps and extensions follow their platform guides.
 
 | Reference | Adopted responsibility | Joyally Design translation |
 | --- | --- | --- |
 | Ant Design | Token derivation, component tokens, enterprise information density, feedback states | `Seed → Map → Alias → Component`, compact workbench defaults |
 | Material 3 | Semantic roles, tonal surface relationships, state layers, motion and accessibility | Clear state layers and appropriate tonal contrast on the chosen surfaces |
-| Radix Primitives | Keyboard behavior, focus management, WAI-ARIA patterns, overlay logic | Shared primitives must remain operable before styling is applied |
-| shadcn/ui | Open component source, composition, predictable local APIs | Components stay editable in `components/ui` and use explicit variants |
+| Project primitives such as Radix or Base UI | Keyboard behavior, focus management, WAI-ARIA patterns, overlay logic | Shared primitives must remain operable before styling is applied |
+| shadcn/ui | Editable React Web component source and local composition | Respect the project's configured component paths and variants |
+| [AI Elements](https://ui.shadcn.com/docs/ai-elements) | AI interface patterns composed from shadcn/ui | Use where relevant and connect messages, citations and tool states to actual events |
 | Looseleaf | Complete hand-drawn shadcn/ui-compatible component set | The hand-drawn theme uses its umbrella registry for the whole React Web baseline, not as isolated ornament |
 | Tailwind CSS | Theme variables and utility composition | Alias tokens exposed through `@theme`; utilities express layout |
-| Magic UI | 借鉴 shadcn/ui 的 React 组件集合，可用于官网与中后台的合适场景 | 通过 shadcn CLI 从 Magic UI registry 按需安装，映射项目 tokens 并验收操作状态；动效保持可降级 |
-| React Bits | React 动画组件、文字效果、背景与微交互 | 在目标应用中按组件选用并映射 tokens；核对许可、依赖、性能与减少动态效果状态 |
-| Joyally Design | Own visual identity and cultural expression | Choose or combine aesthetic directions for Joyally-branded surfaces; derive another product's visual values from its brand |
+| CSS and optional Motion | Transitions, gestures and continuity | Start with built-in behavior. Preserve feedback when motion is reduced or interrupted |
+| Magic UI, Lucian UX/UI, React Bits and other references | Layout ideas, visual details, interactions and effects | Adapt useful ideas to project components. Review dependencies, licensing and performance before using external code |
+| Joyally Design and the target project | Visual identity, states and accessibility | Derive the design rules from the product's brand and user needs |
+| Page composition | Information order, responsive layout and task flow | Let the model design original interactions within product constraints and verify them with representative content |
 
-This matrix is a division of responsibilities, not a request to install every library. The project should keep one semantic token vocabulary and one component contract while borrowing proven solutions where each reference is strongest.
+External UI examples are optional. A page can use existing components alone. Apply the same semantic tokens and behavior checks to reused, adapted and original work.
 
 ## Contemporary Chinese expression in the bundled preset
 

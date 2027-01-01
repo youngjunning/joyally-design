@@ -21,7 +21,7 @@ export default function UiResourcesPage() {
   }));
 
   return <main id="main" className="jyd-doc-page jyd-ui-resources-page"><div className="jyd-wrap">
-    <div className="jyd-page-head"><span className="jyd-overline">UI RESOURCES / 设计资源</span><h1>让来源可回查，<br /><em>让组件按需使用。</em></h1><p>浏览 {resources.length} 条组件、交互和设计方法资源，前往原作者页面查看示例与使用条件。</p></div>
+    <div className="jyd-page-head"><span className="jyd-overline">UI RESOURCES / 设计资源</span><h1>让来源可回查，<br /><em>让组件按需使用。</em></h1><p>浏览 {resources.length} 条组件、交互和设计方法资源，前往原作者页面查看示例与使用条件。<Link href="/ui-layers">怎样把参考用到项目里</Link></p></div>
     <nav className="jyd-ui-jumps" aria-label="资源分类">
       {sections.map(group => <a key={group.anchor} href={`#${group.anchor}`}>{group.title} <span>{group.ids.length}</span></a>)}
       <Link href="/fonts/">字体样张 →</Link>

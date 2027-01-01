@@ -13,7 +13,8 @@ export default function Guide(){
     <header className="studio-title"><h1>安装与使用</h1><p>把设计任务交给 Codex 等支持 Skill 的编程助手。在一个项目中试用，再换成自己的需求。</p></header>
     <section className="manual" id="install"><h2>01　安装 Skill</h2>
       <div><p>在装有 Node.js 和 npm 的终端运行下面的命令，选择你使用的编程助手。安装后重新打开会话，输入 <code>$joyally-design</code> 确认可以找到它。</p><Install/>
-        <p>已包含 shadcn/ui、Magic UI 和 Motion 官方指南。运行时依赖按项目安装。Motion 在线服务需另外配置。</p></div>
+        <p>已包含 shadcn/ui、Magic UI 和 Motion 官方指南。运行时依赖按项目安装。Motion 在线服务需另外配置。</p>
+        <Link href="/ui-layers">看示例，区分组件基础与设计参考</Link></div>
     </section>
     <section className="manual" id="tasks"><h2>02　写一个任务</h2><p>选择参考应用，或在需求框中写下自己的场景。复制提示词到编程助手的项目会话。</p></section>
     <TaskBuilder/>

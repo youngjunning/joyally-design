@@ -4,6 +4,10 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 
 先按 [Skill 入口](../SKILL.md)确定工作方式与交付物。只需核对具体工具时可直接查下表。多领域任务再读[完整设计流程](../DESIGN_PROCESS.md)和[融合方法](fused-method.md)。
 
+## 按职责选 UI
+
+选组件、借鉴动效、设计 Agent 界面或评审技术选型时，先看 [UI 技术与设计分层](ui-layers.md)。运行 `node scripts/design-engine.mjs layers` 查看六项职责，追加 `order`、`answer` 或 `landing` 查看示例。`--json` 输出与官网共用的[分层数据](../assets/ui-layers.json)。
+
 ## 按应用查任务
 
 在 Skill 根目录运行 `node scripts/design-engine.mjs apps`。类型用 `app`、`landing`、`desktop`、`extension` 或 `enterprise`。选一个应用，例如 `apps folio --mode redesign`，即可取得任务、关键交互、指南路径和成品链接。工作方式为 `new`、`redesign` 或 `review`。加 `--json` 供其他工具读取。

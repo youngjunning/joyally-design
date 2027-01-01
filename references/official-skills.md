@@ -1,10 +1,11 @@
 # Web 任务如何使用内置官方 Skill
 
-先按项目现有组件和[反馈与动效场景](feedback-and-motion.md)决定用户需要看到什么，再按本次实现读取对应的原版文件。只读评审只核对相关规则。以下路径相对于本文件，原版文档中的相对路径以该文档所在目录为准。
+先按 [UI 技术与设计分层](ui-layers.md)和[反馈与动效场景](feedback-and-motion.md)确定所需行为，再按实际选用的技术读取指南。仅参考案例时可直接用项目组件实现，无需安装案例依赖。只读评审只核对相关规则。以下路径相对于本文件，原版文档中的相对路径以该文档所在目录为准。
 
 | 任务 | 读取顺序 |
 | --- | --- |
 | shadcn/ui 的组件选型、组合、表单、弹层、通知或主题 | [shadcn](../vendor/shadcn/SKILL.md)，核对目标项目的 `components.json`、基础库和本地变体。按需读 [Base 与 Radix 差异](../vendor/shadcn/rules/base-vs-radix.md)、[表单规则](../vendor/shadcn/rules/forms.md)或 [CLI](../vendor/shadcn/cli.md) |
+| 组合 Agent 界面 | 按上行核对 shadcn/ui 基础，参照 [AI Elements](https://ui.shadcn.com/docs/ai-elements) 的组合模式和项目已有实现，检查消息、引用、工具状态与业务数据的对应关系 |
 | 添加、定制或排查 Magic UI 组件 | [Magic UI](../vendor/magic-ui/SKILL.md)，再查[组件](../vendor/magic-ui/references/components.md)或[组合示例](../vendor/magic-ui/references/recipes.md)。已有通知系统继续负责队列、播报和关闭 |
 | 动效选型、过渡、列表重排、手势和减弱动效 | [Motion 动画指南](../vendor/motion/animate/SKILL.md) → [CSS 或 Motion](../vendor/motion/animate/css-or-motion.md) → 相关平台规则，如 [React](../vendor/motion/animate/react.md) |
 | 显式调用 Motion 或查询在线能力 | [Motion 官方入口](../vendor/motion/SKILL.md)使用 Motion MCP。未连接时说明限制，使用本地动画指南。服务端专属能力、Motion+ 内容和凭证不随包分发 |

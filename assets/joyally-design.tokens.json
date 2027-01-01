@@ -60,7 +60,7 @@
     "cssVariableStrategy": "semantic",
     "utilityFramework": "tailwind-css-4",
     "primitiveStrategy": "shadcn-open-code",
-    "motionEnhancement": "magic-ui-progressive"
+    "motionEnhancement": "css-or-motion-as-needed"
   },
   "colorSystem": {
     "authoringSpace": "oklch-preferred-with-srgb-fallback",

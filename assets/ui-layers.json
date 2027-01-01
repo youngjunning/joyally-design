@@ -1,0 +1,45 @@
+{
+  "layers": [
+    { "id": "base", "label": "基础组件", "basis": "shadcn/ui", "rule": "复用项目的控件与可访问行为。新建 Joyally React Web 默认使用 shadcn/ui。", "href": "/components" },
+    { "id": "ai", "label": "AI 组件", "basis": "AI Elements", "rule": "按真实数据组合消息、来源和工具状态。常规页面可以跳过这一项。", "href": "/ai-elements" },
+    { "id": "motion", "label": "交互与动效", "basis": "CSS、Motion", "rule": "先让操作结果可见，再决定直接更新、简单过渡或复杂联动。", "href": "/motion" },
+    { "id": "sources", "label": "UI 设计来源", "basis": "Lucian、Magic UI 等", "rule": "按任务借鉴布局与交互。参考案例无需安装，采用源码时核对许可和依赖。", "href": "/resources" },
+    { "id": "system", "label": "设计规范", "basis": "目标产品的设计系统", "rule": "将不同来源的设计映射到项目的语义色、字体、间距、圆角和状态。", "href": "/foundations" },
+    { "id": "page", "label": "页面设计", "basis": "模型自主创作", "rule": "按真实任务决定构图、内容主次、响应式布局和业务交互。", "href": "/apps" }
+  ],
+  "examples": [
+    {
+      "id": "order", "label": "订单发货", "goal": "发货后，还能在原行核对结果吗？",
+      "decisions": {
+        "base": "表格内保留订单号、状态和当前可执行的操作。",
+        "ai": "订单状态来自业务记录，无需对话或生成摘要。",
+        "motion": "直接更新原行。用户无需等动画结束就能继续核对。",
+        "sources": "可参考 Magic UI 活动列表的时间顺序，单条记录只需原位反馈。",
+        "system": "用文字和图标区分待发货与已发货，避免只靠颜色。",
+        "page": "状态紧邻操作。发货后在同一位置提供撤销入口。"
+      }
+    },
+    {
+      "id": "answer", "label": "AI 问答", "goal": "读者如何核实回答里的一个数字？",
+      "decisions": {
+        "base": "用已有展开控件显示原文，键盘和触屏都能打开。",
+        "ai": "参考 Message 和 Sources 组合。每条引用绑定真实来源片段。",
+        "motion": "原位展开证据，保持问题与结论可见。",
+        "sources": "借鉴 Lucian 的引用预览，保留可点击的来源名称。",
+        "system": "引用沿用链接色，原文和回答有清晰的文字标记。",
+        "page": "先给出可核对的结论，紧接着让读者按需查证。"
+      }
+    },
+    {
+      "id": "landing", "label": "产品首页", "goal": "访客能否快速选出适合自己的路线？",
+      "decisions": {
+        "base": "复用单选控件切换路线，展示对应行程。",
+        "ai": "路线资料固定，直接呈现，省去多轮提问。",
+        "motion": "焦点和选中态即时生效。减少动态效果时保留完整信息。",
+        "sources": "参考 Lucian 分段选择的反馈方式，路线图形根据内容原创。",
+        "system": "沿用产品强调色，距离、时长和难度保持同一阅读顺序。",
+        "page": "先让访客选择路线，再把风景、时间和体力要求放在一起比较。"
+      }
+    }
+  ]
+}

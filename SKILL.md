@@ -38,7 +38,8 @@ metadata:
 
 - 涉及项目界面，先运行 `node <本 Skill 目录>/scripts/design-engine.mjs themes <项目根目录>`。按[项目主题](references/project-themes.md)核对默认值、作用区域和现有差异。共享控件逐主题验收，改公共主题反查消费者。青山湖 Web 用[公共材质](assets/qingshan-lake.css)。
 - 新建或重排时用[网格](references/grid-systems.md)和[排版](references/typography.md)确定主次、阅读顺序、回退字体与换行。用[视觉检查](references/anti-ai-taste.md)去掉无职责的装饰。整套主题另用 `joyally-theme`，[手绘主题](references/hand-drawn.md)按选定需求启用。
-- React Web 按[组件工作流](references/component-workflow.md)先复用项目组件。涉及 shadcn/ui、Magic UI 或 Motion 时按[官方 Skill 索引](references/official-skills.md)读取内置原文，保留项目版本与变体。新建或改造 Web 后台（含交互 Demo）组合使用 shadcn/ui 和 Magic UI，前者承担布局与操作，后者在代表流程中实际呈现信息或反馈。
+- 按 [UI 技术与设计分层](references/ui-layers.md)分开决定组件基础、AI 组合、动效实现、设计来源、产品规范与页面创作。Joyally React Web 默认以 shadcn/ui 为基础，AI 界面按需组合 AI Elements。已有项目先复用现行组件。CSS、Motion 按交互需要选择。
+- Lucian、Magic UI 等提供可选参考。允许模型自主构图和原创业务交互，遵循目标项目的主题与行为约定。参考案例不要求安装或渲染该库。实际采用源码时再按[组件工作流](references/component-workflow.md)和[官方 Skill 索引](references/official-skills.md)核对实现。
 
 ## 4. 设计反馈
 
