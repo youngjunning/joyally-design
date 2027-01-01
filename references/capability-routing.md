@@ -31,7 +31,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 
 | 任务 | 领域入口 | Joyally 接法 |
 | --- | --- | --- |
-| 落地页（品牌介绍、产品发布、转化） | [落地页专项指南](web-landing-page.md)按材料选构图、整页节奏与动效。品牌故事可选[场景叙事型 Hero](scenic-narrative-hero.md) | 保留已定品牌与主张；以页面内容决定首屏骨架和叙事 |
+| 落地页（品牌介绍、产品发布、转化） | [落地页专项指南](web-landing-page.md)按材料选构图、整页节奏与动效。[场景叙事型 Hero](scenic-narrative-hero.md) 交 joyally-illust 主导 | 保留品牌与主张，整页核对首屏衔接和主行动去向 |
 | Web 管理后台、运营控制台 | [后台工作台](admin-workspace.md) | 先从代表任务确定框架、组件、范围、页面及访问状态，默认检查[动效与反馈选型](admin-workspace.md#动效与反馈选型)。复杂数据和交互按指南分流 |
 | SaaS 产品工作区、编辑器 | `direction-workspace.md` | 以对象、判断字段、动作与反馈组织工作区；复杂报表读 `workspace-data.md`，复杂高频操作读 `workspace-interaction.md` |
 | 画廊、商店、信息流、文档站 | `direction-content.md` | 先让可浏览对象成为主角；需要策展容器或卡片时读 `staging-containers.md`、`cards.md` |
