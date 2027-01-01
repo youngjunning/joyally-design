@@ -2,9 +2,9 @@ import CopyBlock from './copy-block';
 import './system-map-examples.css';
 
 const prompts = {
-  mindmap: '$joyally-charts 请用「团队任务平台」这组虚构材料制作思维导图：产品入口有 Web 工作台和移动端；业务能力有任务创建、分派、处理；技术支撑有 API、数据库、对象存储；交付与观测有发布和日志。主分支保持同一层级，交付可编辑的 Markmap Markdown 和可折叠 HTML。',
-  layered: '$joyally-charts 请把虚构的团队任务平台画成分层架构图：入口层放 Web 工作台和移动端，能力层放任务创建与处理，服务层放 API，数据层放数据库与对象存储；身份和日志作为横向支撑。按职责分层，交付可编辑 HTML，不用上下位置暗示每个节点直接调用。',
-  relationships: '$joyally-charts 请把虚构的团队任务平台画成系统架构关系图。只画已给出的关系：Web 工作台向 API 发请求；API 读写数据库、上传文件到对象存储、写日志到日志平台。每条线标注方向与动作，交付 architecture 类型的 JSON 源文件和可缩放 HTML。',
+  mindmap: '$joyally-diagrams 请用「团队任务平台」这组虚构材料制作思维导图：产品入口有 Web 工作台和移动端；业务能力有任务创建、分派、处理；技术支撑有 API、数据库、对象存储；交付与观测有发布和日志。主分支保持同一层级，交付可编辑的 Markmap Markdown 和可折叠 HTML。',
+  layered: '$joyally-diagrams 请把虚构的团队任务平台画成分层架构图：入口层放 Web 工作台和移动端，能力层放任务创建与处理，服务层放 API，数据层放数据库与对象存储；身份和日志作为横向支撑。按职责分层，交付可编辑 HTML，不用上下位置暗示每个节点直接调用。',
+  relationships: '$joyally-diagrams 请把虚构的团队任务平台画成系统架构关系图。只画已给出的关系：Web 工作台向 API 发请求；API 读写数据库、上传文件到对象存储、写日志到日志平台。每条线标注方向与动作，交付 architecture 类型的 JSON 源文件和可缩放 HTML。',
 } as const;
 
 export default function SystemMapExamples() {

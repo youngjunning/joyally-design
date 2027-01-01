@@ -8,6 +8,10 @@ Private product artwork, deployment adapters and historical installation or acce
 
 Reference photographs under `assets/references/` retain their original authors' rights and licenses; each location's README records sources and use conditions. The [Qingshan Lake album](assets/references/qingshan-lake/README.md) contains 32 photographs, including 3 from Wikimedia Commons, 10 from Unsplash and 19 from iNaturalist. The iNaturalist photographs are available for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). All photographs are excluded from Joyally Design's PolyForm license. See the album credits for the individual authors, sources and license terms.
 
+## Theme creation
+
+[Theme creation](references/theme-creation.md) incorporates the [original guide](https://github.com/youngjunning/joyally-skills/blob/v6.1.1/skills/design/joyally-theme/SKILL.md) from Joyally Skills. The guide retains its [MIT license and copyright notice](legal/theme-creation/LICENSE).
+
 ## Official design skills
 
 The [lock file](upstream.lock.json) records exact source revisions and path mappings. These snapshots retain their upstream licenses and are excluded from Joyally Design's PolyForm terms.

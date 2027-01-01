@@ -1,6 +1,6 @@
 ---
 name: joyally-design
-description: 设计、新建、精修、重做或评审移动 App、落地页、桌面应用、Chrome 扩展与企业中后台。支持 Web、macOS、iOS、Android 和 React Native。按场景选择组件、通知、反馈和动效，核验主题与可访问性。也可将材料排成 HTML 报告、演示稿和分享卡片。
+description: 设计、新建、精修、重做或评审移动 App、落地页、桌面应用、Chrome 扩展与企业中后台。支持 Web、macOS、iOS、Android 和 React Native。按场景选择组件、通知、反馈和动效，创建或重做整套视觉主题，核验语义色、组件状态与可访问性。也可将材料排成 HTML 报告、演示稿和分享卡片。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -37,7 +37,7 @@ metadata:
 ## 3. 组织视觉
 
 - 涉及项目界面，先运行 `node <本 Skill 目录>/scripts/design-engine.mjs themes <项目根目录>`。按[项目主题](references/project-themes.md)核对默认值、作用区域和现有差异。共享控件逐主题验收，改公共主题反查消费者。青山湖 Web 用[公共材质](assets/qingshan-lake.css)。
-- 新建或重排时用[网格](references/grid-systems.md)和[排版](references/typography.md)确定主次、阅读顺序、回退字体与换行。用[视觉检查](references/anti-ai-taste.md)去掉无职责的装饰。整套主题另用 `joyally-theme`，[手绘主题](references/hand-drawn.md)按选定需求启用。
+- 新建或重排时用[网格](references/grid-systems.md)和[排版](references/typography.md)确定主次、阅读顺序、回退字体与换行。用[视觉检查](references/anti-ai-taste.md)去掉无职责的装饰。整套主题按[主题制作](references/theme-creation.md)对照同一任务下的布局、组件与语义色，[手绘主题](references/hand-drawn.md)按选定需求启用。
 - 用 [UI 设计十一层](references/ui-layers.md)划分职责。基础组件层、AI 组件层与交互与动效层决定如何操作。设计来源层、设计规范层和页面设计层确定依据与布局。业务交互模式层明确流程和风险，反馈与状态层安排等待、结果和恢复，视觉表现层负责插画与场景叙事。平台适配层核对宿主约束，设计验收层串起证据。只展开相关层。
 - 新建 Joyally React Web 默认用 shadcn/ui，按需组合 AI Elements。过渡按需用 CSS 或 Motion。解决确认、通知、加载或主题串色问题时查[职责与验收对照](references/ui-layers.md#常见问题怎么分层)。
 - Lucian、Magic UI 等提供可选参考。允许模型自主构图和原创业务交互，遵循目标项目的主题与行为约定。参考案例不要求安装或渲染该库。实际采用源码时再按[组件工作流](references/component-workflow.md)和[官方 Skill 索引](references/official-skills.md)核对实现。
@@ -48,7 +48,7 @@ metadata:
 
 遇到异步内容，默认检查[加载与切页](references/feedback-and-motion.md#加载与切页)。区分页面首次进入、站内跳转、局部加载、后台刷新与操作提交。保留还可用的导航和内容，按最终布局预留空间，核对快速完成、慢网和中途改道时的真实画面。
 
-过渡需要解释状态变化。按[动效](references/motion.md)检查快速重复、中断、反向与减少动态效果。手机手势按[交互配方](references/app-interactions.md)写状态与时间线。Web 控件保留[一层键盘焦点](references/interaction-and-state.md#单层焦点指示)。
+过渡需要解释状态变化。按[动效](references/motion.md)检查快速重复、中断、反向与减少动态效果。复杂惯性、物体运动或循环衔接需要专项调试时，可请 `joyally-motion` 协作。手机手势按[交互配方](references/app-interactions.md)写状态与时间线。Web 控件保留[一层键盘焦点](references/interaction-and-state.md#单层焦点指示)。
 
 检查搜索列表、菜单和侧栏中[选中态的重复强调](references/anti-ai-taste.md#选中态的重复强调)。当前项已清晰可辨时，去掉多余的侧条、局部描边和装饰性阴影，优先检查沿大圆角弯曲的单侧描边。单选菜单用底色和字重标明当前项，移除默认对号和占位，保留选中语义。
 

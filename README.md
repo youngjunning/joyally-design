@@ -18,6 +18,10 @@ npx skills add youngjunning/joyally-design -g
 
 **3. 验证操作。** 打开一条路线，收藏，刷新后在收藏夹里找回，再取消收藏。也可以直接体验[山径](https://joyally-design.youngjunning.com/apps/ridge/)。
 
+## 创建或改造主题
+
+直接使用 `$joyally-design`。例如「保留订单数据和操作流程，为订单列表设计一套新主题，对比同一视口下的布局、按钮状态与语义色」。[主题制作](references/theme-creation.md)和[项目主题一致性](references/project-themes.md)随 Design 安装。只调整局部颜色时，检查相应组件和已有主题即可。
+
 ## UI 设计十一层
 
 [官网逐层体验](https://joyally-design.youngjunning.com/ui-layers/)基础组件、AI 组件、交互与动效、设计来源、设计规范和页面设计。继续操作高风险确认、失败恢复与湖畔场景，了解业务交互模式、反馈与状态、视觉表现、设计验收和平台适配。每层都有判断依据、产出和验收方法。

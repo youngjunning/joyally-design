@@ -116,7 +116,7 @@ const examples = [
     id: 'mindmap',
     category: '思维导图',
     title: '先用脑图盘点系统范围',
-    prompt: '$joyally-charts 请把团队任务平台的产品入口、业务能力、技术支撑与交付观测整理为思维导图。保持分支层级一致，交付可编辑的 Markmap Markdown 与可折叠 HTML；分类线不表示调用关系。',
+    prompt: '$joyally-diagrams 请把团队任务平台的产品入口、业务能力、技术支撑与交付观测整理为思维导图。保持分支层级一致，交付可编辑的 Markmap Markdown 与可折叠 HTML；分类线不表示调用关系。',
     output: '可编辑脑图和可折叠页面。',
     href: '#system-map-examples',
     link: '比较三种系统图',
@@ -125,7 +125,7 @@ const examples = [
     id: 'layered',
     category: '分层架构图',
     title: '按职责画出系统分层',
-    prompt: '$joyally-charts 请把团队任务平台画成分层架构图：入口、业务能力、服务、数据四层，身份与日志作为横向支撑。标清每层职责，交付可编辑 HTML 与静态导出；不要把上下排列误写成直接调用。',
+    prompt: '$joyally-diagrams 请把团队任务平台画成分层架构图：入口、业务能力、服务、数据四层，身份与日志作为横向支撑。标清每层职责，交付可编辑 HTML 与静态导出；不要把上下排列误写成直接调用。',
     output: '可编辑分层图和静态导出。',
     href: '#system-map-examples',
     link: '查看分层图示例',
@@ -134,7 +134,7 @@ const examples = [
     id: 'relationships',
     category: '关系架构图',
     title: '画清系统之间的真实连接',
-    prompt: '$joyally-charts 请把 Web 工作台、API、数据库、对象存储与日志平台做成关系架构图。只画已确认的请求、读写、上传和日志关系，每条线标方向与动作，交付 architecture JSON 源文件和可缩放 HTML。',
+    prompt: '$joyally-diagrams 请把 Web 工作台、API、数据库、对象存储与日志平台做成关系架构图。只画已确认的请求、读写、上传和日志关系，每条线标方向与动作，交付 architecture JSON 源文件和可缩放 HTML。',
     output: '可编辑关系定义和可缩放架构图。',
     href: '#system-map-examples',
     link: '查看关系图示例',
@@ -143,7 +143,7 @@ const examples = [
     id: 'diagram',
     category: '交互图表',
     title: '把流程做成可交互图表',
-    prompt: '$joyally-charts 把工具调用流程做成可缩放的交互流程图。用户提出请求，Agent 规划并选择工具，再通过审批决定执行或返回修改。区分主路径和审批未通过的分支，交付 JSON 源文件与可独立打开的 HTML。',
+    prompt: '$joyally-diagrams 把工具调用流程做成可缩放的交互流程图。用户提出请求，Agent 规划并选择工具，再通过审批决定执行或返回修改。区分主路径和审批未通过的分支，交付 JSON 源文件与可独立打开的 HTML。',
     output: '可编辑的流程定义、交互图表和校验结果。',
     href: '#diagram',
     link: '查看流程图制作要求',
@@ -163,7 +163,7 @@ const artifacts = [
     id: 'diagram',
     title: '交互流程图',
     headline: '把 Agent 的执行路径摊开看',
-    command: '$joyally-charts 把请求、审批与执行画成可交互的工具调用流程图，保留语义源文件并验证跳转。',
+    command: '$joyally-diagrams 把请求、审批与执行画成可交互的工具调用流程图，保留语义源文件并验证跳转。',
     description: '打开成品，缩放画布、聚焦节点、查看执行路径；再复制任务制作自己的版本。',
     alt: '工具调用流程图的实际页面，展示用户请求、规划、审批和工具执行。',
   },
@@ -182,7 +182,7 @@ export default function ExamplesPage() {
         <TaskBuilder />
         <section className="jyd-example-install" aria-label="安装技能">
           <CopyBlock label="安装 Joyally Design" text="npx skills add youngjunning/joyally-design -g" />
-          <details><summary>制作思维导图、架构图或流程图时，安装 Joyally Charts</summary><CopyBlock label="安装 Joyally Charts" text="npx skills add youngjunning/joyally-skills --skill joyally-charts -g" /></details>
+          <details><summary>制作思维导图、架构图或流程图时，安装 Joyally Diagrams</summary><CopyBlock label="安装 Joyally Diagrams" text="npx skills add youngjunning/joyally-images --skill joyally-diagrams -g" /></details>
         </section>
 
         <section className="jyd-doc-section" aria-labelledby="example-tasks">

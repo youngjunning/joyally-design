@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -51,6 +52,15 @@ class ThemeChecks(unittest.TestCase):
         self.invoke("--record", status=2)
         self.assertIn("outdated shared stylesheet: qingshan-lake.css",
                       self.invoke("--check", status=1)["changes"])
+
+    def test_theme_creation_is_bundled_with_design(self):
+        skill = (BASE / "SKILL.md").read_text()
+        guide = BASE / "references/theme-creation.md"
+        self.assertIn("(references/theme-creation.md)", skill)
+        self.assertNotIn("`joyally-theme`", skill)
+        for path in re.findall(r"\]\(([^)]+)\)", guide.read_text()):
+            target = (guide.parent / path).resolve()
+            self.assertTrue(target.is_relative_to(BASE) and target.is_file(), path)
 
     def test_navigation_pack(self):
         import shutil
