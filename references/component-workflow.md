@@ -23,7 +23,13 @@
 
 ## 在使用入口验收
 
-在真实页面检查桌面、窄屏、键盘和减少动态效果。核对主题样式及默认、悬停、聚焦、禁用、加载、空态、失败与成功等适用状态。手绘主题另核对 registry 覆盖、同类控件外观和 seed 生成的 SVG 在 SSR 与 hydration 后的一致性。分别记录源码、构建、实际操作和结果回查，验证目录链接可读。展示站的[反馈示例](../website/app/%28site%29/components/component-previews.tsx)分别演示持续状态和两种短时通知。
+在真实页面检查桌面、窄屏、键盘和减少动态效果。核对主题样式及默认、悬停、聚焦、禁用、加载、空态、失败与成功等适用状态。手绘主题另核对 registry 覆盖、同类控件外观和 seed 生成的 SVG 在 SSR 与 hydration 后的一致性。分别记录源码、构建、实际操作和结果回查，验证目录链接可读。通知、持续状态与错误恢复见[反馈选型](feedback-and-motion.md)。
+
+## Joyally Design 组件展示
+
+[组件库](https://joyally-design.youngjunning.com/components/)展示具有独立用途的 Joyally 组合组件，提供真实预览、可复制源码与适配说明。基础控件和 AI 组合模式直接链接上游文档，项目仍可复用已有实现。
+
+工作台页头需要把标题、摘要和一幅插画放在同一构图内时，可使用 [ScenicBanner](../website/components/joyally/scenic-banner.tsx) 和[配套 CSS](../website/components/joyally/scenic-banner.module.css)。标题层级由 `heading` 指定。插画放进 `artwork`，文字、状态和可操作内容放在 `children`。保留标题背后的远景，局部提高文字对比度。默认显示浅边框，使用 `bordered={false}` 去掉外框。窄容器会将图像下移。
 
 实现后台页面前按[后台实现要求](admin-workspace.md#后台实现要求)确定共享组件、间距、表格列和窄屏策略，并按[控件选型](admin-workspace.md#控件选型)接入交互。交付验证见[后台实现审查](admin-workspace.md#后台实现审查)。
 

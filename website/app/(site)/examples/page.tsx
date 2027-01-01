@@ -64,8 +64,8 @@ const examples = [
     title: '把中后台表单改清楚',
     prompt: '$joyally-design 精修截图里的中后台项目设置表单。保留字段、保存逻辑和现有组件库。让主要操作更容易找到，并核对校验失败、提交中和提交成功三种状态。',
     output: '表单改动、状态说明和前后对比。发任务时可附截图或页面路径。',
-    href: '/components',
-    link: '体验中后台组件状态',
+    href: '/ui-layers',
+    link: '查看交互与反馈示例',
   },
   {
     id: 'component',
@@ -73,8 +73,8 @@ const examples = [
     title: '把一个复杂卡片做完整',
     prompt: '$joyally-design 精修项目列表中的任务卡片。让标题、负责人、截止时间和下一步操作有清楚层级，补齐默认、悬停、聚焦、选中、加载、错误与空状态；在真实列表密度中检查长标题和手机布局。',
     output: '可复用组件、完整状态和真实列表中的检查结果。',
-    href: '/components',
-    link: '查看组件与状态',
+    href: '/layouts',
+    link: '查看工作台布局',
   },
   {
     id: 'antiAi',

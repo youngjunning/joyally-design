@@ -81,11 +81,14 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
 .lake-windows { display: none; }
 .jyd-site[data-scene=sparse-grove] .poster-widget::before,
 .jyd-site[data-scene=sparse-grove] .poster-fan { display: none; }
-.jyd-site[data-scene=sparse-grove] .lake-windows {
+.jyd-site[data-scene=sparse-grove] .lake-windows,
+.jyd-site [data-lake-print] {
   --sky: #88b3a6; --haze: #e3e7bf; --light: #fff2ca; --orb: #ea8c52;
   --hill: #86a890; --bank: #648e79; --pool: #98c1a5; --deep: #23605a;
   --bark: #163f39; --pine: #24614d; --branch: #4a7961;
   --copper: #b45b32; --gold: #c29242; --hull: #cd4924;
+}
+.jyd-site[data-scene=sparse-grove] .lake-windows {
   display: grid;
   grid-template-columns: 274fr 372fr 274fr;
   gap: 2.083333%;
@@ -93,7 +96,8 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
   aspect-ratio: 960 / 600;
   position: relative;
 }
-.jyd-site[data-scene=sparse-grove][data-mode=dark] .lake-windows {
+.jyd-site[data-scene=sparse-grove][data-mode=dark] .lake-windows,
+.jyd-site[data-mode=dark] [data-lake-print] {
   --sky: #193640; --haze: #577f78; --light: #d6c49d; --orb: #fff2c6;
   --hill: #2d5055; --bank: #204342; --pool: #527e73; --deep: #0c2e32;
   --bark: #082722; --pine: #153a34; --branch: #335950;
@@ -224,46 +228,19 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
 .jyd-site[data-scene=sparse-grove] .jyd-principle-grid article:nth-child(3) { border-color: var(--lake-copper); }
 .jyd-site[data-scene=sparse-grove] .jyd-principle-grid article:nth-child(4) { border-color: var(--lake-fog); }
 .jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid article>span, .jyd-doc-end>span) { color: var(--lake-focus); }
-.jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid p, .jyd-catalog-items code, .jyd-appearance-control>span) { color: var(--lake-muted); }
+.jyd-site[data-scene=sparse-grove] .jyd-principle-grid p { color: var(--lake-muted); }
 .jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid h3, .jyd-doc-end h2) { color: var(--lake-ink); }
-.jyd-site[data-scene=sparse-grove] .jyd-gallery .jyd-library-catalog {
-  border: 0;
-  padding: 0;
-  background: none;
-}
-.jyd-site[data-scene=sparse-grove] .jyd-library-catalog .jyd-catalog-group {
-  background: var(--lake-panel);
-  border-color: var(--lake-rule);
-  border-radius: min(16px,var(--lake-corner));
-}
 .jyd-site[data-scene=sparse-grove] :is(.jyd-material-stage-number,.jyd-material-stage-caption,.jyd-material-theme-link b,
-  .jyd-catalog-items code,.jyd-themed-tokens .jyd-color-card span,.jyd-themed-tokens .jyd-color-card code) {
+  .jyd-themed-tokens .jyd-color-card span,.jyd-themed-tokens .jyd-color-card code) {
   font-size: 11px;
   letter-spacing: normal;
 }
 .jyd-site[data-scene=sparse-grove] .jyd-themed-tokens .jyd-color-card code { overflow-wrap: anywhere; white-space: normal; }
-.jyd-site[data-scene=sparse-grove] .jyd-gallery .jyd-catalog-items a { font-size: 13px; min-height: 38px; }
-.jyd-site[data-scene=sparse-grove] .jyd-catalog-items svg { flex: none; color: var(--lake-focus); }
-@media (min-width: 1280px) {
-  .jyd-site[data-scene=sparse-grove] .jyd-library-catalog {
-    display: grid;
-    grid-template-columns: minmax(160px, 17%) minmax(0,1fr);
-    align-items: start;
-    gap: 26px;
-  }
-  .jyd-site[data-scene=sparse-grove] .jyd-library-catalog-head {
-    position: sticky;
-    top: 100px;
-    flex-direction: column;
-  }
-}
 @media (max-width: 950px) {
   .jyd-site[data-scene=sparse-grove] .jyd-principle-grid { grid-template-columns: 1fr 1fr; }
-  .jyd-site[data-scene=sparse-grove] .jyd-library-catalog .jyd-catalog-grid { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 550px) {
-  .jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid, .jyd-gallery .jyd-catalog-items) { grid-template-columns: 1fr; }
-  .jyd-site[data-scene=sparse-grove] .jyd-gallery .jyd-catalog-items a { min-height: 42px; }
+  .jyd-site[data-scene=sparse-grove] .jyd-principle-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .jyd-site[data-scene=sparse-grove] .jyd-palette-step { font-size: clamp(11px, 3vw, 12px); }

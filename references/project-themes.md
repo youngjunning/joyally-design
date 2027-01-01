@@ -70,7 +70,7 @@ Web 应用可导入[青山湖公共字体样式](../assets/qingshan-fonts.css)�
 
 ### 水墨导航
 
-[侧栏实作](https://joyally-design.youngjunning.com/components/#preview-sidebar)复用 shadcn/ui 的 SidebarMenuButton。选择青山湖后可在示例内滚动查看 12 组图标。其他主题保留各自的控件外观。
+[侧栏组件](../website/components/joyally/ui/sidebar.tsx)提供 SidebarMenuButton。青山湖主题可配合下方 12 组水墨导航图标。其他主题保留各自的控件外观。
 
 在公共 CSS 后按需加载[水墨导航样式](../assets/references/qingshan-lake/navigation/qingshan-navigation.css)。单独分发时整目录复制到静态资源路径，保留相对文件名。没有插画的管理台只用公共 CSS 的导航底色和字重。
 

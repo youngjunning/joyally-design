@@ -271,7 +271,7 @@ body:has(.jyd-gallery[data-scene=quiet-plain][data-mode=dark]) {
 .jyd-scene-quiet-plain .jyd-scene-image-index { background: #303731; color: #fffdf8; text-shadow: none; }
 .jyd-scene-quiet-plain .jyd-scene-card-body { border-top: 0; }
 
-.jyd-site[data-scene=quiet-plain] .jyd-gallery[data-scene=quiet-plain] :is(.jyd-preview-card,.jyd-catalog-group,.jyd-workbench,[data-slot=card],[data-slot=dialog-content]) {
+.jyd-site[data-scene=quiet-plain] .jyd-gallery[data-scene=quiet-plain] :is(.jyd-workbench,[data-slot=card],[data-slot=dialog-content]) {
   border-color: var(--jyd-line);
   border-radius: 3px;
   box-shadow: none;

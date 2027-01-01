@@ -1,7 +1,4 @@
-/* The gallery, including 61 base and two existing composition previews,
-   plus the Decision Route specimen, shares one scene and mode.
-   Radix and Sonner surfaces are portalled to body, so body receives the same
-   semantic roles as the gallery through the existing scene selectors. */
+/* The foundations page uses .jyd-gallery as its theme and material token probe. */
 .jyd-site .jyd-gallery {
   --component-stage: color-mix(in srgb, var(--background) 82%, var(--card));
   --component-field: color-mix(in srgb, var(--card) 94%, var(--background));
@@ -108,33 +105,6 @@ body:has(.jyd-gallery[data-scene=alpine-snow][data-mode=dark]) {
   --destructive-foreground: #351c26;
   --chart-1: #abd7e9; --chart-2: #85c4dc; --chart-3: #a9bfd4; --chart-4: #c7a9d2; --chart-5: #e5b39e;
 }
-/* The grouped previews share the actual component environment. */
-.jyd-site .jyd-gallery .jyd-library-shell,
-.jyd-site .jyd-gallery .jyd-catalog-group,
-.jyd-site .jyd-gallery .jyd-preview-group {
-  border-color: var(--border);
-  border-radius: var(--component-panel-radius);
-  box-shadow: var(--component-elevation);
-}
-.jyd-site .jyd-gallery .jyd-preview-stage {
-  background: var(--component-stage);
-  border-radius: var(--radius);
-  color: var(--foreground);
-}
-.jyd-site .jyd-gallery .jyd-preview-card :is(h4,strong,label) {
-  color: var(--card-foreground);
-}
-.jyd-site .jyd-gallery .jyd-preview-card :is(code,small),
-.jyd-site .jyd-gallery .jyd-preview-card-head span {
-  color: var(--muted-foreground);
-}
-.jyd-site .jyd-gallery .jyd-preview-card:target,
-.jyd-site .jyd-gallery .jyd-catalog-items a:focus-visible,
-.jyd-site .jyd-gallery .jyd-preview-card>a:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-
 /* Inputs, selection and keyboard affordances keep their own surface in dark mode. */
 .jyd-site .jyd-gallery :is(
   [data-slot=input], [data-slot=textarea], [data-slot=native-select],
@@ -276,14 +246,6 @@ body:has(.jyd-gallery) [data-slot=toast] {
   border-radius: var(--component-panel-radius);
 }
 body:has(.jyd-gallery) [data-slot=toast-description] { color: var(--muted-foreground); }
-.jyd-site .jyd-typeset-preview {
-  --typeset-font-heading: var(--jyd-serif);
-  --typeset-size: .875rem;
-  --typeset-leading: 1.7;
-  --typeset-flow: .8em;
-  color: var(--foreground);
-}
-.jyd-site .jyd-typeset-preview a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: reduce) {
   .jyd-site .jyd-gallery :is(button,input,textarea,select),
   body:has(.jyd-gallery) :is([data-slot=dialog-content],[data-slot=popover-content],[data-sonner-toast],[data-slot=toast]) {

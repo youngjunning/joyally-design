@@ -39,7 +39,9 @@ test('the installed entry exposes the shared layer catalog from a different work
     assert.ok(label.trim() && basis.trim() && rule.trim(), id)
     assert.ok(guide.includes(label), id)
     for (const field of [label, basis, rule]) assert.ok(overview.includes(field), id)
-    assert.ok(existsSync(new URL('website/app/(site)' + href + '/page.tsx', root)), href)
+    if (id === 'base') assert.equal(href, 'https://ui.shadcn.com/docs/components')
+    else if (id === 'ai') assert.equal(href, 'https://ui.shadcn.com/docs/ai-elements')
+    else assert.ok(existsSync(new URL('website/app/(site)' + href + '/page.tsx', root)), href)
   }
 })
 

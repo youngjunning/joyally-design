@@ -161,26 +161,31 @@ async function checkPreview(page, mobile) {
     await capture(page, 'lab')
   }
   await page.goto(base + '/components/')
-  const launch = page.locator(mobile ? '.jyd-catalog-items a[href="#preview-button"]' : '#jyd-previews button[aria-expanded]')
-  await launch.scrollIntoViewIfNeeded()
-  const release = await hold(page, /\/_next\/static\/chunks\/.*\.js(\?|$)/)
-  const loading = page.locator('.jyd-previews-loading')
-  try {
-    await launch.click()
-    await loading.waitFor()
-    if (mobile) await launch.getByText('加载中').waitFor()
-    assert.ok(await page.locator('.jyd-library-catalog').isVisible())
-    assert.equal(await page.locator('.site-route-loading').count(), 0)
-    assert.equal(await loading.locator('[data-slot=skeleton]').count(), 6)
-    if (mobile) assert.equal(await loading.evaluate(e => e.getAnimations({subtree:true}).length), 0)
-    if (!mobile) await loading.scrollIntoViewIfNeeded()
-    await capture(page, mobile ? 'phone-inline' : 'inline')
-  } finally {
-    release()
+  const banner = page.locator('[data-slot=scenic-banner]')
+  await banner.getByRole('heading', {name:'青山湖手记'}).waitFor()
+  assert.equal(await page.locator('.jyd-library-catalog, .jyd-ai-card, a[href="/ai-elements/"]').count(), 0)
+  if (!mobile) {
+    const compact = page.getByRole('button', {name:'窄屏'})
+    await compact.focus()
+    await page.keyboard.press('Space')
+    await page.locator('button[aria-pressed=true]').filter({hasText:'窄屏'}).waitFor()
+    assert.ok((await banner.boundingBox()).width <= 375)
+    await page.getByRole('button', {name:'自适应'}).click()
+    assert.ok((await banner.boundingBox()).width > 680)
   }
-  await page.locator('#preview-button').waitFor()
-  assert.equal(await loading.count(), 0)
-  if (mobile) assert.ok(await launch.getByText('加载中').isHidden())
+  await page.getByRole('button', {name:'外框'}).click()
+  await banner.locator('[data-bordered=false]').waitFor()
+  const code = page.locator('main pre')
+  assert.match(await code.innerText(), /bordered=\{false\}/)
+  for (const [name, match] of [['TSX', /export function ScenicBanner/], ['CSS', /@container scenic/]]) {
+    await page.getByRole('button', {name, exact:true}).click()
+    assert.match(await code.innerText(), match)
+  }
+  assert.equal(await page.locator('.site-route-loading').count(), 0)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.goto(base + '/ai-elements/')
+  await page.waitForURL('**/components/#resources')
+  assert.equal(await page.locator('#resources a[href*="ui.shadcn.com"]').count(), 2)
 }
 
 try {
@@ -200,7 +205,7 @@ try {
     console.log(page.viewportSize().width, 'route, layout, theme,', mobile ? 'interruption ok' : 'slow recovery ok')
     await checkPreview(page, mobile)
     assert.deepEqual(errors, [])
-    console.log(page.viewportSize().width, 'motion and partial loading ok')
+    console.log(page.viewportSize().width, 'motion and scenic banner ok')
     await page.close()
   }
 } finally {

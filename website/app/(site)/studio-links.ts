@@ -3,8 +3,8 @@ export const sections = [
 ]
 export const directories = [
   { label:'设计资源', items:[
-    ['视觉语言','/foundations'],['字体样张','/fonts'],['材质图鉴','/materials'],['组件库','/components'],
-    ['AI Elements','/ai-elements'],['动效实验室','/motion'],['工作台布局','/layouts'],['UI 资源','/resources'],
+    ['视觉语言','/foundations'],['字体样张','/fonts'],['材质图鉴','/materials'],['组件库','/components','场景横幅 ScenicBanner Banner'],
+    ['动效实验室','/motion'],['工作台布局','/layouts'],['UI 资源','/resources'],
     ['落地页模板','/landing-pages'],['Chrome 扩展','/chrome-extension-ui'],
   ]},
   { label:'Skill 指南', items:[

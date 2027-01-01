@@ -1,0 +1,49 @@
+.page { padding-block: clamp(32px, 5vw, 72px) 72px; }
+.heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
+.heading h1 { margin: 0; font: 500 clamp(32px, 4vw, 54px)/1.2 var(--sans); letter-spacing: -.04em; }
+.heading code { font-size: clamp(15px, 1.6vw, 20px); color: var(--sub); }
+.controls, .widths, .files, .stage span, .usage a { display: flex; align-items: center; gap: 8px; }
+.controls { margin: 28px 0 14px; justify-content: space-between; }
+.controls button, .files button {
+  font: 550 14px/1.4 var(--sans);
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+}
+.controls button[aria-pressed=true], .files button[aria-pressed=true] {
+  background: var(--panel);
+  border-color: var(--wire);
+  color: var(--accent-ink);
+}
+.controls button:hover, .files button:hover { background: var(--wash); }
+.stage { margin-inline: auto; }
+.stage[data-narrow=true] { max-width: 375px; }
+.stage span { white-space: nowrap; }
+.print { height: 100%; position: relative; }
+.print > svg:last-child { display: block; width: 76%; height: 100%; margin-left: auto;
+  mask-image: linear-gradient(to right, transparent, black 26%); }
+.usage {
+  margin-top: clamp(36px, 5vw, 64px);
+  border-top: 1px solid var(--wire);
+  padding-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.65fr);
+  gap: 7%;
+}
+.usage h2 { margin: 0; font: 650 25px/1.5 var(--sans); }
+.page .usage p { line-height: 1.85; margin-block: 16px; color: var(--sub); }
+.page .usage a { color: var(--accent-ink); font-weight: 550; width: fit-content; }
+.files { margin-bottom: 12px; }
+.code pre { max-height: 380px; overflow: auto; font-size: 13px; }
+.links { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 42px; border-top: 1px solid var(--wire); padding-top: 24px; }
+@container scenic (max-width: 680px) {
+  .print > svg:last-child { width: 100%; mask-image: none; }
+}
+@media (max-width: 760px) {
+  .usage { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .controls button, .files button { padding-inline: 8px; }
+  .widths { display: none; }
+  .controls { justify-content: end; }
+}

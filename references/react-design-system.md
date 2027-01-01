@@ -40,7 +40,7 @@ For application coverage, classify each rendered region using `materialRules.sur
 
 ### Button 实作
 
-先从一个具体操作组设计 Button。青山湖的可运行样本见 [ButtonPreview](../website/app/(site)/components/component-previews.tsx)，组件入口见 [Button](../website/components/joyally/ui/button.tsx)。目标项目沿用自己的组件 API 与品牌。
+先从一个具体操作组设计 Button。在[设计分层](https://joyally-design.youngjunning.com/ui-layers/)中核对收藏按钮的反馈，组件入口见 [Button](../website/components/joyally/ui/button.tsx)。目标项目沿用自己的组件 API 与品牌。
 
 1. 把提交、取消、预览和清空放在同一行看。主操作承担最强的明暗差，次操作用低对比表面与清晰文字。清空保留危险语义。弱操作只在交互时增加底色。检查文案、图标基线、触控面积与窄屏换行。
 2. 沿着组件变体、语义变量、主题材质、页面覆盖和弹层挂载位置追到实际渲染。检查按钮组连接处、图标按钮和链接，避免全局圆角破坏组合。导航用链接，执行动作用按钮。避免用一条全局选择器抹平语义。

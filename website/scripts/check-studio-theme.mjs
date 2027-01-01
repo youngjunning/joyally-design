@@ -136,52 +136,61 @@ try {
     assert.equal(await site.getAttribute('data-finish'), 'celadon-glaze')
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     console.log(width, 'scenes, keyboard, seasonal links, samples and persistence ok')
-    // Match the live reference swatches to the rendered button in the independent gallery.
-    const pairs = new Map()
-    for (const route of ['foundations/', 'components/#preview-calendar']) {
-      await page.goto(base + '/' + route)
-      const showingTokens = route === 'foundations/'
-      const host = page.locator(showingTokens ? '.jyd-token-probe' : '.jyd-gallery')
-      const day = page.locator('#preview-calendar [data-selected-single=true]').first()
-      if (!showingTokens) await day.waitFor()
-      await page.locator('.jyd-site[data-mode=dark]').waitFor()
-      for (const mode of ['dark','light']) {
-        if (mode === 'light') await page.locator('.jyd-mode-toggle').click()
-        await page.locator('.jyd-site[data-mode="' + mode + '"]').waitFor()
-        for (const finish of finishes) {
-          await choose('.jyd-finishes [role=menuitemradio]:has([data-finish="' + finish + '"])')
-          await page.waitForFunction(([el, mode, finish]) => el.dataset.mode === mode && el.dataset.finish === finish,
-            [await host.elementHandle(), mode, finish])
-          const key = mode + '/' + finish
-          if (showingTokens) {
-            const pair = await page.evaluate(() => ['bg','fg'].map(v => getComputedStyle(document.querySelector(
-              '[data-token="--jyd-button-' + v + '"] .jyd-color-swatch')).backgroundColor))
-            assert.ok(!pair.includes('rgba(0, 0, 0, 0)'), key)
-            pairs.set(key, pair)
-          } else {
-            const save = page.locator('#preview-button [data-variant=default]:enabled').first()
-            const pair = await save.evaluate(b => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color])
-            assert.deepEqual(pair, pairs.get(key), key)
+    await page.goto(base + '/foundations/')
+    const probe = page.locator('.jyd-token-probe')
+    for (const mode of ['dark','light']) {
+      if (mode === 'light') await page.locator('.jyd-mode-toggle').click()
+      await page.locator('.jyd-site[data-mode="' + mode + '"]').waitFor()
+      for (const finish of finishes) {
+        await choose('.jyd-finishes [role=menuitemradio]:has([data-finish="' + finish + '"])')
+        await page.waitForFunction(([el, mode, finish]) => el.dataset.mode === mode && el.dataset.finish === finish,
+          [await probe.elementHandle(), mode, finish])
+        // Compare swatches with the styles applied by the actual component selectors.
+        const pair = await probe.evaluate(el => {
+          const button = document.createElement('button')
+          button.dataset.slot = 'button'
+          button.dataset.variant = 'default'
+          el.appendChild(button)
+          const result = [getComputedStyle(button).backgroundColor, getComputedStyle(button).color]
+          button.remove()
+          return result
+        })
+        await page.waitForFunction(expected => ['bg','fg'].every((v, i) =>
+          getComputedStyle(document.querySelector('[data-token="--jyd-button-' + v + '"] .jyd-color-swatch')).backgroundColor === expected[i]), pair)
+        // Glass finishes have an alpha channel. Measure the resolved pair on the theme canvas.
+        const rendered = await probe.evaluate((el, [background, foreground]) => {
+          const context = document.createElement('canvas').getContext('2d')
+          function paint(color) {
+            context.fillStyle = color
+            context.fillRect(0, 0, 1, 1)
+            const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
+            if (a !== 255) throw Error('Expected an opaque theme canvas')
+            return 'rgb(' + [r, g, b].join(',') + ')'
           }
-        }
-        if (showingTokens) continue
-        await page.locator('.jyd-gallery-controls .jyd-segment button').nth(mode === 'dark' ? 0 : 1).click()
-        assert.notEqual(await host.getAttribute('data-mode'), mode)
-        const intro = await page.locator('#jyd-previews').evaluate(el => [
-          getComputedStyle(el).backgroundColor, getComputedStyle(el.querySelector('h2')).color,
-          getComputedStyle(el.querySelector('.jyd-overline')).color,
-        ])
-        contrast(intro[1], intro[0])
-        contrast(intro[2], intro[0])
-        for (const check of ['focus','hover']) {
-          await day[check]()
-          const [fg, bg] = await day.evaluate(el => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor])
-          contrast(fg, bg)
-        }
+          paint(getComputedStyle(el).getPropertyValue('--background').trim())
+          return [paint(background), paint(foreground)]
+        }, pair)
+        contrast(...rendered)
       }
-      if (showingTokens) await page.locator('.jyd-mode-toggle').click()
     }
-    console.log(width, 'local preview contrast, calendar and', pairs.size, 'button pairs ok')
+    await page.goto(base + '/components/')
+    const banner = page.locator('[data-slot=scenic-banner]')
+    for (const mode of ['light','dark']) {
+      if (mode === 'dark') await page.locator('.jyd-mode-toggle').click()
+      await page.locator('.jyd-site[data-mode="' + mode + '"]').waitFor()
+      const colors = await banner.evaluate(el => [
+        getComputedStyle(el.querySelector('h2')).color,
+        getComputedStyle(el.querySelector('header')).backgroundColor,
+      ])
+      contrast(...colors)
+      const outline = page.getByRole('button', {name:'外框'})
+      await outline.focus()
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('Tab')
+      assert.ok(await outline.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle === 'solid'))
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+    console.log(width, 'material swatches and banner contrast ok')
     await page.close()
   }
 } finally {

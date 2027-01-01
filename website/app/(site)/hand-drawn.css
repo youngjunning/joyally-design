@@ -403,25 +403,12 @@ body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option-check { color: 
   font-family: var(--font-hand), system-ui, sans-serif;
   padding: var(--ll-canvas-gutter);
 }
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(.jyd-library-catalog,.jyd-catalog-group,.jyd-preview-group,.jyd-preview-card,.jyd-previews-entry,.jyd-workbench) {
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-workbench {
   border-color: var(--ll-pencil-mark);
   border-radius: 3px 6px 2px 5px;
   background-color: var(--ll-paper);
   color: var(--ll-ink);
   box-shadow: var(--ll-shadow-card);
-}
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-catalog-group:nth-child(3n+2) { rotate: -.22deg; }
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-catalog-group:nth-child(3n) { rotate: .18deg; }
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-preview-stage { background: var(--ll-desk); }
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-library-catalog {
-  padding: var(--ll-paper-gutter-block) var(--ll-paper-gutter-inline);
-}
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-library-catalog-head {
-  margin-bottom: clamp(24px, 2.2vw, 32px);
-}
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] .jyd-gallery-controls {
-  flex: none;
-  padding-top: 6px;
 }
 
 .jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(

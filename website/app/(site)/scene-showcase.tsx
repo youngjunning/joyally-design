@@ -102,16 +102,16 @@ const themes: ThemeShowcase[] = [
     primary: '纸白 × 马克橙 × 墨黑', structure: '桌面 × 纸张 × 便签', count: 123,
     images: [],
     actionHref: '/components',
-    actionLabel: '查看 123 个手绘组件',
+    actionLabel: '查看场景横幅',
   },
   {
     id: 'pencil-draft', name: '铅笔稿', en: 'PENCIL DRAFT',
     idea: '方格校样，笔线标重点',
-    detail: '从 Sketchbook UI 提炼纸面和铅笔描边。本站用校样边栏和纵向索引组织内容，表单、浮层与正文落在实色纸面。',
-    primary: '暖纸 × 石墨 × 墨蓝', structure: '校样边栏 × 组件索引', count: 0,
+    detail: '从 Sketchbook UI 提炼纸面和铅笔描边。用石墨线标出重点，给正文和操作留出清晰的纸面。',
+    primary: '暖纸 × 石墨 × 墨蓝', structure: '方格底纹 × 石墨描边', count: 0,
     images: [],
-    actionHref: '/components#preview-button',
-    actionLabel: '操作组件预览',
+    actionHref: '/components',
+    actionLabel: '预览场景横幅',
     sourceHref: '/resources#7effb83123fa8cfc',
   },
   {
@@ -120,14 +120,14 @@ const themes: ThemeShowcase[] = [
     primary: '素纸 × 墨色 × 苔绿', structure: '静区 × 纵向次序', count: 0,
     images: [],
     actionHref: '/components',
-    actionLabel: '查看组件状态',
+    actionLabel: '查看场景横幅',
   },
   {
     id: 'british-heritage', name: '英伦老钱风', en: 'COUNTRY LIBRARY',
     idea: '书脊为界，扉页展开', detail: '深绿书布与酒红皮革配合衬线标题，细双线沿页边划分章节。藏书与粗花呢静物为 AI 生成的视觉示意。',
     primary: '墨绿 × 酒红 × 羊皮纸', structure: '书脊 × 扉页双线', count: 0,
     images: [{ src: '/illustrations/british-library.webp', alt: '墨绿布面藏书、酒红皮革和粗花呢静物示意' }],
-    actionHref: '/components', actionLabel: '查看组件状态',
+    actionHref: '/components', actionLabel: '查看场景横幅',
   },
 ];
 

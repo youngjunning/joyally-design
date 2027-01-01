@@ -23,7 +23,7 @@ function LakeSeasons(){
 
 const resources=[
   ['视觉语言','网格、色彩与层次','/foundations'],
-  ['组件库','控件、布局与操作反馈','/components'],
+  ['组件库','场景横幅与组件源码','/components'],
   ['动效实验室','动手调节过渡和手势','/motion'],
   ['字体样张','用真实文本比较字形','/fonts'],
   ['工作台布局','对照信息密度与操作路径','/layouts'],
