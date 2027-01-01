@@ -24,7 +24,7 @@
 ### 组件怎么选
 
 - 短提示按[停留与键盘约定](interaction-and-state.md#有数字的底线)设置时长。鼠标悬停或键盘焦点进入通知时暂停计时。内容多到来不及读时，保留简短结果并提供详情入口。
-- 先查目标项目现有组件、挂载位置和调用方式。已有通知系统就复用。缺少时，Radix 体系可用 [shadcn/ui Sonner](https://ui.shadcn.com/docs/components/radix/sonner)，Base UI 体系可用 [shadcn/ui Toast](https://ui.shadcn.com/docs/components/base/toast)。两者都能承载短反馈，按项目体系选一套。展示站并列展示两种实现便于比较。
+- 先查目标项目现有组件、挂载位置和调用方式。已有通知系统就复用。缺少时，Radix 体系可用 [shadcn/ui Sonner](https://ui.shadcn.com/docs/components/radix/sonner)，Base UI 体系可用 [shadcn/ui Toast](https://ui.shadcn.com/docs/components/base/toast)。两者都能承载短反馈，按项目体系选一套。[官网反馈与状态层](https://joyally-design.youngjunning.com/ui-layers/#feedback)用 Sonner 演示成功通知，失败时在操作旁保留原因和重试入口。
 - 提交结果在有关视图卸载后仍需可见时，把通知宿主放在稳定的应用布局中。新模态打开时，旧通知不能挡住操作。模态内必须马上处理的信息留在模态内。窄屏检查底栏、软键盘和安全区。
 - 活动流先保证时间顺序、状态文字和记录入口。新增事项难以发现时，可参考 Magic UI 的 [Animated List](https://magicui.design/docs/components/animated-list) 逐项呈现。已有状态足够清楚时直接更新。通知队列、可访问播报和错误恢复由项目反馈组件负责。
 - 普通结果温和播报，紧急且需要立即处理的异常才使用打断式播报。检查组件已有的 live region，避免重复朗读。不要把必须阅读的内容只放在 Tooltip 或仅靠颜色、动效表达。
