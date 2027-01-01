@@ -18,6 +18,7 @@
 }
 .ui-layers .studio-title a:hover, .layer-notes a:hover {text-decoration:underline;text-underline-offset:5px}
 .ui-layers .layer-studio {
+  scroll-margin-top:calc(var(--studio-nav-height) + 8px);
   --gap:clamp(20px,2.3vw,40px);
   display:grid;
   grid-template-columns:clamp(210px,16vw,240px) minmax(0,1fr);
@@ -32,13 +33,13 @@
   width:100%;
   padding:0;
   grid-template-columns:minmax(0,1fr);
-  gap:5px;
+  gap:2px;
 }
 .jyd-site .layer-studio [role=tab] {
   justify-content:start;
   gap:13px;
   padding-inline:14px;
-  min-height:62px;
+  min-height:42px;
   height:auto;
   line-height:1.35;
   text-align:left;
@@ -69,14 +70,13 @@
   grid-template-columns:minmax(0,1fr);
   grid-template-rows:auto 1fr auto;
   gap:18px;
-  min-height:397px;
+  min-height:482px;
   padding:var(--gap);
   border-radius:18px;
   background-color:color-mix(in srgb,var(--accent-ink) 7%,var(--paper));
   background-image:radial-gradient(color-mix(in srgb,var(--accent-ink) 14%,transparent) .8px, transparent 1px);
   background-size:16px 16px;
 }
-.layer-studio [role=tab] small {display:block;margin-top:3px;font-size:12px;font-weight:430;white-space:normal}
 .jyd-site .layer-demo h2, .jyd-site .layer-notes h3 {
   line-height:1.4;
   font-weight:630;
@@ -163,9 +163,8 @@
 @media(max-width:720px) {
   .layer-studio [role=tabpanel]:not([hidden]) {grid-template-columns:minmax(0,1fr)}
   .layer-studio [role=tablist] {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .jyd-site .layer-studio [role=tab] {min-height:56px;gap:6px;padding-inline:6px;font-size:14px}
+  .jyd-site .layer-studio [role=tab] {min-height:44px;gap:6px;padding-inline:6px;font-size:14px}
   .layer-studio [role=tab] svg {display:none}
-  .layer-studio [role=tab] small {font-size:11px}
   .layer-demo {min-height:360px;gap:12px;padding:20px 16px}
   .favorite-drawing {margin-block:60px}
   .jyd-site .layer-notes h3 {font-size:21px}

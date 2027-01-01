@@ -9,6 +9,9 @@ import { Message, MessageContent } from '@/components/joyally/ui/message'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/joyally/ui/tabs'
 import catalog from '../../../../assets/ui-layers.json'
 import { trails, TrailProfile } from './trails'
+import { Confirmation, Feedback, Platform } from './workflows'
+import { LakeScene } from './scene'
+import { Review, reviewScenes, useReview } from './review'
 
 type Props = { palette: Record<'light' | 'dark', { canvas: string, fill: string, label: string }> }
 
@@ -110,7 +113,10 @@ function RoutePage() {
   </>
 }
 
-const demos = { base: Favorite, ai: Evidence, motion: OfflineMap, sources: Comparison, system: Tokens, page: RoutePage }
+const demos = {
+  base: Favorite, ai: Evidence, motion: OfflineMap, sources: Comparison, system: Tokens, page: RoutePage,
+  patterns: Confirmation, feedback: Feedback, visual: LakeScene, acceptance: Review, platform: Platform,
+} satisfies Record<keyof typeof catalog.examples[number]['decisions'], React.ElementType>
 
 // Radix handles a single column. Follow the visible rows when the tabs wrap.
 function moveBetweenLayers(event: KeyboardEvent<HTMLDivElement>) {
@@ -120,18 +126,52 @@ function moveBetweenLayers(event: KeyboardEvent<HTMLDivElement>) {
   if (index < 0) return
   const columns = tabs.filter(tab => tab.offsetTop === tabs[0].offsetTop).length
   if (columns === 1) return
-  const step = { ArrowUp: -columns, ArrowDown: columns, ArrowLeft: -1, ArrowRight: 1 }[event.key]
-  if (!step) return
+  let next = index
+  if (event.key === 'ArrowLeft') next--
+  if (event.key === 'ArrowRight') next++
+  if (event.key === 'ArrowDown') {
+    next = index + columns
+    if (next >= tabs.length) next = index % columns
+  }
+  if (event.key === 'ArrowUp') {
+    next = index - columns
+    if (next < 0) next = index + Math.floor((tabs.length - 1 - index) / columns) * columns
+  }
+  if (next === index) return
   event.preventDefault()
-  tabs[(index + step + tabs.length) % tabs.length].focus()
+  tabs[(next + tabs.length) % tabs.length].focus()
 }
 
 export default function LayerStudio({ palette }: Props) {
-  return <Tabs className="layer-studio" orientation="vertical" defaultValue={catalog.layers[0].id}>
-    <TabsList variant="line" aria-label="UI 设计六层" onKeyDownCapture={moveBetweenLayers}>
-      {catalog.layers.map(({ id, label, basis }, i) => <TabsTrigger key={id} value={id} aria-describedby={'layer-basis-' + id}>
+  const [active, activate] = useState(catalog.layers[0].id)
+  const review = useReview()
+  const { select } = review
+  useEffect(() => {
+    function openLayer() {
+      const id = location.hash.slice(1)
+      const scene = reviewScenes.find(item => 'review-' + item.id === id)
+      if (scene) {
+        select(scene.id)
+        activate('acceptance')
+      } else if (catalog.layers.some(layer => layer.id === id)) {
+        activate(id)
+      } else return
+      document.querySelector('.layer-studio')?.scrollIntoView({ block: 'start' })
+    }
+    openLayer()
+    window.addEventListener('hashchange', openLayer)
+    return () => window.removeEventListener('hashchange', openLayer)
+  }, [select])
+  function choose(id: string) {
+    activate(id)
+    const hash = id === 'acceptance' ? 'review-' + review.sceneId : id
+    history.replaceState(history.state, '', '#' + hash)
+  }
+  return <Tabs className="layer-studio" orientation="vertical" value={active} onValueChange={choose}>
+    <TabsList variant="line" aria-label="UI 设计十一层" onKeyDownCapture={moveBetweenLayers}>
+      {catalog.layers.map(({ id, label }, i) => <TabsTrigger key={id} value={id}>
         <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-        <span>{label}<small id={'layer-basis-' + id} aria-hidden="true">{basis}</small></span>
+        <span>{label}</span>
         <ArrowRight aria-hidden="true"/>
       </TabsTrigger>)}
     </TabsList>
@@ -140,13 +180,14 @@ export default function LayerStudio({ palette }: Props) {
       return <TabsContent key={layer.id} value={layer.id}>
         <div className="layer-demo">
           <h2>{layer.demo.title}</h2>
-          <div className="layer-preview"><Demo palette={palette}/></div>
+          <div className="layer-preview"><Demo palette={palette} review={review}/></div>
           <p>{layer.demo.hint}</p>
         </div>
         <div className="layer-notes">
           <h3>{layer.question}</h3>
           <p>{layer.rule}</p>
           <dl>
+            <div><dt>参考</dt><dd>{layer.basis}</dd></div>
             <div><dt>依据</dt><dd>{layer.input}</dd></div>
             <div><dt>产出</dt><dd>{layer.output}</dd></div>
             <div><dt>验收</dt><dd>{layer.check}</dd></div>

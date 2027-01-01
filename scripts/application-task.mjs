@@ -2,7 +2,7 @@
 export const modes = [
   {id: 'new', label: '新建', start: '用虚构数据做一个可交互的', end: '原型。'},
   {id: 'redesign', label: '改版', start: '改进现有', end: '，保留原有数据、权限和已完成的功能。'},
-  {id: 'review', label: '评审', start: '只评审现有', end: '，保留代码和数据，按影响列出问题和复现方法。'},
+  {id: 'review', label: '评审', start: '只评审现有', end: '，保留代码和数据，按 UI 十一层核对本场景的选型和跳过理由，按影响列出问题和复现方法。'},
 ]
 
 export function applicationTask(category, work, mode = 'new', custom = '') {

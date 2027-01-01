@@ -42,6 +42,7 @@ export default function ExhibitFrame({ slug }: {slug:string}) {
         <h1>{item.name} <i>{item.brand}</i></h1>
         <p>{item.goal}</p>
         <h2>设计取舍</h2><p>{item.design}</p>
+        <Link href={'/ui-layers/#review-' + item.slug}>按十一层核对设计 <ArrowRight size={16}/></Link>
         <h2>把这个任务交给 AI</h2><blockquote>{item.prompt}</blockquote>
         <CopyText text={item.prompt} label="复制提示词"/>
         <a href={'https://github.com/youngjunning/joyally-design/blob/main/references/'+item.category.guide} target="_blank" rel="noreferrer">查看设计指南 <ExternalLink size={14}/></a>

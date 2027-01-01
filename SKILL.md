@@ -38,7 +38,8 @@ metadata:
 
 - 涉及项目界面，先运行 `node <本 Skill 目录>/scripts/design-engine.mjs themes <项目根目录>`。按[项目主题](references/project-themes.md)核对默认值、作用区域和现有差异。共享控件逐主题验收，改公共主题反查消费者。青山湖 Web 用[公共材质](assets/qingshan-lake.css)。
 - 新建或重排时用[网格](references/grid-systems.md)和[排版](references/typography.md)确定主次、阅读顺序、回退字体与换行。用[视觉检查](references/anti-ai-taste.md)去掉无职责的装饰。整套主题另用 `joyally-theme`，[手绘主题](references/hand-drawn.md)按选定需求启用。
-- 按 [UI 设计六层](references/ui-layers.md)明确基础组件层、AI 组件层、交互与动效层、设计来源层、设计规范层和页面设计层。先看任务与现有实现，只展开相关层。新建 Joyally React Web 默认用 shadcn/ui，按需组合 AI Elements，交互按需用 CSS 或 Motion。用 `layers --layer motion` 查一层的依据、产出和验收。
+- 用 [UI 设计十一层](references/ui-layers.md)划分职责。基础组件层、AI 组件层与交互与动效层决定如何操作。设计来源层、设计规范层和页面设计层确定依据与布局。业务交互模式层明确流程和风险，反馈与状态层安排等待、结果和恢复，视觉表现层负责插画与场景叙事。平台适配层核对宿主约束，设计验收层串起证据。只展开相关层。
+- 新建 Joyally React Web 默认用 shadcn/ui，按需组合 AI Elements。过渡按需用 CSS 或 Motion。解决确认、通知、加载或主题串色问题时查[职责与验收对照](references/ui-layers.md#常见问题怎么分层)。
 - Lucian、Magic UI 等提供可选参考。允许模型自主构图和原创业务交互，遵循目标项目的主题与行为约定。参考案例不要求安装或渲染该库。实际采用源码时再按[组件工作流](references/component-workflow.md)和[官方 Skill 索引](references/official-skills.md)核对实现。
 
 ## 4. 设计反馈
@@ -50,6 +51,8 @@ metadata:
 过渡需要解释状态变化。按[动效](references/motion.md)检查快速重复、中断、反向与减少动态效果。手机手势按[交互配方](references/app-interactions.md)写状态与时间线。Web 控件保留[一层键盘焦点](references/interaction-and-state.md#单层焦点指示)。[单选菜单](references/anti-ai-taste.md#选中态的重复强调)用底色和字重标明当前项，移除默认对号和占位，保留选中语义。
 
 ## 5. 验证结果
+
+按场景核对分层选择与跳过理由。用 `node scripts/design-engine.mjs layers dispatch` 查看批量发货的十一层，追加 `--layer feedback` 只看反馈。维护应用案例时运行 `node scripts/design-engine.mjs layers --check` 查缺项，另行实测。
 
 从实际入口操作，覆盖主流程、取消、失败和恢复。对照原有功能，检查窄屏、键盘或触控、辅助技术和减少动态效果。改按钮、主题、共享样式或移动操作区时执行[按钮状态验收](references/validation.md#button-state-contrast)。Web 用 `shoot.mjs --gates` 分开检查文字、图标在悬停、键盘焦点、按下与禁用态的对比度，低对比度先修复，无数值的状态人工复核。
 

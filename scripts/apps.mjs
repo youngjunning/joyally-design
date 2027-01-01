@@ -41,6 +41,7 @@ if (values.json) {
     console.log(group.brief)
     for (const work of group.works) {
       console.log('  ' + work.name + ' [' + work.slug + ']  ' + work.description + '  ' + work.url)
+      if (values.mode === 'review') console.log('  分层验收  node scripts/design-engine.mjs layers ' + work.slug)
       if (filter !== undefined || values.mode !== 'new') console.log('  ' + work.prompt)
     }
     console.log()

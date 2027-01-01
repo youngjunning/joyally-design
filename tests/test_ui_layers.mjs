@@ -3,11 +3,14 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import test from 'node:test'
+import { checkLayerCoverage } from '../scripts/layer-check.mjs'
 import { fileURLToPath } from 'node:url'
 
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8')
 const catalog = JSON.parse(read('assets/ui-layers.json'))
+const applications = JSON.parse(read('assets/applications.json'))
+const appDecisions = JSON.parse(read('assets/app-layer-decisions.json'))
 const engine = fileURLToPath(new URL('scripts/design-engine.mjs', root))
 const run = (...args) => spawnSync(process.execPath, [engine, ...args], { cwd: tmpdir(), encoding: 'utf8' })
 const layers = (...args) => {
@@ -24,7 +27,8 @@ test('the installed entry exposes the shared layer catalog from a different work
   assert.ok(read('SKILL.md').includes('references/ui-layers.md'))
   assert.ok(overview.includes('references/ui-layers.md'))
   const bases = Object.fromEntries(catalog.layers.map(layer => [layer.id, layer.basis]))
-  assert.deepEqual(catalog.layers.map(layer => layer.id), ['base', 'ai', 'motion', 'sources', 'system', 'page'])
+  assert.deepEqual(catalog.layers.map(layer => layer.id), ['base', 'ai', 'motion', 'sources', 'system', 'page',
+    'patterns', 'feedback', 'visual', 'acceptance', 'platform'])
   assert.match(bases.base, /shadcn\/ui/i)
   assert.match(bases.ai, /AI Elements/i)
   assert.match(bases.motion, /CSS/i)
@@ -47,7 +51,7 @@ test('each layer has a design brief, demo and acceptance criteria independent of
   for (const [index, layer] of catalog.layers.entries()) {
     const { id, label, input, question, output, check, demo } = layer
     assert.match(label, /层$/)
-    assert.ok(guide.includes('## 0' + (index + 1) + ' ' + label + ' · ' + id))
+    assert.ok(guide.includes('## ' + String(index + 1).padStart(2, '0') + ' ' + label + ' · ' + id))
     assert.ok(demo.title.trim() && demo.hint.trim())
     titles.add(demo.title)
     const text = layers('--layer', id)
@@ -67,7 +71,7 @@ test('each layer has a design brief, demo and acceptance criteria independent of
     assert.ok(order.includes(catalog.examples.find(scene => scene.id === 'order').decisions[id]))
     for (const other of catalog.layers.filter(l => l.id !== id)) assert.ok(!order.includes(other.check))
   }
-  assert.equal(titles.size, 6)
+  assert.equal(titles.size, 11)
 })
 
 test('each scenario addresses every layer in both text and filtered JSON output', () => {
@@ -90,7 +94,7 @@ test('each scenario addresses every layer in both text and filtered JSON output'
 
 test('invalid selectors and options cannot silently yield a different design brief', () => {
   for (const args of [['unknown'], ['order', 'answer'], ['--unknown'], ['--layer'], ['--layer', 'next'],
-    ['--layer', 'ai', '--layer', 'page']]) {
+    ['--check', 'answer'], ['--check', '--layer', 'ai'], ['--layer', 'ai', '--layer', 'page']]) {
     const result = run('layers', ...args, '--json')
     assert.equal(result.status, 2)
     assert.equal(result.stdout, '')
@@ -113,4 +117,47 @@ test('admin and landing guides do not reinstate a Magic UI adoption requirement'
   }
   const { architecture } = JSON.parse(read('assets/joyally-design.tokens.json'))
   assert.doesNotMatch(architecture.motionEnhancement, /magic-ui/i)
+})
+
+test('all ten app reviews use the same layers and are queryable by slug', () => {
+  const works = applications.flatMap(g => g.works)
+  assert.deepEqual(JSON.parse(layers('--check', '--json')), { layerCount: 11, sceneCount: 13, issues: [] })
+  assert.match(layers('--check'), /实际操作与结果仍需验证/)
+  for (const { slug, goal, name } of works) {
+    const review = JSON.parse(layers(slug, '--json'))
+    assert.deepEqual(review.layers, catalog.layers)
+    assert.deepEqual(review.examples, [{ id: slug, goal, label: name, decisions: appDecisions[slug] }])
+    assert.deepEqual(Object.keys(appDecisions[slug]).sort(), catalog.layers.map(l => l.id).sort())
+  }
+  const reply = JSON.parse(layers('dispatch', '--layer', 'feedback', '--json'))
+  assert.deepEqual(reply.examples[0].decisions, { feedback: appDecisions.dispatch.feedback })
+})
+
+test('coverage checks reject missing, empty, obsolete and conflicting choices', () => {
+  const broken = structuredClone(appDecisions)
+  delete broken.dispatch.feedback
+  broken.screen.visual = ' '
+  broken.margin.unknown = 'unrecognized choice'
+  broken.obsolete = broken.ridge
+  const changed = structuredClone(catalog)
+  changed.examples.pop()
+  changed.layers[1].demo.hint = ''
+  changed.examples.push(changed.examples[0])
+  const result = checkLayerCoverage(changed, applications, broken)
+  for (const word of ['landing', '重复 order', 'ai', 'dispatch 缺少 feedback', 'screen 缺少 visual',
+    'margin 未知层级 unknown', '未知应用 obsolete']) assert.ok(result.issues.some(i => i.includes(word)), word)
+})
+
+test('the design brief separates interaction, business decisions, outcomes and expressions', () => {
+  const entries = Object.fromEntries(catalog.layers.map(l => [l.id, l]))
+  assert.match(entries.motion.output, /时间/)
+  assert.match(entries.patterns.rule, /确认原文/)
+  assert.match(entries.feedback.rule, /短回执/)
+  assert.match(entries.visual.rule, /物理动画/)
+  assert.match(entries.platform.check, /模拟器/)
+  assert.match(entries.acceptance.check, /业务通过分别/)
+  const guide = read('references/ui-layers.md')
+  for (const part of ['CRUD', '批量处理', '复杂筛选', '工作台', '分步向导', '高风险操作',
+    'SQL 成功回执', 'Loading', '青山湖', '原生移动端', '浏览器扩展']) assert.ok(guide.includes(part), part)
+  for (const layer of catalog.layers) assert.ok(read('SKILL.md').includes(layer.label), layer.label)
 })

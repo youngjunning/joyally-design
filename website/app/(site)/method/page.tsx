@@ -11,7 +11,7 @@ const flow=[
 export default function Method(){
   return <main id="main" className="studio-page"><div className="studio-wrap">
     <header className="studio-title"><h1>设计方法</h1><p>一次任务，五个判断。每个判断都有可以打开的案例。</p></header>
-    <div className="studio-start"><Link href="/ui-layers">UI 设计六层</Link></div>
+    <div className="studio-start"><Link href="/ui-layers">UI 设计十一层</Link></div>
     {flow.map(([name,question,text,href],i)=><section key={name} className="manual"><h2>0{i+1}　{name}</h2><div><h3>{question}</h3><p>{text}</p><Link href={href}>查看示例 ↗</Link></div></section>)}
     <header className="studio-section"><h2>选一类应用开始</h2></header>
     <div className="studio-index-grid">{appCategories.map(g=><Link href={'/examples/#'+g.id} key={g.id}><b>{g.label} ↗</b><p>{g.brief}</p></Link>)}</div>

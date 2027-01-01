@@ -16,6 +16,7 @@ for (const [source, target] of [
   ['joyally-report-theme.css', 'joyally-report-theme.css'],
 ]) await cp(join(assets, source), join(samples, target));
 const engine = resolve(assets, '../scripts/design-engine.mjs');
+execFileSync(process.execPath, [engine, 'layers', '--check'], { stdio: 'inherit' });
 const scratch = await mkdtemp(join(tmpdir(), 'joyally-design-deck-'));
 try {
   const deck = join(scratch, 'deck');

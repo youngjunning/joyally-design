@@ -127,6 +127,8 @@ try {
         try {
           await visit('/apps/' + work.slug + '/')
           await click('设计说明')
+          assert.equal(await page.getByRole('link', { name: '按十一层核对设计' }).getAttribute('href'),
+            '/ui-layers/#review-' + work.slug)
           assert.equal(await page.locator('.demo-notes blockquote').textContent(), applicationTask(group, work))
           await page.keyboard.press('Escape')
           await flows[work.slug]()

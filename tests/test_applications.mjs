@@ -40,6 +40,8 @@ test('narrow the task by type or example without changing the requested mode', (
   assert.equal(groups.length, 1)
   assert.equal(groups[0].works.length, 1)
   assert.match(groups[0].works[0].prompt, /只评审现有Chrome 扩展/)
+  assert.match(groups[0].works[0].prompt, /十一层/)
+  assert.match(run('margin', '--mode', 'review').stdout, /layers margin/)
   assert.equal(run('not-an-app').status, 2)
   assert.equal(run('--mode', 'unknown').status, 2)
 })

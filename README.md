@@ -18,9 +18,11 @@ npx skills add youngjunning/joyally-design -g
 
 **3. 验证操作。** 打开一条路线，收藏，刷新后在收藏夹里找回，再取消收藏。也可以直接体验[山径](https://joyally-design.youngjunning.com/apps/ridge/)。
 
-## UI 设计六层
+## UI 设计十一层
 
-[官网逐层体验](https://joyally-design.youngjunning.com/ui-layers/)用一条徒步路线演示基础组件层、AI 组件层、交互与动效层、设计来源层、设计规范层和页面设计层。再用订单发货、AI 问答、产品首页对照同一层的不同选择。每层都有判断依据、产出和验收方法，任务只需展开相关层。
+[官网逐层体验](https://joyally-design.youngjunning.com/ui-layers/)基础组件、AI 组件、交互与动效、设计来源、设计规范和页面设计。继续操作高风险确认、失败恢复与湖畔场景，了解业务交互模式、反馈与状态、视觉表现、设计验收和平台适配。每层都有判断依据、产出和验收方法。
+
+订单发货、AI 问答、产品首页和应用广场的案例都有[分层核对清单](https://joyally-design.youngjunning.com/ui-layers/#review-dispatch)。任务只展开相关层。清单说明设计选择和跳过理由，实测结果需要另行核对。
 
 新建 Joyally 自有 Web 中后台及其交互 Demo 默认用 Next.js App Router，项目初始化时确认一次即可。存量项目复用已有框架和路由。组件、设计参考和页面创作的边界见[分层指南](references/ui-layers.md)。
 
@@ -28,6 +30,8 @@ npx skills add youngjunning/joyally-design -g
 node scripts/design-engine.mjs layers
 node scripts/design-engine.mjs layers --layer system
 node scripts/design-engine.mjs layers order --layer motion --json
+node scripts/design-engine.mjs layers dispatch --layer feedback
+node scripts/design-engine.mjs layers --check
 ```
 
 ## 应用广场

@@ -2,6 +2,8 @@
 
 ## Shared acceptance gate
 
+For each relevant scenario, check the [layer decisions and evidence](ui-layers.md#10-设计验收层--acceptance). Run `node scripts/design-engine.mjs layers --check` when editing the catalog. This checks coverage only. Validate each affected flow in its target environment.
+
 Do not claim completion from source inspection or a successful build alone.
 
 1. Render the real app or page with representative content.

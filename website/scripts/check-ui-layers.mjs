@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 const catalog = JSON.parse(readFileSync(new URL('../../assets/ui-layers.json', import.meta.url), 'utf8'))
+const choices = JSON.parse(readFileSync(new URL('../../assets/app-layer-decisions.json', import.meta.url), 'utf8'))
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
 const base = process.argv[2] || 'http://127.0.0.1:4798'
 const errors = []
@@ -34,7 +35,7 @@ try {
       await page.locator('.jyd-mode-toggle').click()
       await page.locator('.jyd-site[data-mode=dark]').waitFor()
     }
-    assert.equal(await studio.getByRole('tab').count(), 6)
+    assert.equal(await studio.getByRole('tab').count(), 11)
     if (width === 1440) {
       await page.locator('.jyd-scene-trigger').click()
       await page.locator('.jyd-theme-option:has-text("手绘")').click()
@@ -117,8 +118,141 @@ try {
           assert.match(await demo.innerText(), /7.8 公里 · 3 小时 · 进阶/)
           await action.click()
           assert.match(await demo.innerText(), /2.4 公里 · 45 分钟 · 轻松/)
+          break
+        case 'patterns': {
+          const input = demo.getByRole('textbox')
+          const phrase = await demo.locator('code').innerText()
+          const submit = demo.getByRole('button', { name: '确认变更' })
+          assert.ok(await submit.isDisabled())
+          await input.fill(phrase + ' ')
+          assert.ok(await submit.isDisabled())
+          await input.fill(phrase)
+          assert.ok(await submit.isEnabled())
+          await demo.getByText('取消', { exact: true }).click()
+          assert.equal(await input.inputValue(), '')
+          await input.fill(phrase)
+          await submit.click()
+          await demo.getByText('模拟变更完成').waitFor()
+          await demo.getByText('重新演示').click()
+          assert.ok(await submit.isDisabled())
+          break
+        }
+        case 'feedback': {
+          const field = demo.locator('.field-result')
+          const top = () => field.evaluate(el => el.getBoundingClientRect().top + scrollY)
+          const y = await top()
+          await demo.getByRole('button', { name: '模拟失败' }).click()
+          assert.match(await demo.getByRole('alert').innerText(), /写入失败/)
+          assert.match(await field.innerText(), /路线名称/)
+          assert.equal(await top(), y)
+          await demo.getByText('重试', { exact: true }).click()
+          await page.locator('[data-sonner-toast]').getByText(/模拟执行成功/).waitFor()
+          assert.equal(await demo.getByRole('alert').innerText(), '')
+          assert.match(await field.innerText(), /路线简称/)
+          assert.equal(await top(), y)
+          break
+        }
+        case 'visual': {
+          await page.locator('[data-sonner-toast]').waitFor({ state: 'hidden' })
+          const scene = demo.locator('.layer-landscape')
+          await action.click()
+          assert.equal(await scene.getAttribute('data-mist'), 'false')
+          assert.match(await scene.innerText(), /正在打开湖畔路线/)
+          if (reduced) assert.equal(await scene.locator('.lake-mist').evaluate(el => getComputedStyle(el).transitionDuration), '0s')
+          await action.click()
+          assert.equal(await scene.getAttribute('data-mist'), 'true')
+          break
+        }
+        case 'acceptance': {
+          const scene = demo.getByRole('combobox', { name: '场景' })
+          const layerSelect = demo.getByRole('combobox', { name: '层级' })
+          const mark = demo.getByRole('checkbox')
+          const list = page.getByRole('listbox')
+          const highlighted = name => list.locator('[data-highlighted]').filter({ hasText: name }).waitFor()
+          async function openMenu(control, count) {
+            await control.click()
+            await list.waitFor()
+            assert.equal(await list.getByRole('option').count(), count)
+            assert.equal(await list.locator('[data-state=checked]').count(), 1)
+            assert.ok(await list.evaluate(el => {
+              const box = el.getBoundingClientRect()
+              return box.x >= 0 && box.y >= 0 && box.right <= innerWidth && box.bottom <= innerHeight
+            }))
+          }
+          async function select(control, name) {
+            await control.click()
+            await list.getByRole('option', { name, exact: true }).click()
+            await list.waitFor({ state: 'hidden' })
+          }
+          await openMenu(scene, 13)
+          await page.keyboard.press('Home')
+          await page.keyboard.press('Escape')
+          await list.waitFor({ state: 'hidden' })
+          assert.match(await scene.innerText(), /经纬/)
+          await openMenu(layerSelect, 11)
+          await page.keyboard.press('Escape')
+          await list.waitFor({ state: 'hidden' })
+          assert.match(await layerSelect.innerText(), /业务交互模式层/)
+          await layerSelect.press('Enter')
+          await highlighted('业务交互模式层')
+          await page.keyboard.press('ArrowDown')
+          await highlighted('反馈与状态层')
+          await page.keyboard.press('Enter')
+          await list.waitFor({ state: 'hidden' })
+          assert.match(await layerSelect.innerText(), /反馈与状态层/)
+          await demo.getByText(choices.dispatch.feedback).waitFor()
+          await mark.check()
+          assert.match(await demo.innerText(), /1 \/ 11/)
+          await scene.press('Enter')
+          await highlighted('经纬')
+          await page.keyboard.press('Home')
+          await highlighted('订单发货')
+          await page.keyboard.press('ArrowDown')
+          await highlighted('AI 问答')
+          await page.keyboard.press('Enter')
+          await list.waitFor({ state: 'hidden' })
+          assert.match(await scene.innerText(), /AI 问答/)
+          assert.equal(await mark.isChecked(), false)
+          assert.match(await demo.innerText(), /0 \/ 11/)
+          await select(scene, '企业中后台 · 经纬')
+          assert.ok(await mark.isChecked())
+          await select(layerSelect, '业务交互模式层')
+          assert.equal(await mark.isChecked(), false)
+          await mark.check()
+          assert.match(await demo.innerText(), /2 \/ 11/)
+          await select(layerSelect, '设计验收层')
+          await demo.getByText(choices.dispatch.acceptance).waitFor()
+          break
+        }
+        case 'platform': {
+          const save = demo.getByRole('button', { name: '收藏', exact: true })
+          await save.click()
+          for (const label of ['移动端', '桌面端', '扩展', 'Web']) {
+            const button = demo.getByRole('button', { name: label, exact: true })
+            await button.click()
+            assert.equal(await button.getAttribute('aria-pressed'), 'true')
+            assert.equal(await demo.locator('.platform-surface').getAttribute('data-platform'), label)
+            assert.equal(await save.getAttribute('aria-pressed'), 'true')
+            await checkLayout()
+          }
+          await save.click()
+          assert.equal(await save.getAttribute('aria-pressed'), 'false')
+          break
+        }
+        default: assert.fail('Untested layer ' + layer.id)
+
       }
       await checkLayout()
+    }
+    await tab(9).click()
+    assert.match(await demo.innerText(), /2 \/ 11/)
+    if (width <= 1090) {
+      await tab(10).focus()
+      await page.keyboard.press('ArrowDown')
+      const firstInColumn = tab(10 % (width === 820 ? 3 : 2))
+      assert.ok(await firstInColumn.evaluate(el => el === document.activeElement))
+      await page.keyboard.press('ArrowUp')
+      assert.ok(await tab(10).evaluate(el => el === document.activeElement))
     }
     const examples = page.locator('.layer-examples')
     await examples.getByText('确认发货').click()
@@ -132,8 +266,21 @@ try {
     await page.locator('a[href="#framework"]').click()
     assert.match(await page.locator('#framework').innerText(), /Next\.js App Router/)
     await checkLayout()
+    await page.goto(new URL('/apps/dispatch/', base).href)
+    await page.getByRole('button', { name: '设计说明', exact: true }).click()
+    await page.getByRole('link', { name: '按十一层核对设计' }).click()
+    await page.waitForURL(/ui-layers\/?#review-dispatch$/)
+    await demo.getByText(choices.dispatch.patterns).waitFor()
+    assert.match(await demo.getByRole('combobox', { name: '场景' }).innerText(), /经纬/)
+    assert.equal(await demo.getByRole('link', { name: '打开案例' }).getAttribute('href'), '/apps/dispatch/')
+    await demo.getByRole('combobox', { name: '层级' }).click()
+    await page.getByRole('option', { name: '反馈与状态层' }).click()
+    await page.goto(new URL('/ui-layers/#review-margin', base).href)
+    await demo.getByText(choices.margin.feedback).waitFor()
+    await page.reload()
+    await demo.getByText(choices.margin.patterns).waitFor()
     await page.close()
-    console.log(width + 'px passed six layer demos, three scenarios and the framework note')
+    console.log(width + 'px passed eleven layer demos, three scenarios and the framework note')
   }
   assert.deepEqual(errors, [])
 } finally {
