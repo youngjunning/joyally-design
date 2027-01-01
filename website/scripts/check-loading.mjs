@@ -76,7 +76,8 @@ async function checkColdLink(page, mobile) {
   }
   if (mobile) await page.locator('.studio-theme-page').waitFor()
   await rail.waitFor({state:'hidden'})
-  assert.equal(new URL(page.url()).pathname, mobile ? '/themes/' : '/apps/')
+  // A direct link to /themes is served as-is on Vercel and redirected to /themes/ locally.
+  assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), mobile ? '/themes' : '/apps')
 }
 
 async function checkRoute(page, mobile) {
