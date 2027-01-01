@@ -2,7 +2,28 @@
 
 import { useState } from 'react';
 import MusicRail from '@/components/music/music-rail';
+import { LoadingScene } from '../loading-scene';
 import { Button } from '@/components/joyally/ui/button';
+
+export function RoutePreview() {
+  const [paused, setPaused] = useState(false);
+
+  return (
+    <section className="jyd-motion-example" id="route-loading" aria-labelledby="route-preview-heading">
+      <div className="jyd-motion-stage" id="route-preview" data-paused={paused}>
+        <LoadingScene label="正在打开主题画册" preview />
+      </div>
+      <div className="jyd-motion-copy">
+        <h2 id="route-preview-heading">页面切换</h2>
+        <p>导航留在原位，正文区展示目标页面的名称。青山湖用船影和水纹提示等待，切换其他主题可以看到花瓣转动。内容一到，动效就结束。</p>
+        <Button type="button" variant="outline" className="jyd-button jyd-button-quiet" aria-controls="route-preview" onClick={() => setPaused(!paused)}>
+          {paused ? '继续播放' : '暂停动效'}
+        </Button>
+        <p className="route-static-note">已跟随系统设置，显示静态画面。</p>
+      </div>
+    </section>
+  );
+}
 
 export default function MotionPreview() {
   const [active, setActive] = useState(false);

@@ -7,28 +7,15 @@ import {ArrowUpRight, ChevronDown, Menu, Search, X} from 'lucide-react'
 import {apps} from '@/content/applications'
 import AppearanceToggle from './appearance-toggle'
 import SceneThemeSwitcher from './scene-theme-switcher'
+import { directories, sections, sitePages } from './studio-links'
+import { BrandMark } from './brand-mark'
 
-const sections = [
-  ['应用广场','/apps'],['主题画册','/themes'],
-]
-const directories = [
-  { label:'设计资源', items:[
-    ['视觉语言','/foundations'],['字体样张','/fonts'],['材质图鉴','/materials'],['组件库','/components'],
-    ['AI Elements','/ai-elements'],['动效实验室','/motion'],['工作台布局','/layouts'],['UI 资源','/resources'],
-    ['落地页模板','/landing-pages'],['Chrome 扩展','/chrome-extension-ui'],
-  ]},
-  { label:'Skill 指南', items:[
-    ['安装与使用','/guide'],['任务示例','/examples'],['设计方法','/method'],['UI 技术与设计分层','/ui-layers','shadcn/ui AI Elements Lucian Magic UI 组件 分层'],['去 AI 味','/anti-ai'],
-  ]},
-]
-const entries=[...sections,...directories.flatMap(g=>g.items),...apps.map(item=>[item.name+' · '+item.description,item.href,item.brand+' '+item.category.label])]
+const entries=[...sitePages,...apps.map(item=>[item.name+' · '+item.description,item.href,item.brand+' '+item.category.label])]
 const repo='https://github.com/youngjunning/joyally-design'
 
 export function Brand(){
   return <Link className="studio-brand" href="/" aria-label="Joyally Design 首页">
-    <svg viewBox="0 0 40 40" width="34" height="34" fill="currentColor" aria-hidden="true">
-      {Array.from({length:8},(_,i)=><path key={i} d="M20 20 C14 19 12 10 18 1 C24 2 28 11 20 20Z" transform={'rotate('+i*45+' 20 20)'}/>)}
-    </svg>Joyally Design</Link>
+    <BrandMark/>Joyally Design</Link>
 }
 
 export default function Navigation(){

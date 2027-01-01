@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ArrowDownRight } from "lucide-react"
 import { Button } from "@/components/joyally/ui/button"
+import { Skeleton } from "@/components/joyally/ui/skeleton"
 import { Toaster } from "@/components/joyally/ui/sonner"
 import { Toaster as ShadcnToaster } from "@/components/joyally/ui/toast"
 import { componentGroups } from "./catalog"
@@ -22,14 +23,29 @@ const directory = componentGroups.map(group => ({
 }))
 const previewCount = directory.reduce((count, group) => count + group.items.length, 0)
 
+function PreviewSkeleton() {
+  return <div className="jyd-preview-group jyd-previews-loading">
+    <div className="jyd-preview-group-head" role="status">正在加载组件预览</div>
+    <div className="jyd-preview-grid" aria-hidden="true">
+      {[0, 1].map(index => <div key={index} className="jyd-preview-card">
+        <Skeleton className="h-4 w-1/3 motion-reduce:animate-none" />
+        <Skeleton className="h-3 w-2/3 motion-reduce:animate-none" />
+        <Skeleton className="h-20 w-full motion-reduce:animate-none" />
+      </div>)}
+    </div>
+  </div>
+}
+
 export default function ComponentGallery() {
   const [previewsVisible, setPreviewsVisible] = React.useState(false)
+  const [previewHash, setPreviewHash] = React.useState("")
   const [mode, setMode] = React.useState<"light" | "dark">("light")
   const [finish, setFinish] = React.useState<string>(defaultLakeFinish)
   const [scene, setScene] = React.useState<SceneTheme>("sparse-grove")
 
   React.useEffect(() => {
     const revealHash = () => {
+      setPreviewHash(window.location.hash)
       if (window.location.hash.startsWith("#preview-")) setPreviewsVisible(true)
     }
     revealHash()
@@ -77,9 +93,12 @@ export default function ComponentGallery() {
           {directory.map(group => <a key={group.id} href={`#catalog-${group.id}`}>{group.title}</a>)}
         </nav>}
       </div>
-      <div className="jyd-catalog-grid">{directory.map(group => <section className="jyd-catalog-group" id={`catalog-${group.id}`} key={group.id}><div className="jyd-catalog-group-head"><h3>{group.title}</h3><span>{group.items.length} 个</span></div><p>{group.description}</p><div className="jyd-catalog-items">{group.items.map(([slug, label]) => <a key={slug} href={`#preview-${slug}`}><span>{label}</span><code>{slug}</code><ArrowDownRight size={13} aria-hidden="true" /></a>)}</div></section>)}</div>
+      <div className="jyd-catalog-grid">{directory.map(group => <section className="jyd-catalog-group" id={`catalog-${group.id}`} key={group.id}><div className="jyd-catalog-group-head"><h3>{group.title}</h3><span>{group.items.length} 个</span></div><p>{group.description}</p><div className="jyd-catalog-items">{group.items.map(([slug, label]) => <a key={slug} href={`#preview-${slug}`} aria-current={previewHash === `#preview-${slug}` ? "location" : undefined}>
+        <span>{label}</span><code>{slug}</code><ArrowDownRight size={13} aria-hidden="true" />
+        {previewHash === `#preview-${slug}` && <span className="jyd-catalog-wait" aria-hidden="true">加载中</span>}
+      </a>)}</div></section>)}</div>
     </section>
     <section className="jyd-previews-entry" id="jyd-previews"><div><span className="jyd-overline">LIVE PREVIEWS</span><h2>逐个预览已接入组件</h2><p>{previewCount} 个预览按需载入；也可以从上方目录直接进入指定组件。</p></div><Button type="button" variant="outline" aria-expanded={previewsVisible} onClick={() => setPreviewsVisible(true)}>{previewsVisible ? "预览已展开" : `展开 ${previewCount} 个预览`}</Button></section>
-    {previewsVisible && <React.Suspense fallback={<p className="jyd-previews-loading" role="status">正在载入组件预览…</p>}><ComponentPreviews lake={scene === "sparse-grove"} /></React.Suspense>}
+    {previewsVisible && <React.Suspense fallback={<PreviewSkeleton />}><ComponentPreviews lake={scene === "sparse-grove"} /></React.Suspense>}
   </div>
 }

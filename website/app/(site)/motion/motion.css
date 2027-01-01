@@ -15,6 +15,15 @@
   background: var(--jyd-surface, canvas);
   color: var(--jyd-ink);
 }
+#route-loading { scroll-margin-top: 100px; }
+#route-preview { background: var(--paper); }
+#route-preview-heading { font: 650 22px/1.4 var(--sans); color: var(--type); }
+#route-preview[data-paused=true] .loading-scene * { animation-play-state: paused; }
+.route-static-note { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #route-loading [aria-controls="route-preview"] { display: none; }
+  #route-loading .route-static-note { display: block; }
+}
 .jyd-motion-stage .music-rail { height: 225px; }
 .jyd-motion-copy h2 { margin: 0; }
 .jyd-motion-copy p { line-height: 1.75; margin: 10px 0 16px; }

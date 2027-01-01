@@ -21,6 +21,7 @@ import '../../../assets/qingshan-fonts.css';
 import './qingshan.css';
 import './pencil-draft.css';
 import './studio.css';
+import './loading-scene.css';
 
 export const metadata: Metadata = {
   title: 'Joyally Design · AI 设计工具箱',

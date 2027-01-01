@@ -45,6 +45,8 @@ metadata:
 
 **后台默认检查[动效与反馈选型](references/admin-workspace.md#动效与反馈选型)**，覆盖单页、局部精修、交互 Demo 和只读评审。逐项判断结果是否可见、是否持续、能否撤销与如何恢复。其他 Web 任务按[反馈场景](references/feedback-and-motion.md)选型。可见状态就地更新，短回执可用通知，持续错误留在受影响的位置。避免反馈推动工作区跳动。
 
+遇到异步内容，默认检查[加载与切页](references/feedback-and-motion.md#加载与切页)。区分页面首次进入、站内跳转、局部加载、后台刷新与操作提交。保留还可用的导航和内容，按最终布局预留空间，核对快速完成、慢网和中途改道时的真实画面。
+
 过渡需要解释状态变化。按[动效](references/motion.md)检查快速重复、中断、反向与减少动态效果。手机手势按[交互配方](references/app-interactions.md)写状态与时间线。Web 控件保留[一层键盘焦点](references/interaction-and-state.md#单层焦点指示)。[单选菜单](references/anti-ai-taste.md#选中态的重复强调)用底色和字重标明当前项，移除默认对号和占位，保留选中语义。
 
 ## 5. 验证结果

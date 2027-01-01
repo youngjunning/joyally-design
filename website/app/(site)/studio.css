@@ -1,5 +1,6 @@
 /* Site chrome stays legible across all scene palettes. The specimen pages keep their own tokens. */
 .jyd-site {
+ --studio-nav-height:74px;
  --paper:#fafaf8;--panel:#fff;--type:#191a20;--sub:#555963;--wire:#dfdfde;--wash:#efefec;--accent-ink:#244be3;
  --sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
 }
@@ -23,7 +24,7 @@
 .jyd-site .studio-top{position:sticky;top:0;z-index:42;border-bottom:1px solid var(--wire);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(22px)}
 .top-row,.studio-brand,.studio-tools,.studio-top nav,.studio-top summary,.studio-tools>*,
 .studio-search label,.studio-search a,.poster-controls,.poster-controls>*,.studio-index,.studio-start,.studio-start a,.studio-install,.studio-section,.studio-section a,.studio-filters,.studio-filters button,.studio-work span,.studio-more,.studio-context,.studio-context a,.studio-themes div a{display:flex;align-items:center}
-.top-row{min-height:74px;justify-content:space-between;gap:24px}
+.top-row{min-height:var(--studio-nav-height);justify-content:space-between;gap:24px}
 .jyd-site .studio-brand{font:720 22px/1 var(--sans);letter-spacing:-1.2px;gap:8px;white-space:nowrap;border-radius:6px}
 .studio-brand svg{color:var(--accent-ink)}
 .studio-top nav{gap:clamp(20px,2.5vw,42px);font-weight:550;font-size:15px}
@@ -153,7 +154,7 @@
  .studio-foot>.studio-wrap{grid-template-columns:1fr 1fr}.studio-title{padding-top:40px}
 }
 @media(max-width:600px){
- .top-row{min-height:62px}.studio-brand svg{width:27px;height:27px}.jyd-site .studio-brand{font-size:18px;gap:6px}
+ .jyd-site{--studio-nav-height:62px}.studio-brand svg{width:27px;height:27px}.jyd-site .studio-brand{font-size:18px;gap:6px}
  .studio-tools{gap:0}.jyd-site .studio-tools>:is(button,a){width:34px;min-width:30px}
  .jyd-site .studio-tools>a,.jyd-site .studio-tools .jyd-scene-trigger-chevron{display:none}
  .jyd-site .studio-tools .jyd-scene-trigger{padding:0;width:32px}
