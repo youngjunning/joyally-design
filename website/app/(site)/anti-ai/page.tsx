@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Bookmark, BookOpen, CornerDownLeft, Layers, Search } from 'lucide-react';
 import './anti-ai.css';
 
 export const metadata: Metadata = {
@@ -128,6 +129,28 @@ const sources = [
   { title: '吴哲轩 Chris · chris-skills / de-ai-ui（MIT）', url: 'https://github.com/tinydesign-wq/chris-skills/tree/16a248fb9cab6c9ebb033fe638c5f867304c4d50' },
 ];
 
+function SearchExample({ before = false }: { before?: boolean }) {
+  return <figure>
+    <figcaption>{before ? '问题画面' : '调整后'}</figcaption>
+    <div className="jyd-anti-sample jyd-anti-search">
+      <div className="jyd-anti-search-prompt"><Search size={16} aria-hidden="true" />搜索站内内容</div>
+      <div className="jyd-anti-search-row jyd-anti-search-current" data-before={before}>
+        <Layers size={17} aria-hidden="true" />
+        <div><strong>知识库</strong><small>查找笔记与资料</small></div>
+        <CornerDownLeft size={16} role="img" aria-label="按回车打开当前项" />
+      </div>
+      <div className="jyd-anti-search-row">
+        <BookOpen size={17} aria-hidden="true" />
+        <div><strong>博客</strong><small>阅读最新文章</small></div>
+      </div>
+      <div className="jyd-anti-search-row">
+        <Bookmark size={17} aria-hidden="true" />
+        <div><strong>收藏</strong><small>查看保存的链接</small></div>
+      </div>
+    </div>
+  </figure>;
+}
+
 export default function AntiAiPage() {
   return <main id="main" className="jyd-anti-page jyd-doc-page"><div className="jyd-wrap">
     <header className="jyd-anti-head">
@@ -168,7 +191,7 @@ export default function AntiAiPage() {
     </section>
 
     <section className="jyd-anti-examples" aria-labelledby="jyd-anti-examples-title">
-      <div className="jyd-section-head"><div><h2 id="jyd-anti-examples-title">七组前后对比</h2></div><p>均为虚构、不可操作的示意；每组保留同一任务与信息。</p></div>
+      <div className="jyd-section-head"><div><h2 id="jyd-anti-examples-title">八组前后对比</h2></div><p>均为虚构、不可操作的示意；每组保留同一任务与信息。</p></div>
       <div className="jyd-anti-compare">
         <article>
           <div className="jyd-anti-compare-copy"><span>01 / 任务焦点</span><h3>让待处理对象先进入视野</h3><p>累计数量不能代替当前要处理的工单。把原因和处理入口放到首屏，统计数字作为辅助信息。</p></div>
@@ -217,6 +240,13 @@ export default function AntiAiPage() {
           <div className="jyd-anti-compare-pair">
             <figure><figcaption>问题画面</figcaption><div className="jyd-anti-sample jyd-anti-color-only"><span>草稿</span></div></figure>
             <figure><figcaption>调整后</figcaption><div className="jyd-anti-sample jyd-anti-status"><strong>草稿已保存</strong><span>14:32 · 本次修改已同步</span></div></figure>
+          </div>
+        </article>
+        <article id="search-selection">
+          <div className="jyd-anti-compare-copy"><span>08 / 选中态</span><h3>去掉选中行左侧的弯边</h3><p>左侧描边沿着圆角弯成了一个醒目的括号。去掉它，保留整行底色和右侧的回车提示，依然能一眼看出按回车会打开「知识库」。</p></div>
+          <div className="jyd-anti-compare-pair">
+            <SearchExample before />
+            <SearchExample />
           </div>
         </article>
       </div>
