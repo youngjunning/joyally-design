@@ -30,7 +30,7 @@
 - 正文与主操作先可读可用。图片预留尺寸，按视口选择资源，仅优先加载真正的首屏主视觉。若用了 Canvas 或持续播放的动效，离屏或隐藏时暂停。
 - 改版用同一任务对照前后效果；只读评审给出对应页面位置、影响和优先改法。交付时列出已跑通的结果与尚未验证的假设。
 
-[打开小可落地页示例](https://joyally-design.youngjunning.com/samples/koko-landing.html)后，可以先比较同一条查询的两种结果，再进入工作台核对建议。这个示例使用模拟记录；其他产品按自身材料选择证明方式。
+[叠印社](https://joyally-design.youngjunning.com/apps/press/)用可导出的印样展示产品，[浮岛](https://joyally-design.youngjunning.com/apps/atoll/)把日期、房型和费用收进一张可修改的行程单。先让访客看到选择带来的变化。
 
 ## Official sources
 

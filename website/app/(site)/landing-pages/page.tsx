@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
-import { landingPages } from './cases';
+import { byType } from '@/content/applications';
+import { AppGrid } from '../apps/gallery';
 import { landingTemplates } from './templates';
 import styles from './showcase.module.css';
 
@@ -39,22 +40,7 @@ export default function LandingPages() {
       <section id="works" className={styles.collection} aria-labelledby="works-heading">
         <h2 id="works-heading">完整案例</h2>
         <p className={styles.note}><a href="/ai-elements/qingshan/">青山湖主题落地页示例</a></p>
-        <div className={styles.gallery}>
-          {landingPages.map((item, index) => (
-            <article key={item.href}>
-              <a className={styles.work} href={item.href} aria-labelledby={`work-title-${index}`}>
-                <img className={styles.preview} src={item.preview} width="1120" height="548"
-                  loading={index === 0 ? 'eager' : 'lazy'} alt="" />
-                <div className={styles.caption}>
-                  <p className={styles.category}>{item.category}</p>
-                  <h3 id={`work-title-${index}`}>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <span className={styles.action}>{item.action}<ArrowRight size={16} aria-hidden="true" /></span>
-                </div>
-              </a>
-            </article>
-          ))}
-        </div>
+        <div className="studio-page"><AppGrid items={byType('landing')}/></div>
       </section>
     </main>
   );

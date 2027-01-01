@@ -2,7 +2,7 @@
 
 Joyally Design 是给 Codex 等编程 Agent 用的设计技能（Skill）。在自己的项目里，你可以让它做一个能操作的页面、改进一段难用的流程，或评审现有界面。手头只有文稿和数据时，也可以用它做 HTML 报告、演示稿和分享卡片。
 
-[设计官网](https://joyally-design.youngjunning.com/) · [使用手册](https://joyally-design.youngjunning.com/guide.html) · [按任务找示例](https://joyally-design.youngjunning.com/examples/)
+[设计官网](https://joyally-design.youngjunning.com/) · [使用手册](https://joyally-design.youngjunning.com/guide/) · [按任务找示例](https://joyally-design.youngjunning.com/examples/)
 
 ## 快速上手
 
@@ -12,19 +12,29 @@ Joyally Design 是给 Codex 等编程 Agent 用的设计技能（Skill）。在�
 npx skills add youngjunning/joyally-design -g
 ```
 
-**2. 在 Codex 中打开一个项目目录。** 第一次试用可以选空目录。把下面这段粘贴到对话框里发送：
+**2. 在编程助手中打开项目。** 第一次试用可以选空目录，复制下面的需求。
 
-> $joyally-design 做一个手机记账页。用户可以输入金额、选择分类，保存后在本月账单里看到这笔支出。金额为空时，在输入框旁提示原因。用虚构数据，给我一个可以用浏览器打开的版本。
+> $joyally-design 做一个手机徒步应用。用户能比较路线、查看海拔和收藏路线，重新打开后还能找回。用示例数据，给我能在浏览器操作的版本。
 
-**3. 打开生成的页面，记一笔午餐费。** 先留空金额点保存，再输入 28 元、选择餐饮并保存。看看错误提示是否清楚、账单里是否出现这笔支出。想调整哪里，直接在原对话里指出来。
+**3. 验证操作。** 打开一条路线，收藏，刷新后在收藏夹里找回，再取消收藏。也可以直接体验[山径](https://joyally-design.youngjunning.com/apps/ridge/)。
 
-想先体验成品，可以打开「日日有数」试记一笔。它带有虚构账单，你新加的记录保存在当前浏览器。[打开记账应用](https://joyally-design.youngjunning.com/apps/ledger-h5/index.html)
+## 应用广场
+
+五类应用，每类两个可操作的浏览器原型。点开「设计说明」可查看取舍和提示词。在[任务示例](https://joyally-design.youngjunning.com/examples/)切换新建、改版或只读评审，并填入自己的目标。
+
+| 应用类型 | 案例一 | 案例二 |
+| --- | --- | --- |
+| 移动 App | [山径 · 收藏路线](https://joyally-design.youngjunning.com/apps/ridge/) | [一刻 · 专注计时](https://joyally-design.youngjunning.com/apps/minute/) |
+| 落地页 | [叠印社 · 印制海报](https://joyally-design.youngjunning.com/apps/press/) | [浮岛 · 规划旅行](https://joyally-design.youngjunning.com/apps/atoll/) |
+| 桌面应用 | [光栅 · 照片调色](https://joyally-design.youngjunning.com/apps/luma/) | [纸间 · 编辑手稿](https://joyally-design.youngjunning.com/apps/folio/) |
+| Chrome 扩展 | [色签 · 弹窗取色](https://joyally-design.youngjunning.com/apps/pigment/) | [旁注 · 侧栏摘录](https://joyally-design.youngjunning.com/apps/margin/) |
+| 企业中后台 | [经纬 · 批量发货](https://joyally-design.youngjunning.com/apps/dispatch/) | [放映室 · 座位管理](https://joyally-design.youngjunning.com/apps/screen/) |
 
 ## 用在自己的项目里
 
 | 手头有什么 | 可以怎样开口 | 交付物 |
 | --- | --- | --- |
-| 一个要介绍的产品 | 给值班负责人做小可落地页。用「换班」漏检的例子展示补别名后如何复验，让访客能打开工作台亲自核对。 | 带可操作示例的落地页，见[制作指南](references/web-landing-page.md)和[小可成品](https://joyally-design.youngjunning.com/samples/koko-landing.html) |
+| 一个要介绍的产品 | 给独立印刷工作室做落地页。访客可以切换海报配色，看到效果后保存作品。 | 带可操作示例的落地页，见[制作指南](references/web-landing-page.md)和[叠印社](https://joyally-design.youngjunning.com/apps/press/) |
 | 一个要做的新页面 | 给活动做一个报名页，访客能看时间地点、报名并看到结果。沿用项目现有组件。 | 项目中可运行的页面 |
 | 一个管理后台需求 | 做一个工单后台。能筛出待处理工单、查看详情、指派并核对结果；指派失败时保留操作上下文。 | 可运行的代表流程与状态验收，默认包含[动效与反馈选型](references/admin-workspace.md#动效与反馈选型) |
 | 反馈和动效 | 保存后不要把表格往下推。让用户看得出哪些设置已保存、哪些还要处理，并让详情展开更自然。 | 按[反馈与动效选型](references/feedback-and-motion.md)确定通知、就地提示和过渡，验证失败恢复、连续操作与减少动态效果 |
@@ -40,8 +50,8 @@ npx skills add youngjunning/joyally-design -g
 ## 看成品和设计方法
 
 - **比较布局** — 打开小可的五个交互原型和五个工作台结构样例；在夜间复盘里，用同一条线索比较收件箱、证据对照台与交接看板。[工作台布局](https://joyally-design.youngjunning.com/layouts/) · [交互网格练习](https://joyally-design.youngjunning.com/grid)
-- **选择视觉风格** — 浏览十套主题的配色、构图和参考画面，再看组件在界面里的状态。[视觉语言](https://joyally-design.youngjunning.com/foundations/) · [组件示例](https://joyally-design.youngjunning.com/components/)
-- **比较扩展 UI** — 在[应用广场](https://joyally-design.youngjunning.com/apps/#extension)打开 Chrome 扩展分类，用同一条网页收藏任务，对照 daisyUI、Preline UI 与 shadcn-svelte + Bits UI 的弹窗视觉和交互样稿。
+- **选择视觉风格** — 浏览[十一套主题](https://joyally-design.youngjunning.com/themes/)的配色、构图和参考画面，再看组件在界面里的状态。[视觉语言](https://joyally-design.youngjunning.com/foundations/) · [组件示例](https://joyally-design.youngjunning.com/components/)
+- **查看实拍参考** — [青山湖四季画册](https://joyally-design.youngjunning.com/themes/#jyd-album)区分原图日期与画面推定，保留[来源和待补清单](assets/references/qingshan-lake/README.md)。
 - **把材料做成成品** — 打开客服周报核对结论与数据，或逐页播放一次项目汇报。[客服响应复盘](https://joyally-design.youngjunning.com/samples/report.html) · [六页演示稿](https://joyally-design.youngjunning.com/samples/deck.html)
 
 ## 在本地运行
@@ -51,6 +61,14 @@ npx skills add youngjunning/joyally-design -g
 ```sh
 git clone https://github.com/youngjunning/joyally-design.git
 cd joyally-design
+```
+
+**取得离线任务与验收要点**。命令与网站共用[应用目录](assets/applications.json)。只指定类型可以比较同类的两个设计，指定应用可以生成一条完整提示词。
+
+```sh
+node scripts/design-engine.mjs apps
+node scripts/design-engine.mjs apps desktop --mode redesign
+node scripts/design-engine.mjs apps dispatch --mode review --json
 ```
 
 **生成一份报告样稿**（macOS 或 Linux）。命令会创建一个临时目录，输出带占位内容的报告并校验 HTML。用浏览器打开输出的 `index.html`，即可查看版式。

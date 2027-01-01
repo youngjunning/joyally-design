@@ -18,7 +18,7 @@ Choose the report's visual character from the product brief, brand assets, and r
 
 ### 青山湖四季参考与统一映射
 
-Inspect landscape references and their provenance before selecting the theme palette. 青山湖以春夏秋冬各 5 张授权实拍为收集目标；已核实与待补的数量见[参考目录](../assets/references/qingshan-lake/README.md)。
+Inspect landscape references and their provenance before selecting the theme palette. 青山湖以春夏秋冬各 8 张授权实拍为收集目标；已核实与待补的数量见[参考目录](../assets/references/qingshan-lake/README.md)。
 
 Use spring's new green, summer's fuller cypress canopy, autumn's copper foliage and winter's cool mist as cues within one theme. Keep the large application canvas warm mist-white; use lake color, reflected sparkle, duckweed, cloud mist and low sun as local supporting details. Text, tables and evidence stay on opaque reading surfaces.
 

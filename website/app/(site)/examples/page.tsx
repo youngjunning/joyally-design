@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import TaskBuilder from '../task-builder';
 import CopyBlock from './copy-block';
 import DeckStarter from './deck-starter';
 import SystemMapExamples from './system-map-examples';
@@ -12,14 +13,12 @@ export const metadata: Metadata = {
 };
 
 const previews = {
-  website: { label: '查看设计系统落地页示例', href: '/samples/website.html' },
   form: { label: '预览表单前后对照', href: '/samples/form.html' },
   workspace: { label: '体验分场景工作区原型', href: '/samples/workspace.html' },
   thinShell: { label: '体验薄壳工作台原型', href: '/samples/thinShell.html' },
   objectDesktop: { label: '体验对象桌面原型', href: '/samples/objectDesktop.html' },
   taskInbox: { label: '体验任务收件箱原型', href: '/samples/taskInbox.html' },
   flowMap: { label: '体验任务关系地图原型', href: '/samples/flowMap.html' },
-  xiaokePlatform: { label: '查看小可平台形象提案', href: '/xiaoke-platform/index.html' },
   report: { label: '预览客服响应复盘', href: '/samples/report.html' },
   diagram: { label: '预览交互流程图', href: '/samples/diagram.html' },
   deck: { label: '预览六页 HTML PPT', href: '/samples/deck.html' },
@@ -41,33 +40,6 @@ function hasPreview(id: string): id is keyof typeof previews {
 }
 
 const examples = [
-  {
-    id: 'xiaokePlatform',
-    category: '平台形象',
-    title: '让小可拥有清晰的平台身份',
-    prompt: '$joyally-design 为小可设计数字员工自进化平台的视觉形象：用标识、视觉语言和后台概念界面讲清知识库、自动化与可验证自进化的方向，不把愿景画成已上线功能。',
-    output: '平台标识、视觉规则与响应式概念页面。',
-    href: '/xiaoke-platform/index.html',
-    link: '查看小可平台形象',
-  },
-  {
-    id: 'website',
-    category: '落地页',
-    title: '用一次漏检讲清小可能做什么',
-    prompt: '$joyally-design 给值班负责人做小可的产品落地页。用同一份交接说明，展示小界搜「换班」漏检、小可建议补别名、小界用原词复验的过程。标明模拟数据，让访客能对照结果并进入复盘工作台。检查手机阅读顺序和键盘操作。',
-    output: '可切换的检索对照、复验结果和工作台入口。',
-    href: '/samples/koko-landing.html',
-    link: '体验小可落地页',
-  },
-  {
-    id: 'mobile',
-    category: '移动端',
-    title: '把一件事做成手机多屏流程',
-    prompt: '$joyally-design 为手机上的个人记账任务设计「录入一笔支出、核对分类、查看本月账单」三屏流程。先明确每屏主操作与返回路径，再实现可点击原型；检查 390px 窄屏、键盘、输入校验和保存后的反馈。',
-    output: '多屏原型、关键状态和窄屏验收。',
-    href: '/apps',
-    link: '查看移动端作品',
-  },
   {
     id: 'directions',
     category: '方向探索',
@@ -203,10 +175,11 @@ export default function ExamplesPage() {
       <div className="jyd-wrap">
         <header className="jyd-page-head">
           <span className="jyd-overline">QUICK START / 使用示例</span>
-          <h1>怎么用 <em>Joyally Design</em></h1>
+          <h1>任务示例</h1>
           <p>装好后，在对话里输入 <code>$joyally-design</code>，再说明要交付什么、给谁用、哪些地方要保留。可以从页面、组件、流程、改版或可分享的设计产物开始。</p>
         </header>
 
+        <TaskBuilder />
         <section className="jyd-example-install" aria-label="安装技能">
           <CopyBlock label="安装 Joyally Design" text="npx skills add youngjunning/joyally-design -g" />
           <details><summary>制作思维导图、架构图或流程图时，安装 Joyally Charts</summary><CopyBlock label="安装 Joyally Charts" text="npx skills add youngjunning/joyally-skills --skill joyally-charts -g" /></details>

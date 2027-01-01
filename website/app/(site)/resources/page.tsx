@@ -48,7 +48,7 @@ export default function UiResourcesPage() {
               <div className="jyd-ui-resource-actions">
                 <a href={item.url} target="_blank" rel="noopener noreferrer">打开原始来源 ↗</a>
                 {item.id === '591457ce0916c5b4' && <a href="/motion/#bottom-tab-selection">体验交互示例</a>}
-                {item.id === '7effb83123fa8cfc' && <a href="/#scene-pencil-draft">查看铅笔稿主题 →</a>}
+                {item.id === '7effb83123fa8cfc' && <a href="/themes/#scene-pencil-draft">查看铅笔稿主题 →</a>}
               </div>
             </article>;
           })}

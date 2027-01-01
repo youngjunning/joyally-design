@@ -2,7 +2,13 @@
 
 Joyally Design 的领域方法、专项参考、工具、素材与测试都在本目录。按需读取本次任务涉及的文件；来源包更新时用 `scripts/sync-upstream.py` 检查变更和冲突，先维护 Joyally 视觉契约再导入。
 
-先读[完整设计流程](../DESIGN_PROCESS.md)和[融合方法](fused-method.md)。它规定领域方法如何落到 Joyally 的视觉语义、组件和跨平台验收；本文件给出每一类参考与工具的路径。两份文件合用，形成单一的 Joyally Design 输出。
+先按 [Skill 入口](../SKILL.md)确定工作方式与交付物。只需核对具体工具时可直接查下表。多领域任务再读[完整设计流程](../DESIGN_PROCESS.md)和[融合方法](fused-method.md)。
+
+## 按应用查任务
+
+在 Skill 根目录运行 `node scripts/design-engine.mjs apps`。类型用 `app`、`landing`、`desktop`、`extension` 或 `enterprise`。选一个应用，例如 `apps folio --mode redesign`，即可取得任务、关键交互、指南路径和成品链接。工作方式为 `new`、`redesign` 或 `review`。加 `--json` 供其他工具读取。
+
+应用广场与命令共用[应用目录](../assets/applications.json)和[任务生成器](../scripts/application-task.mjs)。目录记录案例，具体实现以目标平台和现有项目为准。
 
 ## 运行顺序与边界
 

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const skillDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const commands = {
+  apps: 'apps.mjs',
   themes: 'project-themes.py',
   explore: 'build_explorer.py',
   shoot: 'shoot.mjs',
@@ -27,6 +28,10 @@ const [command, ...args] = process.argv.slice(2);
 if (!command || command === '--help') {
   process.stdout.write(`Joyally Design
 Usage: node scripts/design-engine.mjs <command> [arguments]
+
+Plan an interface from the application catalog:
+  apps [type|slug] [--mode new|redesign|review] [--json]
+  node scripts/design-engine.mjs apps dispatch --mode review
 
 Create a first editable report (choose a new output directory):
   node scripts/design-engine.mjs report my-report --title "Weekly review"

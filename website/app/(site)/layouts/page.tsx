@@ -56,9 +56,9 @@ export default function LayoutsPage() {
             <h1>小可工作台的十种布局</h1>
             <p className="koko-lead">小可复核小界的任务记录，把改进建议交给下一班。打开五个交互原型，试试同一项工作怎样展开；再看五个工作台样例怎样安排图表、队列和明细。</p>
           </div>
-          <a className="koko-profile" href="/xiaoke-platform/index.html">
+          <a className="koko-profile" href="/apps/#enterprise">
             <img src="/xiaoke-platform/mark.svg" width="48" height="48" alt="" />
-            <span><strong>认识小可</strong><small>数字员工自进化平台</small></span>
+            <span><strong>企业中后台</strong><small>体验新的工作台应用</small></span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </header>

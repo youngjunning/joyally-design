@@ -1,0 +1,42 @@
+.browser-desk{display:grid;place-items:center;min-height:calc(100svh - var(--bar));padding:4%;background:#c6bdec}
+.demo-margin .browser-desk{background:#cec6af}
+.browser{width:min(100%,1100px);min-width:0;background:#f1f2f6;box-shadow:0 24px 52px -14px #31273752;border-radius:16px;overflow:hidden}
+.browser>header,.pigment-panel header,.pigment-panel h2,.pigment-panel footer,.margin-aside header{display:flex;align-items:center;gap:8px}
+.browser>header{padding:12px 20px;font-size:13px;font-weight:550}.browser>header i{width:10px;height:10px;border-radius:50%;background:#c2c3cc}
+.browser>header div{margin:auto;width:65%;background:#fff;text-align:center;padding:6px;border-radius:19px;color:#515664}
+.browser>header button{padding:6px 11px;border-radius:8px}.browser>header button[aria-expanded=true]{background:#212127;color:white}
+.browser-body{display:flex;position:relative;height:clamp(610px,74svh,840px)}
+.color-print{background:#ffeebf;width:100%;padding:22px 6%;overflow:hidden}
+.color-print h1{font:900 clamp(96px,13.6vw,170px)/.94 Arial;letter-spacing:-.106em;margin-left:-.05em}
+.color-print h1 span{font-size:.28em;vertical-align:top;line-height:2;letter-spacing:0;margin-left:.15em}
+.color-print p{font:600 13px monospace;margin:14px 0;letter-spacing:.02em}
+.color-print>div{display:grid;width:60%;max-width:564px;grid-template-columns:repeat(3,1fr)}
+.color-print button{aspect-ratio:1;cursor:crosshair;overflow:hidden}
+.color-print button i{width:100%;height:100%;pointer-events:none;border-radius:100% 0 0;transition:transform .3s}
+.color-print button:nth-child(even) i{border-radius:0 100% 0 0}.color-print button:nth-child(3n) i{border-radius:50%}
+.color-print button:nth-child(5) i{transform:rotate(180deg)}
+.color-print button:hover i{transform:rotate(90deg)}
+.pigment-panel{background:white;position:absolute;right:18px;top:8px;width:min(32%,338px);border-radius:18px;padding:24px;box-shadow:0 12px 34px #2b1f3a36}
+.pigment-panel header button,.margin-aside header button,.pigment-panel h2 button,.pigment-panel footer button{margin-left:auto;font:500 13px system-ui}
+.pigment-panel header b,.margin-aside header b{font-size:18px}
+.pigment-panel p,.margin-aside p{color:#615f69;font-size:13px;margin:10px 0}
+.pigment-swatch{border-radius:12px;height:142px;margin-top:18px}
+.pigment-panel h2{font:600 22px/1.2 monospace;margin:16px 0}
+.pigment-save,.margin-aside>button{background:#212127;color:white;padding:11px;border-radius:10px;width:100%;font-weight:600;font-size:14px}
+.pigment-panel footer{margin-top:18px;border-top:1px solid #ddd;padding:18px 0 12px;font-size:14px}
+.color-history{display:flex;gap:5px}.color-history button{width:36px;height:36px;border-radius:8px}
+.margin-article{flex:1;overflow-y:auto;background:#fffef8;color:#2d372e;padding:4% 6%}
+.margin-article h1{font:600 clamp(30px,3.5vw,46px)/1.4 "Songti SC",serif;margin:12px 0 22px}
+.margin-article img{width:100%;height:clamp(160px,23svh,260px);object-fit:cover;margin-bottom:18px}
+.margin-article button{padding:9px 4px;line-height:2.05;font-family:"Songti SC",serif;text-align:left;font-size:17px;gap:14px}
+.margin-article button span{display:inline}.margin-article button[aria-pressed=true]{background:#f8e8b3}
+.margin-article button:hover{background:#f5f1e2}.margin-article button:focus{outline:2px solid #9d670c}
+.margin-aside{background:#f6f4ee;border-left:1px solid #ddd9d1;width:34%;padding:22px;display:flex;flex-direction:column}
+.margin-aside>div{overflow:auto;flex:1;margin:12px 0}
+.margin-aside section{background:#fffef9;border:1px solid #e3ddd3;border-radius:12px;padding:17px;margin-bottom:14px;font-size:14px}
+.margin-aside section button:first-child{color:#79562b;font-weight:600}
+.margin-aside section button:nth-child(2){float:right}
+.margin-aside blockquote{border-left:3px solid #eecc55;padding-left:11px;margin:15px 0}
+.margin-aside textarea{width:100%;border-top:1px solid #dfdcd3;padding-top:12px;resize:vertical}
+@media(max-width:810px){.browser-desk{display:block;padding:0}.browser{border-radius:0}.browser>header{padding:10px;gap:3px}.browser>header div{width:59%;font-size:11px}.browser>header i{width:7px;height:7px}
+.browser-body{height:auto;flex-direction:column}.color-print{padding:16px 0}.color-print h1,.color-print p{display:none}.color-print>div{width:92%;grid-template-columns:repeat(6,1fr);margin:auto}.pigment-panel{position:static;width:94%;max-width:420px;margin:20px auto;padding:18px}.pigment-panel p{font-size:0}.pigment-panel p:before{content:"点击上方色块取色";font-size:13px}.margin-article{flex:auto;padding:24px 20px;max-height:52svh}.margin-article:only-child{max-height:none}.margin-aside{width:100%;max-height:54svh;padding:16px}.margin-aside p{margin:4px 0}.margin-aside section{padding:13px}.margin-article img{height:126px}}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import Lightbox from 'yet-another-react-lightbox';
 import Captions from 'yet-another-react-lightbox/plugins/captions';
@@ -18,6 +19,7 @@ import 'yet-another-react-lightbox/plugins/thumbnails.css';
 
 type AlbumImage = { src: string; title: string; note: string; credit: string; width: number; height: number; source?: string; license?: string; season?: string; seasonEvidence?: string };
 
+const seasonGoal = 8;
 const seasons = [
   { key: 'spring', label: '春', detail: '新绿、柔光与开阔湖面' },
   { key: 'summer', label: '夏', detail: '浓绿树冠与水面浮萍' },
@@ -28,7 +30,7 @@ const seasons = [
 const albums: { title: string; location: string; description: string; images: AlbumImage[] }[] = [
   {
     title: '青山湖', location: '临安青山湖 · 水上森林与环湖绿道',
-    description: '青山湖实拍按季节整理。已核实日期与按画面推定的照片分别标注，秋季仍待补充。',
+    description: '按原图日期或画面线索归季。标有「画面推定」的实拍没有可核实的拍摄日期。',
     images: additionalPhotos['qingshan-lake'],
   },
   {
@@ -113,7 +115,7 @@ export default function SceneAlbum({ selectedAlbum, onSelectAlbum }: { selectedA
     width: image.width,
     height: image.height,
     title: image.title,
-    description: <span className="jyd-lightbox-credit">{image.note} · {image.credit}{image.license && ` · ${image.license}`}{image.source && <> · <a href={image.source} target="_blank" rel="noreferrer">照片来源 ↗</a></>}</span>,
+    description: <span className="jyd-lightbox-credit">{image.note} · {image.credit}{image.license && ` · ${image.license}`}{image.source && <> · <a href={image.source} target="_blank" rel="noreferrer">照片来源 <ArrowUpRight size={14} aria-hidden="true"/></a></>}</span>,
     download: { url: image.src, filename: image.src.split('/').at(-1) || 'joyally-reference' },
   })), [album]);
 
@@ -139,17 +141,23 @@ export default function SceneAlbum({ selectedAlbum, onSelectAlbum }: { selectedA
   }
 
   return <div className="jyd-album" id="jyd-album">
-    <div className="jyd-album-head"><div><span className="jyd-overline">REFERENCE ALBUM / 主题画册</span><h3>先看一组参考画面，再做一套界面。</h3></div><p>逐张观察主题的构图、色彩与细节；每张画面附来源与使用说明。</p></div>
+    <div className="jyd-album-head"><div><h2>参考画面</h2></div><p>逐张观察主题的构图、色彩与细节；每张画面附来源与使用说明。</p></div>
     <div className="jyd-album-tabs" role="group" aria-label="选择视觉主题画册">{albums.map((item, index) => <button type="button" aria-pressed={selectedAlbum === index} key={item.title} onClick={() => selectAlbum(index)}>{item.title}<small>{item.images.length} 张</small></button>)}</div>
     <div><div className="jyd-album-intro"><div><strong>{album.location}</strong><span>{album.images.length} 张参考画面</span></div><p>{album.description}</p></div>
       {selectedAlbum === 0 ? <section className="jyd-qingshan-seasons" data-reference-season={selectedSeason} aria-label="青山湖四季参考画面">
+        <div className="season-progress"><b>已收录 {album.images.length} / {seasons.length * seasonGoal} 张实拍</b>
+          <div className="season-missing">待补清单{seasons.map(s =>
+            <span key={s.key}>{s.label} {Math.max(0,seasonGoal - album.images.filter(photo=>photo.season===s.key).length)} 张</span>
+          )}</div>
+          <a href="/references/qingshan-lake/README.md">照片来源与许可 <ArrowUpRight size={14} aria-hidden="true"/></a>
+        </div>
         <div className="jyd-season-tabs" role="tablist" aria-label="选择青山湖季节">{seasons.map((item, index) => {
           const count = album.images.filter(image => image.season === item.key).length;
-          return <button type="button" role="tab" id={`jyd-season-tab-${item.key}`} aria-controls="jyd-season-panel" aria-selected={selectedSeason === item.key} tabIndex={selectedSeason === item.key ? 0 : -1} key={item.key} onClick={() => setSelectedSeason(item.key)} onKeyDown={event => handleSeasonKeyDown(event, index)}><strong>{item.label}</strong><small>{count} / 5</small></button>;
+          return <button type="button" role="tab" id={`jyd-season-tab-${item.key}`} aria-controls="jyd-season-panel" aria-selected={selectedSeason === item.key} tabIndex={selectedSeason === item.key ? 0 : -1} key={item.key} onClick={() => setSelectedSeason(item.key)} onKeyDown={event => handleSeasonKeyDown(event, index)}><strong>{item.label}</strong><small>{count} / {seasonGoal}</small></button>;
         })}</div>
         <div className="jyd-season-panel" id="jyd-season-panel" role="tabpanel" aria-labelledby={`jyd-season-tab-${selectedSeason}`} tabIndex={0}>
-          <div className="jyd-season-heading"><div><b>{season.label}</b><span>{season.detail}</span></div><small>{seasonalImages.length} / 5 张参考 · {seasonalImages.length - inferredSeasonalImages} 张原图日期 · {inferredSeasonalImages} 张画面推定</small></div>
-          {!seasonalImages.length && <p>本季尚无已确认可展示的照片。</p>}<div className="jyd-album-grid">{seasonalImages.map(item => renderTile(item.image, item.index))}</div>
+          <div className="jyd-season-heading"><div><b>{season.label}</b><span>{season.detail}</span></div><small>{seasonalImages.length} / {seasonGoal} 张实拍 · {seasonalImages.length - inferredSeasonalImages} 张原图日期 · {inferredSeasonalImages} 张画面推定</small></div>
+          {!seasonalImages.length && <p>待补 {seasonGoal} 张实拍。优先收集有拍摄日期的红杉、栈道与暖色倒影。</p>}<div className="jyd-album-grid">{seasonalImages.map(item => renderTile(item.image, item.index))}</div>
         </div>
       </section> : <div className="jyd-album-grid">{album.images.map(renderTile)}</div>}
     </div>

@@ -68,6 +68,90 @@
       "license": "Unsplash License",
       "width": 1920,
       "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-07.jpg",
+      "title": "林阶新叶",
+      "note": "拍摄日期未知，按画面推定为春季。透光新叶与林间栈道，近似晚春，也可能是初夏。",
+      "season": "spring",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/eujJBI0Bmy0",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-08.jpg",
+      "title": "杉树与浮萍岸线",
+      "note": "拍摄日期未知，按画面推定为夏季。水面密集的浮萍与岸边裸土。",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/CR-n-KV8GEo",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-09.jpg",
+      "title": "林中圆台",
+      "note": "拍摄日期未知，按画面推定为夏季。枝叶繁茂，栈道下水面铺满浮萍。",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/WhWsA-0yQ88",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-10.jpg",
+      "title": "浮萍上的树列",
+      "note": "拍摄日期未知，按画面推定为夏季。树列间的浓绿水面与斑驳强光。",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/DCTg9jhyh9I",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-11.jpg",
+      "title": "林缘光斑",
+      "note": "拍摄日期未知，按画面推定为夏季。树冠浓密，林下岸边光影分明。",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/gjEkVdk4B7E",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-12.jpg",
+      "title": "舟行浓荫",
+      "note": "拍摄日期未知，按画面推定为夏季。轻装泛舟，水面满铺绿萍。",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/ERtznimWInQ",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/references/qingshan-lake/research-13.jpg",
+      "title": "树影交错",
+      "note": "拍摄日期未知，按画面推定为夏季。浓密林荫与绿萍水面上的长影。",
+      "season": "summer",
+      "seasonEvidence": "visual",
+      "credit": "vista pan",
+      "source": "https://unsplash.com/photos/ZL8ushpryUQ",
+      "license": "Unsplash License",
+      "width": 1920,
+      "height": 1280
     }
   ],
   "west-lake": [

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, Palette } from 'lucide-react';
+import { ChevronDown, Palette } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -83,7 +83,7 @@ export default function SceneThemeSwitcher() {
           return <DropdownMenuRadioItem key={item.id} value={item.id} className="jyd-theme-option">
             <span className={`jyd-theme-option-image jyd-scene-art-${item.id}`} style={image ? { backgroundImage: `url(${image})` } : undefined} aria-hidden="true" />
             <span className="jyd-theme-option-copy"><strong>{item.label}</strong><small>{item.description}</small><span className="jyd-theme-option-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</span></span>
-            <Check className="jyd-theme-option-check" size={16} aria-hidden="true" />
+
           </DropdownMenuRadioItem>;
         })}
       </DropdownMenuRadioGroup>

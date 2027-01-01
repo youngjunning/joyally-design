@@ -7,4 +7,4 @@
 - **操作**采用墨蓝、略不对称的轮廓和短硬阴影。按下时收起阴影，焦点用独立朱红描边。成功、警告、错误与信息沿用 Joyally 组件状态，配合文字和图标。
 - **明暗**浅色用暖纸与石墨，深色用炭灰纸面与浅墨蓝。明暗各自映射正文、次级文字、操作、输入、焦点和反馈角色。浮层共用相同语义取值。
 
-从[主题卡片](https://joyally-design.youngjunning.com/#scene-pencil-draft)打开组件预览，或在页头选择「铅笔稿」。[运行时主题样式](../website/app/%28site%29/pencil-draft.css)是当前 Web token 与布局的事实源。复用时保持现有组件的键盘语义，并检查目录、表单、弹窗和窄屏。
+从[主题卡片](https://joyally-design.youngjunning.com/themes/#scene-pencil-draft)打开组件预览，或在页头选择「铅笔稿」。[运行时主题样式](../website/app/%28site%29/pencil-draft.css)是当前 Web token 与布局的事实源。复用时保持现有组件的键盘语义，并检查目录、表单、弹窗和窄屏。

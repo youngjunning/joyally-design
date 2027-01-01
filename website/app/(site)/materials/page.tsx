@@ -15,7 +15,7 @@ export default function MaterialsPage() {
         <div><span className="jyd-overline">MATERIAL ATLAS / 材质图鉴</span><h1>材质有归处，<br /><em>也有更多可能。</em></h1><p>每套主题都有最能代表自己的材质，也可以采用其他材质；同一种材质还可以服务多个主题。这里先把现有选择和独立样本放在一起展示。</p></div>
         <div className="jyd-material-hero-count" aria-label={`${materials.length} 种材质、${sceneThemes.length} 套主题`}><strong>{String(materials.length).padStart(2, '0')}</strong><span>种材质<br />跨 {sceneThemes.length} 套主题</span></div>
       </header>
-      <section className="jyd-material-intro" aria-label="材质关系说明"><span>主题首选</span><p>每个主题至少有一种代表性材质；“也适配”表示同一材质可以进入其他主题。</p><Link href="/#scenes">查看全部主题 ↗</Link></section>
+      <section className="jyd-material-intro" aria-label="材质关系说明"><span>主题首选</span><p>每个主题至少有一种代表性材质；“也适配”表示同一材质可以进入其他主题。</p><Link href="/themes/">查看全部主题 ↗</Link></section>
       <section className="jyd-material-grid" aria-label="全部材质">
         {materials.map((material, index) => <article className="jyd-material-card" id={`material-${material.id}`} key={material.id}>
           <div className={`jyd-material-stage jyd-material-stage--${material.id}`}
@@ -25,7 +25,7 @@ export default function MaterialsPage() {
           <div className="jyd-material-card-copy"><div className="jyd-material-card-title"><span>{String(index + 1).padStart(2, '0')}</span><h2>{material.name}</h2></div><p>{material.description}</p><small>{material.detail}</small></div>
           <div className="jyd-material-adoptions"><span className="jyd-material-adoptions-label">主题关系</span><div>{material.adoptions.length ? material.adoptions.map(adoption => {
             const theme = sceneThemes.find(item => item.id === adoption.theme);
-            return <Link className="jyd-material-theme-link" key={adoption.theme} href={`/#scene-${adoption.theme}`}><b>{adoption.role === 'primary' ? '首选' : '也适配'}</b>{theme?.label}<span aria-hidden="true">↗</span></Link>;
+            return <Link className="jyd-material-theme-link" key={adoption.theme} href={`/themes/#scene-${adoption.theme}`}><b>{adoption.role === 'primary' ? '首选' : '也适配'}</b>{theme?.label}<span aria-hidden="true">↗</span></Link>;
           }) : <span className="jyd-material-unassigned">待选用 · 尚无指定主题</span>}</div></div>
         </article>)}
       </section>

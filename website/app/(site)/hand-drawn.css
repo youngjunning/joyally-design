@@ -267,7 +267,7 @@ body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option-check { color: 
   rotate: -.45deg;
 }
 .jyd-site[data-scene=paper-notebook] .jyd-hero-aura { display: none; }
-.jyd-site[data-scene=paper-notebook] :is(.jyd-hero h1,.jyd-page-head h1,.jyd-intro h2,.jyd-section-head h2,.jyd-theme-definition h3,.jyd-scene-card-body h3) {
+.jyd-site[data-scene=paper-notebook] :is(.jyd-hero h1,.jyd-page-head h1,.jyd-intro h2,.jyd-section-head :is(h1,h2),.jyd-theme-definition h3,.jyd-scene-card-body h3) {
   font-family: var(--font-script), var(--jyd-serif);
   letter-spacing: -.025em;
 }

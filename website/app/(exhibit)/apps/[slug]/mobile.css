@@ -1,0 +1,40 @@
+.handset-stage{min-height:calc(100svh - var(--bar));display:flex;align-items:center;justify-content:center;gap:9%;padding:34px;background:linear-gradient(#00101c0d,#001b27aa),url(/references/alpine-snow-mountains/research-02.jpg) center 46%/cover;color:white}
+.handset-stage aside{display:grid;justify-items:start;gap:24px;text-shadow:0 2px 24px #13272340}
+.handset-stage aside b{font:800 clamp(70px,9.5vw,155px)/1 Arial;letter-spacing:-.09em}
+.handset-stage aside span{font:600 13px monospace;letter-spacing:.02em}
+.handset{width:352px;flex-shrink:0;padding:7px;background:#171718;border-radius:46px;box-shadow:inset 0 0 0 2px #999,0 30px 48px -18px #10101070,12px 8px 10px #17171118}
+.handset>div{border-radius:39px;padding:20px 17px;min-height:636px;display:flex;flex-direction:column}
+.handset header,.ridge-stats,.ridge-switch,.minute-set,.minute-controls{display:flex;align-items:center;justify-content:space-between}
+.handset header{padding:2px 3px 18px}
+.handset header h2{display:flex;align-items:center;gap:6px;font:800 22px/1 Arial;letter-spacing:-1.2px}
+.ridge{background:#f8f8f2;color:#182417}
+.ridge header button{font-size:13px;background:#ecefe6;border-radius:20px;padding:7px 11px}
+.ridge-view{position:relative;isolation:isolate;min-height:280px;flex:1;border-radius:22px;overflow:hidden;color:white;display:flex;align-items:end;padding:20px;background:#314843}
+.ridge-view img,.ridge-view:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ridge-view:before{content:"";background:linear-gradient(0deg,#031915da,transparent 57%);z-index:-1}
+.ridge-view button{background:#fffc;color:#11241d;border-radius:50%;width:36px;height:36px;position:absolute;right:14px;top:14px}
+.ridge-view button[aria-pressed=true]{background:#d4f477}
+.ridge-view h1{font-size:29px;letter-spacing:-1px;margin-top:6px}
+.ridge-stats{padding:17px 4px 19px;font-size:12px;color:#52634a}
+.ridge-stats b{display:block;font:700 20px/1.5 Arial;color:#172118}.ridge-stats small{font-size:13px}
+.ridge-switch{gap:10px;margin-bottom:20px}
+.ridge-switch button{border-radius:14px;overflow:hidden;flex:1}
+.ridge-switch img,.ridge-list img{width:100%;height:61px;object-fit:cover}
+.ridge-switch button[aria-pressed=true]{outline:2px solid #395439;outline-offset:2px}
+.ridge-action{padding:14px;background:#203423;color:#efffc5;font-weight:600;border-radius:18px;margin-top:auto}.ridge-action svg+svg{margin-left:auto}
+.ridge-list h2{font-size:23px;margin:28px 0 18px}.ridge-list img{width:77px;border-radius:15px}.ridge-list button:not(:first-child){display:flex;width:100%;justify-content:space-between;margin-bottom:12px}
+.ridge-chart{border-top:1px solid #ced5bb;padding:12px 0;font-size:13px}.ridge-chart svg{margin:8px 0}.ridge-chart small{color:#63745b}
+.demo-minute .handset-stage{background:repeating-radial-gradient(circle at 22% 47%,transparent 0 20px,#ffead128 20px 21px),#f86034;color:#201c15}
+.demo-minute aside{color:#fff4da;text-shadow:none}.demo-minute aside b{font:italic 500 clamp(70px,10vw,164px)/1 Georgia,serif;letter-spacing:-.08em}
+.minute{background:#fff7e6;color:#271b18;justify-content:space-between}
+.minute header i{width:21px;height:21px;border-radius:50%;background:repeating-linear-gradient(90deg,#e64615 0 3px,transparent 3px 4px);transform:rotate(25deg)}
+.minute input{text-align:center;font-weight:600;font-size:18px;outline-offset:-1px;border-radius:8px;color:inherit}
+.minute-dial{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.minute-dial svg{position:absolute;inset:0;width:100%;height:100%}.minute-dial strong{font:600 66px/1.08 Arial;letter-spacing:-.065em;font-variant-numeric:tabular-nums}.minute-dial small{margin-top:9px;color:#815338;letter-spacing:.13em}
+.minute-set{background:#f3ead7;padding:4px;border-radius:21px}.minute-set button{padding:7px 0;flex:1;border-radius:20px;font-size:14px}
+.minute-set button[aria-pressed=true]{background:#fffaf0;box-shadow:0 1px 4px #332a201e;font-weight:650}
+.minute-controls button{width:48px;height:48px;border-radius:32px;border:1px solid #decfb6}
+.minute-controls button:nth-child(2){width:170px;height:56px;background:#271b18;color:#fff4db;font-weight:600}
+.minute-history{flex:1;padding:20px 8px}.minute-history h2{font-size:28px}.minute-history p{margin:8px 0 18px}.minute-history div{display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere;border-top:1px solid #e0d5bc;padding:14px 0}.minute-history button{margin-top:22px;text-decoration:underline}
+@media(max-width:760px){.handset-stage aside{display:none}}
+@media(max-width:480px){.handset-stage{padding:0}.handset{width:100%;border-radius:0;padding:0;box-shadow:none}.handset>div{min-height:max(615px,calc(100svh - var(--bar)));border-radius:0;padding:24px}.ridge-view{min-height:315px}.minute-dial{width:min(100%,350px);margin:10px auto}.minute-controls{gap:6px;margin-top:16px}}
