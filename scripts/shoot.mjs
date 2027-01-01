@@ -855,6 +855,9 @@ function lintPage(button, adminControls = false) {
     trackedCaps: { tier: "reflex", label: "小字号标签使用大写与宽字距" },
     gradientText: { tier: "reflex", label: "文字使用渐变填充" },
     nestedCards: { tier: "reflex", label: "同职责内容出现卡片套卡片" },
+    rowOverflow: { tier: "floor", label: "资源行的操作超出行边界或互相遮挡" },
+    rowStack: { tier: "reflex", label: "同组资源操作分成多排，检查窄栏能否整体换行" },
+    rowDensity: { tier: "finish", label: "列表重复展示多个折叠入口和操作，复核扫读与动作层级" },
     sideStripe: { tier: "reflex", label: "无已知状态语义的粗侧边强调条" },
     emojiIcon: { tier: "reflex", label: "Emoji 被当作功能图标" },
     accentWord: { tier: "reflex", label: "标题中的单个词被单独着色或改字重" },
@@ -1132,6 +1135,37 @@ function lintPage(button, adminControls = false) {
   for (const el of all.filter((node) => shown(node) && node.matches("a,button,[role='button']"))) {
     const text = (el.innerText || el.textContent || "").trim();
     if (/[→↗↘↑↓]$/.test(text)) add("arrowSuffix", el);
+  }
+
+  // Measure the declared action strip, independent of where it sits in the row.
+  const actionSelector = "button,a[href],summary,[role=button],[role=link]";
+  const rowSelector = "[data-joyally-row]";
+  const denseParents = new Map();
+  for (const row of all.filter(el => el.matches("article,li,[role=listitem]," + rowSelector) && shown(el))) {
+    if (!row.matches(rowSelector)) {
+      if (row.querySelectorAll("details:not([open]) > summary").length < 2) continue;
+      const actions = [...row.querySelectorAll(actionSelector)].filter(shown);
+      if (actions.length >= 5 && actions.filter(el => el.matches("summary")).length >= 2) {
+        const count = (denseParents.get(row.parentElement) || 0) + 1;
+        denseParents.set(row.parentElement, count);
+        if (count === 3) add("rowDensity", row);
+      }
+      continue;
+    }
+    const bounds = row.getBoundingClientRect();
+    for (const group of row.querySelectorAll("[data-joyally-actions]")) {
+      if (group.closest(rowSelector) !== row || !shown(group)) continue;
+      const boxes = [...group.querySelectorAll(actionSelector)]
+        .filter(el => el.closest("[data-joyally-actions]") === group && shown(el))
+        .map(el => el.getBoundingClientRect());
+      if (!boxes.length) continue;
+      if (Math.max(...boxes.map(b => b.top)) >= Math.min(...boxes.map(b => b.bottom)))
+        add("rowStack", group);
+      if (boxes.some((b,i) => b.left < bounds.left-1 || b.right > bounds.right+1 ||
+          b.top < bounds.top-1 || b.bottom > bounds.bottom+1 ||
+          boxes.slice(0,i).some(a => Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 &&
+            Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1))) add("rowOverflow", group);
+    }
   }
 
   const cardLike = (el) => {

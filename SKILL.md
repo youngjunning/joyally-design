@@ -37,6 +37,7 @@ metadata:
 ## 3. 组织视觉
 
 - 涉及项目界面，先运行 `node <本 Skill 目录>/scripts/design-engine.mjs themes <项目根目录>`。按[项目主题](references/project-themes.md)核对默认值、作用区域和现有差异。共享控件逐主题验收，改公共主题反查消费者。青山湖 Web 用[公共材质](assets/qingshan-lake.css)。
+- 用户说「卡片」时先看框里重复的单元。文件、模板、搜索结果等需要连续扫读的对象，先试[一组资源行](references/resource-rows.md)，保留可识别的图标、名称与判断依据，把常用动作排在同一端。查找项目已有的好例子，用长短不同的多条内容比较。换主题也保留有效的结构。独立展示的内容查[卡片构型](references/cards.md)。
 - 新建或重排时用[网格](references/grid-systems.md)和[排版](references/typography.md)确定主次、阅读顺序、回退字体与换行。用[视觉检查](references/anti-ai-taste.md)去掉无职责的装饰。整套主题按[主题制作](references/theme-creation.md)对照同一任务下的布局、组件与语义色，[手绘主题](references/hand-drawn.md)按选定需求启用。
 - 用 [UI 设计十一层](references/ui-layers.md)划分职责。基础组件层、AI 组件层与交互与动效层决定如何操作。设计来源层、设计规范层和页面设计层确定依据与布局。业务交互模式层明确流程和风险，反馈与状态层安排等待、结果和恢复，视觉表现层负责插画与场景叙事。平台适配层核对宿主约束，设计验收层串起证据。只展开相关层。
 - 新建 Joyally React Web 默认用 shadcn/ui，按需组合 AI Elements。过渡按需用 CSS 或 Motion。解决确认、通知、加载或主题串色问题时查[职责与验收对照](references/ui-layers.md#常见问题怎么分层)。

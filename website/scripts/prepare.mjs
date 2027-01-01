@@ -14,6 +14,7 @@ await mkdir(samples, { recursive: true });
 for (const [source, target] of [
   ['report-demo.html', 'report.html'], ['report-base.css', 'report-base.css'],
   ['joyally-report-theme.css', 'joyally-report-theme.css'],
+  ...['resource-rows.html', 'qingshan-lake.css', 'qingshan-fonts.css'].map(name => [name, name]),
 ]) await cp(join(assets, source), join(samples, target));
 const engine = resolve(assets, '../scripts/design-engine.mjs');
 execFileSync(process.execPath, [engine, 'layers', '--check'], { stdio: 'inherit' });

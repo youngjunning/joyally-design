@@ -19,6 +19,10 @@ Do not claim completion from source inspection or a successful build alone.
 11. For rounded interactive containers such as report disclosures, inspect all four corners in default, hover, keyboard focus, and expanded states. The fill must remain clipped inside one continuous border; use the bundled `report-disclosure` pattern for generated reports.
 12. For every new or changed layout, complete the [post-implementation spacing acceptance](layout.md#实现后间距验收): inspect the real page and adjacent module boundaries at supported viewports, fix spacing at its owning container, and recheck the same content states. Keep viewport, state, findings, and screenshot references; source tokens and automated checks alone do not pass this gate.
 
+## Resource rows
+
+For repeated files and multi-action lists, check [resource rows](resource-rows.md) in both the full page and a narrow container. Use `data-joyally-row` and `data-joyally-actions` for the optional geometry checks in `shoot.mjs --gates`. Compare real row heights, visible titles, action alignment and task completion before and after. A clean report cannot judge visual hierarchy.
+
 ## Button state contrast
 
 When changing buttons, shared styles, themes or toolbar placement, check each affected action with the real component library loaded. Include secondary actions and fixed footers. A library can invert the hover background while a more specific rule keeps the resting text color. Set the surface and foreground together for each state. Check the actual label and SVG paint separately, including a positioned sibling icon that inherits a different `currentColor`.

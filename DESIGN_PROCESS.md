@@ -78,6 +78,7 @@
 | 动效手感、界面过渡、时长 | [动效](references/motion.md) |
 | 访客需要看清随进度变化的过程，或已明确要求滚动叙事时 | [滚动叙事](references/scroll-narrative.md) |
 | 首屏以下怎样延续方向 | [方向贯穿整页](references/direction-whole-page.md) |
+| 模板、文件、可连续扫读的对象和多动作列表 | [资源行](references/resource-rows.md) · [青山湖交互样例](assets/resource-rows.html) |
 | 功能特性、业务证据要不要做成卡片；多对象画廊与空间折展 | [卡片](references/cards.md)；[空间容器](references/staging-containers.md) |
 | 流动渐变、流光、点阵、颗粒这类特效 | [点缀与特效](references/ornament.md) |
 | 截图工具的其他用法、检索下载素材、拼图对比 | [工具](references/tools.md) |

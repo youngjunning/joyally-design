@@ -1323,6 +1323,27 @@ style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden
         self.page.write_text(page.replace('<select id="theme"', '<select hidden id="theme"'), encoding='utf-8')
         self.shoot(self.folder / 'form-bridge', '--size', 'desktop', '--admin-controls')
 
+    def test_repeated_resource_rows_distinguish_compact_stacked_and_colliding_actions(self):
+        controls = '<button>预览</button><button>下载</button>'
+        old = ('<article><details><summary>说明</summary></details>'
+               '<details><summary>版本</summary></details><button>复制</button>' + controls + '</article>')
+        self.page.write_text('''<!doctype html><html lang="zh"><meta charset="utf-8"><title>资源目录</title>
+<meta name="description" content="文件目录"><style>
+body{background:white;color:black}button{font:16px/1.5 sans-serif}
+[data-joyally-actions]{display:flex}#stack{flex-direction:column}#bad button+button{margin-left:-16px}
+</style><body>''' + old * 3 + ''.join(
+            f'<div data-joyally-row>表格<div data-joyally-actions id="{name}">{controls}</div></div>'
+            for name in ['ok', 'stack', 'bad']) + '</body></html>', encoding='utf-8')
+        output = self.folder / 'geometry'
+        result = subprocess.run([NODE, str(SCRIPT), str(self.page), '--out', str(output), '--size', 'desktop', '--gates'],
+                                cwd=ROOT, env=self.env, capture_output=True, text=True, timeout=90)
+        self.assertEqual(result.returncode, 1)
+        issues = {item['rule']: item for item in json.loads((output/'report.json').read_text())[0]['lint']}
+        self.assertEqual(issues['rowDensity']['tier'], 'finish')
+        for rule, name in [('rowStack', '#stack'), ('rowOverflow', '#bad')]:
+            self.assertEqual(issues[rule]['count'], 1)
+            self.assertIn(name, issues[rule]['examples'][0])
+
     def test_quality_gates_require_reflex_waivers_and_accept_explained_ones(self):
         self.page.write_text('''<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>门禁</title>
 <meta name="description" content="门禁测试"><link rel="icon" href="data:,"><style>

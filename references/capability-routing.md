@@ -81,6 +81,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 | 处理图片比例、尺寸与格式 | `prep-image` → `scripts/prep-image.mjs` | 核对页面中最终显示尺寸与清晰度 |
 | 测量参考图或固定画布 | `measure` → `scripts/measure_reference.py` | 用测量辅助布局，不把差异分数当设计质量 |
 | 检查项目设计规范的路径与变量 | `design-check` → `scripts/check_design_md.py` | 回读规范和代表性页面，确认与代码一致 |
+| 文件、模板、资源卡片与多操作列表 | [资源行](resource-rows.md) 与 [可操作样例](../assets/resource-rows.html) | 查同类入口，比较一组标题、副信息和行尾操作，测试窄容器及展开态 |
 | 查阅卡片构型 | `../assets/cards/gallery.html` 与 `cards.md` | 打开现成画廊，按当前对象选择构型；常规设计不运行维护用的 `build_cards.py` |
 | 生成或编辑 UI 设计稿、主视觉和页面静态素材 | `joyally-image`（按其生图流程调用） | 生成图需进入实际页面验证；布局、文字和控件仍由代码实现 |
 

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" data-joyally-theme="qingshan-lake" data-finish="clear-glass" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在宽栏和窄栏中查找表格，展开填写说明，复制任务说明或下载 CSV 空表。">
+<title>资源列表 · Joyally Design</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="qingshan-lake.css">
+<link rel="stylesheet" href="qingshan-fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--lake-canvas);color:var(--lake-ink);font:16px/1.6 var(--lake-font-ui, sans-serif)}
+main{width:min(840px,92%);margin:clamp(18px,7vh,80px) auto}
+h1{font-size:clamp(24px,4vw,32px);margin:0}
+header,nav,.row,.actions,summary{display:flex;align-items:center}
+header,nav{gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+button,select,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit;
+  min-height:44px;min-width:44px;border:0;background:transparent;border-radius:10px}
+select,nav button{border:1px solid var(--lake-muted);padding:6px 11px;background:var(--lake-paper)}
+select{font-size:16px}
+nav button[aria-pressed=true]{background:var(--lake-coat),var(--lake-action);color:var(--lake-on-action);box-shadow:var(--lake-bevel)}
+:focus-visible{outline:3px solid var(--lake-focus);outline-offset:2px}
+:is(a,button,summary):hover{background-color:var(--lake-mist)}
+button:active,a:active{box-shadow:var(--lake-press)}
+section{container-type:inline-size;background:var(--lake-paper);border:1px solid var(--lake-rule);
+  padding:2px clamp(14px,3vw,24px);border-radius:18px;margin-inline:auto}
+.narrow{max-width:360px}
+article+article{border-top:1px solid var(--lake-rule)}
+.row{justify-content:space-between;padding:15px 0;gap:12px}
+details{min-width:0;flex:1}
+summary{list-style:none;gap:14px;border-radius:8px;cursor:pointer;width:fit-content;max-width:100%}
+summary::-webkit-details-marker{display:none}
+summary span{overflow-wrap:anywhere}
+summary strong{font-size:17px;line-height:1.4}
+summary strong::after{content:"";display:inline-block;margin:0 0 4px 10px;width:6px;height:6px;
+  border:solid var(--lake-muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+details[open] strong::after{transform:rotate(225deg);margin-bottom:0}
+svg{flex-shrink:0}
+small,p{color:var(--lake-muted);font-size:14px}
+small{display:block;margin-top:3px}
+p{margin:10px 0 0}
+details p{margin-left:52px}
+.actions{gap:5px;align-self:flex-start;flex-wrap:wrap;margin-top:4px}
+.actions button{background:var(--lake-mist);padding:0 14px}
+.actions button:hover{background:var(--lake-selected)}
+.actions span{min-width:4em}
+@container (max-width:500px){
+  .row{align-items:stretch;flex-direction:column;gap:8px}
+  .actions{width:100%;margin:0;justify-content:space-between}
+  summary{gap:10px}
+  details p{margin-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>常用表格</h1>
+    <nav aria-label="查看不同样式">
+      <select id="finish" aria-label="青山湖材质">
+        <option value="clear-glass">清玻璃</option><option value="glass">磨砂玻璃</option>
+        <option value="celadon-glaze">青瓷釉</option><option value="matte-stone">哑光青石</option>
+      </select>
+      <button id="mode" aria-pressed="false">深色</button>
+      <button id="width" aria-pressed="false">窄栏</button>
+    </nav>
+  </header>
+  <section aria-label="可下载的空表"></section>
+  <p>选择表名查看填写说明。下载的 CSV 空表只含表头，可用 Excel 打开。</p>
+</main>
+<template id="entry">
+  <article class="row" data-joyally-row>
+    <details>
+      <summary>
+        <svg width="38" height="43" viewBox="0 0 38 43" aria-hidden="true">
+          <path fill="#ccead9" d="M6 4Q6 1 9 1H26L37 12V39Q37 42 34 42H9Q6 42 6 39Z"/>
+          <path fill="#76bd9c" d="M26 1V10Q26 12 28 12H37Z"/>
+          <path fill="none" stroke="#39916f" stroke-width="2" d="M13 17H31V34H13ZM13 22H31M13 28H31M22 17V34"/>
+          <rect x="0" y="15" width="19" height="20" rx="4" fill="#156546"/>
+          <path fill="none" stroke="#fff" stroke-width="2" d="M5 21H14M5 25H14M5 29H11"/>
+        </svg>
+        <span><strong></strong><small></small></span>
+      </summary>
+      <p></p>
+    </details>
+    <div class="actions" data-joyally-actions>
+      <button><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3H15V4"/></svg><span aria-live="polite">复制说明</span></button>
+      <a title="下载 CSV"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16"/></svg></a>
+    </div>
+  </article>
+</template>
+<script>
+const list=document.querySelector("section")
+const root=document.documentElement
+document.querySelector("#finish").onchange=e=>root.dataset.finish=e.target.value
+function toggle(id,apply){
+  document.getElementById(id).onclick=({currentTarget:button})=>{
+    const value=button.getAttribute("aria-pressed")!=="true"
+    button.setAttribute("aria-pressed",String(value))
+    apply(value)
+  }
+}
+toggle("mode",on=>root.dataset.mode=on?"dark":"light")
+toggle("width",on=>list.classList.toggle("narrow",on))
+const files=[
+  ["银行存款余额调节表","货币资金","日期,摘要,未达项类别,金额,凭证号","按账户和币种分别填列未达项，核对调整后余额。"],
+  ["存货盘点差异表","存货管理","存货编码,品名,账面数量,实盘数量,差异说明","按存货编码逐项记录实盘数量，保留未解释差异。"],
+  ["应收账款账龄分析表","往来核对","客户,单据号,到期日,应收金额,已收金额,未收金额","按单据填写到期日和回款，逐项核对未收金额。"],
+  ["固定资产折旧测算表","固定资产","资产编号,原值,启用日,使用年限,预计净残值,累计折旧","每项资产单独一行，先核对使用年限和预计净残值。"]
+]
+for(const [name,category,columns,note] of files){
+  const row=document.querySelector("#entry").content.cloneNode(true)
+  const get=selector=>row.querySelector(selector)
+  get("strong").textContent=name
+  get("small").textContent=category+" · "+columns.split(",").length+" 个字段 · CSV"
+  const details=get("details"), text=get("p"), link=get("a"), copy=get("button")
+  text.textContent=note
+  link.href="data:text/csv;charset=utf-8,"+encodeURIComponent("\ufeff"+columns+"\r\n")
+  link.download=name+".csv"
+  link.setAttribute("aria-label","下载 CSV · "+name)
+  copy.setAttribute("aria-label","复制说明 · "+name)
+  let timer
+  copy.onclick=async()=>{
+    clearTimeout(timer)
+    try{
+      await navigator.clipboard.writeText(note)
+      copy.querySelector("span").textContent="已复制"
+    }catch{
+      details.open=true
+      const selected=window.getSelection()
+      selected.selectAllChildren(text)
+      copy.querySelector("span").textContent="请手动复制"
+    }
+    timer=setTimeout(()=>copy.querySelector("span").textContent="复制说明",2400)
+  }
+  list.append(row)
+}
+</script>
+</body></html>
