@@ -6,7 +6,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 
 ## 按职责选 UI
 
-选组件、借鉴动效、设计 Agent 界面或评审技术选型时，先看 [UI 技术与设计分层](ui-layers.md)。运行 `node scripts/design-engine.mjs layers` 查看六项职责，追加 `order`、`answer` 或 `landing` 查看示例。`--json` 输出与官网共用的[分层数据](../assets/ui-layers.json)。
+选组件、借鉴动效、设计 Agent 界面或评审技术选型时，先看 [UI 设计六层](ui-layers.md)。运行 `node scripts/design-engine.mjs layers` 查看全貌，追加 `order`、`answer` 或 `landing` 查看场景。用 `--layer base|ai|motion|sources|system|page` 选一层，例如 `layers order --layer motion`。`--json` 输出与官网共用的[分层数据](../assets/ui-layers.json)。
 
 ## 按应用查任务
 

@@ -1,0 +1,175 @@
+.ui-layers .studio-title {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding-block:clamp(32px,4vw,64px) 30px;
+}
+.jyd-site .ui-layers .studio-title p {margin-top:12px}
+.ui-layers .studio-title a, .layer-notes a {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:36px;
+  color:var(--accent-ink);
+  font-size:15px;
+  font-weight:600;
+}
+.ui-layers .studio-title a:hover, .layer-notes a:hover {text-decoration:underline;text-underline-offset:5px}
+.ui-layers .layer-studio {
+  --gap:clamp(20px,2.3vw,40px);
+  display:grid;
+  grid-template-columns:clamp(210px,16vw,240px) minmax(0,1fr);
+  align-items:start;
+  gap:var(--gap);
+  border-block:1px solid var(--wire);
+  padding-block:var(--gap);
+  margin-bottom:clamp(40px,5vw,80px);
+}
+.layer-studio [role=tablist] {
+  display:grid;
+  width:100%;
+  padding:0;
+  grid-template-columns:minmax(0,1fr);
+  gap:5px;
+}
+.jyd-site .layer-studio [role=tab] {
+  justify-content:start;
+  gap:13px;
+  padding-inline:14px;
+  min-height:62px;
+  height:auto;
+  line-height:1.35;
+  text-align:left;
+  color:var(--sub);
+  font-size:16px;
+  border-radius:10px;
+  background:transparent;
+  transition-property:background-color,color;
+}
+.layer-studio [role=tab] span:first-child {font:500 13px/1 ui-monospace,Menlo,monospace}
+.layer-studio [role=tab] svg {margin-left:auto;visibility:hidden}
+.layer-studio [role=tab]::after {display:none}
+.jyd-site .layer-studio [role=tab]:hover {background:var(--wash);color:var(--type)}
+.jyd-site .layer-studio [role=tab][aria-selected=true] {
+  color:var(--paper);
+  background:var(--accent-ink);
+  font-weight:650;
+}
+.layer-studio [role=tab][aria-selected=true] svg {visibility:visible}
+.layer-studio [role=tabpanel]:not([hidden]) {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:var(--gap);
+}
+.layer-demo {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 1fr auto;
+  gap:18px;
+  min-height:397px;
+  padding:var(--gap);
+  border-radius:18px;
+  background-color:color-mix(in srgb,var(--accent-ink) 7%,var(--paper));
+  background-image:radial-gradient(color-mix(in srgb,var(--accent-ink) 14%,transparent) .8px, transparent 1px);
+  background-size:16px 16px;
+}
+.layer-studio [role=tab] small {display:block;margin-top:3px;font-size:12px;font-weight:430;white-space:normal}
+.jyd-site .layer-demo h2, .jyd-site .layer-notes h3 {
+  line-height:1.4;
+  font-weight:630;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.jyd-site .layer-demo h2 {font-size:clamp(22px,1.9vw,30px)}
+.jyd-site .layer-demo>p {font-size:14px;line-height:1.6;color:var(--sub)}
+.layer-demo .layer-preview {width:min(100%,320px);justify-self:center}
+.jyd-site .layer-demo [data-slot=button] {justify-self:center;min-height:44px;padding-inline:18px}
+.jyd-site .layer-demo [aria-pressed=true] {background:var(--type);color:var(--paper)}
+.layer-notes {display:flex;flex-direction:column;align-items:start;padding:6px 0;font-size:15px;line-height:1.74}
+.jyd-site .layer-notes h3 {font-size:clamp(20px,1.6vw,26px)}
+.jyd-site .layer-notes p {margin:12px 0 18px;color:var(--sub)}
+.layer-notes dl {margin:0 0 14px;width:100%}
+.layer-notes dl>div {
+  display:grid;
+  grid-template-columns:2em 1fr;
+  gap:16px;
+  border-top:1px solid var(--wire);
+  padding:10px 0;
+}
+.layer-notes dt {font-weight:600}
+.layer-notes dd {margin:0;color:var(--sub)}
+.layer-notes a {margin-top:auto}
+
+/* Labels follow the real control, including its focus ring and pressed state. */
+.favorite-drawing {
+  position:relative;
+  width:204px;
+  margin:70px auto;
+  padding:10px;
+  border:1px dashed var(--accent-ink);
+  color:var(--accent-ink);
+}
+.jyd-site .favorite-drawing [data-slot=button] {
+  width:100%;height:62px;gap:12px;border-radius:12px;
+  font-size:20px;letter-spacing:.01em;
+}
+.jyd-site .favorite-drawing svg {width:24px;height:24px}
+.favorite-drawing span, .favorite-drawing code {
+  position:absolute;
+  bottom:calc(100% + 32px);
+  transform:translateX(-50%);
+  font-size:14px;
+  font-weight:550;
+  white-space:nowrap;
+}
+.favorite-drawing span:first-child {left:28%}
+.favorite-drawing span:nth-child(2) {left:61%}
+.favorite-drawing code {top:calc(100% + 34px);left:50%;bottom:auto}
+.favorite-drawing :is(span,code)::before {
+  content:"";
+  position:absolute;
+  width:1px;height:32px;left:50%;top:calc(100% + 4px);
+  background:currentColor;
+}
+.favorite-drawing code::before {top:auto;bottom:calc(100% + 4px)}
+.offline-map, .trail-compare {display:grid;justify-items:center;gap:16px}
+.offline-map>svg {width:min(100%,260px);color:var(--accent-ink)}
+.offline-map:is([data-state=saving],[data-state=retrying]) path {animation:trail-download .5s linear infinite}
+@keyframes trail-download {to {stroke-dashoffset:-10}}
+.offline-map [role=status] {display:flex;align-items:center;gap:5px;font-size:14px}
+.trail-compare [role=status] {width:100%}
+.trail-compare [role=status]>div {
+  display:flex;
+  justify-content:space-between;
+  padding:16px;
+  background:var(--panel);
+  border-bottom:1px solid var(--wire);
+}
+.trail-compare [role=status] span {color:var(--accent-ink)}
+.token-sample {display:grid;place-content:center;min-height:106px;border-radius:12px;border:1px solid var(--wire)}
+.token-sample span {padding:10px 24px;border-radius:8px;font-weight:600}
+.token-pair {display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px}
+.trail-title {text-align:center;font-size:14px}
+.trail-title b {display:block;font-size:19px;margin-bottom:4px}
+
+@media(max-width:1090px) {
+  .ui-layers .layer-studio {grid-template-columns:minmax(0,1fr)}
+  .layer-studio [role=tablist] {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .layer-studio [role=tabpanel]:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px) {
+  .layer-studio [role=tabpanel]:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+  .layer-studio [role=tablist] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jyd-site .layer-studio [role=tab] {min-height:56px;gap:6px;padding-inline:6px;font-size:14px}
+  .layer-studio [role=tab] svg {display:none}
+  .layer-studio [role=tab] small {font-size:11px}
+  .layer-demo {min-height:360px;gap:12px;padding:20px 16px}
+  .favorite-drawing {margin-block:60px}
+  .jyd-site .layer-notes h3 {font-size:21px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .offline-map:is([data-state=saving],[data-state=retrying]) path {animation:none}
+}

@@ -18,11 +18,17 @@ npx skills add youngjunning/joyally-design -g
 
 **3. 验证操作。** 打开一条路线，收藏，刷新后在收藏夹里找回，再取消收藏。也可以直接体验[山径](https://joyally-design.youngjunning.com/apps/ridge/)。
 
-## UI 技术与设计分层
+## UI 设计六层
 
-Joyally Design 把组件、参考和创作分开。新建 Joyally React Web 界面默认复用 shadcn/ui，AI 交互按需组合 AI Elements。Lucian、Magic UI 等可以提供灵感。页面如何组织、用什么方式反馈，由任务和目标产品的设计规范决定。存量项目沿用现有基础。
+[官网逐层体验](https://joyally-design.youngjunning.com/ui-layers/)用一条徒步路线演示基础组件层、AI 组件层、交互与动效层、设计来源层、设计规范层和页面设计层。再用订单发货、AI 问答、产品首页对照同一层的不同选择。每层都有判断依据、产出和验收方法，任务只需展开相关层。
 
-打开[分层示例](https://joyally-design.youngjunning.com/ui-layers/)切换订单发货、AI 问答和产品首页，或在 Skill 目录运行 `node scripts/design-engine.mjs layers`。要比较参考与实际接入，见[分层指南](references/ui-layers.md)。
+新建 Joyally 自有 Web 中后台及其交互 Demo 默认用 Next.js App Router，项目初始化时确认一次即可。存量项目复用已有框架和路由。组件、设计参考和页面创作的边界见[分层指南](references/ui-layers.md)。
+
+```sh
+node scripts/design-engine.mjs layers
+node scripts/design-engine.mjs layers --layer system
+node scripts/design-engine.mjs layers order --layer motion --json
+```
 
 ## 应用广场
 

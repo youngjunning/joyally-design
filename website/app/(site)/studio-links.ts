@@ -8,7 +8,7 @@ export const directories = [
     ['落地页模板','/landing-pages'],['Chrome 扩展','/chrome-extension-ui'],
   ]},
   { label:'Skill 指南', items:[
-    ['安装与使用','/guide'],['任务示例','/examples'],['设计方法','/method'],['UI 技术与设计分层','/ui-layers','shadcn/ui AI Elements Lucian Magic UI 组件 分层'],['去 AI 味','/anti-ai'],
+    ['安装与使用','/guide'],['任务示例','/examples'],['设计方法','/method'],['UI 设计六层','/ui-layers','UI 技术与设计分层 shadcn/ui AI Elements Lucian Magic UI Motion Next.js 组件'],['去 AI 味','/anti-ai'],
   ]},
 ]
 export const sitePages = [...sections, ...directories.flatMap(group => group.items)]

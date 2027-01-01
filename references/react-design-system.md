@@ -1,6 +1,6 @@
 # Joyally Design React design system reference
 
-先按[UI 技术与设计分层](ui-layers.md)明确产品规范和任务。模型可按真实内容设计页面结构、阅读顺序和交互。基础控件与 AI 组合模式统一遵循项目主题、状态和可访问性约定。
+先按[UI 设计六层](ui-layers.md)明确产品规范和任务。模型可按真实内容设计页面结构、阅读顺序和交互。基础控件与 AI 组合模式统一遵循项目主题、状态和可访问性约定。
 
 - **新建 Joyally React Web。** 中后台与交互 Demo 使用 Next.js App Router，按[官方安装文档](https://nextjs.org/docs/app/getting-started/installation)核对要求。展示页和 React H5 按各自构建环境选择框架。用 CLI 的 `add --all` 建立完整 [shadcn/ui 基础](https://ui.shadcn.com/docs/components)，[手绘主题](hand-drawn.md)改用 Looseleaf 完整 registry。
 - **存量与其他平台。** 保留目标项目的品牌、组件、业务术语、路由及交互契约，仅补缺项。Chrome 扩展按[扩展专项](chrome-extension-ui.md)选择 UI，非 React 页面和 React Native 按各自平台处理。

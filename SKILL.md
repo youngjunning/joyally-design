@@ -28,7 +28,7 @@ metadata:
 | 落地页 · `landing` | [品牌与产品页面](references/web-landing-page.md)先明确访客判断、证明材料和主行动。需要用场景讲故事时，可选[场景叙事型 Hero](references/scenic-narrative-hero.md) | 手机与桌面从首屏读到依据，完成领取、试用或其他主行动 |
 | 桌面应用 · `desktop` | [桌面工作区](references/direction-workspace.md)区分导航、工作对象和检查器；[macOS](references/macos.md)优先原生约定 | 调整窗口、切换对象、用快捷键操作、重新打开保存内容 |
 | Chrome 扩展 · `extension` | [扩展专项](references/chrome-extension-ui.md)按任务时长与页面关系选 popup、侧栏、设置页、独立窗口或浮层 | 真实扩展安装后查入口、权限、CSP、失焦与状态恢复 |
-| 企业中后台 · `enterprise` | [工作台](references/admin-workspace.md)围绕一条业务记录确定搜索、范围、批量操作和回查方法 | 查权限、空态、部分失败、恢复、通知与键盘焦点 |
+| 企业中后台 · `enterprise` | 新建 Joyally 自有 Web 中后台及其交互 Demo 默认使用 Next.js App Router。存量沿用现有框架。[工作台](references/admin-workspace.md)围绕一条业务记录安排搜索、批量操作与回查 | 查权限、空态、部分失败、恢复、通知与键盘焦点 |
 
 其他产品按[领域](DESIGN_PROCESS.md#选择领域)选工作区、内容浏览或游玩。跨平台共用[设计约定](references/design-contracts.md#跨平台路径)，按目标端分别实现和验收。
 
@@ -38,7 +38,7 @@ metadata:
 
 - 涉及项目界面，先运行 `node <本 Skill 目录>/scripts/design-engine.mjs themes <项目根目录>`。按[项目主题](references/project-themes.md)核对默认值、作用区域和现有差异。共享控件逐主题验收，改公共主题反查消费者。青山湖 Web 用[公共材质](assets/qingshan-lake.css)。
 - 新建或重排时用[网格](references/grid-systems.md)和[排版](references/typography.md)确定主次、阅读顺序、回退字体与换行。用[视觉检查](references/anti-ai-taste.md)去掉无职责的装饰。整套主题另用 `joyally-theme`，[手绘主题](references/hand-drawn.md)按选定需求启用。
-- 按 [UI 技术与设计分层](references/ui-layers.md)分开决定组件基础、AI 组合、动效实现、设计来源、产品规范与页面创作。Joyally React Web 默认以 shadcn/ui 为基础，AI 界面按需组合 AI Elements。已有项目先复用现行组件。CSS、Motion 按交互需要选择。
+- 按 [UI 设计六层](references/ui-layers.md)明确基础组件层、AI 组件层、交互与动效层、设计来源层、设计规范层和页面设计层。先看任务与现有实现，只展开相关层。新建 Joyally React Web 默认用 shadcn/ui，按需组合 AI Elements，交互按需用 CSS 或 Motion。用 `layers --layer motion` 查一层的依据、产出和验收。
 - Lucian、Magic UI 等提供可选参考。允许模型自主构图和原创业务交互，遵循目标项目的主题与行为约定。参考案例不要求安装或渲染该库。实际采用源码时再按[组件工作流](references/component-workflow.md)和[官方 Skill 索引](references/official-skills.md)核对实现。
 
 ## 4. 设计反馈

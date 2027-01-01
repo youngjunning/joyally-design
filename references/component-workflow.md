@@ -1,6 +1,6 @@
 # React 组件工作流
 
-按[UI 技术与设计分层](ui-layers.md)先确定任务、内容顺序和操作结果，再决定复用什么、组合什么、哪些部分值得原创。涉及 shadcn/ui、Magic UI 或 Motion 实现时，按[内置官方 Skill](official-skills.md)读取对应规则。
+按[UI 设计六层](ui-layers.md)先确定任务、内容顺序和操作结果，再决定复用什么、组合什么、哪些部分值得原创。涉及 shadcn/ui、Magic UI 或 Motion 实现时，按[内置官方 Skill](official-skills.md)读取对应规则。
 
 ## 选择组件和组合方式
 

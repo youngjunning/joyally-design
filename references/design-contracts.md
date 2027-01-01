@@ -12,7 +12,7 @@ Joyally Design 是跨平台的设计方法与实现契约：从产品目标、�
 
 先盘点产品任务、既有 tokens、共享组件、输入方式和信息密度，保留平台原生导航。交付界面先确定组件来源：已有项目使用现行组件库和样式体系；没有组件基础时按目标平台选定并记录，不把逐页手写原生控件样式当作默认方案。Joyally Design 管理语义 tokens、共享组件变体、交互状态和页面组合，具体控件由所选平台组件基础承载。所有平台先读 [统一 token 契约](token-contract.md) 与 [验收](validation.md)，再选择对应参考：
 
-按 [UI 技术与设计分层](ui-layers.md)组织 Web 界面。新建 Joyally React Web 项目默认采用 shadcn/ui，Agent 界面按需选用其中的 AI Elements 组合模式。视觉主题按产品品牌与任务选择，[Looseleaf 手绘](hand-drawn.md)是其中一个可选主题。
+按 [UI 设计六层](ui-layers.md)组织 Web 界面。新建 Joyally React Web 项目默认采用 shadcn/ui，Agent 界面按需选用其中的 AI Elements 组合模式。视觉主题按产品品牌与任务选择，[Looseleaf 手绘](hand-drawn.md)是其中一个可选主题。
 
 | 目标 | 参考 |
 | --- | --- |

@@ -33,7 +33,7 @@ Usage: node scripts/design-engine.mjs <command> [arguments]
 Plan an interface from the application catalog:
   apps [type|slug] [--mode new|redesign|review] [--json]
   node scripts/design-engine.mjs apps dispatch --mode review
-  layers [order|answer|landing] [--json]  Inspect UI responsibilities and examples
+  layers [order|answer|landing] [--layer id] [--json]  Explore the six UI layers
 
 Create a first editable report (choose a new output directory):
   node scripts/design-engine.mjs report my-report --title "Weekly review"
