@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { defaultLakeFinish } from './scene-theme';
 import Navigation, { StudioFooter } from './navigation';
+import { NavigationWaitProvider } from './navigation-wait';
 import './site.css';
 import './dark.css';
 import './design-refresh.css';
@@ -31,8 +32,10 @@ export const metadata: Metadata = {
 export default function JoyallyDesignLayout({ children }: { children: React.ReactNode }) {
   return <div className="jyd-site" data-mode="light" data-scene="sparse-grove" data-finish={defaultLakeFinish}>
     <a className="jyd-skip" href="#main">跳到正文</a>
-    <Navigation />
-    {children}
-    <StudioFooter />
+    <NavigationWaitProvider>
+      <Navigation />
+      {children}
+      <StudioFooter />
+    </NavigationWaitProvider>
   </div>;
 }

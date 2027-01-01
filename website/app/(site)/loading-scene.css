@@ -1,3 +1,24 @@
+#studio-link-feedback { position: absolute; inset: 100% 0 auto; text-align: center; pointer-events: none; }
+.jyd-site:has(.site-route-loading) #studio-link-feedback, .studio-search a[hidden] { display: none; }
+.studio-link-rail {
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, var(--accent-ink) 50%, transparent 95%) center / 62% 100% no-repeat;
+}
+.jyd-site .studio-top .studio-direct {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 15px;
+  background: var(--panel);
+  border: 1px solid var(--wire);
+  border-radius: 0 0 12px 12px;
+  font: 550 14px/1.5 var(--sans);
+  color: var(--accent-ink);
+  box-shadow: 0 6px 18px #10211b14;
+}
+
 /* A pending navigation can retain the old page's scroll offset. Limit the
    document to the visible shell without overwriting the history entry. */
 .site-route-loading ~ .studio-foot { display: none; }
@@ -55,7 +76,7 @@
   font: 14px/1.5 var(--sans);
   gap: 10px;
 }
-.route-recovery button {
+.route-recovery :is(a,button) {
   min-height: 44px;
   text-decoration: underline;
   text-underline-offset: .2em;
@@ -63,8 +84,10 @@
   color: var(--type);
   cursor: pointer;
 }
-.route-recovery button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.route-recovery a { display: inline-flex; align-items: center; }
+.route-recovery :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
+@keyframes wait-sweep { from { background-position: -120% 0; } to { background-position: 220% 0; } }
 @keyframes wait-enter { from { opacity: 0; } }
 @keyframes wait-drift { from { transform: translate(-11px, 0); } to { transform: translate(11px, 1px); } }
 @keyframes wait-ripple {
@@ -76,6 +99,7 @@
 @keyframes wait-turn { to { transform: rotate(90deg); } }
 
 @media (prefers-reduced-motion: no-preference) {
+  .studio-link-rail { animation: wait-enter .18s ease-out .14s backwards, wait-sweep 1.45s ease-in-out infinite; }
   /* Debounce the visible status without holding a completed page. */
   .site-route-loading .loading-scene { animation: wait-enter .2s ease-out .14s backwards; }
   .wait-skiff { animation: wait-drift 4s ease-in-out infinite alternate; }
@@ -88,6 +112,7 @@
   .wait-dots i:nth-child(3) { animation-delay: .32s; }
 }
 @media (forced-colors: active) {
+  .studio-link-rail { background: Highlight; forced-color-adjust: none; }
   .jyd-site[data-scene=sparse-grove] .wait-lake { display: none; }
   .jyd-site[data-scene=sparse-grove] .wait-bloom { display: block; color: CanvasText; }
 }
