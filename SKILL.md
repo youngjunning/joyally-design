@@ -48,7 +48,9 @@ metadata:
 
 遇到异步内容，默认检查[加载与切页](references/feedback-and-motion.md#加载与切页)。区分页面首次进入、站内跳转、局部加载、后台刷新与操作提交。保留还可用的导航和内容，按最终布局预留空间，核对快速完成、慢网和中途改道时的真实画面。
 
-过渡需要解释状态变化。按[动效](references/motion.md)检查快速重复、中断、反向与减少动态效果。手机手势按[交互配方](references/app-interactions.md)写状态与时间线。Web 控件保留[一层键盘焦点](references/interaction-and-state.md#单层焦点指示)。[单选菜单](references/anti-ai-taste.md#选中态的重复强调)用底色和字重标明当前项，移除默认对号和占位，保留选中语义。
+过渡需要解释状态变化。按[动效](references/motion.md)检查快速重复、中断、反向与减少动态效果。手机手势按[交互配方](references/app-interactions.md)写状态与时间线。Web 控件保留[一层键盘焦点](references/interaction-and-state.md#单层焦点指示)。
+
+检查搜索列表、菜单和侧栏中[选中态的重复强调](references/anti-ai-taste.md#选中态的重复强调)。当前项已清晰可辨时，去掉多余的侧条、局部描边和装饰性阴影，优先检查沿大圆角弯曲的单侧描边。单选菜单用底色和字重标明当前项，移除默认对号和占位，保留选中语义。
 
 ## 5. 验证结果
 
