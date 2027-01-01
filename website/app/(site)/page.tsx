@@ -19,7 +19,7 @@ export default function Home(){
       <div className="studio-intro">
         <p className="studio-index" data-joyally-waive="eyebrow:展示可在编程助手中直接调用的技能名"><span/> $joyally-design</p>
         <h1>Joyally <em data-joyally-waive="accentWord:品牌字标用无衬线与斜体衬线组合表现字体设计">Design</em></h1>
-        <p>给 AI 编程助手的设计工具箱。<br/>从一个想法开始，做出能交互的界面、报告和演示稿。</p>
+        <p>给 AI 编程助手的设计工具箱。<br/>从一个想法开始，做出能交互的界面、<span>报告和演示稿。</span></p>
         <Install/>
         <div className="studio-start"><Link href="/guide">安装指南 <ArrowRight size={15}/></Link><Link href="/examples">试一个任务 <ArrowUpRight size={15}/></Link></div>
       </div>

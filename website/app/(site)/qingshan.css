@@ -1,59 +1,83 @@
-/* Bind the shared finish only to the active site's chrome, never to nested theme demos. */
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-hero {
-  background: linear-gradient(150deg, var(--lake-paper), var(--lake-mist));
+/* The site shell, studio pages and existing documentation share one lake palette. */
+.jyd-site[data-scene=sparse-grove][data-mode] {
+  --paper: var(--lake-paper);
+  --panel: var(--lake-paper);
+  --type: var(--lake-ink);
+  --sub: var(--jyd-muted);
+  --wire: color-mix(in srgb, var(--lake-line) 36%, var(--paper));
+  --wash: var(--lake-mist);
+  --accent-ink: var(--lake-focus);
+  --sans: 'Qingshan PuHuiTi', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
-.jyd-site[data-scene=sparse-grove] .jyd-hero-aura { display: none; }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-hero::after {
-  inset: 0 0 0 auto;
-  width: 65%;
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  transform: none;
-  background: url('/references/qingshan-lake/research-06.jpg') 35% 54% / cover no-repeat;
-  mask-image: linear-gradient(100deg, transparent 5%, #0001 23%, #000 52%);
+.jyd-site[data-scene=sparse-grove][data-mode=dark] {
+  --paper: var(--jyd-bg);
 }
-.jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-hero::after { filter: brightness(.68) saturate(.74); }
-.jyd-site[data-scene=sparse-grove] .jyd-hero-content { width: min(47%, 680px); margin-left: 7vw; }
-.jyd-site[data-scene=sparse-grove] .jyd-hero h1 { font-size: clamp(50px, 6.2vw, 104px); }
-.jyd-site[data-scene=sparse-grove] .jyd-hero-content p { color: var(--lake-ink); max-width: 30em; }
-.jyd-site[data-scene=sparse-grove] .jyd-hero-theme-intro {
-  border-radius: var(--lake-corner);
-  padding: 18px 24px;
+.jyd-site[data-scene=sparse-grove] .studio-hero {
+  position: relative;
+  isolation: isolate;
 }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-hero-theme-intro :is(small, strong, p) {
-  color: inherit;
-  border-color: color-mix(in srgb, currentColor 24%, transparent);
+.jyd-site[data-scene=sparse-grove] .studio-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 calc(50% - 50vw);
+  background:
+    radial-gradient(ellipse at 75% 48%, color-mix(in srgb, var(--qingshan-spring) 22%, transparent), transparent 55%),
+    linear-gradient(170deg, var(--lake-mist), transparent 65%);
 }
-.jyd-site[data-scene=sparse-grove] .jyd-scene-trigger-copy strong { font-size: max(11px, .84rem); }
-.jyd-site[data-scene=sparse-grove] .jyd-hero-theme-intro p { font-size: 13px; }
-.jyd-site[data-scene=sparse-grove] :is(.jyd-hero-theme-intro, .jyd-brand, .jyd-scene-trigger-copy) small {
-  font-size: 11px;
+.jyd-site[data-scene=sparse-grove] .poster-widget::before { display: none; }
+.jyd-site[data-scene=sparse-grove] .poster-fan button {
+  box-shadow: 0 1px 3px var(--lake-shade), 0 16px 26px -15px var(--lake-shade), 0 24px 44px -18px var(--lake-shade);
+  border-color: var(--lake-divider);
+}
+.jyd-site[data-scene=sparse-grove] .poster-fan [data-print="Components"] {
+  background: color-mix(in srgb, var(--qingshan-autumn) 66%, #fff3db);
+  color: #32251d;
+}
+.jyd-site[data-scene=sparse-grove] .poster-fan [data-print="Type"] {
+  background: color-mix(in srgb, var(--qingshan-spring) 68%, #f6f7dc);
+  color: #233e31;
+}
+.jyd-site[data-scene=sparse-grove] .poster-fan [data-print="Motion"] {
+  background: #184f47 url('/illustrations/qingshan-water-forest.svg') center / contain no-repeat;
+  color: #fff8e2;
+}
+.jyd-site[data-scene=sparse-grove] .poster-orbit { display: none; }
+.jyd-site[data-scene=sparse-grove] .studio-install:has(span:not(:empty)) > :is(code,svg) { visibility: hidden; }
+.jyd-site[data-scene=sparse-grove] .studio-install span:not(:empty) { background: transparent; }
+.jyd-site[data-scene=sparse-grove] :is(.studio-intro h1, .studio-brand) {
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+.jyd-site[data-scene=sparse-grove] .studio-top nav { font-weight: 400; }
+.jyd-site[data-scene=sparse-grove] :is(.studio-title h1, .studio-section h2, .studio-themes h2, .manual h2) { font-weight: 500; }
+.jyd-site[data-scene=sparse-grove] .studio-intro h1 + p span { white-space: nowrap; }
+.jyd-site[data-scene=sparse-grove] :is(.studio-search, .studio-top details > div, .studio-task) {
+  background: var(--lake-panel);
+  background-origin: border-box;
+  border-radius: min(18px, var(--lake-corner));
+}
+.jyd-site[data-scene=sparse-grove] .studio-task :is(select,textarea) {
+  background: var(--lake-field);
+  box-shadow: var(--lake-field-shadow);
+  border-radius: min(10px, var(--lake-control));
+}
+.jyd-site[data-scene=sparse-grove] .studio-filters button { border-radius: min(18px, var(--lake-control)); }
+.jyd-site[data-scene=sparse-grove] .studio-filters [aria-pressed=true] {
+  background: var(--lake-item);
+  box-shadow: var(--lake-selection-shadow);
   color: var(--lake-ink);
+  font-weight: 600;
 }
-@media (max-width: 850px) {
-  .jyd-site[data-scene=sparse-grove][data-mode] .jyd-hero::after {
-    inset: auto 0 0;
-    width: 100%;
-    height: 46%;
-    background-position: center 58%;
-    mask-image: linear-gradient(transparent, #000 32%);
-  }
-  .jyd-site[data-scene=sparse-grove] .jyd-hero-content {
-    width: auto;
-    margin: 0 6vw;
-    padding: 46px 0 365px;
-  }
-  .jyd-site[data-scene=sparse-grove] .jyd-hero h1 { font-size: clamp(36px, 11vw, 60px); }
-  .jyd-site[data-scene=sparse-grove] .jyd-hero-theme-intro {
-    left: 5%;
-    width: 90%;
-    grid-template-columns: auto 1fr;
-    padding: 14px;
-    gap: 12px;
-  }
+.jyd-site[data-scene=sparse-grove] :is(.studio-install, .studio-task button) {
+  border-radius: min(16px, var(--lake-control));
 }
+.jyd-site[data-scene=sparse-grove] :is(.studio-top, .studio-page, .studio-foot, .studio-search) :is(a,button,summary):focus-visible {
+  outline: 2px solid var(--lake-focus);
+  outline-offset: 4px;
+}
+
 .jyd-site[data-scene=sparse-grove][data-mode=light] :is(
   .jyd-section-head p, .jyd-section-head span, .jyd-scene-contract small, .jyd-scene-contract span,
   .jyd-album-head p, .jyd-album-intro span, .jyd-album-intro p, .jyd-album-tile-label small,
@@ -86,16 +110,12 @@
 .jyd-theme-menu:has(.jyd-finishes) .jyd-theme-option-tags span + span::before { content: "· "; }
 .jyd-theme-menu:has(.jyd-finishes) .jyd-theme-option[data-state=checked] .jyd-theme-option-tags { display: none; }
 body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-theme-option-copy small { color: #465f58; }
-.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-header, .jyd-hero-theme-intro) {
-  background: var(--lake-chrome);
+.jyd-site[data-scene=sparse-grove][data-mode] .studio-top {
+  background: var(--lake-header);
   border-color: var(--lake-edge);
   box-shadow: var(--lake-lift);
   -webkit-backdrop-filter: var(--lake-filter);
   backdrop-filter: var(--lake-filter);
-  color: var(--lake-on-chrome);
-}
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-header {
-  background: var(--lake-header);
   color: var(--lake-ink);
 }
 .jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-scene-trigger, .jyd-mode-toggle, .jyd-button, .jyd-album-tabs button) {
@@ -113,27 +133,15 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
 .jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-scene-trigger, .jyd-mode-toggle):is(:hover, [data-state=open]) {
   background: color-mix(in srgb, var(--lake-ink) 7%, transparent);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-scene-trigger, .jyd-mode-toggle):focus-visible {
-  outline: none;
-}
-.jyd-site[data-scene=sparse-grove] :is(.jyd-scene-trigger, .jyd-mode-toggle):focus-visible::after {
-  content: "";
-  position: absolute;
-  width: min(40px, 70%);
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: -3px;
-  border-bottom: 3px solid var(--lake-focus);
-}
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-quiet {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-quiet, .poster-controls button, .studio-more) {
   background: var(--lake-quiet);
   background-origin: border-box;
   color: var(--lake-ink);
   border-color: transparent;
   box-shadow: var(--lake-soft-shadow);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-quiet:hover { background: var(--lake-item); background-origin: border-box; }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-primary {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-quiet, .poster-controls button, .studio-more):hover { background: var(--lake-item); background-origin: border-box; }
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button) {
   background: var(--lake-coat), var(--lake-action);
   background-origin: border-box;
   -webkit-backdrop-filter: var(--lake-filter);
@@ -142,15 +150,15 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   border: 1px solid transparent;
   box-shadow: var(--lake-bevel);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-primary:hover {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button):hover {
   background-color: var(--lake-action-hover);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-primary:active {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button):active {
   background: var(--lake-down-coat), var(--lake-action-down);
   background-origin: border-box;
   box-shadow: var(--lake-press);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] .jyd-button-quiet:active {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-quiet, .poster-controls button, .studio-more):active {
   background: var(--lake-down-coat), var(--lake-secondary);
   background-origin: border-box;
   box-shadow: var(--lake-press);

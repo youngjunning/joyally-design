@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 310">
+  <defs>
+    <clipPath id="window"><circle cx="120" cy="155" r="101"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a1c8af"/><stop offset=".56" stop-color="#f8edca"/><stop offset="1" stop-color="#f9cca2"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#f7e6ba"/><stop offset=".24" stop-color="#bcd6b2"/>
+      <stop offset=".69" stop-color="#72af98"/><stop offset="1" stop-color="#388276"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#639783"/><stop offset="1" stop-color="#d4dcac"/>
+    </linearGradient>
+    <path id="cypress" d="M-.95 0l.4-28-3 2 1-3-6 4 2-4-7 2 5-6-4 1 7-6-5 2 2-4-5 2 6-8-3 1 5-7-4 1 4-6-2 1 4-6-2 1 3-7-1 1 3-13 2 12 2 4-2-1 4 8-2-1 5 9-3-2 4 7-3-1 7 9-6-2 4 6-4-1 5 7-6-2 1 3-5-3-2 1L1 0Z"/>
+    <g id="shore">
+      <use xlink:href="#cypress" transform="translate(26 0) scale(1.3 1.55)"/>
+      <use xlink:href="#cypress" transform="translate(43 -2) scale(.89 1.36)"/>
+      <use xlink:href="#cypress" transform="translate(53 2) scale(.59 .87)"/>
+      <use xlink:href="#cypress" transform="translate(65 -4) scale(.66 1.16)"/>
+      <use xlink:href="#cypress" transform="translate(78 -3) scale(.46 .8)"/>
+      <use xlink:href="#cypress" transform="translate(86 -5) scale(.41 .72)"/>
+    </g>
+  </defs>
+  <circle cx="120" cy="155" r="105" fill="none" stroke="#f6ebcb" stroke-width=".65"/>
+  <g clip-path="url(#window)">
+    <path fill="url(#sky)" d="M15 52h210v110H15z"/>
+    <circle cx="142" cy="103" r="22" fill="#e88d58"/>
+    <path fill="#ffefd2" opacity=".78" d="M69 87h66l-56 1zm72 11 57-1-3 2zm-50 9 57-1-10 2zm64 4 34-1v2z"/>
+    <path fill="#b4c3a2" d="M10 103q17-20 40-13l16 9 17 2 15 8 14-2 22 13 17-4 9 1 22-10 5 1 18-9 19 7v54H10Z"/>
+    <path fill="url(#ridge)" d="M14 132l30-19 14 3 18-7 9 2 16 12 18 3 14 7 24-12 7 2 22-9 20 6 21-5v46H14Z"/>
+    <path fill="#478273" d="M9 118l25-12 15 13 11 3 11 9 15 1 21 10 21 4 10 9H9zm125 37 25-15 14-3 9-6 7 1 9-7 26-5v35Z"/>
+    <path fill="#246558" d="M12 127l23-2 31 11 12 8 14 1 25 10H12zm135 28 18-4 13-6 20-4 26-10v24Z"/>
+    <path d="M15 155h210v104H15z" fill="url(#water)"/>
+    <path fill="#438b79" opacity=".55" d="M20 155h98l-27 4 10 1-22 3 10 1-34 4-35 19zm125 0h77v27l-30-16 8-1-28-5 12-1Z"/>
+    <use xlink:href="#shore" fill="#326d57" transform="translate(17 171) scale(.99 .76)"/>
+    <use xlink:href="#shore" fill="#1e574b" transform="translate(242 169) scale(-.81 .77)"/>
+    <use xlink:href="#shore" fill="#1e574b" opacity=".65" transform="translate(242 169) scale(-.81 -.71)"/>
+    <use xlink:href="#shore" fill="#113e39" transform="translate(0 186)"/>
+    <use xlink:href="#shore" fill="#18594c" opacity=".78" transform="translate(0 186) scale(1 -.87)"/>
+    <path fill="none" stroke="#fff3ce" stroke-width=".8" d="M34 187h23m-13-3h8m16-2h29m-41-6h18m5-5h31m-19-6h19m51 8h19m4-4h29m-23 11h35m-58 11h21m-56 37h68m-169-32h37m-17 5h39m-24 17h30"/>
+    <path fill="#fff2c4" d="M120 155h41l-25 2h-16zm-10 5 43-1-9 2zm15 5 25-2 7 2zm-12 4 35-1-8 2zm15 5 35-2-7 2zm-23 6 37-3-3 3zm20 4 35-1-7 2zm-7 7 36-3-10 3zm21 4 17-1 10 2zm-27 5 29-1-5 2zm24 4 23-1-4 2zm-18 8 22-2-4 2zm12 10 17-2-3 2z"/>
+    <g fill="none" stroke="#ddedc9" stroke-width=".7">
+      <ellipse cx="104" cy="231" rx="17" ry="2"/>
+      <ellipse cx="104" cy="231" rx="31" ry="5"/>
+      <ellipse cx="104" cy="231" rx="51" ry="10"/>
+      <ellipse cx="104" cy="231" rx="76" ry="17"/>
+    </g>
+    <path fill="none" stroke="#1e544a" stroke-width="1.15" stroke-linecap="round" d="M93 90q5-1 8 3 2-5 7-5m-3-12q3 0 5 2 1-3 4-3m-34 6q3 0 5 2 1-3 4-3"/>
+  </g>
+</svg>

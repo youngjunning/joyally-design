@@ -6,9 +6,9 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 
 const cards=[
-  {name:'组件库',type:'Components',bg:'#ff592d',ink:'#211819',href:'/components'},
-  {name:'动效实验室',type:'Motion',bg:'#2546ee',ink:'#f8f6ef',href:'/motion'},
-  {name:'字体样张',type:'Type',bg:'#dafa61',ink:'#1e2612',href:'/fonts'},
+  {name:'组件库',type:'Components',href:'/components'},
+  {name:'动效实验室',type:'Motion',href:'/motion'},
+  {name:'字体样张',type:'Type',href:'/fonts'},
 ]
 
 function Print({id}:{id:number}){
@@ -20,7 +20,7 @@ function Print({id}:{id:number}){
   </g>
   if(id===2)return <g><text x="117" y="221" fontFamily="Georgia,serif" fontStyle="italic" fontSize="173" textAnchor="middle" letterSpacing="-16">Aa</text>
     {[91,135,221].map(n=><path key={n} d={'M12 '+n+'h216'} stroke="currentColor" strokeWidth=".65" strokeDasharray="4 3"/>)}</g>
-  return <g stroke="currentColor" fill="none" strokeWidth="1.15">
+  return <g className="poster-orbit" stroke="currentColor" fill="none" strokeWidth="1.15">
     {Array.from({length:66},(_,i)=><ellipse key={i} cx="120" cy="159" rx="103" ry="48"
       transform={'rotate('+i*360/66+' 120 159) translate(0 '+(Math.sin(i*Math.PI/11)*22).toFixed(2)+')'} />)}
   </g>
@@ -35,7 +35,7 @@ export default function PosterDeck(){
         const slot=(i-current+4)%3-1
         return <motion.button key={card.name} type="button" aria-pressed={!slot}
           aria-label={'展示'+card.name} onClick={()=>pick(i)}
-          style={{zIndex:slot?1:2,background:card.bg,color:card.ink}}
+          data-print={card.type} style={{zIndex:slot?1:2}}
           animate={{rotate:slot*17-4,x:slot*62+'%',y:slot?'10%':'0%'}}
           whileHover={reduced?undefined:{y:slot?'5%':'-3%'}}
           initial={false} transition={reduced?{duration:0}:{type:'spring',stiffness:230,damping:26}}>
