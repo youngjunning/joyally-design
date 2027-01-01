@@ -71,6 +71,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory website/out
 
 修改 Skill 时，从 [SKILL.md](SKILL.md) 查看任务如何分派，从[设计流程](DESIGN_PROCESS.md)和[工具索引](references/capability-routing.md)进入具体实现。演示稿的逐页源稿与导出方式见[演示文稿指南](references/presentations.md)。
 
+## 内置官方 Skill
+
+一次安装包含 shadcn/ui、Magic UI、Motion 官方入口和 Motion 动画指南。按任务读取原文，无需分别安装。项目运行依赖与在线 MCP 服务另行配置。维护者每周自动检查更新，通过评审后合入。详见[任务对照与同步命令](references/official-skills.md)。
+
 ## 许可
 
 项目原创代码、设计方法、文档和素材采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商业使用需另行授权。第三方照片、组件和其他素材遵循各自许可，见[第三方声明](THIRD_PARTY_NOTICES.md)。

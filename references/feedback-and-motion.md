@@ -27,6 +27,8 @@
 
 ## 动效用什么实现
 
+需要核对 Motion 的实现时，从[内置官方 Skill](official-skills.md)进入本地动画指南，按目标框架读取规则。
+
 多数 React 工作区用组件内置过渡和 CSS 就能完成基础反馈。需要元素之间的连续关系时，优先检查项目已有能力。若要选一个通用 React 动效库，[Motion for React](https://motion.dev/docs/react) 通常足够。安装包名为 `motion`，React 导入路径为 `motion/react`。下列方案按需选择，避免多个引擎同时驱动同一元素的同一属性。
 
 | 需要表达的变化 | 实现起点 | 何时换方案 |

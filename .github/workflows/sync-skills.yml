@@ -1,0 +1,60 @@
+name: Sync official design skills
+
+on:
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-design-skills
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Refresh and verify official snapshots
+        run: |
+          python3 scripts/sync-skills.py --update-all
+          python3 scripts/sync-skills.py --verify
+          python3 -m unittest discover -s tests -p 'test_sync_skills.py'
+      - name: Publish changes for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git add -- vendor/shadcn vendor/magic-ui vendor/motion upstream.lock.json
+          if git diff --cached --quiet; then
+            echo 'All bundled skills are current.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="automation/design-skills-$(git hash-object upstream.lock.json | cut -c1-12)"
+          gh auth setup-git
+          if ! git ls-remote --exit-code origin "refs/heads/$branch"; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync official design skills'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "[Review changes](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$(gh pr list --base main --head "$branch" --state all --limit 1 --json url --jq '.[0].url // empty')" ]]; then
+            exit 0
+          fi
+          if ! gh pr create --base main --head "$branch" --title 'Sync official design skills' \
+              --body 'Review upstream instructions, licenses and lock changes before merging. Offline verification and sync tests passed.' \
+              > "$RUNNER_TEMP/pr-result" 2>&1; then
+            cat "$RUNNER_TEMP/pr-result"
+            grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-result" || exit 1
+            echo 'Automatic PRs are disabled. Use the review link above.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat "$RUNNER_TEMP/pr-result" >> "$GITHUB_STEP_SUMMARY"
+          fi

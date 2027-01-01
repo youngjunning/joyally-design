@@ -12,6 +12,8 @@ metadata:
 
 ## 接到请求
 
+**Web 组件和动效按需读取内置官方 Skill。** 涉及 shadcn/ui、Magic UI 或 Motion 时，按[任务与原版文件对照表](references/official-skills.md)加载对应指南。保留项目自身的组件变体、依赖版本和操作权限。仅需基础 CSS 的任务无需加载整套资料。
+
 **单选菜单不显示对号。** 主题、材质、环境等选择器用底色和字重标明当前项。移除组件库默认的对号和占位，保留选中语义和独立的键盘焦点。交付前展开菜单，按[选中态检查](references/anti-ai-taste.md#选中态的重复强调)验收。
 
 **Web 控件的焦点只画一层。** 接入或更新 shadcn/ui、主题和组合控件时，按[单层焦点指示](references/interaction-and-state.md#单层焦点指示)清理重复光环并验证键盘焦点。

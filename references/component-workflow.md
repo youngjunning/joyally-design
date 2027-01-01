@@ -1,5 +1,7 @@
 # React 组件工作流
 
+涉及 shadcn/ui、Magic UI 或 Motion 时，按[内置官方 Skill](official-skills.md)读取对应的实现规则。
+
 用于编码 Agent 在 Next.js Web 的中后台、展示页，以及 H5 与 Chrome 扩展中选择、安装和组合组件。Joyally 自有中后台及可交互 Demo 使用 Next.js App Router，基础控件来自项目维护的 Joyally 组件库，外部组件应在代表页面中承担明确的视觉或交互职责。Joyally Design 负责设计语义、状态和页面组合；React Bits 仍按需选用。静态报告、一次性介绍页与 HTML PPT 走各自交付模式，H5 和扩展也须读取平台参考；React Native 沿原生路径。
 
 1. **检查项目。** 先读项目指令、`components.json`、现有 `components/ui`、主题变量和包管理器。列出本次界面需要的操作、输入、数据、导航与反馈部件，以及项目已有实现。完成条件：每个部件有现成组件、待安装组件或明确的组合方案。

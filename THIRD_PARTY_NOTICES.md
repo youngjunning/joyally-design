@@ -8,6 +8,34 @@ Private product artwork, deployment adapters and historical installation or acce
 
 Reference photographs under `assets/references/` retain their original authors' rights and licenses; each location's README records sources and use conditions. The Qingshan Lake directory currently contains six research photographs with Wikimedia Commons or Unsplash sources, not the earlier video screenshots. These photographs are excluded from Joyally Design's PolyForm license.
 
+## Official design skills
+
+The [lock file](upstream.lock.json) records exact source revisions and path mappings. These snapshots retain their upstream licenses and are excluded from Joyally Design's PolyForm terms.
+
+- [shadcn/ui](https://github.com/shadcn-ui/ui), copyright (c) 2023 shadcn, [MIT](vendor/shadcn/LICENSE.md).
+- [Magic UI](https://github.com/magicuidesign/magicui), copyright (c) Magic UI, [MIT](vendor/magic-ui/LICENSE.md).
+- [Motion AI Kit](https://github.com/motiondivision/ai-kit), Motion / Matt Perry. The Motion entry point, public animation guidance and [plugin metadata](vendor/motion/plugin.json) are included. The MIT notice for this distribution follows.
+
+Copyright (c) Motion / Matt Perry
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ## Typeface specimens
 
 The typography page uses original sample copy rendered as PNG images with Alimama FangYuanTi VF, HarmonyOS Sans SC Bold, Source Han Sans SC Bold 2.005R, MiSans Variable at weight 600, and Tsanger JinKai 02 W05. Each entry links to the publisher's font and licensing information in `website/content/joyally-design/fonts.json`. The font software retains its original publisher terms.
