@@ -50,8 +50,24 @@ test('Qingshan entries are distinct photographs with credit and season evidence'
   const attribution = readFileSync(new URL('assets/references/qingshan-lake/README.md', root), 'utf8')
   for (const p of photos) {
     assert.ok(p.credit && p.license && p.source.startsWith('https://'))
-    assert.ok(attribution.includes(p.src.split('/').at(-1)))
-    assert.match(p.note, p.seasonEvidence === 'visual' ? /画面推定/ : /年.*月.*日拍摄/)
+    const row = attribution.split('\n').find(line => line.includes(p.src.split('/').at(-1)))
+    assert.ok(row?.includes(p.source) && row.includes(p.credit), p.src)
+    if (p.seasonEvidence === 'visual') {
+      assert.match(p.note, /画面推定/)
+    } else {
+      const date = p.note.match(/^(\d{4}) 年 (\d+) 月 (\d+) 日(观察记录|拍摄)/)
+      assert.ok(date, p.note)
+      assert.equal(['winter','spring','summer','autumn'][Math.floor(Number(date[2]) % 12 / 3)], p.season)
+      assert.ok(row.includes(date.slice(1,4).map(part => part.padStart(2,'0')).join('-')), p.note)
+      if (p.seasonEvidence === 'observation') {
+        assert.equal(date[4], '观察记录')
+        assert.match(p.source, /^https:\/\/www\.inaturalist\.org\/photos\/\d+$/)
+        assert.match(row, /inaturalist\.org\/observations\/\d+/)
+        assert.equal(p.license, 'CC BY-NC 4.0')
+      } else {
+        assert.equal(date[4], '拍摄')
+      }
+    }
     assert.ok(Object.hasOwn(counts, p.season) && ++counts[p.season] <= 8)
     const data = readFileSync(new URL('assets' + p.src, root))
     seen.add(createHash('sha256').update(data).digest('hex'))
@@ -59,5 +75,5 @@ test('Qingshan entries are distinct photographs with credit and season evidence'
   }
   assert.equal(seen.size, photos.length)
   assert.equal(sources.size, photos.length)
-  assert.ok(counts.spring >= 4 && counts.summer === 8 && counts.winter >= 1)
+  assert.deepEqual(counts, {spring: 8, summer: 8, autumn: 8, winter: 8})
 })

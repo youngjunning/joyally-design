@@ -122,8 +122,6 @@
 .studio-theme-page :is(.jyd-theme-definition,.jyd-album-head) h2{font:600 clamp(24px,2.6vw,34px)/1.3 var(--jyd-serif);color:var(--jyd-ink)}
 .studio-theme-page :is(a,button) svg,.studio-foot a svg{display:inline-block;vertical-align:middle}
 .season-progress{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:18px 22px;font-size:14px;color:var(--jyd-ink)}
-.season-missing{display:flex;align-items:center;flex-wrap:wrap;gap:6px clamp(8px,2.6vw,20px)}
-.season-missing span{white-space:nowrap;font-variant-numeric:tabular-nums}
 .jyd-site .studio-theme-page .jyd-scene-footnote{margin-top:24px}
 .jyd-site .jyd-album-intro strong,.jyd-site .studio-intro h1+p{text-wrap:balance}
 .jyd-site .season-progress a{margin-left:auto;color:inherit;text-decoration:underline;text-underline-offset:4px}

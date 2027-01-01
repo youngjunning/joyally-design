@@ -30,7 +30,7 @@ const seasons = [
 const albums: { title: string; location: string; description: string; images: AlbumImage[] }[] = [
   {
     title: '青山湖', location: '临安青山湖 · 水上森林与环湖绿道',
-    description: '按原图日期或画面线索归季。标有「画面推定」的实拍没有可核实的拍摄日期。',
+    description: '按原图拍摄日期或自然观察日期归季。缺少日期的照片标有「画面推定」。',
     images: additionalPhotos['qingshan-lake'],
   },
   {
@@ -108,14 +108,25 @@ export default function SceneAlbum({ selectedAlbum, onSelectAlbum }: { selectedA
   const album = albums[selectedAlbum];
   const season = seasons.find(item => item.key === selectedSeason) ?? seasons[0];
   const seasonalImages = album.images.map((image, index) => ({ image, index })).filter(item => item.image.season === selectedSeason);
-  const inferredSeasonalImages = seasonalImages.filter(item => item.image.seasonEvidence === 'visual').length;
+  const seasonEvidence = [
+    ['original', '原图日期'], ['observation', '观察日期'], ['visual', '画面推定'],
+  ].map(([kind, label]) => {
+    const count = seasonalImages.filter(({ image }) => (image.seasonEvidence ?? 'original') === kind).length;
+    return count ? `${count} 张${label}` : null;
+  }).filter(Boolean).join(' · ');
   const slides = useMemo(() => album.images.map(image => ({
     src: image.src,
     alt: `${album.location}：${image.title}，${image.note}`,
     width: image.width,
     height: image.height,
     title: image.title,
-    description: <span className="jyd-lightbox-credit">{image.note} · {image.credit}{image.license && ` · ${image.license}`}{image.source && <> · <a href={image.source} target="_blank" rel="noreferrer">照片来源 <ArrowUpRight size={14} aria-hidden="true"/></a></>}</span>,
+    description: <span className="jyd-lightbox-credit">
+      {image.note} · {image.credit}
+      {image.license === 'CC BY-NC 4.0'
+        ? <> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noreferrer">{image.license}（限非商业使用）</a></>
+        : image.license && ` · ${image.license}`}
+      {image.source && <> · <a href={image.source} target="_blank" rel="noreferrer">照片来源 <ArrowUpRight size={14} aria-hidden="true" /></a></>}
+    </span>,
     download: { url: image.src, filename: image.src.split('/').at(-1) || 'joyally-reference' },
   })), [album]);
 
@@ -146,9 +157,7 @@ export default function SceneAlbum({ selectedAlbum, onSelectAlbum }: { selectedA
     <div><div className="jyd-album-intro"><div><strong>{album.location}</strong><span>{album.images.length} 张参考画面</span></div><p>{album.description}</p></div>
       {selectedAlbum === 0 ? <section className="jyd-qingshan-seasons" data-reference-season={selectedSeason} aria-label="青山湖四季参考画面">
         <div className="season-progress"><b>已收录 {album.images.length} / {seasons.length * seasonGoal} 张实拍</b>
-          <div className="season-missing">待补清单{seasons.map(s =>
-            <span key={s.key}>{s.label} {Math.max(0,seasonGoal - album.images.filter(photo=>photo.season===s.key).length)} 张</span>
-          )}</div>
+          <span>iNaturalist 照片仅供非商业使用</span>
           <a href="/references/qingshan-lake/README.md">照片来源与许可 <ArrowUpRight size={14} aria-hidden="true"/></a>
         </div>
         <div className="jyd-season-tabs" role="tablist" aria-label="选择青山湖季节">{seasons.map((item, index) => {
@@ -156,8 +165,8 @@ export default function SceneAlbum({ selectedAlbum, onSelectAlbum }: { selectedA
           return <button type="button" role="tab" id={`jyd-season-tab-${item.key}`} aria-controls="jyd-season-panel" aria-selected={selectedSeason === item.key} tabIndex={selectedSeason === item.key ? 0 : -1} key={item.key} onClick={() => setSelectedSeason(item.key)} onKeyDown={event => handleSeasonKeyDown(event, index)}><strong>{item.label}</strong><small>{count} / {seasonGoal}</small></button>;
         })}</div>
         <div className="jyd-season-panel" id="jyd-season-panel" role="tabpanel" aria-labelledby={`jyd-season-tab-${selectedSeason}`} tabIndex={0}>
-          <div className="jyd-season-heading"><div><b>{season.label}</b><span>{season.detail}</span></div><small>{seasonalImages.length} / {seasonGoal} 张实拍 · {seasonalImages.length - inferredSeasonalImages} 张原图日期 · {inferredSeasonalImages} 张画面推定</small></div>
-          {!seasonalImages.length && <p>待补 {seasonGoal} 张实拍。优先收集有拍摄日期的红杉、栈道与暖色倒影。</p>}<div className="jyd-album-grid">{seasonalImages.map(item => renderTile(item.image, item.index))}</div>
+          <div className="jyd-season-heading"><div><b>{season.label}</b><span>{season.detail}</span></div><small>{seasonEvidence}</small></div>
+          <div className="jyd-album-grid">{seasonalImages.map(item => renderTile(item.image, item.index))}</div>
         </div>
       </section> : <div className="jyd-album-grid">{album.images.map(renderTile)}</div>}
     </div>
@@ -168,7 +177,7 @@ export default function SceneAlbum({ selectedAlbum, onSelectAlbum }: { selectedA
       index={activeImage ?? 0}
       slides={slides}
       plugins={[Captions, Counter, Download, Fullscreen, Thumbnails, Zoom]}
-      captions={{ descriptionMaxLines: 3 }}
+      captions={{ descriptionMaxLines: 4 }}
       thumbnails={{ width: 96, height: 64, gap: 10, padding: 0, border: 1, borderRadius: 5, imageFit: 'cover' }}
       carousel={{ preload: 1, padding: '32px' }}
       labels={{ Close: '关闭画册', Next: '下一张', Previous: '上一张', Download: '保存图片', 'Enter Fullscreen': '全屏查看', 'Exit Fullscreen': '退出全屏', 'Zoom in': '放大', 'Zoom out': '缩小' }}

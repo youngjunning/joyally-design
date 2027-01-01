@@ -85,7 +85,7 @@
 ) { color: #415d59; }
 .jyd-site[data-scene=sparse-grove] :is(
   .jyd-scene-contract small, .jyd-scene-image-number, .jyd-scene-image-season,
-  .jyd-scene-season-tile span, .jyd-scene-image-index, .jyd-scene-card-rules span,
+  .jyd-scene-image-index, .jyd-scene-card-rules span,
   .jyd-scene-materials span, .jyd-scene-materials a, .jyd-album-tabs small,
   .jyd-album-tile-label small, .jyd-season-tabs small, .jyd-path-top small
 ) { font-size: 11px; letter-spacing: normal; }

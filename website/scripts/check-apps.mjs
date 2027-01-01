@@ -159,11 +159,29 @@ try {
     }
     await page.locator('.jyd-season-tabs').waitFor()
     const tabs = page.locator('.jyd-season-tabs button')
-    for (const [index, count] of [4,8,0,1].entries()) {
+    assert.equal(await tabs.count(), 4)
+    assert.equal(await page.locator('#scene-sparse-grove .jyd-scene-image-cell img').count(), 4)
+    assert.match(await page.locator('.season-progress').innerText(), /32 \/ 32 张实拍/)
+    const photos = new Set()
+    for (let index = 0; index < 4; index++) {
       await tabs.nth(index).click()
-      assert.equal(await page.locator('.jyd-season-panel .jyd-album-tile').count(),count)
-      await page.locator('.jyd-season-panel img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
+      const tiles = page.locator('.jyd-season-panel .jyd-album-tile')
+      assert.equal(await tiles.count(), 8)
+      const sources = await tiles.locator('img').evaluateAll(images => Promise.all(images.map(async img => {
+        await img.decode()
+        return img.currentSrc
+      })))
+      sources.forEach(src => photos.add(src))
+      if (index === 2) {
+        await tiles.first().click()
+        const credit = page.locator('.jyd-lightbox .yarl__slide_current .jyd-lightbox-credit')
+        assert.match(await credit.innerText(), /观察记录.*CC BY-NC 4\.0/)
+        assert.equal(await credit.locator('[rel~=license]').getAttribute('href'), 'https://creativecommons.org/licenses/by-nc/4.0/')
+        await page.keyboard.press('Escape')
+        await credit.waitFor({state:'hidden'})
+      }
     }
+    assert.equal(photos.size, 32)
     console.log(viewport.width, 'filters, prompts and album ok')
     await page.close()
   }

@@ -118,6 +118,7 @@
 .jyd-lightbox .yarl__thumbnails_thumbnail{overflow:hidden}
 .jyd-lightbox .yarl__button:focus-visible,.jyd-lightbox .yarl__thumbnails_thumbnail:focus-visible,.jyd-lightbox-credit a:focus-visible{outline:2px solid #b8e0ce;outline-offset:3px}
 .jyd-lightbox-credit a{color:#c3e7d6;text-decoration:underline;text-underline-offset:3px}
+.jyd-lightbox-credit a:has(svg){display:inline-flex;align-items:center;white-space:nowrap}
 .jyd-scene-footnote{margin-top:16px;color:#6a8075;font-size:12px;line-height:1.7}
 .jyd-page-head p a{color:#2e7067;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1000px){.jyd-scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jyd-scene-contract{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -6,7 +6,7 @@ The report theme, generators and integration guidance are maintained in this ski
 
 Private product artwork, deployment adapters and historical installation or acceptance evidence are not distributed.
 
-Reference photographs under `assets/references/` retain their original authors' rights and licenses; each location's README records sources and use conditions. The Qingshan Lake directory contains thirteen research photographs with Wikimedia Commons or Unsplash sources, not the earlier video screenshots. These photographs are excluded from Joyally Design's PolyForm license.
+Reference photographs under `assets/references/` retain their original authors' rights and licenses; each location's README records sources and use conditions. The [Qingshan Lake album](assets/references/qingshan-lake/README.md) contains 32 photographs, including 3 from Wikimedia Commons, 10 from Unsplash and 19 from iNaturalist. The iNaturalist photographs are available for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). All photographs are excluded from Joyally Design's PolyForm license. See the album credits for the individual authors, sources and license terms.
 
 ## Official design skills
 

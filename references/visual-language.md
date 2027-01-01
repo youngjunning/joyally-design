@@ -12,13 +12,13 @@
 
 | 景点主题 | 画面依据 | 空间组织 | 色彩与材料 | 当前实现 |
 | --- | --- | --- | --- | --- |
-| 青山湖 | 以四季各 8 张授权实拍为目标；未核实位置留空 | 纵向树列与柔和分层，水面留出阅读空间 | 春绿、夏杉绿、秋叶铜、冬雾灰与雾白青瓷 | 四季合为一套主题；报告和平台 token 以此实现 |
+| 青山湖 | 临安青山湖四季实拍，每季 8 张 | 纵向树列与柔和分层，水面留出阅读空间 | 春绿、夏杉绿、秋叶铜、冬雾灰与雾白青瓷 | 四季合为一套主题；报告和平台 token 以此实现 |
 | 西湖 | 20 张湖面、桥、堤、远山与岸线照片 | 水平长轴、宽幅视线和大块留白 | 湖蓝、石灰、清透暖纸 | 页面展示；产品 token 尚需逐项映射和校验 |
 | 苏州园林 | 20 张拙政园与留园的白墙、漏窗、游廊与水院照片 | 院落框景、曲廊转折与山石引导的游览路径 | 墨黛、粉墙、暖石、素纸瓦灰 | 页面展示；产品 token 尚需逐项映射和校验 |
 | 马尔代夫 | 20 张岛屿与环礁航拍、海面与椰林岸线照片 | 弧形岛缘、浅海到深海的色带与开阔留白 | 礁湖蓝、白沙、深海蓝 | 页面展示；产品 token 尚需逐项映射和校验 |
 | [阿尔卑斯雪山](alpine-snow-mountains.md) | 20 张少女峰地区的远峰、雪脊、山谷与冰川照片 | 斜向山脊与谷地路径，大块天空和雪原留白 | 雪雾白、冰川深蓝、岩灰与少量晨光暖色 | 视觉规则与浅色种子示例；产品 token 尚需完整映射和校验 |
 
-五组景观主题的本地画面分别保存在[青山湖参考目录](../assets/references/qingshan-lake/README.md)、[西湖参考目录](../assets/references/west-lake/README.md)、苏州园林的[拙政园目录](../assets/references/suzhou-gardens/README.md)和[留园目录](../assets/references/lingering-garden/README.md)、[马尔代夫参考目录](../assets/references/maldives/README.md)以及[阿尔卑斯雪山参考目录](../assets/references/alpine-snow-mountains/README.md)。青山湖按四季各 8 张授权实拍为目标，未核实的季节位置保留空缺；另外四组景观主题各有 20 张画面。马尔代夫照片来自不同岛屿，不宣称出自同一座岛。照片逐张记录作者、来源与许可。画面用于成组取色和空间观察，不替代组件、token 或布局规则。
+五组景观主题的本地画面分别保存在[青山湖参考目录](../assets/references/qingshan-lake/README.md)、[西湖参考目录](../assets/references/west-lake/README.md)、苏州园林的[拙政园目录](../assets/references/suzhou-gardens/README.md)和[留园目录](../assets/references/lingering-garden/README.md)、[马尔代夫参考目录](../assets/references/maldives/README.md)以及[阿尔卑斯雪山参考目录](../assets/references/alpine-snow-mountains/README.md)。青山湖共 32 张实拍，逐张标明拍摄日期、观察日期或画面推定依据。另外四组景观主题各有 20 张画面。马尔代夫照片来自不同岛屿，不宣称出自同一座岛。照片逐张记录作者、来源与许可。画面用于成组取色和空间观察，不替代组件、token 或布局规则。
 
 五种景观主题共用 `Seed → Map → Alias → Component`、操作与状态的语义、可读性和组件状态。选主题先看产品任务与品牌，再借当前取景地的景观线索校准种子色和版式；明暗与材质可在主题内继续变化。青山湖四季用于建立同一套主题的色彩与空间线索。不能把取景地照片的颜色直接写进业务组件，也不能声称尚未映射的主题已覆盖所有平台。
 
