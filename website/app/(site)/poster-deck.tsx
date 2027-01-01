@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
+import { LakePrint } from './lake-print'
 
 const cards=[
   {name:'组件库',type:'Components',href:'/components'},
@@ -30,6 +31,16 @@ export default function PosterDeck(){
   const [current,pick]=useState(1)
   const reduced=useReducedMotion()
   return <div className="poster-widget">
+    <div className="lake-windows" role="group" aria-label="设计资源">
+      <LakePrint/>
+      {cards.map((card,i)=><button key={card.type} type="button" aria-pressed={current===i}
+        aria-label={'展示'+card.name} onClick={()=>pick(i)}>
+        <svg viewBox={['0 118 274 452','294 0 372 600','686 64 274 470'][i]} aria-hidden="true">
+          <use href="#lake-panorama"/>
+        </svg>
+        <span aria-hidden="true">0{i+1}</span>
+      </button>)}
+    </div>
     <div className="poster-fan">
       {cards.map((card,i)=>{
         const slot=(i-current+4)%3-1

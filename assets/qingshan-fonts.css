@@ -22,11 +22,11 @@
   font-weight: 500;
 }
 
-:where([data-joyally-theme='qingshan-lake']) {
+:where([data-joyally-theme='qingshan-lake'], [data-scene='sparse-grove']) {
   --lake-font-system: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --lake-font-ui: 'Qingshan PuHuiTi', var(--lake-font-system);
 }
 
-:where([data-joyally-theme='qingshan-lake'][data-font='jinkai-02']) {
+:where([data-joyally-theme='qingshan-lake'], [data-scene='sparse-grove'])[data-font='jinkai-02'] {
   --lake-font-display: 'Qingshan JinKai', 'Kaiti SC', 'STKaiti', 'KaiTi', var(--lake-font-ui);
 }

@@ -73,7 +73,7 @@
 .jyd-scene-trigger:focus-visible,
 .jyd-theme-option:focus-visible { outline: 3px solid #d5a975; outline-offset: 2px; }
 .jyd-scene-trigger-mark { display: block; width: 34px; height: 34px; flex: none; border-radius: 9px; border: 1px solid #ffffff88; background-size: cover; background-position: center; }
-.jyd-scene-art-sparse-grove { background-color: #5d9786; background-image: url('/references/qingshan-lake/research-03.jpg'); }
+.jyd-scene-art-sparse-grove { background-color: #5d9786; background-image: url('/references/qingshan-lake/research-06.jpg'); }
 .jyd-scene-art-long-bridge { background-color: #719cad; background-image: url('/references/west-lake/west-lake-aerial.jpg'); }
 .jyd-scene-art-framed-court { background-color: #6d6c62; background-image: url('/references/suzhou-gardens/garden-pavilion.jpg'); }
 .jyd-scene-trigger-copy { display: grid; gap: 2px; min-width: 0; text-align: left; }
@@ -208,11 +208,11 @@ body:has(.jyd-site[data-mode=dark]) .jyd-theme-option-check { color: #b4e1cb; }
 }
 
 /* The lake theme combines all four seasons in one reference system. */
-.jyd-scene-sparse-grove .jyd-scene-image { border-bottom: 4px solid; border-image: linear-gradient(90deg, #9ebc8b 0 25%, #397b61 25% 50%, #a66a48 50% 75%, #82999a 75% 100%) 1; }
-.jyd-qingshan-seasons { --season-accent: #9ebc8b; overflow: hidden; border: 1px solid var(--jyd-line); border-top: 4px solid var(--season-accent); border-radius: 14px; background: var(--jyd-surface); }
-.jyd-qingshan-seasons[data-reference-season=summer] { --season-accent: #397b61; }
-.jyd-qingshan-seasons[data-reference-season=autumn] { --season-accent: #a66a48; }
-.jyd-qingshan-seasons[data-reference-season=winter] { --season-accent: #82999a; }
+.jyd-scene-sparse-grove .jyd-scene-image { border-bottom: 4px solid; border-image: linear-gradient(90deg, var(--lake-shoot, #a4bc77) 0 25%, var(--lake-canopy, #416e4e) 25% 50%, var(--lake-copper, #b66538) 50% 75%, var(--lake-fog, #8b9f9c) 75% 100%) 1; }
+.jyd-qingshan-seasons { --season-accent: var(--lake-shoot, #a4bc77); overflow: hidden; border: 1px solid var(--jyd-line); border-top: 4px solid var(--season-accent); border-radius: 14px; background: var(--jyd-surface); }
+.jyd-qingshan-seasons[data-reference-season=summer] { --season-accent: var(--lake-canopy, #416e4e); }
+.jyd-qingshan-seasons[data-reference-season=autumn] { --season-accent: var(--lake-copper, #b66538); }
+.jyd-qingshan-seasons[data-reference-season=winter] { --season-accent: var(--lake-fog, #8b9f9c); }
 .jyd-season-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--jyd-line); }
 .jyd-season-tabs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--jyd-muted); cursor: pointer; }
 .jyd-season-tabs button + button { border-left: 1px solid var(--jyd-line); }

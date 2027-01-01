@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { ArrowDownRight } from "lucide-react"
 import { Button } from "@/components/joyally/ui/button"
 import { Toaster } from "@/components/joyally/ui/sonner"
 import { Toaster as ShadcnToaster } from "@/components/joyally/ui/toast"
@@ -76,7 +77,7 @@ export default function ComponentGallery() {
           {directory.map(group => <a key={group.id} href={`#catalog-${group.id}`}>{group.title}</a>)}
         </nav>}
       </div>
-      <div className="jyd-catalog-grid">{directory.map(group => <section className="jyd-catalog-group" id={`catalog-${group.id}`} key={group.id}><div className="jyd-catalog-group-head"><h3>{group.title}</h3><span>{group.items.length} 个</span></div><p>{group.description}</p><div className="jyd-catalog-items">{group.items.map(([slug, label]) => <a key={slug} href={`#preview-${slug}`}><span>{label}</span><code>{slug}</code><span aria-hidden="true">↘</span></a>)}</div></section>)}</div>
+      <div className="jyd-catalog-grid">{directory.map(group => <section className="jyd-catalog-group" id={`catalog-${group.id}`} key={group.id}><div className="jyd-catalog-group-head"><h3>{group.title}</h3><span>{group.items.length} 个</span></div><p>{group.description}</p><div className="jyd-catalog-items">{group.items.map(([slug, label]) => <a key={slug} href={`#preview-${slug}`}><span>{label}</span><code>{slug}</code><ArrowDownRight size={13} aria-hidden="true" /></a>)}</div></section>)}</div>
     </section>
     <section className="jyd-previews-entry" id="jyd-previews"><div><span className="jyd-overline">LIVE PREVIEWS</span><h2>逐个预览已接入组件</h2><p>{previewCount} 个预览按需载入；也可以从上方目录直接进入指定组件。</p></div><Button type="button" variant="outline" aria-expanded={previewsVisible} onClick={() => setPreviewsVisible(true)}>{previewsVisible ? "预览已展开" : `展开 ${previewCount} 个预览`}</Button></section>
     {previewsVisible && <React.Suspense fallback={<p className="jyd-previews-loading" role="status">正在载入组件预览…</p>}><ComponentPreviews lake={scene === "sparse-grove"} /></React.Suspense>}

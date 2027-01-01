@@ -1,23 +1,23 @@
 :root {
-  --joyally-canvas: #fcfaf3;
-  --joyally-surface: #fffefa;
-  --joyally-surface-muted: #e1f0e5;
-  --joyally-text: #23393d;
-  --joyally-text-secondary: #52696b;
-  --joyally-primary: #82b79b;
-  --joyally-primary-action: #b4dbc3;
-  --joyally-primary-hover: #cce5d5;
-  --joyally-primary-pressed: #98c7aa;
-  --joyally-lake-panel: #a7cdb8;
-  --joyally-lake-panel-edge: #79ae94;
-  --joyally-lake-data: #39866d;
-  --joyally-on-primary: #23393d;
-  --joyally-primary-container: #bedfcb;
-  --joyally-success: #356439;
-  --joyally-warning: #7a5b1e;
-  --joyally-error: #8e493e;
-  --joyally-border: #d9e5e2;
-  --joyally-focus: #57958e;
+  --joyally-canvas: #f7f8f0;
+  --joyally-surface: #fffef8;
+  --joyally-surface-muted: #e4eedc;
+  --joyally-text: #203831;
+  --joyally-text-secondary: #4f665d;
+  --joyally-primary: #77ab8f;
+  --joyally-primary-action: #afdbc3;
+  --joyally-primary-hover: #c4e8d1;
+  --joyally-primary-pressed: #92c6a8;
+  --joyally-lake-panel: #aeceae;
+  --joyally-lake-panel-edge: #729e7f;
+  --joyally-lake-data: #34795a;
+  --joyally-on-primary: #203831;
+  --joyally-primary-container: #cfe7cc;
+  --joyally-success: #396239;
+  --joyally-warning: #87571d;
+  --joyally-error: #a43f30;
+  --joyally-border: #d4e0d6;
+  --joyally-focus: #27664f;
   --joyally-radius-control: 10px;
   --joyally-radius-surface: 16px;
   --joyally-duration-fast: 140ms;
@@ -27,24 +27,23 @@
 .joyally-canvas {
   color: var(--joyally-text);
   background:
-    radial-gradient(ellipse at 12% 8%, rgb(168 216 207 / 22%), transparent 34%),
-    radial-gradient(ellipse at 88% 16%, rgb(184 204 219 / 22%), transparent 32%),
+    radial-gradient(ellipse at 12% 8%, rgb(175 219 195 / 22%), transparent 34%),
+    radial-gradient(ellipse at 88% 16%, rgb(189 205 194 / 22%), transparent 32%),
     var(--joyally-canvas);
 }
 
 .joyally-surface {
-  background: rgb(251 252 250 / 86%);
-  border: 1px solid rgb(99 172 162 / 20%);
+  background: var(--joyally-surface);
+  border: 1px solid var(--joyally-border);
   border-radius: var(--joyally-radius-surface);
-  box-shadow: 0 18px 48px rgb(35 57 61 / 7%);
-  backdrop-filter: blur(18px) saturate(112%);
+  box-shadow: 0 18px 48px rgb(32 56 49 / 7%);
 }
 
 .joyally-primary-action {
   min-block-size: 40px;
   color: var(--joyally-on-primary);
   background: var(--joyally-primary-action);
-  border: 1px solid rgb(35 57 61 / 12%);
+  border: 1px solid rgb(32 56 49 / 12%);
   border-radius: var(--joyally-radius-control);
   transition: background-color var(--joyally-duration-fast) ease,
     transform var(--joyally-duration-fast) ease;
@@ -79,18 +78,5 @@
     background: var(--joyally-surface);
     border-color: currentColor;
     box-shadow: none;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .joyally-surface {
-    background: var(--joyally-surface);
-    backdrop-filter: none;
-  }
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .joyally-surface {
-    background: var(--joyally-surface);
   }
 }

@@ -16,26 +16,15 @@ body:has(.jyd-gallery[data-mode=light]) { color-scheme: light; }
 
 /* Each scene has a distinct component construction, not merely an accent color. */
 .jyd-site .jyd-gallery[data-scene=sparse-grove],
-body:has(.jyd-gallery[data-scene=sparse-grove]) {
-  --radius: .8rem;
-  --component-panel-radius: 1rem;
-  --component-elevation: 0 12px 28px #26594c14;
-  --component-stage: #e8f2ea;
-  --component-field: #fffefa;
-  --muted-foreground: #536c62;
-  --destructive: #a94343;
-  --destructive-foreground: #fff;
-  --chart-1: #397b61; --chart-2: #6c8e51; --chart-3: #a66a48; --chart-4: #66868b; --chart-5: #347e79;
-}
-.jyd-site .jyd-gallery[data-scene=sparse-grove][data-mode=dark],
-body:has(.jyd-gallery[data-scene=sparse-grove][data-mode=dark]) {
-  --muted-foreground: #bdd1c5;
-  --component-stage: #193331;
-  --component-field: #203b37;
-  --component-elevation: 0 12px 28px #06151355;
-  --destructive: #f1aaa2;
-  --destructive-foreground: #321b1b;
-  --chart-1: #9bd6c0; --chart-2: #b5d2a2; --chart-3: #dfab83; --chart-4: #a9c4c8; --chart-5: #89ccc1;
+body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]) {
+  --radius: min(.85rem, var(--lake-corner));
+  --component-stage: var(--lake-mist);
+  --component-field: var(--lake-paper);
+  --chart-1: var(--lake-canopy);
+  --chart-2: var(--lake-shoot);
+  --chart-3: var(--lake-copper);
+  --chart-4: var(--lake-fog);
+  --chart-5: var(--lake-data);
 }
 .jyd-site .jyd-gallery[data-scene=long-bridge],
 body:has(.jyd-gallery[data-scene=long-bridge]) {

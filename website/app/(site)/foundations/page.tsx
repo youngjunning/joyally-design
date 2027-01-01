@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import ThemeTokens from './theme-tokens';
 import '../components/component-adaptation.css';
 import '../components/token-system.css';
@@ -12,9 +13,9 @@ const principles = [
 
 export default function FoundationsPage() {
   return <main id="main" className="jyd-doc-page"><div className="jyd-wrap">
-    <div className="jyd-page-head"><span className="jyd-overline">FOUNDATIONS / 视觉语言</span><h1>从主题实践，<br /><em>沉淀共同语言。</em></h1><p>从画面、组件来源或明确的设计原则出发，每套主题都能找到自己的构图、色彩和材质。将它们并置，才能反复检验空间层级、阅读路径与操作语义；新的主题也会继续修订这些共性。本页展示共同的空间规则和当前主题的页面色值。<Link href="/themes/">查看视觉主题 →</Link></p></div>
+    <div className="jyd-page-head"><span className="jyd-overline">FOUNDATIONS / 视觉语言</span><h1>从主题实践，<br /><em>沉淀共同语言。</em></h1><p>从画面、组件来源或明确的设计原则出发，每套主题都能找到自己的构图、色彩和材质。将它们并置，才能反复检验空间层级、阅读路径与操作语义；新的主题也会继续修订这些共性。本页展示共同的空间规则和当前主题的页面色值。<Link href="/themes/">查看视觉主题<ArrowRight size={15} aria-hidden="true" /></Link></p></div>
     <section className="jyd-doc-section"><div className="jyd-section-head"><div><span className="jyd-overline">SPATIAL RULES</span><h2>四条可检查的规则</h2></div></div><div className="jyd-principle-grid">{principles.map(item => <article key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
     <ThemeTokens />
-    <div className="jyd-doc-end"><span>下一步</span><h2>把规则放进真实组件。</h2><Link className="jyd-button jyd-button-primary" href="/components">浏览组件 <span aria-hidden="true">→</span></Link></div>
+    <div className="jyd-doc-end"><span>下一步</span><h2>把规则放进真实组件。</h2><Link className="jyd-button jyd-button-primary" href="/components">浏览组件 <ArrowRight size={15} aria-hidden="true" /></Link></div>
   </div></main>;
 }

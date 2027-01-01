@@ -1,16 +1,68 @@
 /* The site shell, studio pages and existing documentation share one lake palette. */
-.jyd-site[data-scene=sparse-grove][data-mode] {
-  --paper: var(--lake-paper);
+.jyd-site[data-scene=sparse-grove][data-mode],
+.jyd-site[data-scene=sparse-grove] .jyd-gallery[data-scene=sparse-grove][data-mode] {
+  --jyd-bg: var(--lake-canvas);
+  --jyd-surface: var(--lake-paper);
+  --jyd-ink: var(--lake-ink);
+  --jyd-muted: var(--lake-muted);
+  --jyd-line: var(--lake-rule);
+  --jyd-lake: var(--lake-focus);
+  --jyd-lake-dark: color-mix(in srgb, var(--lake-focus), var(--lake-ink) 30%);
+  --jyd-leaf: var(--lake-canopy);
+  --preview-bg: var(--lake-canvas);
+  --preview-surface: var(--lake-paper);
+  --preview-line: var(--lake-rule);
+  --preview-ink: var(--lake-ink);
+  --preview-muted: var(--lake-muted);
+  --preview-primary: var(--lake-focus);
+  --preview-primary-hover: var(--jyd-lake-dark);
+  --qingshan-spring: var(--lake-shoot);
+  --qingshan-summer: var(--lake-canopy);
+  --qingshan-autumn: var(--lake-copper);
+  --qingshan-winter: var(--lake-fog);
+  --paper: var(--lake-canvas);
   --panel: var(--lake-paper);
   --type: var(--lake-ink);
   --sub: var(--jyd-muted);
-  --wire: color-mix(in srgb, var(--lake-line) 36%, var(--paper));
+  --wire: var(--lake-rule);
   --wash: var(--lake-mist);
   --accent-ink: var(--lake-focus);
-  --sans: 'Qingshan PuHuiTi', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --sans: var(--lake-font-ui);
+  --jyd-serif: var(--lake-font-display, var(--lake-font-ui));
+  font-family: var(--lake-font-ui);
 }
-.jyd-site[data-scene=sparse-grove][data-mode=dark] {
-  --paper: var(--jyd-bg);
+/* Keep the site, the component previews and their portaled controls in step.
+   The filled action gets its foreground and finish together, independently of link ink. */
+.jyd-site[data-scene=sparse-grove][data-mode],
+.jyd-site .jyd-gallery[data-scene=sparse-grove][data-mode],
+body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]) {
+  --background: var(--lake-canvas);
+  --foreground: var(--lake-ink);
+  --card: var(--lake-paper);
+  --card-foreground: var(--lake-ink);
+  --popover: var(--lake-paper);
+  --popover-foreground: var(--lake-ink);
+  --primary: var(--lake-focus);
+  --primary-foreground: var(--lake-paper);
+  --secondary: var(--lake-secondary);
+  --secondary-foreground: var(--lake-ink);
+  --muted: var(--lake-mist);
+  --muted-foreground: var(--lake-muted);
+  --accent: var(--lake-selected);
+  --accent-foreground: var(--lake-ink);
+  --ring: var(--lake-focus);
+  --input: var(--lake-line);
+  --border: var(--lake-rule);
+  --destructive: var(--lake-error);
+  --destructive-foreground: var(--lake-paper);
+  --sidebar: var(--lake-nav-paper);
+  --sidebar-foreground: var(--lake-nav-ink);
+  --sidebar-primary: var(--lake-focus);
+  --sidebar-primary-foreground: var(--lake-paper);
+  --sidebar-accent: var(--lake-nav-wash);
+  --sidebar-accent-foreground: var(--lake-nav-current);
+  --sidebar-border: var(--lake-rule);
+  --sidebar-ring: var(--lake-focus);
 }
 .jyd-site[data-scene=sparse-grove] .studio-hero {
   position: relative;
@@ -23,36 +75,222 @@
   pointer-events: none;
   inset: 0 calc(50% - 50vw);
   background:
-    radial-gradient(ellipse at 75% 48%, color-mix(in srgb, var(--qingshan-spring) 22%, transparent), transparent 55%),
-    linear-gradient(170deg, var(--lake-mist), transparent 65%);
+    radial-gradient(ellipse at 73% 37%, color-mix(in srgb, var(--lake-shoot) 14%, transparent), transparent 48%),
+    linear-gradient(172deg, color-mix(in srgb, var(--lake-mist) 65%, var(--lake-canvas)), transparent 68%);
 }
-.jyd-site[data-scene=sparse-grove] .poster-widget::before { display: none; }
-.jyd-site[data-scene=sparse-grove] .poster-fan button {
-  box-shadow: 0 1px 3px var(--lake-shade), 0 16px 26px -15px var(--lake-shade), 0 24px 44px -18px var(--lake-shade);
-  border-color: var(--lake-divider);
+.lake-windows { display: none; }
+.jyd-site[data-scene=sparse-grove] .poster-widget::before,
+.jyd-site[data-scene=sparse-grove] .poster-fan { display: none; }
+.jyd-site[data-scene=sparse-grove] .lake-windows {
+  --sky: #88b3a6; --haze: #e3e7bf; --light: #fff2ca; --orb: #ea8c52;
+  --hill: #86a890; --bank: #648e79; --pool: #98c1a5; --deep: #23605a;
+  --bark: #163f39; --pine: #24614d; --branch: #4a7961;
+  --copper: #b45b32; --gold: #c29242; --hull: #cd4924;
+  display: grid;
+  grid-template-columns: 274fr 372fr 274fr;
+  gap: 2.083333%;
+  align-items: start;
+  aspect-ratio: 960 / 600;
+  position: relative;
 }
-.jyd-site[data-scene=sparse-grove] .poster-fan [data-print="Components"] {
-  background: color-mix(in srgb, var(--qingshan-autumn) 66%, #fff3db);
-  color: #32251d;
+.jyd-site[data-scene=sparse-grove][data-mode=dark] .lake-windows {
+  --sky: #193640; --haze: #577f78; --light: #d6c49d; --orb: #fff2c6;
+  --hill: #2d5055; --bank: #204342; --pool: #527e73; --deep: #0c2e32;
+  --bark: #082722; --pine: #153a34; --branch: #335950;
+  --copper: #813f2c; --gold: #917142; --hull: #ff9667;
 }
-.jyd-site[data-scene=sparse-grove] .poster-fan [data-print="Type"] {
-  background: color-mix(in srgb, var(--qingshan-spring) 68%, #f6f7dc);
-  color: #233e31;
+.lake-plates { position: absolute; }
+.lake-windows button {
+  position: relative;
+  border-radius: 1000px 1000px 9px 9px;
+  overflow: hidden;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: var(--pool);
+  box-shadow: 0 14px 20px -16px var(--lake-shade);
 }
-.jyd-site[data-scene=sparse-grove] .poster-fan [data-print="Motion"] {
-  background: #184f47 url('/illustrations/qingshan-water-forest.svg') center / contain no-repeat;
-  color: #fff8e2;
+.lake-windows button:first-of-type { margin-top: 43.066%; }
+.lake-windows button:last-of-type { margin-top: 23.358%; }
+.lake-windows button svg { display: block; width: 100%; }
+.lake-windows button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lake-grain);
+  mix-blend-mode: soft-light;
 }
-.jyd-site[data-scene=sparse-grove] .poster-orbit { display: none; }
+.lake-windows button span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24% 0 9%;
+  font: 500 12px/1 ui-monospace, monospace;
+  letter-spacing: .1em;
+  color: white;
+  background: linear-gradient(transparent, #062e2aab 64%);
+}
+.lake-windows button[aria-pressed=true] span::after {
+  content: "";
+  position: absolute;
+  bottom: 11%;
+  width: 1.6em;
+  left: calc(50% - .85em);
+  border-bottom: 2px solid;
+}
+.jyd-site[data-scene=sparse-grove] .poster-controls {
+  margin-top: 20px;
+  font-size: 14px;
+  gap: 14px;
+}
+.jyd-site[data-scene=sparse-grove] .poster-controls button { width: 36px; height: 36px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lake-windows button { transition: transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .3s; }
+  .lake-windows button:hover { transform: translateY(-5px); box-shadow: 0 14px 24px -8px var(--lake-shade); }
+  .lake-windows button:active { transform: translateY(1px); }
+}
+@media (max-width: 810px) {
+  .jyd-site[data-scene=sparse-grove] .poster-controls button { height: 42px; width: 42px; }
+  .jyd-site[data-scene=sparse-grove] .poster-widget { max-width: 410px; }
+}
 .jyd-site[data-scene=sparse-grove] .studio-install:has(span:not(:empty)) > :is(code,svg) { visibility: hidden; }
 .jyd-site[data-scene=sparse-grove] .studio-install span:not(:empty) { background: transparent; }
 .jyd-site[data-scene=sparse-grove] :is(.studio-intro h1, .studio-brand) {
   font-weight: 700;
   letter-spacing: -.05em;
 }
-.jyd-site[data-scene=sparse-grove] .studio-top nav { font-weight: 400; }
+.jyd-site[data-scene=sparse-grove] .studio-top nav { font-weight: 500; }
+.jyd-site[data-scene=sparse-grove] .studio-top nav > :is(a[aria-current=page], details:has(summary[data-active=true]) summary) {
+  text-decoration: underline;
+  text-underline-offset: .6em;
+  text-decoration-color: var(--lake-copper);
+  text-decoration-thickness: 2px;
+}
+.jyd-site[data-scene=sparse-grove] .studio-intro h1 { letter-spacing: -.057em; }
+.jyd-site[data-scene=sparse-grove] .studio-intro em { margin-left: -.06em; }
+.jyd-site[data-scene=sparse-grove] .studio-intro .studio-index span {
+  width: 10px;
+  height: 10px;
+  border-radius: 0 80% 0 80%;
+  background: var(--lake-copper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jyd-site[data-scene=sparse-grove] .studio-start a:hover svg { transform: translateX(2px); }
+}
+.jyd-site[data-scene=sparse-grove] :is(.studio-section, .studio-title) :is(h1,h2) {
+  font-family: var(--jyd-serif);
+  letter-spacing: -.025em;
+}
+.jyd-site[data-scene=sparse-grove] .studio-section h2 {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+}
+.jyd-site[data-scene=sparse-grove] .studio-section h2::before {
+  content: "";
+  width: .5em;
+  height: .86em;
+  background: linear-gradient(90deg,var(--lake-canopy) 0 21%, transparent 21% 36%,var(--lake-shoot) 36% 62%,transparent 62% 79%,var(--lake-copper) 79%);
+  clip-path: polygon(0 32%, 29% 32%, 29% 0, 70% 0, 70% 17%, 100% 17%, 100% 80%, 70% 80%, 70% 100%, 28% 100%, 28% 90%, 0 90%);
+}
+.jyd-site[data-scene=sparse-grove] :is(.studio-work img,.jyd-album-tile,.jyd-scene-card) { border-radius: min(16px, var(--lake-corner)); }
+@media (prefers-reduced-motion: no-preference) {
+  .jyd-site[data-scene=sparse-grove] :is(.studio-start svg,.studio-install,.studio-filters button,.poster-controls button,.studio-more) {
+    transition: transform .2s, background-color .16s, box-shadow .16s;
+  }
+}
 .jyd-site[data-scene=sparse-grove] :is(.studio-title h1, .studio-section h2, .studio-themes h2, .manual h2) { font-weight: 500; }
 .jyd-site[data-scene=sparse-grove] .studio-intro h1 + p span { white-space: nowrap; }
+.jyd-site[data-scene=sparse-grove] .lake-seasons figcaption svg { display: inline; vertical-align: middle; }
+.jyd-site[data-scene=sparse-grove] .jyd-segment button[aria-pressed=true] {
+  background: var(--lake-item);
+  color: var(--lake-ink);
+  font-weight: 600;
+}
+.jyd-site[data-scene=sparse-grove] .jyd-segment button:not([aria-pressed=true]):hover { background-color: var(--lake-mist); }
+.jyd-site[data-scene=sparse-grove] .jyd-principle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 30px;
+}
+.jyd-site[data-scene=sparse-grove] .jyd-principle-grid article {
+  padding: 0 0 0 clamp(14px, 1.5vw, 24px);
+  background: none;
+  border: none;
+  border-left: 2px solid var(--lake-shoot);
+  border-radius: 0;
+  color: var(--lake-ink);
+}
+.jyd-site[data-scene=sparse-grove] .jyd-principle-grid article:nth-child(2) { border-color: var(--lake-canopy); }
+.jyd-site[data-scene=sparse-grove] .jyd-principle-grid article:nth-child(3) { border-color: var(--lake-copper); }
+.jyd-site[data-scene=sparse-grove] .jyd-principle-grid article:nth-child(4) { border-color: var(--lake-fog); }
+.jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid article>span, .jyd-doc-end>span) { color: var(--lake-focus); }
+.jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid p, .jyd-catalog-items code, .jyd-appearance-control>span) { color: var(--lake-muted); }
+.jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid h3, .jyd-doc-end h2) { color: var(--lake-ink); }
+.jyd-site[data-scene=sparse-grove] .jyd-gallery .jyd-library-catalog {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.jyd-site[data-scene=sparse-grove] .jyd-library-catalog .jyd-catalog-group {
+  background: var(--lake-panel);
+  border-color: var(--lake-rule);
+  border-radius: min(16px,var(--lake-corner));
+}
+.jyd-site[data-scene=sparse-grove] :is(.jyd-material-stage-number,.jyd-material-stage-caption,.jyd-material-theme-link b,
+  .jyd-catalog-items code,.jyd-themed-tokens .jyd-color-card span,.jyd-themed-tokens .jyd-color-card code) {
+  font-size: 11px;
+  letter-spacing: normal;
+}
+.jyd-site[data-scene=sparse-grove] .jyd-themed-tokens .jyd-color-card code { overflow-wrap: anywhere; white-space: normal; }
+.jyd-site[data-scene=sparse-grove] .jyd-gallery .jyd-catalog-items a { font-size: 13px; min-height: 38px; }
+.jyd-site[data-scene=sparse-grove] .jyd-catalog-items svg { flex: none; color: var(--lake-focus); }
+@media (min-width: 1280px) {
+  .jyd-site[data-scene=sparse-grove] .jyd-library-catalog {
+    display: grid;
+    grid-template-columns: minmax(160px, 17%) minmax(0,1fr);
+    align-items: start;
+    gap: 26px;
+  }
+  .jyd-site[data-scene=sparse-grove] .jyd-library-catalog-head {
+    position: sticky;
+    top: 100px;
+    flex-direction: column;
+  }
+}
+@media (max-width: 950px) {
+  .jyd-site[data-scene=sparse-grove] .jyd-principle-grid { grid-template-columns: 1fr 1fr; }
+  .jyd-site[data-scene=sparse-grove] .jyd-library-catalog .jyd-catalog-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 550px) {
+  .jyd-site[data-scene=sparse-grove] :is(.jyd-principle-grid, .jyd-gallery .jyd-catalog-items) { grid-template-columns: 1fr; }
+  .jyd-site[data-scene=sparse-grove] .jyd-gallery .jyd-catalog-items a { min-height: 42px; }
+}
+@media (max-width: 480px) {
+  .jyd-site[data-scene=sparse-grove] .jyd-palette-step { font-size: clamp(11px, 3vw, 12px); }
+  .jyd-site[data-scene=sparse-grove] .jyd-palette-family { padding-inline: clamp(6px, 10vw - 26px, 14px); }
+}
+.lake-seasons, .jyd-site[data-scene=sparse-grove] .studio-themes > a { display: none; }
+.jyd-site[data-scene=sparse-grove] .lake-seasons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.jyd-site[data-scene=sparse-grove] .lake-seasons img {
+  display: block;
+  aspect-ratio: 2 / 3;
+  border-radius: min(14px, var(--lake-corner));
+}
+.lake-seasons span { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; }
+.lake-seasons i { width: 13px; height: 13px; border-radius: 50%; }
+.lake-seasons figcaption { grid-column: 1 / -1; color: var(--lake-muted); font-size: 12px; }
+.jyd-site .lake-seasons figcaption a { text-decoration: underline; text-underline-offset: 4px; }
+.jyd-season-tabs button { scroll-margin-top: 150px; }
+@media (max-width: 550px) {
+  .jyd-site[data-scene=sparse-grove] .lake-seasons { gap: 7px; }
+  .lake-seasons span { gap: 5px; font-size: 12px; }
+  .lake-seasons i { width: 10px; height: 10px; }
+}
 .jyd-site[data-scene=sparse-grove] :is(.studio-search, .studio-top details > div, .studio-task) {
   background: var(--lake-panel);
   background-origin: border-box;
@@ -62,6 +300,11 @@
   background: var(--lake-field);
   box-shadow: var(--lake-field-shadow);
   border-radius: min(10px, var(--lake-control));
+}
+@media (max-width: 800px) {
+  .jyd-site[data-scene=sparse-grove] :is(.studio-task select, .studio-task textarea, .studio-search input) {
+    font-size: 16px;
+  }
 }
 .jyd-site[data-scene=sparse-grove] .studio-filters button { border-radius: min(18px, var(--lake-control)); }
 .jyd-site[data-scene=sparse-grove] .studio-filters [aria-pressed=true] {
@@ -167,6 +410,26 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   outline: 2px solid var(--lake-focus);
   outline-offset: 4px;
 }
+.jyd-theme-menu[data-joyally-theme="qingshan-lake"][data-mode][data-finish] {
+  background: var(--lake-panel);
+  color: var(--lake-ink);
+  font-family: var(--lake-font-ui);
+  border-color: var(--lake-rule);
+  border-radius: min(18px, var(--lake-corner));
+}
+.jyd-theme-menu[data-joyally-theme] .jyd-theme-option[data-state=checked] {
+  background: var(--lake-item);
+  color: var(--lake-ink);
+  border-color: transparent;
+}
+.jyd-theme-menu[data-joyally-theme] .jyd-theme-option[data-highlighted] {
+  background: var(--lake-mist);
+  color: var(--lake-ink);
+}
+.jyd-theme-menu[data-joyally-theme] [role=menuitemradio][data-highlighted]:focus-visible {
+  outline: 2px solid var(--lake-focus);
+  outline-offset: -2px;
+}
 .jyd-theme-menu .jyd-finishes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -194,20 +457,16 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   color: inherit;
   cursor: pointer;
 }
-.jyd-finishes [role=menuitemradio] > span:first-child {
-  position: static;
-  width: 10px;
-}
-.jyd-finishes [role=menuitemradio] > span:first-child svg { width: 8px; height: 8px; }
+.jyd-finishes [role=menuitemradio] > span:first-child { display: none; }
 @media (max-width: 360px) {
   .jyd-finishes [role=menuitemradio] { gap: 4px; padding-inline: 2px; }
 }
-.jyd-finishes [data-state=checked] {
-  background: #15564e;
-  border-color: transparent;
-  color: #fff;
+.jyd-theme-menu .jyd-finishes [data-state=checked] {
+  background: var(--lake-item);
+  color: var(--lake-ink);
+  font-weight: 600;
 }
-.jyd-finishes [data-highlighted] {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.jyd-theme-menu .jyd-finishes [data-highlighted]:not([data-state=checked]) {
+  background: var(--lake-mist);
+  color: var(--lake-ink);
 }

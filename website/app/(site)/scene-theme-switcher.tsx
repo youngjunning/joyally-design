@@ -9,11 +9,12 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/joyally/ui/dropdown-menu';
-import { applySceneTheme, defaultLakeFinish, isSceneTheme, lakeFinishes, restoreSceneTheme, sceneThemeKey, sceneThemes, type SceneTheme } from './scene-theme';
+import { applySceneTheme, isSceneTheme, lakeFinishes, restoreSceneTheme, sceneThemeKey, sceneThemes, type SceneTheme } from './scene-theme';
+import { applyLakeFinish, isLakeFinish, restoreLakeFinish, useLakeAppearance } from './lake-appearance';
 import { transitionAppearance } from './appearance-transition';
 
 const themeImages: Partial<Record<SceneTheme, string>> = {
-  'sparse-grove': '/references/qingshan-lake/research-03.jpg',
+  'sparse-grove': '/references/qingshan-lake/research-06.jpg',
   'long-bridge': '/references/west-lake/west-lake-aerial.jpg',
   'framed-court': '/references/suzhou-gardens/garden-pavilion.jpg',
   'coral-atoll': '/references/maldives/island-aerial.jpg',
@@ -23,22 +24,16 @@ const themeImages: Partial<Record<SceneTheme, string>> = {
   'orbital-horizon': '/references/space/research-03.jpg',
 };
 
-const finishKey = 'joyally-design-qingshan-finish';
-
 export default function SceneThemeSwitcher() {
-  const [finish, setFinish] = useState<string>(defaultLakeFinish);
+  const { mode, finish } = useLakeAppearance();
   const [theme, setTheme] = useState<SceneTheme>('sparse-grove');
   const currentTheme = sceneThemes.find(item => item.id === theme) ?? sceneThemes[0];
 
   useEffect(() => {
     const site = document.querySelector('.jyd-site');
     if (!site) return;
+    restoreLakeFinish();
     try {
-      const savedFinish = window.localStorage.getItem(finishKey);
-      if (savedFinish && Object.hasOwn(lakeFinishes, savedFinish)) {
-        setFinish(savedFinish);
-        site.setAttribute('data-finish', savedFinish);
-      }
       const restored = restoreSceneTheme(window.localStorage.getItem(sceneThemeKey));
       if (restored) applySceneTheme(restored);
     } catch {
@@ -60,17 +55,17 @@ export default function SceneThemeSwitcher() {
       <span className="jyd-scene-trigger-copy"><small>视觉主题</small><strong>{currentTheme.label}</strong></span>
       <ChevronDown className="jyd-scene-trigger-chevron" size={15} aria-hidden="true" />
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" sideOffset={10} collisionPadding={12} className="jyd-theme-menu">
+    <DropdownMenuContent align="end" sideOffset={10} collisionPadding={12} className="jyd-theme-menu"
+      data-joyally-theme={theme === 'sparse-grove' ? 'qingshan-lake' : undefined}
+      data-mode={mode} data-finish={theme === 'sparse-grove' ? finish : undefined}>
       {theme === 'sparse-grove' && <>
         <div className="jyd-theme-menu-head">青山湖材质</div>
         <DropdownMenuRadioGroup aria-label="青山湖材质" className="jyd-finishes" value={finish} onValueChange={value => {
-          setFinish(value);
-          document.querySelector('.jyd-site')?.setAttribute('data-finish', value);
-          try { window.localStorage.setItem(finishKey, value); } catch { /* Session only. */ }
+          if (isLakeFinish(value)) applyLakeFinish(value);
         }}>
           {Object.entries(lakeFinishes).map(([value, label]) =>
             <DropdownMenuRadioItem key={value} value={value}>
-              <span className="jyd-finish-swatch" data-joyally-theme="qingshan-lake" data-finish={value} aria-hidden="true" />
+              <span className="jyd-finish-swatch" data-joyally-theme="qingshan-lake" data-mode={mode} data-finish={value} aria-hidden="true" />
               {label}
             </DropdownMenuRadioItem>
           )}

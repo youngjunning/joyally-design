@@ -1,5 +1,4 @@
 /* Each scene maps the same semantic roles. Material and mode remain independent. */
-.jyd-site[data-scene=sparse-grove]{--qingshan-spring:#9ebc8b;--qingshan-summer:#397b61;--qingshan-autumn:#a66a48;--qingshan-winter:#82999a;--jyd-bg:#f5f4ef;--jyd-surface:#fffdfa;--jyd-ink:#29393c;--jyd-muted:#586a6a;--jyd-line:#c9d3d2;--jyd-lake:#316878;--jyd-lake-dark:#245662;--jyd-leaf:#397b61}
 .jyd-site[data-scene=sparse-grove] .jyd-mark{background:#dce9ed;border-color:#9db6bc}
 .jyd-site[data-scene=sparse-grove] .jyd-mark i:first-child{background:#9ebc8b}
 .jyd-site[data-scene=sparse-grove] .jyd-mark i:nth-child(2){background:#a66a48}
@@ -17,7 +16,6 @@
 .jyd-site[data-scene=sparse-grove] .jyd-band-stack span:nth-child(2){background:#e7f0df}
 .jyd-site[data-scene=sparse-grove] .jyd-band-stack span:nth-child(3){background:#f5e6d8}
 .jyd-site[data-scene=sparse-grove] .jyd-band-stack span:nth-child(4){background:#dfecef}
-.jyd-site[data-scene=sparse-grove][data-mode=dark]{--qingshan-spring:#b5d2a2;--qingshan-summer:#8dc6a5;--qingshan-autumn:#dfab83;--qingshan-winter:#a9c4c8;--jyd-bg:#172326;--jyd-surface:#223134;--jyd-ink:#edf3ed;--jyd-muted:#bdd0ca;--jyd-line:#4a6466;--jyd-lake:#a9c4c8;--jyd-lake-dark:#c3dadd;--jyd-leaf:#8dc6a5}
 .jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-path-card:first-child{background:#2c4234}
 .jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-path-card:nth-child(2){background:#29424a}
 .jyd-site[data-scene=sparse-grove][data-mode=dark] .jyd-path-card:nth-child(3){background:#483831}
@@ -147,7 +145,7 @@
 .jyd-scene-framed-court .jyd-scene-card-body{border-top:4px solid #292c2b}
 .jyd-scene-long-bridge .jyd-scene-card-body{border-top:3px solid #315c7b}
 .jyd-scene-sparse-grove .jyd-scene-card-body{border-top:3px solid #a66a48}
-.jyd-scene-sparse-grove{--scene-card-bg:#edf2f1;--scene-card-ink:#29393c;--scene-card-line:#b9ced0;--scene-card-accent:#316878}
+.jyd-scene-sparse-grove{--scene-card-bg:#eff4e8;--scene-card-ink:#203831;--scene-card-line:#c5d4c8;--scene-card-accent:#27664f}
 
 /* West Lake uses a long horizontal sightline and cool stone-blue surfaces. */
 .jyd-site[data-scene=long-bridge]{--jyd-bg:#eff3f5;--jyd-surface:#fbfcfc;--jyd-ink:#24394e;--jyd-muted:#5d7080;--jyd-line:#b9ccd5;--jyd-lake:#315c7b;--jyd-lake-dark:#234864;--jyd-leaf:#708a98}
@@ -185,7 +183,7 @@
 .jyd-site[data-scene=framed-court][data-mode=dark] .jyd-header{background:#252a27ed;border-color:#9c9a8f}
 .jyd-site[data-scene=long-bridge][data-mode=dark] .jyd-hero-caption,.jyd-site[data-scene=framed-court][data-mode=dark] .jyd-hero-caption{background:#1d2d32ec;color:#edf4f7;border-color:#79929b}
 .jyd-site[data-scene=framed-court][data-mode=dark] .jyd-hero-caption{background:#2c302dec;border-color:#9c9a8f;color:#f1eee6}
-.jyd-site[data-mode=dark] .jyd-scene-sparse-grove{--scene-card-bg:#26383d;--scene-card-ink:#edf3ed;--scene-card-line:#698083;--scene-card-accent:#a9c4c8}
+.jyd-site[data-mode=dark] .jyd-scene-sparse-grove{--scene-card-bg:#1b342d;--scene-card-ink:#f0f6ec;--scene-card-line:#496458;--scene-card-accent:#a6dcc2}
 .jyd-site[data-mode=dark] .jyd-scene-long-bridge{--scene-card-bg:#1b2d3a;--scene-card-ink:#edf4f7;--scene-card-line:#597588;--scene-card-accent:#9dc8dd}
 .jyd-site[data-mode=dark] .jyd-scene-framed-court{--scene-card-bg:#2c302d;--scene-card-ink:#f1eee6;--scene-card-line:#858477;--scene-card-accent:#d5ad8b;box-shadow:inset 0 0 0 5px #2c302d,inset 0 0 0 6px #858477}
 .jyd-gallery[data-scene=long-bridge][data-mode=dark]{--preview-bg:#101e2a;--preview-surface:#1b2d3a;--preview-ink:#edf4f7;--preview-muted:#b8cbd4;--preview-line:#426071;--preview-primary:#9dc8dd;--preview-primary-hover:#c7e5f1}

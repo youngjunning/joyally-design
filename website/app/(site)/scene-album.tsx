@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import Lightbox from 'yet-another-react-lightbox';
 import Captions from 'yet-another-react-lightbox/plugins/captions';
 import Counter from 'yet-another-react-lightbox/plugins/counter';
@@ -105,6 +105,15 @@ const albums: { title: string; location: string; description: string; images: Al
 export default function SceneAlbum({ selectedAlbum, onSelectAlbum }: { selectedAlbum: number; onSelectAlbum: (index: number) => void }) {
   const [activeImage, setActiveImage] = useState<number | null>(null);
   const [selectedSeason, setSelectedSeason] = useState<(typeof seasons)[number]['key']>('spring');
+  useEffect(() => {
+    const selectFromLink = () => {
+      const match = seasons.find(s => location.hash === '#jyd-season-tab-' + s.key);
+      if (match) setSelectedSeason(match.key);
+    };
+    selectFromLink();
+    window.addEventListener('hashchange', selectFromLink);
+    return () => window.removeEventListener('hashchange', selectFromLink);
+  }, []);
   const album = albums[selectedAlbum];
   const season = seasons.find(item => item.key === selectedSeason) ?? seasons[0];
   const seasonalImages = album.images.map((image, index) => ({ image, index })).filter(item => item.image.season === selectedSeason);

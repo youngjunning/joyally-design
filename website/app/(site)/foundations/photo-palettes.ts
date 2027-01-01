@@ -6,11 +6,11 @@ type ColorFamily = { name: string; anchor: `#${string}` };
 // The anchor is the sixth step; the other steps are derived for design exploration.
 export const photoPalettes: Record<SceneTheme, readonly ColorFamily[]> = {
   'sparse-grove': [
-    { name: '春芽绿', anchor: '#9EBC8B' },
-    { name: '夏杉绿', anchor: '#397B61' },
-    { name: '秋杉铜', anchor: '#A66A48' },
-    { name: '冬雾蓝灰', anchor: '#82999A' },
-    { name: '湖面青', anchor: '#79AFA5' },
+    { name: '春芽绿', anchor: '#A4BC77' },
+    { name: '夏杉绿', anchor: '#416E4E' },
+    { name: '秋杉铜', anchor: '#B66538' },
+    { name: '冬雾灰', anchor: '#8B9F9C' },
+    { name: '湖面青', anchor: '#77AB8F' },
   ],
   'long-bridge': [
     { name: '湖水', anchor: '#7E9598' },

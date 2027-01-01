@@ -56,38 +56,19 @@ body:has(.jyd-gallery[data-mode=dark]) {
   --jyd-seed-info: #a4d2de;
 }
 
-.jyd-site .jyd-gallery[data-scene=sparse-grove],
-body:has(.jyd-gallery[data-scene=sparse-grove]) {
-  --jyd-seed-brand: #3c8076;
-  --jyd-seed-on-brand: #fffefa;
-  --jyd-seed-canvas: #f5f8f5;
-  --jyd-seed-surface: #fffefa;
-  --jyd-seed-text: #25443e;
-  --jyd-seed-border: #cbddd3;
-  --jyd-seed-error: #a94343;
-  --background: var(--jyd-seed-canvas);
-  --card: var(--jyd-seed-surface);
-  --foreground: var(--jyd-seed-text);
-  --border: var(--jyd-seed-border);
-  --primary: var(--jyd-alias-action);
-  --primary-foreground: var(--jyd-alias-on-action);
-  --destructive: var(--jyd-alias-error);
-}
-
-.jyd-site .jyd-gallery[data-scene=sparse-grove][data-mode=dark],
-body:has(.jyd-gallery[data-scene=sparse-grove][data-mode=dark]) {
-  --jyd-seed-brand: #94cbb9;
-  --jyd-seed-on-brand: #17332d;
-  --jyd-seed-canvas: #152b2a;
-  --jyd-seed-surface: #203734;
-  --jyd-seed-text: #edf5ef;
-  --jyd-seed-border: #4b6b60;
-  --jyd-seed-error: #f1aaa2;
-}
-
-/* Keep portal and inline controls on the same finish. */
+/* The nested preview and its Radix portals share the public Lake roles. */
 body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]),
-.jyd-site .jyd-gallery[data-scene=sparse-grove][data-finish] {
+.jyd-site .jyd-gallery[data-scene=sparse-grove] {
+  --jyd-seed-brand: var(--lake-focus);
+  --jyd-seed-on-brand: var(--lake-paper);
+  --jyd-seed-canvas: var(--lake-canvas);
+  --jyd-seed-surface: var(--lake-paper);
+  --jyd-seed-text: var(--lake-ink);
+  --jyd-seed-border: var(--lake-rule);
+  --jyd-seed-error: var(--lake-error);
+  --jyd-seed-success: var(--lake-success);
+  --jyd-seed-warning: var(--lake-warning);
+  --jyd-seed-info: var(--lake-info);
   --component-panel-radius: var(--lake-corner);
   --component-elevation: var(--lake-lift);
   --jyd-button-bg: var(--lake-action);
@@ -148,11 +129,19 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
     color: var(--lake-ink);
     box-shadow: var(--lake-selection-shadow);
   }
-  & :is([data-slot=checkbox],[data-slot=switch],[data-slot=radio-group-item])[data-state=checked],
-  & :is([data-slot=progress-indicator],[data-slot=slider-range]) {
+  /* Calendar days are ghost buttons, including the ends of a selected range. */
+  & [data-slot=button][data-day]:is([data-selected-single=true],[data-range-start=true],[data-range-end=true]) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  & :is([data-slot=checkbox],[data-slot=switch],[data-slot=radio-group-item])[data-state=checked] {
     background: var(--lake-coat), var(--lake-action);
     background-origin: border-box;
+    border-color: var(--lake-line);
     color: var(--lake-on-action);
+  }
+  & :is([data-slot=progress-indicator],[data-slot=slider-range]) {
+    background: var(--lake-data);
   }
   & [data-slot=radio-group-indicator] svg { fill: currentColor; }
   & [data-slot=switch][data-state=checked] [data-slot=switch-thumb] { background: var(--lake-on-action); }

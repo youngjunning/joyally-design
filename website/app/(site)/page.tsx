@@ -3,6 +3,23 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Gallery from './apps/gallery'
 import Install from './install'
 import PosterDeck from './poster-deck'
+import photos from './reference-photos.json'
+import { photoPalettes } from './foundations/photo-palettes'
+
+function LakeSeasons(){
+  return <figure className="lake-seasons" aria-label="临安青山湖四季取色">
+    {['05','06','20','02'].map((id,i)=>{
+      const photo=photos['qingshan-lake'].find(p=>p.src.endsWith('research-'+id+'.jpg'))!
+      const color=photoPalettes['sparse-grove'][i]
+      return <Link key={photo.src} href={'/themes/#jyd-season-tab-'+photo.season}
+        aria-label={color.name+'，查看青山湖'+'春夏秋冬'[i]+'季画册'}>
+        <img src={photo.src} loading="lazy" alt={photo.title}/>
+        <span><i style={{backgroundColor:color.anchor}}/>{color.name}</span>
+      </Link>
+    })}
+    <figcaption>临安青山湖 · 四季实拍　<a href="/references/qingshan-lake/README.md">摄影署名与许可 <ArrowUpRight size={13}/></a></figcaption>
+  </figure>
+}
 
 const resources=[
   ['视觉语言','网格、色彩与层次','/foundations'],
@@ -27,10 +44,11 @@ export default function Home(){
     </section>
     <Gallery home/>
     <section className="studio-wrap studio-themes" id="scenes">
-      <div><h2>从实景到主题</h2><p>看一张照片里的光线、色彩和远近，如何落到界面上。</p>
+      <div id="jyd-album"><h2>从实景到主题</h2><p>看一张照片里的光线、色彩和远近，如何落到界面上。</p>
         <Link href="/themes">浏览主题画册 <ArrowRight size={16}/></Link>
       </div>
-      <Link href="/themes/#jyd-album" id="jyd-album" aria-label="打开青山湖四季画册"><img src="/references/qingshan-lake/research-02.jpg" loading="lazy" alt="青山湖晨光"/><span>青山湖　冬 / CatOnMars · CC BY 4.0</span></Link>
+      <Link href="/themes/#jyd-album" aria-label="打开青山湖四季画册"><img src="/references/qingshan-lake/research-02.jpg" loading="lazy" alt="青山湖晨光"/><span>青山湖　冬 / CatOnMars · CC BY 4.0</span></Link>
+      <LakeSeasons/>
     </section>
     <section className="studio-wrap">
       <header className="studio-section"><h2>设计资源</h2><Link href="/method">了解设计方法 <ArrowRight size={16}/></Link></header>

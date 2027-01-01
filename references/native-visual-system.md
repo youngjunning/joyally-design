@@ -25,25 +25,25 @@ Use Seed → Map → Alias → Component mapping; `semantic` stores Alias roles.
 
 | Role | Default | Notes |
 | --- | --- | --- |
-| Canvas | `#FCFAF3` | warm mist, low noise |
-| Surface | `#FFFEFA` | readable content surface |
-| Surface muted | `#E1F0E5` | filters, secondary containers |
-| Text | `#23393D` | neutral ink, not a scenic green |
-| Feature panel | `#A7CDB8` | jade fill for a summary or header, with neutral ink for all labels |
-| Panel edge | `#79AE94` | decorative boundary on feature panels |
-| Data mark | `#39866D` | chart marks and progress on warm white or a light green track |
-| Text secondary | `#52696B` | passes normal-text contrast on canvas |
-| Primary | `#82B79B` | visual accent; do not place small white text on it |
-| Primary action | `#B4DBC3` | clear lake fill paired with `#23393D` text |
-| Focus | `#57958E` | visible boundary without becoming a large dark fill |
-| Primary container | `#BEDFCB` | selected or informative background |
-| Success | `#356439` | accessible foreground role |
-| Warning | `#7A5B1E` | accessible foreground role |
-| Error | `#8E493E` | accessible foreground role |
-| Border | `#D9E5E2` | subtle division, not primary structure |
-| Dark canvas | `#1D3036` | dark-mode neutral, never pure black |
-| Dark surface | `#253A40` | lifted dark-mode layer |
-| On dark | `#F4F8F6` | mist-white content |
+| Canvas | `#F7F8F0` | warm mist, low noise |
+| Surface | `#FFFEF8` | readable content surface |
+| Surface muted | `#E4EEDC` | filters, secondary containers |
+| Text | `#203831` | neutral ink, not a scenic green |
+| Feature panel | `#AECEAE` | jade fill for a summary or header, with neutral ink for all labels |
+| Panel edge | `#729E7F` | decorative boundary on feature panels |
+| Data mark | `#34795A` | chart marks and progress on warm white or a light green track |
+| Text secondary | `#4F665D` | passes normal-text contrast on canvas |
+| Primary | `#77AB8F` | visual accent; do not place small white text on it |
+| Primary action | `#AFDBC3` | clear lake fill paired with `#203831` text |
+| Focus | `#27664F` | visible boundary without becoming a large dark fill |
+| Primary container | `#CFE7CC` | selected or informative background |
+| Success | `#396239` | accessible foreground role |
+| Warning | `#87571D` | accessible foreground role |
+| Error | `#A43F30` | accessible foreground role |
+| Border | `#D4E0D6` | subtle division, not primary structure |
+| Dark canvas | `#10231F` | dark-mode neutral, never pure black |
+| Dark surface | `#1B342D` | lifted dark-mode layer |
+| On dark | `#F0F6EC` | mist-white content |
 
 The scenic palette remains available for gradients, illustration, charts, and atmosphere. The light theme has no deep-lake-green seed: large actions and selected surfaces stay in the clear lake range with dark text, while stronger teal is limited to small text, icons, and focus boundaries.
 

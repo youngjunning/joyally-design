@@ -29,12 +29,12 @@ const themes: ThemeShowcase[] = [
   {
     id: 'sparse-grove', name: '青山湖', en: 'QINGSHAN LAKE',
     idea: '四时同湖，树水相生', detail: '把春的新绿、夏的浓荫、秋的暖杉与冬的疏朗合为一套青山湖视觉；树列组织节奏，湖面和雾白留出阅读空间。画册保留可核实来源的实拍，季节判断随照片标注。',
-    primary: '春芽绿 × 夏杉绿 × 秋杉铜 × 冬雾蓝灰', structure: '四季树列', count: photos['qingshan-lake'].length,
+    primary: '春芽绿 × 夏杉绿 × 秋杉铜 × 冬雾灰', structure: '四季树列', count: photos['qingshan-lake'].length,
     images: [
-      { src: '/references/qingshan-lake/research-03.jpg', alt: '春季青山湖国家森林公园实景', season: '春 · 新绿' },
+      { src: '/references/qingshan-lake/research-05.jpg', alt: '林间透光的新叶，春季按画面推定', season: '春 · 新绿' },
       { src: '/references/qingshan-lake/research-04.jpg', alt: '青山湖浮萍与水杉，夏季按画面推定', season: '夏 · 杉绿' },
       { src: '/references/qingshan-lake/research-19.jpg', alt: '临安青山湖秋日转为金黄的杉枝', season: '秋 · 杉铜' },
-      { src: '/references/qingshan-lake/research-02.jpg', alt: '冬季青山湖晨间水面实景', season: '冬 · 雾蓝灰' },
+      { src: '/references/qingshan-lake/research-02.jpg', alt: '冬季青山湖晨间水面实景', season: '冬 · 雾灰' },
     ],
   },
   {

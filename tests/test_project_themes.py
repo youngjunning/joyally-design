@@ -122,6 +122,31 @@ class ThemeChecks(unittest.TestCase):
         self.assertIn('[data-lake="secondary"]', css)
         self.assertIn("prefers-reduced-transparency", css)
 
+    def test_lake_color_roles_match_web_and_native(self):
+        assets = BASE / "assets"
+        colors = json.loads((assets / "joyally-design.tokens.json").read_text())["color"]
+        native = json.loads((assets / "joyally-native.tokens.json").read_text())["color"]
+        css = (assets / "qingshan-lake.css").read_text()
+        light, dark = css.split(':where([data-mode="dark"]) {', 1)
+        roles = {
+            "canvas": ("canvas", "darkCanvas"), "paper": ("surface", "darkSurface"),
+            "ink": ("text", "mistWhite"), "muted": ("textSecondary", "cloudBelt"),
+            "rule": ("border", "darkBorder"), "line": ("borderStrong", "darkBorderStrong"),
+            "focus": ("focus", "darkPrimary"), "action": ("primaryAction", "darkPrimary"),
+            "selected": ("primaryContainer", "darkPrimaryContainer"),
+            "success": ("successStrong", "darkSuccess"), "warning": ("warningStrong", "darkWarning"),
+            "error": ("errorStrong", "darkError"), "info": ("info", "darkInfo"),
+        }
+        for role, names in roles.items():
+            for block, name in zip((light, dark.split("}", 1)[0]), names):
+                self.assertIn(f"--lake-{role}: {colors[name].lower()};", block)
+        for key in ("canvas", "surface", "darkCanvas", "darkSurface", "primaryContainer",
+                    "mistWhite", "cloudBelt", "lakeData", "border"):
+            self.assertEqual(native[key], colors[key], key)
+        for key, role in {"neutralInk": "text", "secondaryInk": "textSecondary",
+                          "focusTeal": "focus", "lakeAction": "primaryAction"}.items():
+            self.assertEqual(native[key], colors[role], key)
+
     def test_stone_action_palette_matches_each_mode(self):
         colors = json.loads((BASE / "assets/joyally-design.tokens.json").read_text())["color"]
         sheet = (BASE / "assets/qingshan-lake.css").read_text()

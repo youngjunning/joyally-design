@@ -35,7 +35,7 @@
 .jyd-material-end p { max-width: 800px; color: var(--jyd-muted); font-size: 12px; line-height: 1.8; }
 
 .jyd-material-stage[data-joyally-theme="qingshan-lake"] {
-  background: linear-gradient(180deg, #092725a6, transparent 30% 70%, #092725a6),
+  background: linear-gradient(180deg, #092725e0, #09272517 38%, #09272540),
     url('/references/qingshan-lake/research-06.jpg') center 54% / cover;
 }
 .jyd-material-stage[data-joyally-theme="qingshan-lake"] :is(.jyd-material-stage-number, .jyd-material-stage-caption) {
@@ -43,13 +43,27 @@
   opacity: 1;
   text-shadow: 0 1px 3px #0d2928;
 }
-.jyd-material-stage[data-joyally-theme="qingshan-lake"] .jyd-material-form {
-  background: var(--lake-chrome);
-  border-radius: var(--lake-corner);
-  box-shadow: var(--lake-lift);
-  -webkit-backdrop-filter: var(--lake-filter);
-  backdrop-filter: var(--lake-filter);
+.jyd-material-stage[data-joyally-theme] {
+  height: 248px;
+  padding-top: 22px;
 }
+.jyd-material-stage .lake-sample {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  padding: 24px 14px;
+  min-width: min(80%, 208px);
+  font: 500 14px/1.5 var(--lake-font-ui);
+}
+.jyd-material-stage .lake-sample button {
+  cursor: pointer;
+  min-height: 42px;
+  padding: 8px 21px;
+  font-size: 13px;
+}
+.jyd-material-stage .lake-sample button[aria-pressed=true] { font-weight: 700; cursor: default; }
+.jyd-material-stage .lake-sample button:focus-visible { outline-color: currentColor; }
+.jyd-material-stage[data-finish=clear-glass] .lake-sample button:focus-visible { outline-color: var(--lake-on-chrome); }
 .jyd-material-stage--paper { background: #e4e4d9; }
 .jyd-material-stage--paper .jyd-material-form { border: 1px solid #cebfa2; border-radius: 2px; background: repeating-linear-gradient(8deg, #af916a12 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, #bca6880e 0 1px, transparent 1px 6px), #f6f1e2; box-shadow: 3px 5px 0 #dfd5be, 7px 10px 0 #c9c0ab, 0 24px 25px #453c2a2b; }
 .jyd-material-stage--paper .jyd-material-form i:first-child { left: 22px; right: 22px; top: 40px; height: 1px; background: #b2a283; box-shadow: 0 13px 0 #c9bda7, 0 26px 0 #d8ceb8; }

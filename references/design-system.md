@@ -26,14 +26,14 @@ Empty work surfaces may use visible but soft neutral gray-white mist at their ed
 
 | Source cue | Token direction | UI use |
 | --- | --- | --- |
-| Clear lake teal and mist reflection | `#82B79B` / `#B4DBC3` family | Primary actions, focus, navigation and Chat selection |
-| Red and yellow cypress foliage | `#C86848` / `#D89848` sampled highlights; `#A7472D` / `#96620F` readable status text | Foliage artwork, error and warning feedback |
+| Clear lake teal and mist reflection | `#77AB8F` / `#AFDBC3` family | Primary actions, focus, navigation and Chat selection |
+| Red and yellow cypress foliage | `#C86848` / `#D89848` sampled highlights; `#A43F30` / `#87571D` readable status text | Foliage artwork, error and warning feedback |
 | Low sun and water sparkle | Small localized highlights | Never a page-wide color wash |
-| Warm mist-white paper | `#FCFAF3` / `#FFFEFA` | Canvas, cards, readable content surfaces |
+| Warm mist-white paper | `#F7F8F0` / `#FFFEF8` | Canvas, cards, readable content surfaces |
 
 Clear glass uses light lake-teal actions with dark text. Matte stone uses deep ink on compact primary buttons and reverses the pair in dark mode. The light theme does not use deep lake green as a seed or a large interaction surface. A stronger teal may support small links, icons and focus boundaries. Red cypress is reserved for error and destructive feedback, yellow cypress for warning, each paired with an icon or label. Keep these semantic colors off large interactive surfaces; success remains green and the rest of the interface stays quiet.
 
-Status colors keep the same meaning in every mode: use cypress red `#A7472D` for error text and icons with `#FBEAE2` / `#D9A28E` for the light fill and border; use cypress yellow's darker readable tone `#96620F` for warning text and icons with `#FFF2D9` / `#E5B663` for the fill and border. The brighter sampled foliage colors are source hues, not small-text colors.
+Status colors keep the same meaning in every mode: use cypress red `#A43F30` for error text and icons with `#FBEAE2` / `#D9A28E` for the light fill and border; use cypress yellow's darker readable tone `#87571D` for warning text and icons with `#FFF2D9` / `#E5B663` for the fill and border. The brighter sampled foliage colors are source hues, not small-text colors.
 
 The result should remain recognizably Joyally Design without requiring a 产品专属 logo, character, product screenshot, literal lake image, or scenic poster composition.
 
@@ -146,7 +146,7 @@ Use 清玻璃, 磨砂玻璃, 青瓷釉 and 哑光青石 in the picker. Preserve 
 | Validated outcome | `success` | Complete or verified state |
 | Attention and risk | `warning`, `error` | Explicit severity with text/icon support |
 
-In the 青山湖 light preset, use ivory `background` (#FCFAF3) for the page and warm white `surface` (#FFFEFA) for reading cards. Give a summary or feature header `lakePanel` (#A7CDB8) with an optional `lakePanelEdge` (#79AE94). Use neutral `text` (#23393D) for every label on that panel. A pale green track (`surfaceMuted`, #E1F0E5) and a stronger `lakeData` mark (#39866D) keep progress visible. Use `primaryAction` (#B4DBC3) with a dark label, `primaryHover` (#CCE5D5) and `primaryPressed` (#98C7AA) for the main control. Use `primaryContainer` (#BEDFCB) for selection. Cypress remains the success family.
+In the 青山湖 light preset, use ivory `background` (#F7F8F0) for the page and warm white `surface` (#FFFEF8) for reading cards. Give a summary or feature header `lakePanel` (#AECEAE) with an optional `lakePanelEdge` (#729E7F). Use neutral `text` (#203831) for every label on that panel. A pale green track (`surfaceMuted`, #E4EEDC) and a stronger `lakeData` mark (#34795A) keep progress visible. Use `primaryAction` (#AFDBC3) with a dark label, `primaryHover` (#C4E8D1) and `primaryPressed` (#92C6A8) for the main control. Use `primaryContainer` (#CFE7CC) for selection. Cypress remains the success family.
 
 ## Report hierarchy
 

@@ -1,27 +1,40 @@
 /* Joyally Design · Qingshan Lake. Apply scene, mode and finish on the same host. */
 :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]) {
-  --lake-paper: #fffefa;
-  --lake-mist: #edf7ee;
-  --lake-ink: #23393d;
-  --lake-line: #708887;
-  --lake-action: #b4dbc3;
-  --lake-action-hover: #cce5d5;
-  --lake-action-down: #98c7aa;
-  --lake-on-action: #23393d;
-  --lake-selected: #bedfcb;
+  --lake-canvas: #f7f8f0;
+  --lake-paper: #fffef8;
+  --lake-muted: #4f665d;
+  --lake-rule: #d4e0d6;
+  --lake-data: #34795a;
+  --lake-success: #396239;
+  --lake-warning: #87571d;
+  --lake-error: #a43f30;
+  --lake-info: #446963;
+  /* Spring shoots, summer canopy, autumn cypress and winter haze, in one palette. */
+  --lake-shoot: #a4bc77;
+  --lake-canopy: #416e4e;
+  --lake-copper: #b66538;
+  --lake-fog: #8b9f9c;
+  --lake-mist: #eff4e8;
+  --lake-ink: #203831;
+  --lake-line: #687f74;
+  --lake-action: #afdbc3;
+  --lake-action-hover: #c4e8d1;
+  --lake-action-down: #92c6a8;
+  --lake-on-action: #203831;
+  --lake-selected: #cfe7cc;
   /* Navigation stays quiet next to the primary action. */
-  --lake-nav-paper: #fcfaf4;
-  --lake-nav-ink: #60694e;
-  --lake-nav-current: #475630;
-  --lake-nav-wash: #eff1df;
-  --lake-nav-hover: #eff3ea;
+  --lake-nav-paper: #f9faf2;
+  --lake-nav-ink: #50644e;
+  --lake-nav-current: #344f34;
+  --lake-nav-wash: #deeacf;
+  --lake-nav-hover: #eaf1e0;
   --lake-nav-active: var(--lake-soft-coat), linear-gradient(135deg,
     color-mix(in srgb, var(--lake-nav-wash) 38%, var(--lake-nav-paper)),
     color-mix(in srgb, var(--lake-nav-wash) 82%, var(--lake-nav-paper)));
   --lake-nav-depth: 0 2px 6px var(--lake-shade);
   --lake-divider: color-mix(in srgb, var(--lake-nav-ink) 19%, transparent);
-  --lake-shade: rgb(28 65 59 / 14%);
-  --lake-focus: #3c746e;
+  --lake-shade: rgb(30 65 47 / 13%);
+  --lake-focus: #27664f;
 
   /* Opaque by default when the browser cannot isolate the backdrop. */
   --lake-chrome: var(--lake-paper);
@@ -48,62 +61,80 @@
   --lake-corner: 24px;
   --lake-control: 999px;
   --lake-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23777' opacity='.17' filter='url(%23grain)' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
-  --lake-celadon: #cee4d9;
-  --lake-pool: #81b4a6;
-  --lake-mineral: #e2e9e3;
-  --lake-stone-action: #39454f;
-  --lake-stone-hover: #4b5964;
-  --lake-stone-down: #26333d;
+  --lake-celadon: #d1e5d6;
+  --lake-pool: #79af92;
+  --lake-mineral: #e3e6db;
+  --lake-stone-action: #394940;
+  --lake-stone-hover: #4c5e53;
+  --lake-stone-down: #28372e;
   --lake-stone-label: #ffffff;
 }
 :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-mode="dark"]) {
-  --lake-paper: #253a40;
-  --lake-celadon: #254941;
-  --lake-pool: #133831;
-  --lake-mineral: #253c3a;
-  --lake-stone-action: #d2dbe2;
-  --lake-stone-hover: #e7edf2;
-  --lake-stone-down: #b4c1cb;
-  --lake-stone-label: #202b34;
-  --lake-mist: #304a50;
-  --lake-ink: #f4f8f6;
-  --lake-line: #7c999d;
-  --lake-action: #a8d8cf;
-  --lake-action-hover: #b8e2da;
-  --lake-action-down: #91c8be;
-  --lake-on-action: #1d3036;
-  --lake-selected: #315a56;
-  --lake-nav-paper: #213539;
+  --lake-canvas: #10231f;
+  --lake-paper: #1b342d;
+  --lake-muted: #bdcdc2;
+  --lake-rule: #496458;
+  --lake-data: #a6dcc2;
+  --lake-success: #a8d3ac;
+  --lake-warning: #e5c47b;
+  --lake-error: #e5a394;
+  --lake-info: #abcec6;
+  --lake-shoot: #bfd89a;
+  --lake-canopy: #8fc89e;
+  --lake-copper: #edab76;
+  --lake-fog: #acc3bc;
+  --lake-celadon: #26493a;
+  --lake-pool: #16392d;
+  --lake-mineral: #2c3b33;
+  --lake-stone-action: #d3ded2;
+  --lake-stone-hover: #e5ece2;
+  --lake-stone-down: #b7cabd;
+  --lake-stone-label: #1b2b22;
+  --lake-mist: #274338;
+  --lake-ink: #f0f6ec;
+  --lake-line: #85a295;
+  --lake-action: #a6dcc2;
+  --lake-action-hover: #c4ead2;
+  --lake-action-down: #8ac7a9;
+  --lake-on-action: #10231f;
+  --lake-selected: #2b5446;
+  --lake-nav-paper: #142a24;
   --lake-nav-ink: #c1cec4;
   --lake-nav-current: #f1f6df;
   --lake-nav-wash: #435a4e;
-  --lake-nav-hover: #2d4445;
+  --lake-nav-hover: #273f33;
   --lake-shade: rgb(1 18 23 / 36%);
-  --lake-focus: #a8d8cf;
+  --lake-focus: #a6dcc2;
 }
 /* A clear perimeter over scenery. Dense scrolling content has its own backing. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where(:not([data-finish]), [data-finish="clear-glass"]) {
-    --lake-chrome: rgb(3 33 34 / 62%);
+    --lake-chrome: rgb(4 30 23 / 62%);
     --lake-on-chrome: #fff;
     --lake-header: color-mix(in srgb, var(--lake-paper) 94%, transparent);
     --lake-edge: transparent;
     --lake-filter: blur(1px) saturate(112%);
-    --lake-lift: 0 5px 14px var(--lake-shade);
-    --lake-action: rgb(161 215 207 / var(--lake-density, 85%));
-    --lake-action-hover: rgb(180 228 220 / var(--lake-density, 90%));
-    --lake-action-down: #8cbeb8;
-    --lake-on-action: #173539;
-    --lake-coat: radial-gradient(ellipse 62% 102% at 25% -14%, #f8ffffa8, transparent 78%),
-      linear-gradient(119deg, transparent 24%, #ecffff47 38%, transparent 42% 67%, #ebffff52 81%, transparent 86%),
-      linear-gradient(172deg, #27868612 18%, transparent 50%, #276d762e 88%, #a4e9da4d);
-    --lake-soft-coat: linear-gradient(118deg, #7fbecc2b, transparent 32%, #bbded929 65%, transparent 72%, #55959724);
-    --lake-surface-coat: linear-gradient(124deg, #85c9c814, transparent 31% 68%, #77bccc0f);
-    --lake-down-coat: linear-gradient(160deg, #26697425, transparent 56%, #edfff74d);
-    --lake-bevel: 0 2px 3px #1b5c631c, 0 6px 13px #24746e20;
-    --lake-soft-shadow: 0 2px 5px var(--lake-shade);
-    --lake-press: inset 0 2px 5px #103c4640;
-    --lake-field-shadow: inset 0 2px 5px #17606920;
+    --lake-lift: 0 4px 16px -6px var(--lake-shade);
+    --lake-action: rgb(175 219 195 / var(--lake-density, 88%));
+    --lake-action-hover: rgb(196 232 209 / var(--lake-density, 92%));
+    --lake-action-down: #92c6a8;
+    --lake-on-action: #18362d;
+    --lake-coat: radial-gradient(ellipse 55% 115% at 18% -17%, #fcfff496, transparent 82%),
+      linear-gradient(118deg, transparent 20%, #fdfff448 36%, transparent 39% 68%, #efffe955 85%, transparent 89%),
+      linear-gradient(174deg, #92cb9e16, transparent 44%, #2c765c30 95%);
+    --lake-soft-coat: linear-gradient(118deg, #81be932d, transparent 32%, #c5ebc32b 65%, transparent 72%, #52885b25);
+    --lake-surface-coat: linear-gradient(122deg, #87bf8812, transparent 30% 70%, #8ac2a20e);
+    --lake-down-coat: linear-gradient(160deg, #204e3129, transparent 56%, #fbfff13d);
+    --lake-bevel: 0 2px 3px #224c3917, 0 6px 16px -4px #25664c36;
+    --lake-soft-shadow: 0 2px 6px -1px var(--lake-shade);
+    --lake-press: inset 0 2px 5px #0c362740;
+    --lake-field-shadow: inset 0 2px 4px #255a3b1f;
+  }
+  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-mode="dark"]):where(:not([data-finish]), [data-finish="clear-glass"]) {
+    --lake-action: rgb(166 220 194 / var(--lake-density, 88%));
+    --lake-action-hover: rgb(196 234 210 / var(--lake-density, 92%));
+    --lake-action-down: #8ac7a9;
+    --lake-on-action: var(--lake-canvas);
   }
   :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-finish="glass"]) {
     --lake-chrome: color-mix(in srgb, var(--lake-paper) 74%, transparent);
@@ -111,19 +142,19 @@
     --lake-edge: transparent;
     --lake-filter: blur(16px) saturate(115%);
     --lake-lift: 0 8px 26px var(--lake-shade);
-    --lake-action: rgb(192 215 226 / var(--lake-density, 94%));
-    --lake-action-hover: #d2e4ed;
-    --lake-action-down: #a4c0d1;
-    --lake-on-action: #1b3342;
-    --lake-coat: var(--lake-grain), radial-gradient(ellipse 90% 145% at 16% 0%, #f6ffffab, transparent 76%),
-      linear-gradient(154deg, transparent 45%, #57759930);
-    --lake-soft-coat: var(--lake-grain), linear-gradient(160deg, #bbdaee12, #709db826);
-    --lake-surface-coat: var(--lake-grain), linear-gradient(150deg, transparent, #7197b514);
-    --lake-down-coat: var(--lake-grain), linear-gradient(#3b607622, transparent);
-    --lake-bevel: 0 5px 14px #3b597128;
-    --lake-soft-shadow: 0 3px 9px #37566e1f;
-    --lake-press: inset 0 2px 7px #31557142;
-    --lake-field-shadow: inset 0 2px 7px #37566e24;
+    --lake-action: rgb(202 216 209 / var(--lake-density, 94%));
+    --lake-action-hover: #dce8de;
+    --lake-action-down: #a2bdb1;
+    --lake-on-action: #1b362e;
+    --lake-coat: var(--lake-grain), radial-gradient(ellipse 90% 140% at 16% 0%, #fffff8a8, transparent 76%),
+      linear-gradient(154deg, transparent 42%, #516c6130);
+    --lake-soft-coat: var(--lake-grain), linear-gradient(160deg, #b3ccb51a, #789b8a2e);
+    --lake-surface-coat: var(--lake-grain), linear-gradient(150deg, transparent, #709b8514);
+    --lake-down-coat: var(--lake-grain), linear-gradient(#35534426, transparent);
+    --lake-bevel: 0 5px 14px #364e4228;
+    --lake-soft-shadow: 0 3px 9px #324d411f;
+    --lake-press: inset 0 2px 7px #334d4142;
+    --lake-field-shadow: inset 0 2px 7px #31513b24;
     --lake-corner: 18px;
     --lake-control: 13px;
   }
@@ -146,9 +177,9 @@
   --lake-soft-shadow: 0 2px 5px var(--lake-shade);
   --lake-field-shadow: inset 0 2px 5px #1e635735;
   --lake-press: inset 0 3px 6px #124c4642;
-  --lake-action: #90cabe;
-  --lake-action-hover: #a9ddd1;
-  --lake-action-down: #7db8ad;
+  --lake-action: #86c8a9;
+  --lake-action-hover: #a8ddbb;
+  --lake-action-down: #79b79a;
   --lake-on-action: #102f2c;
   --lake-secondary: color-mix(in srgb, var(--lake-paper) 70%, var(--lake-celadon));
   --lake-corner: 28px;
@@ -244,7 +275,8 @@
     border-radius: min(18px, var(--lake-corner));
     box-shadow: 0 0 0 1px var(--lake-divider), 0 4px 16px color-mix(in srgb, var(--lake-shade) 45%, transparent);
   }
-  [data-lake="composer"]:has(textarea:focus-visible) { outline: 2px solid var(--lake-focus); }
+  [data-lake="composer"]:has(textarea:focus-visible) { outline: 2px solid var(--lake-focus); outline-offset: 3px; }
+  [data-lake="composer"] textarea:focus-visible { outline: none; }
   [data-lake="chrome"] {
     color: var(--lake-on-chrome);
     border-radius: var(--lake-corner);
@@ -308,6 +340,20 @@
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+  :is([data-lake="field"],[data-lake="composer"])[aria-invalid="true"] {
+    border-color: var(--lake-error);
+  }
+  [data-lake="field"]:is(:disabled,[aria-disabled="true"]) {
+    color: var(--lake-muted);
+    background: var(--lake-mist);
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Transition user feedback only. A scene change must not blend the outgoing theme. */
+    :is([data-lake="action"],[data-lake="secondary"],[data-lake="nav-item"]):is(:hover,:focus-visible,:active):not(:disabled,[aria-disabled="true"],[aria-busy="true"]) {
+      transition: background-color .14s, color .14s, box-shadow .14s;
+    }
   }
   [data-lake]:focus-visible { outline: 2px solid var(--lake-focus); outline-offset: 3px; }
 }

@@ -1,39 +1,39 @@
 /* Joyally Design report theme */
 :root {
-  --bg: #fcfaf3;
-  --bg-soft: #e1f0e5;
-  --surface: #fffefa;
-  --surface-2: #edf7ee;
-  --border: rgba(99, 172, 162, 0.22);
-  --border-strong: rgba(87, 149, 142, 0.44);
-  --text-1: #23393d;
-  --text-2: #52696b;
-  --text-3: #5f7475;
-  --accent: #3c746e;
-  --accent-2: #82b79b;
-  --lake-panel: #a7cdb8;
-  --lake-panel-edge: #79ae94;
-  --lake-data: #39866d;
-  --accent-3: #a8d8cf;
-  --good: #356439;
-  --warn: #96620f;
-  --bad: #a7472d;
-  --grad: linear-gradient(90deg, #3c746e 0%, #4f8e87 50%, #57958e 100%);
-  --grad-soft: linear-gradient(135deg, #edf7ee 0%, #fcfaf3 58%, #e1f0e5 100%);
+  --bg: #f7f8f0;
+  --bg-soft: #e4eedc;
+  --surface: #fffef8;
+  --surface-2: #eff4e8;
+  --border: rgba(102, 145, 117, 0.22);
+  --border-strong: rgba(91, 131, 102, 0.44);
+  --text-1: #203831;
+  --text-2: #4f665d;
+  --text-3: #586f64;
+  --accent: #27664f;
+  --accent-2: #77ab8f;
+  --lake-panel: #aeceae;
+  --lake-panel-edge: #729e7f;
+  --lake-data: #34795a;
+  --accent-3: #a6dcc2;
+  --good: #396239;
+  --warn: #87571d;
+  --bad: #a43f30;
+  --grad: linear-gradient(90deg, #27664f 0%, #468567 50%, #35765f 100%);
+  --grad-soft: linear-gradient(135deg, #eff4e8 0%, #f7f8f0 58%, #e4eedc 100%);
   --radius: 16px;
   --radius-sm: 10px;
   --radius-lg: 22px;
-  --shadow: 0 18px 48px rgba(35, 57, 61, 0.07);
-  --shadow-lg: 0 26px 70px rgba(35, 57, 61, 0.11);
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
-  --font-display: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, serif;
+  --shadow: 0 18px 48px rgba(32, 56, 49, 0.07);
+  --shadow-lg: 0 26px 70px rgba(32, 56, 49, 0.11);
+  --font-sans: "Alibaba PuHuiTi", system-ui, "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
+  --font-display: "TsangerJinKai02 W05", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, serif;
 }
 
 body.joyally-report {
   min-height: 100vh;
   color: var(--text-1);
   background:
-    radial-gradient(circle at 8% 4%, rgba(168, 216, 207, 0.2), transparent 24rem),
+    radial-gradient(circle at 8% 4%, rgba(175, 219, 195, 0.2), transparent 24rem),
     radial-gradient(circle at 94% 2%, rgba(122, 91, 30, 0.07), transparent 20rem),
     var(--bg);
 }
@@ -517,14 +517,14 @@ body.joyally-report {
     margin-top: 18px;
     padding: 24px;
     border: 1px solid #4b7057;
-    color: #23393d;
+    color: #203831;
     background: #fff;
     box-shadow: none;
     backdrop-filter: none;
   }
 
   .joyally-report .report-summary :is(.kicker, p, .report-summary-metric > span:first-child, .report-summary-metric strong) {
-    color: #23393d;
+    color: #203831;
   }
 
   .joyally-report .report-summary-metric {
