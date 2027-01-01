@@ -85,6 +85,17 @@ try {
         assert.deepEqual([s.title, s.brand, s.label], [s.accent, s.accent, s.accent])
         assert.notEqual(s.title, other.title)
         assert.equal(s.button, s.action)
+        if (finish === 'clear-glass') {
+          const button = page.locator('.studio-install').first()
+          const [label, coat] = await button.evaluate(el => {
+            const css = getComputedStyle(el)
+            return [css.color, css.backgroundImage]
+          })
+          assert.equal(label, mode === 'light' ? 'rgb(255, 255, 255)' : 'rgb(16, 35, 31)')
+          contrast(label, s.button)
+          assert.equal((coat.match(/gradient\(/g) || []).length, 1)
+          assert.match(coat, /^linear-gradient\(rgba?\(/, 'Only a top-to-bottom wash over the fill')
+        }
         assert.equal(s.windows, 'grid')
         assert.equal(s.fan, 'none')
         assert.ok(s.sky)

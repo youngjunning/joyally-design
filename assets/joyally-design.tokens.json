@@ -154,6 +154,10 @@
         "blur": "1px",
         "selectedItemTreatment": "opaque-lake-fill",
         "actionTreatment": "solid-lake-action-with-contact-shadow",
+        "actionColors": {
+          "light": { "fill": "#20654F", "hover": "#28765C", "pressed": "#154B3C", "label": "#FFFFFF" },
+          "dark": { "fill": "{color.darkPrimary}", "hover": "{color.darkPrimaryHover}", "pressed": "{color.darkPrimaryPressed}", "label": "{color.darkCanvas}" }
+        },
         "fallback": "opaque-surface",
         "atmosphere": "peripheral-only"
       }

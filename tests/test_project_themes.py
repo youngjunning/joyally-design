@@ -147,6 +147,22 @@ class ThemeChecks(unittest.TestCase):
                           "focusTeal": "focus", "lakeAction": "primaryAction"}.items():
             self.assertEqual(native[key], colors[role], key)
 
+    def test_clear_glass_action_pairs(self):
+        assets = BASE / "assets"
+        spec = json.loads((assets / "joyally-design.tokens.json").read_text())
+        colors = spec["appearanceContract"]["materialTokens"]["clear-glass"]["actionColors"]
+        sheet = (assets / "qingshan-lake.css").read_text()
+        blocks = sheet.split("@supports", 1)[0].split('[data-finish="clear-glass"]) {')
+        self.assertEqual(len(blocks), 3)
+        for mode, block in zip(("light", "dark"), blocks[1:]):
+            for key, role in (("fill", "action"), ("hover", "action-hover"),
+                              ("pressed", "action-down"), ("label", "on-action")):
+                color = colors[mode][key]
+                if color.startswith("{color."):
+                    color = spec["color"][color[7:-1]]
+                value = block.split("}", 1)[0].replace("var(--lake-canvas)", spec["color"]["darkCanvas"].lower())
+                self.assertIn(f"--lake-{role}: {color.lower()};", value)
+
     def test_stone_action_palette_matches_each_mode(self):
         colors = json.loads((BASE / "assets/joyally-design.tokens.json").read_text())["color"]
         sheet = (BASE / "assets/qingshan-lake.css").read_text()

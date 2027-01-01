@@ -146,7 +146,7 @@ Use 清玻璃, 磨砂玻璃, 青瓷釉 and 哑光青石 in the picker. Preserve 
 | Validated outcome | `success` | Complete or verified state |
 | Attention and risk | `warning`, `error` | Explicit severity with text/icon support |
 
-In the 青山湖 light preset, use ivory `background` (#F7F8F0) for the page and warm white `surface` (#FFFEF8) for reading cards. Give a summary or feature header `lakePanel` (#AECEAE) with an optional `lakePanelEdge` (#729E7F). Use neutral `text` (#203831) for every label on that panel. A pale green track (`surfaceMuted`, #E4EEDC) and a stronger `lakeData` mark (#34795A) keep progress visible. Use `primaryAction` (#AFDBC3) with a dark label, `primaryHover` (#C4E8D1) and `primaryPressed` (#92C6A8) for the main control. Use `primaryContainer` (#CFE7CC) for selection. Cypress remains the success family.
+In the 青山湖 light preset, use ivory `background` (#F7F8F0) for the page and warm white `surface` (#FFFEF8) for reading cards. Give a summary or feature header `lakePanel` (#AECEAE) with an optional `lakePanelEdge` (#729E7F). Use neutral `text` (#203831) for every label on that panel. A pale green track (`surfaceMuted`, #E4EEDC) and a stronger `lakeData` mark (#34795A) keep progress visible. Use the base `primaryAction` (#AFDBC3) with a dark label when no material overrides it. Web clear glass uses the `actionColors` pair for each mode. In light mode use white on deep lake green (#20654F), with #28765C on hover and #154B3C while pressed. Use `primaryContainer` (#CFE7CC) for selection. Cypress remains the success family.
 
 ## Report hierarchy
 

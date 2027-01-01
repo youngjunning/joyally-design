@@ -106,7 +106,23 @@
   --lake-shade: rgb(1 18 23 / 36%);
   --lake-focus: #a6dcc2;
 }
-/* A clear perimeter over scenery. Dense scrolling content has its own backing. */
+/* Clear glass keeps the scenery at the perimeter and a stable fill under action labels. */
+:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where(:not([data-finish]), [data-finish="clear-glass"]) {
+  --lake-action: #20654f;
+  --lake-action-hover: #28765c;
+  --lake-action-down: #154b3c;
+  --lake-on-action: #ffffff;
+  --lake-coat: linear-gradient(180deg, #f2fff912, transparent 58%, #062e240d);
+  --lake-bevel: 0 1px 2px #123b2c1a, 0 4px 10px -4px #174d3938;
+  --lake-selection-shadow: 0 2px 3px #224c3917, 0 6px 16px -4px #25664c36;
+}
+:is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-mode="dark"]):where(:not([data-finish]), [data-finish="clear-glass"]) {
+  --lake-action: #a6dcc2;
+  --lake-action-hover: #c4ead2;
+  --lake-action-down: #8ac7a9;
+  --lake-on-action: var(--lake-canvas);
+  --lake-bevel: 0 2px 6px var(--lake-shade);
+}
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where(:not([data-finish]), [data-finish="clear-glass"]) {
     --lake-chrome: rgb(4 30 23 / 62%);
@@ -115,26 +131,12 @@
     --lake-edge: transparent;
     --lake-filter: blur(1px) saturate(112%);
     --lake-lift: 0 4px 16px -6px var(--lake-shade);
-    --lake-action: rgb(175 219 195 / var(--lake-density, 88%));
-    --lake-action-hover: rgb(196 232 209 / var(--lake-density, 92%));
-    --lake-action-down: #92c6a8;
-    --lake-on-action: #18362d;
-    --lake-coat: radial-gradient(ellipse 55% 115% at 18% -17%, #fcfff496, transparent 82%),
-      linear-gradient(118deg, transparent 20%, #fdfff448 36%, transparent 39% 68%, #efffe955 85%, transparent 89%),
-      linear-gradient(174deg, #92cb9e16, transparent 44%, #2c765c30 95%);
     --lake-soft-coat: linear-gradient(118deg, #81be932d, transparent 32%, #c5ebc32b 65%, transparent 72%, #52885b25);
     --lake-surface-coat: linear-gradient(122deg, #87bf8812, transparent 30% 70%, #8ac2a20e);
     --lake-down-coat: linear-gradient(160deg, #204e3129, transparent 56%, #fbfff13d);
-    --lake-bevel: 0 2px 3px #224c3917, 0 6px 16px -4px #25664c36;
     --lake-soft-shadow: 0 2px 6px -1px var(--lake-shade);
     --lake-press: inset 0 2px 5px #0c362740;
     --lake-field-shadow: inset 0 2px 4px #255a3b1f;
-  }
-  :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-mode="dark"]):where(:not([data-finish]), [data-finish="clear-glass"]) {
-    --lake-action: rgb(166 220 194 / var(--lake-density, 88%));
-    --lake-action-hover: rgb(196 234 210 / var(--lake-density, 92%));
-    --lake-action-down: #8ac7a9;
-    --lake-on-action: var(--lake-canvas);
   }
   :is([data-scene="sparse-grove"], [data-joyally-theme="qingshan-lake"]):where([data-finish="glass"]) {
     --lake-chrome: color-mix(in srgb, var(--lake-paper) 74%, transparent);
