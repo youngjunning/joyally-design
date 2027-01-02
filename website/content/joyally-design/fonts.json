@@ -1,5 +1,14 @@
 [
   {
+    "id": "f8a7c2d6e4b19a03",
+    "title": "OpenMono 1.002",
+    "specimen": "openmono",
+    "setting": "Regular 400 · Normal 100%",
+    "summary": "Anomaly 为代码和终端制作的等宽字体家族。1.002 版本提供 90 个样式、九档字重、五种宽度和 55 组代码连字，适合代码块、终端、数据标签和演示稿。中文字符使用系统回退。",
+    "url": "https://github.com/anomalyco/openmono/releases/tag/v1.002",
+    "licenseUrl": "https://github.com/anomalyco/openmono/blob/v1.002/OFL.txt"
+  },
+  {
     "id": "506e3cadcdb7b1ec",
     "title": "阿里妈妈方圆体 VF",
     "specimen": "alimama-fangyuan",

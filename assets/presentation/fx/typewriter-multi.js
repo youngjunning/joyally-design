@@ -8,7 +8,7 @@
       (el.getAttribute('data-fx-line3') || '> agent ready. awaiting prompt_'),
     ];
     const wrap = document.createElement('div');
-    wrap.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 48px;font:600 22px ui-monospace,Menlo,monospace;color:var(--text-1);';
+    wrap.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 48px;font:600 22px OpenMono,ui-monospace,Menlo,monospace;color:var(--text-1);';
     el.appendChild(wrap);
     const rows = lines.map((txt) => {
       const row = document.createElement('div');

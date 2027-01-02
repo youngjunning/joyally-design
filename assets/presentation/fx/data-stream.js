@@ -28,7 +28,7 @@
       if (k.h!==lh){ init(); lh=k.h; }
       ctx.fillStyle = U.alpha(el, '--bg', 0.35);
       ctx.fillRect(0,0,k.w,k.h);
-      ctx.font = '13px ui-monospace,Menlo,monospace';
+      ctx.font = '13px OpenMono,ui-monospace,Menlo,monospace';
       for (let i=0;i<rows.length;i++){
         const r = rows[i];
         const x = r.dir>0

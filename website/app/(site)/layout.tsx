@@ -19,6 +19,7 @@ import './foundations/foundations.css';
 import './materials/materials.css';
 import '../../../assets/qingshan-lake.css';
 import '../../../assets/qingshan-fonts.css';
+import '../../../assets/openmono.css';
 import './qingshan.css';
 import './pencil-draft.css';
 import './studio.css';

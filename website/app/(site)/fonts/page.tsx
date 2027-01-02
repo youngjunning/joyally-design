@@ -16,7 +16,7 @@ export default function FontsPage() {
       <div className="jyd-wrap">
         <header className="jyd-page-head">
           <h1>字体</h1>
-          <p>用同一组文字比较五款中文字体。先看字标的轮廓，再看标题的笔画和小字号的清晰度。</p>
+          <p>用真实字形样张比较中文字体和代码字体。先看字标与标题的轮廓，再看小字号和代码连字的清晰度。</p>
         </header>
         <nav className="jyd-font-jumps" aria-label="字体目录">
           {fonts.map(font => <a key={font.id} href={`#${font.id}`}>{font.title}</a>)}

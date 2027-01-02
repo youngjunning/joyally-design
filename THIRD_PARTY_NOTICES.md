@@ -46,6 +46,15 @@ The typography page uses original sample copy rendered as PNG images with Alimam
 
 The Qingshan Lake landing page example uses Alibaba PuHuiTi and Tsanger JinKai 02 W05 fonts installed on the device.
 
+## OpenMono
+
+The default code, terminal and presentation monospace family is OpenMono 1.002
+by Anomaly. The bundled web fonts and specimen use the `OpenMono-1.002` release
+from [anomalyco/openmono](https://github.com/anomalyco/openmono/releases/tag/v1.002)
+under the [SIL Open Font License 1.1](https://github.com/anomalyco/openmono/blob/v1.002/OFL.txt).
+The family name is `OpenMono`; Chinese characters continue through the system
+fallback stack.
+
 ## Design quality guidance
 
 `references/design-quality.md` includes adapted guidance under Apache-2.0. The pinned source commit and adaptation details are recorded in `legal/quality-guidance/UPSTREAM.json`; the required upstream license and notice remain in `legal/quality-guidance/LICENSE` and `legal/quality-guidance/NOTICE.md`.

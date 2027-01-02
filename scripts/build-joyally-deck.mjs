@@ -173,6 +173,7 @@ await Promise.all([
   cp(join(skillRoot, 'assets/presentation/animations.css'), join(assetDir, 'animations.css')),
   cp(join(skillRoot, 'assets/presentation/fx-runtime.js'), join(assetDir, 'fx-runtime.js')),
   cp(join(skillRoot, 'assets/presentation/fx'), join(assetDir, 'fx'), { recursive: true }),
+  cp(join(skillRoot, 'assets/fonts/openmono'), join(assetDir, 'fonts/openmono'), { recursive: true }),
   cp(join(skillRoot, 'assets/presentation/LICENSE'), join(assetDir, 'LICENSE')),
   cp(join(skillRoot, 'assets/deck.css'), join(assetDir, 'deck.css')),
   ...themes.map((name) => cp(join(skillRoot, `assets/deck-themes/${name}.css`), join(assetDir, `themes/${name}.css`))),

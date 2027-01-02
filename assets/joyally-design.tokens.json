@@ -438,7 +438,7 @@
   "typography": {
     "fontBody": "Alibaba PuHuiTi, system-ui, PingFang SC, Microsoft YaHei, sans-serif",
     "fontDisplay": "Alibaba PuHuiTi, system-ui, PingFang SC, Microsoft YaHei, sans-serif",
-    "fontMono": "SFMono-Regular, Consolas, Liberation Mono, monospace",
+    "fontMono": "OpenMono, SFMono-Regular, Consolas, Liberation Mono, monospace",
     "sizeCaption": "12px",
     "sizeBody": "14px",
     "sizeBodyLarge": "16px",
