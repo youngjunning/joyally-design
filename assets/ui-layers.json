@@ -4,9 +4,14 @@
       "id": "base",
       "label": "基础组件层",
       "basis": "shadcn/ui",
+      "options": [
+        { "name": "shadcn/ui", "use": "复用按钮、表格与表单源码", "url": "https://ui.shadcn.com/docs/components" },
+        { "name": "Radix", "use": "本页选用的基础库，管理标签和单选组的键盘焦点", "url": "https://www.radix-ui.com/primitives/docs/overview/introduction" },
+        { "name": "Monaco Editor", "use": "专业控件，按需提供代码编辑和补全", "url": "https://github.com/microsoft/monaco-editor" }
+      ],
       "href": "https://ui.shadcn.com/docs/components",
       "link": "shadcn/ui 官方文档",
-      "rule": "先复用项目控件。新建 Joyally React Web 默认用 shadcn/ui，保留控件的键盘操作和可访问名称。",
+      "rule": "先复用项目控件。新建 Joyally React Web 默认用 shadcn/ui，底层统一使用 Radix。已有项目沿用原选型。",
       "output": "控件清单、组合方式、键盘行为与必要变体。",
       "check": "键盘和触屏都能操作，焦点可见，读屏可以识别名称与状态。",
       "question": "可复用的控件和缺少的状态有哪些？",
@@ -20,6 +25,12 @@
       "id": "ai",
       "label": "AI 组件层",
       "basis": "AI Elements",
+      "options": [
+        { "name": "AI Elements", "use": "组合消息、引用和工具执行状态", "url": "https://ui.shadcn.com/docs/ai-elements" },
+        { "name": "assistant-ui", "use": "组织多轮会话和消息线程", "url": "https://www.assistant-ui.com/" },
+        { "name": "Prompt Kit", "use": "搭建提示输入框和对话操作区", "url": "https://www.prompt-kit.com/" },
+        { "name": "json-render", "use": "限定模型可生成的组件及属性", "url": "https://github.com/vercel-labs/json-render" }
+      ],
       "href": "https://ui.shadcn.com/docs/ai-elements",
       "link": "AI Elements 官方文档",
       "rule": "按需组合消息、引用和工具状态。引用绑定具体资料，执行结果以服务回执为准。固定信息可以直接展示。",
@@ -36,6 +47,12 @@
       "id": "motion",
       "label": "交互与动效层",
       "basis": "CSS · Motion",
+      "options": [
+        { "name": "CSS", "use": "处理颜色和透明度过渡", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/transition" },
+        { "name": "Motion", "use": "处理拖拽手势与列表重排", "url": "https://motion.dev/docs/react" },
+        { "name": "GSAP", "use": "用时间线控制多个元素的入场顺序和重叠时长", "url": "https://gsap.com/docs/v3/GSAP/Timeline/" },
+        { "name": "React Spring", "use": "模拟弹簧回弹和惯性跟随", "url": "https://www.react-spring.dev/" }
+      ],
       "href": "/motion",
       "link": "动效实验室",
       "rule": "用即时变化或 CSS 表达状态切换。手势、重排和可打断的联动按需用 Motion。等待时保留读数，动作结束就停。",
@@ -52,6 +69,15 @@
       "id": "sources",
       "label": "设计来源层",
       "basis": "Lucian · Magic UI",
+      "options": [
+        { "name": "Lucian", "use": "比较交互细节和反馈方式", "url": "https://github.com/Seokwoooo/lucian-uxui" },
+        { "name": "Magic UI", "use": "参考活动列表和内容展示节奏", "url": "https://github.com/magicuidesign/magicui" },
+        { "name": "Ant Design", "use": "参考中后台表格密度、表单布局和设计变量分层", "url": "https://ant.design/components/overview/" },
+        { "name": "React Bits", "use": "参考文本动效和交互背景", "url": "https://www.reactbits.dev/" },
+        { "name": "Aceternity UI", "use": "研究首屏构图和卡片层次", "url": "https://ui.aceternity.com/" },
+        { "name": "21st.dev", "use": "比较工具栏、筛选器和详情区的组合", "url": "https://21st.dev/community/components" },
+        { "name": "Mobbin", "use": "对照真实产品的跨页面操作流程", "url": "https://mobbin.com/" }
+      ],
       "href": "/resources",
       "link": "设计资源",
       "rule": "从 Lucian、Magic UI 或产品实例中提取有用的交互。借鉴思路时用本地控件重组，采用源码时核对许可与依赖。",
@@ -68,6 +94,11 @@
       "id": "system",
       "label": "设计规范层",
       "basis": "产品设计系统",
+      "options": [
+        { "name": "主题配对", "use": "在浅色、深色和禁用状态分别核对文字与底色" },
+        { "name": "密度调整", "use": "高频扫描压缩行距，触屏仍保留足够的点击范围" },
+        { "name": "状态标识", "use": "用图标和文字补足颜色，逐项验证焦点可见" }
+      ],
       "href": "/foundations",
       "link": "视觉语言",
       "rule": "把颜色、文字、间距、材质和状态映射到目标产品的规范。前景和背景成对使用，区分品牌强调与可操作元素。",
@@ -84,6 +115,12 @@
       "id": "page",
       "label": "页面设计层",
       "basis": "信息架构与原创构图",
+      "options": [
+        { "name": "单列叙事", "use": "只有一个主行动时，按问题、依据、行动顺序阅读" },
+        { "name": "并列比较", "use": "同类对象按相同字段对齐，差异大时优先显示关键指标" },
+        { "name": "主从布局", "use": "频繁切换记录时保留列表和选中行，窄屏返回原位置" },
+        { "name": "分步表单", "use": "后续输入依赖前一步时逐步披露，回退保留草稿" }
+      ],
       "href": "/apps",
       "link": "应用广场",
       "rule": "根据使用者的判断顺序安排内容、操作与响应式布局。模型可自主构图，交互要保留真实的权限和业务限制。",
@@ -93,13 +130,19 @@
       "input": "目标用户、真实内容、关键操作与业务约束",
       "demo": {
         "title": "先看风景，还是先看难度？",
-        "hint": "切换路线，查看地形、距离、用时和难度。"
+        "hint": "试试单条浏览和并列比较。只有一小时，哪条路线合适？"
       }
     },
     {
       "id": "patterns",
       "label": "业务交互模式层",
       "basis": "列表、工作台与向导",
+      "options": [
+        { "name": "搜索与筛选", "use": "条件变化显示命中数，无结果可清除条件" },
+        { "name": "批量编辑", "use": "区分当前页与全部命中，部分失败仅重试失败项" },
+        { "name": "审批", "use": "标明权限、变更差异、驳回原因与下一位处理人" },
+        { "name": "复杂表单", "use": "按依赖分组，提交失败聚焦首个错误并保留输入" }
+      ],
       "href": "/layouts",
       "link": "工作台布局",
       "question": "什么操作需要用户再次确认？",
@@ -116,6 +159,11 @@
       "id": "feedback",
       "label": "反馈与状态层",
       "basis": "通知、就地反馈与恢复",
+      "options": [
+        { "name": "加载与空态", "use": "首屏预留内容位置，区分尚无记录和筛选无结果" },
+        { "name": "原位重试", "use": "保留对象与输入，提交期间避免重复操作" },
+        { "name": "撤销与冲突", "use": "允许回滚时提供撤销，版本冲突先对照变更再提交" }
+      ],
       "href": "https://ui.shadcn.com/docs/components/radix/sonner",
       "link": "Sonner 官方文档",
       "question": "结果放在哪里，要保留多久？",
@@ -132,6 +180,11 @@
       "id": "visual",
       "label": "视觉表现层",
       "basis": "插画、品牌与场景叙事",
+      "options": [
+        { "name": "图标与插画", "use": "标识状态或说明陌生步骤，保留文字替代" },
+        { "name": "摄影", "use": "呈现地点和产品质感，裁切后仍保留主体" },
+        { "name": "图表", "use": "比较数量用条形，观察趋势用折线，并提供数据摘要" }
+      ],
       "href": "/landing-pages",
       "link": "落地页案例",
       "question": "画面承担什么信息？",
@@ -148,6 +201,11 @@
       "id": "acceptance",
       "label": "设计验收层",
       "basis": "分层自查与证据",
+      "options": [
+        { "name": "视觉回归", "use": "固定数据、主题和视口，对比换行、遮挡和位置漂移" },
+        { "name": "可访问性", "use": "只用键盘完成任务，核对读屏名称和焦点恢复" },
+        { "name": "任务对照", "use": "同样的任务比较完成率、误操作和耗时，记录样本量" }
+      ],
       "href": "/method",
       "link": "设计方法",
       "question": "这个场景要验证哪几件事？",
@@ -164,6 +222,11 @@
       "id": "platform",
       "label": "平台适配层",
       "basis": "Web、原生、桌面与扩展",
+      "options": [
+        { "name": "Web 与桌面", "use": "验证键盘路径、窗口缩放与多窗口切换" },
+        { "name": "移动端", "use": "检查软键盘遮挡、触控范围、返回和后台恢复" },
+        { "name": "浏览器扩展", "use": "验证弹窗关闭重开后的状态、标签切换与权限拒绝" }
+      ],
       "href": "/apps",
       "link": "各端案例",
       "question": "同一任务在哪些端要换做法？",

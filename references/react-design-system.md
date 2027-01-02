@@ -63,7 +63,7 @@ Style and mood are separate peer-level creative descriptors layered above these 
 | --- | --- | --- |
 | Token derivation and component tokens | Ant Design + Material 3 | Keep `Seed → Map → Alias → Component` with semantic roles; do not style directly from scenic names |
 | Semantic roles, state layers, and tonal surfaces | Material 3 | Make selected, hover, pressed, disabled, and focus states explicit and composable |
-| Keyboard, focus, overlay, and WAI-ARIA behavior | Project primitives such as Radix or Base UI | Preserve primitive behavior and accessible names before adding brand styling |
+| Keyboard, focus, overlay, and WAI-ARIA behavior | Radix primitives for Joyally React Web | Preserve primitive behavior and accessible names before adding brand styling |
 | Source ownership and composition | shadcn/ui | Use the local UI path configured in `components.json` and the project's variant conventions |
 | Complete hand-drawn component baseline | Looseleaf | Replace the full shadcn/ui baseline through the umbrella registry; keep APIs and local source ownership |
 | Token-to-utility implementation | Tailwind CSS 4 | Use `@theme` namespaces and semantic utilities; document measured exceptions |

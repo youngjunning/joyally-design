@@ -8,6 +8,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Message, MessageContent } from '@/components/joyally/ui/message'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/joyally/ui/tabs'
 import catalog from '../../../../assets/ui-layers.json'
+import LayerOptions from './options'
 import { trails, TrailProfile } from './trails'
 import { Confirmation, Feedback, Platform } from './workflows'
 import { LakeScene } from './scene'
@@ -103,10 +104,21 @@ function Tokens({ palette }: Props) {
 
 function RoutePage() {
   const [index, select] = useState(0)
+  const [compare, setCompare] = useState(false)
   const trail = trails[index]
   return <>
-    <TrailProfile trail={trail}/>
-    <div className="trail-title" role="status"><b>{trail.name}</b>{trail.facts}</div>
+    <label className="route-compare-toggle">
+      <input type="checkbox" checked={compare} onChange={e => setCompare(e.target.checked)}/>
+      并列比较
+    </label>
+    <div className="route-layout" data-compare={compare}>
+      {(compare ? trails : [trail]).map(item => <div key={item.name} data-current={item === trail}>
+        <TrailProfile trail={item}/>
+        <b>{item.name}</b>
+        {compare && [item.distance, item.duration, item.difficulty].map(fact => <span key={fact}>{fact}</span>)}
+      </div>)}
+    </div>
+    <div className="trail-title" role="status"><b>已选 · {trail.name}</b>{trail.facts}</div>
     <Button onClick={() => select((index + 1) % trails.length)}>
       <ArrowRightLeft aria-hidden="true"/>切换路线
     </Button>
@@ -143,6 +155,7 @@ function moveBetweenLayers(event: KeyboardEvent<HTMLDivElement>) {
 }
 
 export default function LayerStudio({ palette }: Props) {
+  const [results, setResults] = useState<Record<string, string>>({})
   const [active, activate] = useState(catalog.layers[0].id)
   const review = useReview()
   const { select } = review
@@ -187,10 +200,21 @@ export default function LayerStudio({ palette }: Props) {
           <h3>{layer.question}</h3>
           <p>{layer.rule}</p>
           <dl>
-            <div><dt>参考</dt><dd>{layer.basis}</dd></div>
+            <div><dt>参考</dt><dd>{layer.basis}
+              <LayerOptions options={layer.options} label={layer.label}/>
+            </dd></div>
             <div><dt>依据</dt><dd>{layer.input}</dd></div>
             <div><dt>产出</dt><dd>{layer.output}</dd></div>
             <div><dt>验收</dt><dd>{layer.check}</dd></div>
+            <div><dt>实测</dt><dd>
+              <select aria-label={layer.label + '本次自测结果'} value={results[layer.id] ?? ''}
+                onChange={event => setResults({ ...results, [layer.id]: event.target.value })}>
+                <option value="">待验证</option>
+                <option>符合预期</option>
+                <option>需要修正</option>
+              </select>
+              <small> 本页自测 · 已记录 {Object.values(results).filter(Boolean).length}/11</small>
+            </dd></div>
           </dl>
           <Link href={layer.href}>查看{layer.link}<ArrowRight size={16} aria-hidden="true"/></Link>
         </div>

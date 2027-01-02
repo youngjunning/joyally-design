@@ -55,6 +55,9 @@ if (values.help) {
     console.log('  ' + layer.question)
     console.log('  ' + layer.rule)
     if (layerId) {
+      for (const item of layer.options ?? []) {
+        console.log('  选型参考  ' + item.name + ' · ' + item.use + (item.url ? ' ' + item.url : ''))
+      }
       console.log('  依据  ' + layer.input)
       console.log('  产出  ' + layer.output)
     }

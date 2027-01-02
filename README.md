@@ -30,7 +30,7 @@ npx skills add youngjunning/joyally-design -g
 
 ## UI 设计十一层
 
-[官网逐层体验](https://joyally-design.youngjunning.com/ui-layers/)基础组件、AI 组件、交互与动效、设计来源、设计规范和页面设计。继续操作高风险确认、失败恢复与湖畔场景，了解业务交互模式、反馈与状态、视觉表现、设计验收和平台适配。每层都有判断依据、产出和验收方法。
+打开[十一层交互示例](https://joyally-design.youngjunning.com/ui-layers/)，先看顶部的 Web 技术基座，了解 Next.js、React 与 Radix 的分工。十一层从基础组件、AI 组件、交互与动效、设计来源、设计规范和页面设计开始。继续操作高风险确认、失败恢复与湖畔场景，了解业务交互模式、反馈与状态、视觉表现、设计验收和平台适配。每层都能展开选型参考、操作示例并记录本页自测结果。刷新会清空自测记录。
 
 订单发货、AI 问答、产品首页和应用广场的案例都有[分层核对清单](https://joyally-design.youngjunning.com/ui-layers/#review-dispatch)。任务只展开相关层。清单说明设计选择和跳过理由，实测结果需要另行核对。
 

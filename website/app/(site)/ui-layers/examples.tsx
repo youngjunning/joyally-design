@@ -10,9 +10,17 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { RadioGroup, RadioGroupItem } from '@/components/joyally/ui/radio-group'
 import { trails, TrailProfile } from './trails'
 import catalog from '../../../../assets/ui-layers.json'
+import LayerOptions from './options'
 
 function Order() {
   const [sent, setSent] = useState(false)
+  const [failNext, setFailNext] = useState(false)
+  const [failed, setFailed] = useState(false)
+  function submit() {
+    setFailed(failNext)
+    setFailNext(false)
+    if (!failNext) setSent(!sent)
+  }
   const Illustration = sent ? Truck : Package
   const Status = sent ? CheckCircle2 : Clock3
   return <>
@@ -22,9 +30,12 @@ function Order() {
       <TableBody><TableRow>
         <TableCell>#2048</TableCell>
         <TableCell><span role="status"><Status size={15} aria-hidden="true"/>{sent ? '已发货' : '待发货'}</span></TableCell>
-        <TableCell><Button onClick={() => setSent(value => !value)}>{sent ? '撤销发货' : '确认发货'}</Button></TableCell>
+        <TableCell><Button onClick={submit}>{failed ? '重试发货' : sent ? '撤销发货' : '确认发货'}</Button></TableCell>
       </TableRow></TableBody>
     </Table>
+    {failed && <p role="alert">发货失败，订单 #2048 仍待发货。请在原行重试。</p>}
+    <label><input type="checkbox" disabled={sent || failed} checked={failNext}
+      onChange={event => setFailNext(event.target.checked)}/>模拟下次发货失败</label>
   </>
 }
 
@@ -73,7 +84,9 @@ export default function LayerExamples() {
         <dl>
           {catalog.layers.map(layer => <div key={layer.id}>
             <dt>{layer.label}<span>{layer.basis}</span></dt>
-            <dd>{decisions[layer.id as keyof typeof decisions]}</dd>
+            <dd>{decisions[layer.id as keyof typeof decisions]}
+              <LayerOptions options={layer.options} label={layer.label}/>
+            </dd>
           </div>)}
         </dl>
       </TabsContent>

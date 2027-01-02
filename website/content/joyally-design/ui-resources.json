@@ -238,23 +238,10 @@
       ]
     },
     {
-      "id": "be0638f170471a61",
-      "title": "Base UI",
-      "url": "https://base-ui.com/react/components",
-      "summary": "可自定样式的 React 组件基础，提供表单、菜单、弹窗、导航等交互控件。",
-      "tags": [
-        "UI",
-        "组件库",
-        "React",
-        "Base UI",
-        "无障碍"
-      ]
-    },
-    {
       "id": "39a0e8784fa86465",
       "title": "Ant Design",
       "url": "https://ant.design/components/overview/",
-      "summary": "面向 Web 应用的完整组件库，提供表单、表格、导航和反馈控件。",
+      "summary": "参考中后台表格密度、表单布局与设计变量分层，沿用项目现有控件实现。",
       "tags": [
         "UI",
         "组件库",

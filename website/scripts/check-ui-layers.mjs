@@ -63,7 +63,7 @@ try {
       for (const text of [layer.input, layer.output, layer.check, layer.rule]) {
         assert.ok((await studio.locator('.layer-notes').innerText()).includes(text))
       }
-      assert.equal((await studio.locator('.layer-notes a').getAttribute('href')).replace(/\/$/, ''), layer.href)
+      assert.equal((await studio.locator('.layer-notes > a').getAttribute('href')).replace(/\/$/, ''), layer.href)
       switch (layer.id) {
         case 'base':
           await page.keyboard.press('Tab')
@@ -114,8 +114,13 @@ try {
           break
         }
         case 'page':
+          await demo.getByLabel('并列比较').check()
+          assert.equal(await demo.locator('.route-layout > div').count(), 2)
+          await checkLayout()
           await action.click()
           assert.match(await demo.innerText(), /7.8 公里 · 3 小时 · 进阶/)
+          await demo.getByLabel('并列比较').uncheck()
+          assert.match(await demo.locator('.trail-title').innerText(), /山脊穿越/)
           await action.click()
           assert.match(await demo.innerText(), /2.4 公里 · 45 分钟 · 轻松/)
           break
@@ -242,6 +247,12 @@ try {
         default: assert.fail('Untested layer ' + layer.id)
 
       }
+      const notes = studio.locator('.layer-notes')
+      await notes.locator('summary').press('Enter')
+      assert.equal(await notes.locator('li:visible').count(), layer.options.length)
+      await checkLayout()
+      await notes.locator('summary').press('Enter')
+      await notes.locator('select').selectOption({ label: '符合预期' })
       await checkLayout()
     }
     await tab(9).click()
@@ -255,6 +266,18 @@ try {
       assert.ok(await tab(10).evaluate(el => el === document.activeElement))
     }
     const examples = page.locator('.layer-examples')
+    assert.match(await studio.locator('.layer-notes small').innerText(), /11\/11/)
+    for (const trigger of await examples.locator('summary:visible').all()) {
+      await trigger.press('Enter')
+      await checkLayout()
+      await trigger.press('Enter')
+    }
+    await examples.getByLabel('模拟下次发货失败').check()
+    await examples.getByText('确认发货').click()
+    await examples.getByRole('alert').waitFor()
+    await examples.getByText('重试发货').press('Enter')
+    await examples.getByText('撤销发货').press('Enter')
+    assert.ok(await examples.getByText('确认发货').evaluate(el => el === document.activeElement))
     await examples.getByText('确认发货').click()
     await examples.getByText('撤销发货').click()
     await examples.getByRole('tab', { name: 'AI 问答' }).click()

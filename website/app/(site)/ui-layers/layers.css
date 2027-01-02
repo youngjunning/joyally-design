@@ -1,3 +1,8 @@
+.ui-layers .layer-options {font-size:14px;line-height:1.6}
+.ui-layers .layer-options summary {cursor:pointer;color:var(--accent-ink);padding-block:6px;width:fit-content}
+.ui-layers .layer-options ul {list-style:none;margin:0 0 6px;padding:0}
+.ui-layers .layer-options li {padding-block:5px}
+.ui-layers .layer-options a {display:inline;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ui-layers .layer-examples {
   margin: 16px 0 clamp(56px, 7vw, 100px);
   gap: 24px;
@@ -24,8 +29,9 @@
 }
 .layer-examples [role=tabpanel]:not([hidden]) {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(32px, 4.4vw, 76px);
+  grid-template-columns: minmax(350px, 4fr) minmax(0, 6fr);
+  align-items:start;
+  gap: clamp(28px, 3vw, 48px);
 }
 .ui-layers [role=tabpanel]:focus-visible {outline:2px solid var(--accent-ink);outline-offset:6px}
 .layer-stage {
@@ -33,7 +39,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  padding: clamp(24px, 3.2vw, 52px);
+  padding: clamp(22px, 2vw, 36px);
   background: color-mix(in srgb, var(--accent-ink) 8%, var(--paper));
   border-radius: 20px;
 }
@@ -95,7 +101,7 @@
   grid-template-columns:minmax(140px, 29%) 1fr;
   align-items:baseline;
   gap:18px;
-  padding:17px 0;
+  padding:12px 0;
   border-top:1px solid var(--wire);
 }
 .layer-examples dt {font-size:16px;font-weight:620}
@@ -125,6 +131,6 @@
 @media(min-width:981px) and (min-height:740px) {
   .layer-examples .layer-stage {
     position:sticky;top:calc(var(--studio-nav-height) + 22px);
-    align-self:start;min-height:480px;
+    align-self:start;
   }
 }

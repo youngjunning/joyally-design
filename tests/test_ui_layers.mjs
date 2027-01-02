@@ -46,6 +46,27 @@ test('the installed entry exposes the shared layer catalog from a different work
   }
 })
 
+test('Web foundation precedes the studio and selection guides distinguish references from dependencies', () => {
+  const page = read('website/app/(site)/ui-layers/page.tsx')
+  assert.match(page, /Web 技术基座[\s\S]*Next\.js[\s\S]*React[\s\S]*Radix[\s\S]*<LayerStudio/)
+  const names = new Set()
+  for (const file of ['website/package.json', 'website/package-lock.json']) {
+    assert.doesNotMatch(read(file), /@base-ui\//)
+  }
+  for (const { id, options, rule } of catalog.layers.slice(0, 4)) {
+    const text = layers('--layer', id)
+    if (id === 'base') assert.match(rule, /统一使用 Radix/)
+    for (const { name, use, url } of options) {
+      assert.ok(use.trim() && text.includes(name) && text.includes(use) && text.includes(url))
+      assert.equal(new URL(url).protocol, 'https:')
+      assert.ok(!names.has(name))
+      names.add(name)
+      if (name === 'Ant Design') assert.equal(id, 'sources')
+    }
+  }
+  for (const name of ['Ant Design', 'GSAP', 'Monaco Editor', 'assistant-ui']) assert.ok(names.has(name))
+})
+
 test('each layer has a design brief, demo and acceptance criteria independent of the Web baseline', () => {
   const guide = read('references/ui-layers.md')
   assert.match(guide.split('## 01')[0], /Next\.js App Router/)
@@ -145,8 +166,10 @@ test('coverage checks reject missing, empty, obsolete and conflicting choices', 
   const changed = structuredClone(catalog)
   changed.examples.pop()
   changed.layers[1].demo.hint = ''
+  changed.layers[5].options[0].use = ''
   changed.examples.push(changed.examples[0])
   const result = checkLayerCoverage(changed, applications, broken)
+  assert.ok(result.issues.some(issue => issue.startsWith('page 需要')))
   for (const word of ['landing', '重复 order', 'ai', 'dispatch 缺少 feedback', 'screen 缺少 visual',
     'margin 未知层级 unknown', '未知应用 obsolete']) assert.ok(result.issues.some(i => i.includes(word)), word)
 })

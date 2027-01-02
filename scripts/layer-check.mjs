@@ -11,6 +11,11 @@ export function checkLayerCoverage({ layers, examples }, applications, decisions
       if (!hasText(layer[key])) issues.push(layer.id + ' 缺少 ' + key)
     }
     if (!hasText(layer.demo?.title) || !hasText(layer.demo?.hint)) issues.push(layer.id + ' 缺少演示说明')
+    if (!Array.isArray(layer.options) || layer.options.length < 2 ||
+        layer.options.some(item => !hasText(item?.name) || !hasText(item?.use)) ||
+        new Set(layer.options.map(item => item.name)).size !== layer.options.length) {
+      issues.push(layer.id + ' 需要可区分的选项及适用条件')
+    }
   }
   const seen = new Set()
   function checkScene(name, choices) {

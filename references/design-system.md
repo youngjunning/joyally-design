@@ -56,7 +56,7 @@ Start with the product's existing conventions. Map each reference to a specific 
 | --- | --- | --- |
 | Ant Design | Token derivation, component tokens, enterprise information density, feedback states | `Seed → Map → Alias → Component`, compact workbench defaults |
 | Material 3 | Semantic roles, tonal surface relationships, state layers, motion and accessibility | Clear state layers and appropriate tonal contrast on the chosen surfaces |
-| Project primitives such as Radix or Base UI | Keyboard behavior, focus management, WAI-ARIA patterns, overlay logic | Shared primitives must remain operable before styling is applied |
+| Radix primitives for Joyally React Web | Keyboard behavior, focus management, WAI-ARIA patterns, overlay logic | Shared primitives must remain operable before styling is applied |
 | shadcn/ui | Editable React Web component source and local composition | Respect the project's configured component paths and variants |
 | [AI Elements](https://ui.shadcn.com/docs/ai-elements) | AI interface patterns composed from shadcn/ui | Use where relevant and connect messages, citations and tool states to actual events |
 | Looseleaf | Complete hand-drawn shadcn/ui-compatible component set | The hand-drawn theme uses its umbrella registry for the whole React Web baseline, not as isolated ornament |

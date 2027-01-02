@@ -4,6 +4,8 @@
 
 ## 选择组件和组合方式
 
+Joyally 自有 React Web 统一采用 shadcn/ui 的 Radix 版本。初始化时选择 Radix，添加组件后检查导入，避免同时引入第二套基础库。外部存量项目遵循其既有协议。Ant Design 用于参考中后台密度、表单布局和设计变量分层。仅需展示代码时复用 Code Block，需要编辑和补全时再评估 Monaco Editor。
+
 1. **确认项目基础。** 读项目指令、`components.json`、实际组件目录、主题变量与包管理器。先查真实页面的用例，保留现有 API、业务变体、路由和数据契约。H5 和 [Chrome 扩展](chrome-extension-ui.md)先按平台选技术，采用 React Web 后再走本流程。React Native、静态报告与 HTML 演示稿沿各自路径。
 2. **补齐基础控件。** Joyally 自有新中后台与交互 Demo 使用 Next.js App Router。新建 Joyally React Web 项目用官方 CLI 的 `add --all` 建立完整 [shadcn/ui 基础](https://ui.shadcn.com/docs/components)，选定[手绘主题](hand-drawn.md)时改用 `@looseleaf/looseleaf` 完整 registry。存量项目优先复用，仅补缺项。安装前查看项目对应 CLI 的 `--help`，更新后逐文件审查差异。
 3. **按业务组合。** 例如用 Table 组合筛选、排序与空状态，用 Calendar 和 Popover 组合日期选择。对话或 Agent 任务按需采用 [shadcn/ui AI Elements](https://ui.shadcn.com/docs/ai-elements) 模式，用本地组件组合消息、来源和工具状态。由业务数据决定可显示的引用、操作和进度，保留取消、失败与恢复路径。
