@@ -2,6 +2,7 @@
   "name": "joyally-design-website",
   "private": true,
   "scripts": {
+    "check-ui-primitives": "node scripts/check-ui-primitives.mjs",
     "build": "node scripts/prepare.mjs && next build --webpack",
     "dev": "node scripts/prepare.mjs && next dev"
   },
