@@ -1,0 +1,67 @@
+name: Validate and release Joyally Design
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          grep -Fx 'name: joyally-design' SKILL.md
+      - run: python3 scripts/sync-skills.py --verify
+      - run: python3 -m unittest discover -s tests -p 'test_sync_skills.py'
+      - run: node --test tests/test_applications.mjs
+
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: validate
+    concurrency:
+      group: professional-release
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Load reviewed release tools from Joyally Skills v9.2.0
+        uses: actions/checkout@v6
+        with:
+          repository: youngjunning/joyally-skills
+          ref: 7ea9482702f97766b2f70f4e157e97f551e60762
+          path: .release-tools
+          sparse-checkout: scripts
+          persist-credentials: false
+      - name: Plan the next version
+        id: version
+        env:
+          COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          main_ref=$(git ls-remote --exit-code origin refs/heads/main)
+          args=()
+          if [[ "${main_ref%%$'\t'*}" != "$COMMIT" ]]; then
+            args+=(--resume-only)
+          fi
+          python3 .release-tools/scripts/release_version.py "${args[@]}" >> "$GITHUB_OUTPUT"
+      - name: Publish and verify the release
+        if: steps.version.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PREVIOUS_TAG: ${{ steps.version.outputs.previous_tag }}
+          ALREADY_TAGGED: ${{ steps.version.outputs.already_tagged }}
+        shell: bash
+        run: bash .release-tools/scripts/publish_release.sh

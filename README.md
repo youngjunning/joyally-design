@@ -1,5 +1,7 @@
 # Joyally Design
 
+[独立版本与更新记录](CHANGELOG.md) · [统一技能目录](https://github.com/youngjunning/joyally-skills)
+
 Joyally Design 是给 Codex 等编程 Agent 用的设计技能（Skill）。在自己的项目里，你可以让它做一个能操作的页面、改进一段难用的流程，或评审现有界面。手头只有文稿和数据时，也可以用它做 HTML 报告、演示稿和分享卡片。
 
 [设计官网](https://joyally-design.youngjunning.com/) · [使用手册](https://joyally-design.youngjunning.com/guide/) · [按任务找示例](https://joyally-design.youngjunning.com/examples/)
