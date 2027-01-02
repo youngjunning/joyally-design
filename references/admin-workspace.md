@@ -46,7 +46,7 @@
 
 开始写页面代码前，从项目已有页面选一个同类工具栏或数据表，确认共享组件的源码路径、间距变量和尺寸变体。新增页面和存量改动都按以下要求实现。
 
-业务页面的交互原语统一从项目内 shadcn/ui 组件层接入。禁止裸写原生 `button`、`input`、`textarea`、`select`、`label`、`dialog`、`details`、`summary`，也禁止在页面代码直接引入 Base UI、Radix 或其他底层 primitive。组件层内部可以保留语义 HTML、表单同步节点和平台输入能力，页面层只组合项目组件。
+React Web 业务页面的交互原语统一从项目内 shadcn/ui 组件层接入。禁止裸写原生 `button`、`input`、`textarea`、`select`、`label`、`dialog`、`details`、`summary`，也禁止在页面代码直接引入 Base UI、Radix 或其他底层 primitive。组件层内部可以保留语义 HTML、表单同步节点和平台输入能力，页面层只组合项目组件。H5 与浏览器扩展不沿用这条 Base UI 绑定，分别按 [H5 界面](h5-ui.md) 和 [扩展专项](chrome-extension-ui.md) 选定组件基础，但仍需从选定基础接入交互控件。
 
 1. **先定组件。** 表格型数据使用项目现有的共享 Table。在 shadcn/ui 项目中用 `TableHeader`、`TableBody`、`TableRow`、`TableHead` 和 `TableCell` 组合表头、记录行与明细，排序、分页和展开在该语义结构上实现。只有共享组件确实无法满足具体需求时，才采用自定义结构，并保留等价的列语义、键盘操作和可访问性。
 2. **先定间距和对齐。** 以同类页面或主题变量确定标题、标签页、工具栏、表格的外边缘及彼此间距。按项目尺寸变体统一同行控件的高度和底边，表头与数据使用相同列和内边距。只在项目缺少适用值时定义新的共用尺寸。
