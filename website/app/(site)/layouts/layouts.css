@@ -83,7 +83,7 @@
 .koko-action button[aria-disabled=true] { background: var(--tint); color: var(--jyd-ink); border-color: var(--rule); cursor: default; }
 .koko-archive { display: inline-block; padding-block: 10px; color: var(--muted); font-size: 13px; text-decoration: underline; }
 .koko-select { display: flex; align-items: center; gap: 12px; padding: 14px clamp(16px, 2.8vw, 38px); border-bottom: 1px solid var(--rule); background: var(--tint); font-size: 13px; }
-.koko-select select { max-width: 100%; min-height: 42px; padding: 6px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); color: var(--jyd-ink); font: inherit; }
+.koko-select [data-slot=select-trigger] { max-width: 100%; min-height: 42px; padding: 6px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); color: var(--jyd-ink); font: inherit; }
 .koko-view-1 .koko-papers { grid-template-columns: 1fr 1fr; gap: 0; border-block: 1px solid var(--rule); }
 .koko-view-1 .koko-papers section { padding: 22px; border-radius: 0; }
 .koko-view-1 .koko-suggestion { border-left: 1px solid var(--rule); }

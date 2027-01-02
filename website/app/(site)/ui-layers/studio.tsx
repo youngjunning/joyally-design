@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { type KeyboardEvent, useEffect, useState } from 'react'
 import { ArrowRight, ArrowRightLeft, BookOpen, Bookmark, Check, ChevronDown, CloudOff, Download, Map, Moon, RotateCcw, Sun } from 'lucide-react'
 import { Button } from '@/components/joyally/ui/button'
+import { Choice } from '@/components/joyally/choice'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/joyally/ui/collapsible'
 import { Message, MessageContent } from '@/components/joyally/ui/message'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/joyally/ui/tabs'
@@ -207,12 +208,9 @@ export default function LayerStudio({ palette }: Props) {
             <div><dt>产出</dt><dd>{layer.output}</dd></div>
             <div><dt>验收</dt><dd>{layer.check}</dd></div>
             <div><dt>实测</dt><dd>
-              <select aria-label={layer.label + '本次自测结果'} value={results[layer.id] ?? ''}
-                onChange={event => setResults({ ...results, [layer.id]: event.target.value })}>
-                <option value="">待验证</option>
-                <option>符合预期</option>
-                <option>需要修正</option>
-              </select>
+              <Choice label={layer.label + '本次自测结果'} value={results[layer.id] || '待验证'}
+                items={['待验证','符合预期','需要修正'].map(label=>({id:label,label}))}
+                onChange={value=>setResults({ ...results, [layer.id]: value === '待验证' ? '' : value })}/>
               <small> 本页自测 · 已记录 {Object.values(results).filter(Boolean).length}/11</small>
             </dd></div>
           </dl>

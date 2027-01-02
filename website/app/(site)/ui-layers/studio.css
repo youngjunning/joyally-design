@@ -91,7 +91,7 @@
   align-items:start;
   gap:var(--gap);
 }
-.layer-notes select {border:1px solid var(--wire);border-radius:6px;padding:5px;color:var(--type);background:var(--paper)}
+.layer-notes [data-slot=select-trigger] {border:1px solid var(--wire);border-radius:6px;padding:5px;color:var(--type);background:var(--paper)}
 .route-layout {display:grid;gap:10px;text-align:center}
 .route-layout[data-compare=true] {grid-template-columns:repeat(2,minmax(0,1fr))}
 .route-layout>div {display:grid;gap:4px;align-content:start;min-width:0}

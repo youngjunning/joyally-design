@@ -21,7 +21,7 @@ export function createPaletteEditor({query, onChange}) {
   const controller=new AbortController(),listen=(el,event,fn)=>el.addEventListener(event,fn,{signal:controller.signal});
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch{}};
   const render=()=>{
-    modeControl.value=state.mode;
+    for(const radio of modeControl.querySelectorAll('input'))radio.checked=radio.value===state.mode;
     slots.forEach((slot,i)=>{slot.hidden=i>=modes[state.mode];slot.querySelector('input[type=color]').value=state.colors[i];const text=slot.querySelector('.palette-hex');text.value=state.colors[i].toUpperCase();text.removeAttribute('aria-invalid');});
     feedback.textContent='';
   };
@@ -37,7 +37,7 @@ export function createPaletteEditor({query, onChange}) {
     listen(text,'blur',()=>{const value=hex(text.value);if(value)text.value=value.toUpperCase();});
     listen(text,'keydown',e=>{if(e.key==='Escape'){text.value=state.colors[i].toUpperCase();text.removeAttribute('aria-invalid');showErrors();}if(e.key==='Enter')text.blur();});
   });
-  listen(modeControl,'change',()=>{state.mode=modeControl.value;render();refresh();});
+  listen(modeControl,'change',event=>{state.mode=event.target.value;render();refresh();});
   listen(root.querySelector('.palette-reset'),'click',()=>{state={mode:defaults.mode,colors:[...defaults.colors]};render();refresh();});
   render();
   return {

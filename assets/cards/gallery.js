@@ -14,13 +14,16 @@ const finish={
   shadow:finishChoices.shadow.includes(query.get('shadow'))?query.get('shadow'):requestedMaterial?'auto':finishChoices.shadow.includes(savedFinish.shadow)?savedFinish.shadow:'auto'
 };
 for(const [key,value] of Object.entries(finish))setAttribute(key,value);
+function checkChoice(group,value){
+  for(const radio of group.querySelectorAll('input'))radio.checked=radio.value===value;
+}
 for(const control of document.querySelectorAll('[data-attribute]')){
-  control.value=({title,motion,effects,...finish})[control.dataset.attribute];
-  control.addEventListener('change',()=>{
-    const key=control.dataset.attribute;setAttribute(key,control.value);
+  checkChoice(control,({title,motion,effects,...finish})[control.dataset.attribute]);
+  control.addEventListener('change',event=>{
+    const key=control.dataset.attribute;setAttribute(key,event.target.value);
     if(Object.hasOwn(finishChoices,key)){
-      finish[key]=control.value;
-      if(key==='material'){finish.shadow='auto';setAttribute('shadow','auto');document.querySelector('[data-attribute=shadow]').value='auto';}
+      finish[key]=event.target.value;
+      if(key==='material'){finish.shadow='auto';setAttribute('shadow','auto');checkChoice(document.querySelector('[data-attribute=shadow]'),'auto');}
       try{localStorage.setItem(finishKey,JSON.stringify(finish));}catch{}
     }
   });
@@ -52,8 +55,8 @@ function mountScene(){
 }
 let selectedRenderer=['webgl','dots','grid'].includes(query.get('ribbons'))?query.get('ribbons'):'svg';
 mountScene();
-const sceneControl=document.querySelector('#content-scene');sceneControl.value=scene;
-sceneControl.addEventListener('change',()=>{scene=sceneControl.value;mountScene();});
+const sceneControl=document.querySelector('#content-scene');checkChoice(sceneControl,scene);
+sceneControl.addEventListener('change',event=>{scene=event.target.value;mountScene();});
 for(const button of document.querySelectorAll('[data-replay]'))button.addEventListener('click',()=>{
   mounts.forEach((instance,i)=>{if(button.dataset.replay==='all' || cards[i].dataset.card===button.dataset.replay)instance.replay?.();});
 });

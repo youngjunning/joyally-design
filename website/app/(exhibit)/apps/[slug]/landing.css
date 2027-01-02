@@ -28,7 +28,7 @@
 .atoll dialog{margin:auto;max-width:92vw;width:390px;border-radius:22px;background:#faf8ee;color:#163e3d}
 .atoll dialog::backdrop{background:#00272470;backdrop-filter:blur(6px)}
 .atoll form{display:grid;gap:18px;padding:32px}.atoll form h2{font-size:28px}.atoll form label,.atoll form p{display:flex;justify-content:space-between;align-items:center}
-.atoll form b{font:400 30px Georgia}.atoll form button:first-child{position:absolute;right:23px;top:22px}.atoll form button:nth-of-type(2){background:#163e3d;color:white;border-radius:40px;padding:12px}
-.atoll form :is(input,select){width:62%;border:1px solid #bcc4bf;padding:8px;border-radius:8px}
+.atoll form b{font:400 30px Georgia}.atoll form >button:first-child{position:absolute;right:23px;top:22px}.atoll form >button:nth-of-type(2){background:#163e3d;color:white;border-radius:40px;padding:12px}
+.atoll form :is(input[type=date],[data-slot=select-trigger]){width:62%;border:1px solid #bcc4bf;padding:8px;border-radius:8px}
 @media(max-width:740px){.press header span,.atoll header span{display:none}.press-studio{flex-direction:column;gap:40px;padding:32px 0 46px}.press-paper{width:min(66vw,310px);order:-1}.press-copy h1 br{display:none}.press-copy h1{font-size:18vw}.press-copy p{margin:20px 0}
 .press header,.atoll header{height:72px}.room-strip{display:grid;gap:15px;grid-template-columns:1fr auto}.room-strip>div:first-child{grid-column:1/-1}.room-strip>div:nth-child(2){align-items:flex-start;flex-direction:column;gap:2px}.atoll-hero h1{font-size:clamp(74px,20vw,130px)}.atoll-hero{padding:70px 0}.atoll-hero p{font-size:16px}.atoll form{padding:24px}}

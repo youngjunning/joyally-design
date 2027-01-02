@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Choice } from '@/components/joyally/choice';
 import { ArrowRight, Check, Columns3, FileText, Inbox, Moon, PanelsLeftRight, RotateCcw } from 'lucide-react';
 
 const views = [
@@ -69,9 +70,8 @@ export default function ReviewWorkbench() {
 
   function selector() {
     return <label className="koko-select">当前线索
-      <select value={selected} onChange={event => select(Number(event.target.value))}>
-        {clues.map((item, index) => <option key={item.id} value={index}>{item.id} · {item.title}</option>)}
-      </select>
+      <Choice label="当前线索" value={String(selected)} onChange={value=>select(Number(value))}
+        items={clues.map((item,index)=>({id:String(index),label:item.id+' · '+item.title}))}/>
     </label>;
   }
 

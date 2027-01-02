@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Choice } from '@/components/joyally/choice'
 import { ArrowRight, ArrowUpRight, ArrowLeft, Download, Layers, Palmtree, X } from 'lucide-react'
 import { download, sea } from './common'
 import './landing.css'
@@ -55,29 +56,30 @@ export function Atoll(){
   const [date,setDate]=useState('')
   const [nights,setNights]=useState(2)
   const [confirmed,confirm]=useState(false)
-  const dialog=useRef<HTMLDialogElement>(null)
+  const [dialog,setDialog]=useState<HTMLDialogElement | null>(null)
   const room=rooms[i]
   const cost=(room.price*nights).toLocaleString('zh-CN')
   const now=new Date()
   const today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
   return <div className="atoll">
     <img key={i} src={sea+room.photo+'.jpg'} alt="马尔代夫海岛实景"/>
-    <header><b><Palmtree size={27}/>Atoll</b><span>浮岛旅居</span><button onClick={()=>{confirm(false);dialog.current?.showModal()}}>计划入住 <ArrowUpRight size={17}/></button></header>
+    <header><b><Palmtree size={27}/>Atoll</b><span>浮岛旅居</span><button onClick={()=>{confirm(false);dialog?.showModal()}}>计划入住 <ArrowUpRight size={17}/></button></header>
     <div className="atoll-hero"><small className="demo-caps" data-joyally-waive="eyebrow:标注房源位置与纬度">THE MALDIVES　/　04° N</small>
       <h1>Island time.</h1><p>{room.subtitle}</p></div>
     <div className="room-strip">
       <div><button aria-label="上一间" onClick={()=>select((i+2)%3)}><ArrowLeft/></button>
         <span>0{i+1} / 03</span><button aria-label="下一间" onClick={()=>select((i+1)%3)}><ArrowRight/></button></div>
       <div><b>{room.name}</b><span>¥{room.price.toLocaleString('zh-CN')} / 晚</span></div>
-      <button onClick={()=>{confirm(false);dialog.current?.showModal()}}>查看费用 <ArrowRight size={18}/></button>
+      <button onClick={()=>{confirm(false);dialog?.showModal()}}>查看费用 <ArrowRight size={18}/></button>
     </div>
-    <dialog ref={dialog} aria-label="计划入住"><form onSubmit={e=>{e.preventDefault();confirm(true)}}>
-      <button type="button" aria-label="关闭行程" onClick={()=>dialog.current?.close()}><X/></button>
+    <dialog ref={setDialog} aria-label="计划入住"><form onSubmit={e=>{e.preventDefault();confirm(true)}}>
+      <button type="button" aria-label="关闭行程" onClick={()=>dialog?.close()}><X/></button>
       <small className="demo-caps">ATOLL　/　{room.name}</small>
       <h2>{confirmed?'行程已生成':'计划入住'}</h2>
       {confirmed?<p>{date} 入住　·　{nights} 晚</p>:<>
         <label>入住日期<input type="date" min={today} required value={date} onChange={e=>setDate(e.target.value)}/></label>
-        <label>住几晚<select value={nights} onChange={e=>setNights(+e.target.value)}>{Array.from({length:14},(_,k)=><option value={k+1} key={k}>{k+1} 晚</option>)}</select></label>
+        <label>住几晚<Choice label="住几晚" container={dialog} value={String(nights)} onChange={value=>setNights(Number(value))}
+          items={Array.from({length:14},(_,k)=>({id:String(k+1),label:(k+1)+' 晚'}))}/></label>
       </>}
       <p>预计合计 <b>¥{cost}</b></p>
       <small>仅作行程演示，不会预订或扣款。</small>

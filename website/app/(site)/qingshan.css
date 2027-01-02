@@ -273,7 +273,7 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
   background-origin: border-box;
   border-radius: min(18px, var(--lake-corner));
 }
-.jyd-site[data-scene=sparse-grove] .studio-task :is(select,textarea) {
+.jyd-site[data-scene=sparse-grove] .studio-task :is([data-slot=select-trigger],textarea) {
   background: var(--lake-field);
   box-shadow: var(--lake-field-shadow);
   border-radius: min(10px, var(--lake-control));
@@ -290,7 +290,7 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
   color: var(--lake-ink);
   font-weight: 600;
 }
-.jyd-site[data-scene=sparse-grove] :is(.studio-install, .studio-task button) {
+.jyd-site[data-scene=sparse-grove] :is(.studio-install, .studio-task button:not([role=combobox])) {
   border-radius: min(16px, var(--lake-control));
 }
 .jyd-site[data-scene=sparse-grove] :is(.studio-top, .studio-page, .studio-foot, .studio-search) :is(a,button,summary):focus-visible {
@@ -361,7 +361,7 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   box-shadow: var(--lake-soft-shadow);
 }
 .jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-quiet, .poster-controls button, .studio-more):hover { background: var(--lake-item); background-origin: border-box; }
-.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button) {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button:not([role=combobox])) {
   background: var(--lake-coat), var(--lake-action);
   background-origin: border-box;
   -webkit-backdrop-filter: var(--lake-filter);
@@ -370,10 +370,10 @@ body:has(.jyd-site[data-mode=light]) .jyd-theme-menu:has(.jyd-finishes) .jyd-the
   border: 1px solid transparent;
   box-shadow: var(--lake-bevel);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button):hover {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button:not([role=combobox])):hover {
   background-color: var(--lake-action-hover);
 }
-.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button):active {
+.jyd-site[data-scene=sparse-grove][data-mode] :is(.jyd-button-primary, .studio-install, .studio-task button:not([role=combobox])):active {
   background: var(--lake-down-coat), var(--lake-action-down);
   background-origin: border-box;
   box-shadow: var(--lake-press);

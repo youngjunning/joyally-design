@@ -12,7 +12,7 @@
     h1,h2,h3,p,figure { margin: 0; }
     a { color: inherit; text-underline-offset: .24em; }
     :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-    button,input,select { font: inherit; }
+    button,input { font: inherit; }
     .wrap { width: min(90%,1152px); margin-inline: auto; }
     .mast,.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
     .mast { padding-block: 18px; border-bottom: 1px solid currentColor; }
@@ -33,8 +33,9 @@
     .amount { display:block; padding:16px 0 20px; border-bottom:1px solid #799857; font:650 clamp(38px,5.5vw,78px)/1.2 ui-monospace,monospace; letter-spacing:-.06em; overflow-wrap:anywhere; }
     .amount small { font:500 15px/1.3 system-ui,sans-serif; letter-spacing:0; }
     .controls { display:grid; gap:12px; margin-top:22px; }
-    .controls label { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    select { border:1px solid #536e48; background:#efffce; color:#19271a; padding:5px 10px; min-height:40px; border-radius:3px; }
+    .controls fieldset { display:flex; flex-wrap:wrap; column-gap:12px; min-width:0; margin:0; padding:0; border:0; }
+    .controls label { display:flex; align-items:center; gap:4px; min-height:40px; cursor:pointer; }
+    .controls input { accent-color:#19271a; }
     .formula { margin-top:18px; font-size:14px; }
     #included { padding-block:22px 48px; border-top:1px solid #65746b; }
     .features { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:18px; }
@@ -48,8 +49,16 @@
 
     <section class="offer"><div class="story"><h1>每次审稿，<br>都有定稿。</h1><p>把批注、修订和签核留在一份稿件里。先按编辑人数算一笔账，再决定采用哪种结算周期。</p><a href="#included">查看方案包含的功能 ↓</a></div>
       <div class="quote"><h2>团队费用试算</h2><output class="amount" id="total" for="seats cycle" aria-live="polite">¥240<small> / 月</small></output>
-        <div class="controls"><label for="seats">编辑席位<select id="seats"><option value="3">3 人</option><option value="5" selected>5 人</option><option value="10">10 人</option><option value="20">20 人</option></select></label>
-        <label for="cycle">结算周期<select id="cycle"><option value="month">按月结算</option><option value="year">按年结算</option></select></label></div><p class="formula" id="formula">5 人 × ¥48 / 人月</p>
+        <div class="controls"><fieldset id="seats"><legend>编辑席位</legend>
+          <label><input type="radio" name="seats" value="3">3 人</label>
+          <label><input type="radio" name="seats" value="5" checked>5 人</label>
+          <label><input type="radio" name="seats" value="10">10 人</label>
+          <label><input type="radio" name="seats" value="20">20 人</label>
+        </fieldset>
+        <fieldset id="cycle"><legend>结算周期</legend>
+          <label><input type="radio" name="cycle" value="month" checked>按月结算</label>
+          <label><input type="radio" name="cycle" value="year">按年结算</label>
+        </fieldset></div><p class="formula" id="formula">5 人 × ¥48 / 人月</p>
       </div></section>
     <section id="included"><h2>每个席位都包含</h2><div class="features">
       <div><h3>段落批注</h3><p>把讨论留在对应的句子旁。</p></div><div><h3>版本对照</h3><p>并排查看本次修订改了什么。</p></div><div><h3>交付记录</h3><p>随时找回签核过的那一稿。</p></div></div></section>
@@ -59,8 +68,8 @@
 const seats = document.querySelector('#seats');
     const cycle = document.querySelector('#cycle');
     function updateQuote() {
-      const count = Number(seats.value);
-      const annual = cycle.value === 'year';
+      const count = Number(seats.querySelector(':checked').value);
+      const annual = cycle.querySelector(':checked').value === 'year';
       const rate = annual ? 40 : 48;
       const months = annual ? 12 : 1;
       const period = document.createElement('small');

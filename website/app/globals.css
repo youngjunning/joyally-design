@@ -3,3 +3,17 @@
 @source "./";
 @source "../components";
 body { margin: 0; }
+body .jyd-choices {
+  min-width: var(--radix-select-trigger-width);
+  max-width: min(28rem, var(--radix-select-content-available-width));
+  max-height: min(20rem, var(--radix-select-content-available-height));
+  background: var(--popover, #faf8ee);
+  color: var(--popover-foreground, #163e3d);
+  border: 1px solid var(--border, #bcc4bf);
+  border-radius: 10px;
+  z-index: 100;
+}
+.jyd-choices [data-slot=select-item] { padding: 9px 12px; min-height: 40px; white-space: normal; overflow-wrap: anywhere; cursor: pointer }
+.jyd-choices [data-slot=select-item-indicator] { display: none }
+.jyd-choices [data-state=checked] { background: var(--accent, #e1eee5); color: var(--accent-foreground, #163e3d); font-weight: 650 }
+.jyd-choices [data-highlighted] { outline: 2px solid currentColor; outline-offset: -3px }

@@ -16,11 +16,13 @@ h1{font-size:clamp(24px,4vw,32px);margin:0}
 header,nav,.row,.actions,summary{display:flex;align-items:center}
 header,nav{gap:10px;flex-wrap:wrap}
 header{justify-content:space-between;margin-bottom:20px}
-button,select,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;
   font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit;
   min-height:44px;min-width:44px;border:0;background:transparent;border-radius:10px}
-select,nav button{border:1px solid var(--lake-muted);padding:6px 11px;background:var(--lake-paper)}
-select{font-size:16px}
+nav button{border:1px solid var(--lake-muted);padding:6px 11px;background:var(--lake-paper)}
+#finish{display:flex;gap:10px;flex-wrap:wrap;border:0;padding:0;margin:0;min-width:0}
+#finish input{accent-color:var(--lake-action)}
+#finish label{cursor:pointer;padding-block:8px}
 nav button[aria-pressed=true]{background:var(--lake-coat),var(--lake-action);color:var(--lake-on-action);box-shadow:var(--lake-bevel)}
 :focus-visible{outline:3px solid var(--lake-focus);outline-offset:2px}
 :is(a,button,summary):hover{background-color:var(--lake-mist)}
@@ -59,10 +61,12 @@ details p{margin-left:52px}
 <main>
   <header><h1>常用表格</h1>
     <nav aria-label="查看不同样式">
-      <select id="finish" aria-label="青山湖材质">
-        <option value="clear-glass">清玻璃</option><option value="glass">磨砂玻璃</option>
-        <option value="celadon-glaze">青瓷釉</option><option value="matte-stone">哑光青石</option>
-      </select>
+      <fieldset id="finish" aria-label="青山湖材质">
+        <label><input type="radio" name="finish" value="clear-glass" checked>清玻璃</label>
+        <label><input type="radio" name="finish" value="glass">磨砂玻璃</label>
+        <label><input type="radio" name="finish" value="celadon-glaze">青瓷釉</label>
+        <label><input type="radio" name="finish" value="matte-stone">哑光青石</label>
+      </fieldset>
       <button id="mode" aria-pressed="false">深色</button>
       <button id="width" aria-pressed="false">窄栏</button>
     </nav>

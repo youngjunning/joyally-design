@@ -41,7 +41,7 @@ node <skill>/scripts/shoot.mjs index.html --size desktop,mobile --out shots
 | 需要核对长页滚动动效 | `--frames 8 --steps "scroll 600; scroll 600; scroll 600"`，按页面长度多写几步；录屏条件见上文 |
 | 给用户指出问题：在元素上画框、标编号 | `--mark "1=.page-head .btn; 2=.toggle-row"` |
 | 交付时启用三级质量门禁 | `--gates`；未解释的 Floor 或 Reflex 返回 1，规则与例外格式见[三级质量门禁](quality-gates.md) |
-| 检查后台是否残留系统下拉 | `--admin-controls`；可见原生 `<select>` 返回 1。用 `--steps` 同时取展开态，按[控件选型](admin-workspace.md#控件选型)检查视觉与交互 |
+| 检查 Web 系统下拉 | 普通截图提示，`--gates` 已拦截可见原生下拉。仅检查此项可用 `--admin-controls`。用 `--steps` 另取展开态，按[控件选型](admin-workspace.md#控件选型)检查视觉与交互 |
 | 重设计前记录并核对存量接线 | 修改前 `--before .joyally-design/page-before.json`，修改后 `--kept .joyally-design/page-before.json --gates` |
 | 核对真实素材来源、许可、用途与页面接线 | `--materials materials.json --gates`；HTML 用 `data-joyally-material` 关联稳定 ID，格式见[真实素材清单](quality-gates.md#第二期真实素材清单) |
 | 看清一段过渡 | `--frames 8 --steps "click .open"`，只出带时间的序列图；录屏条件见上文 |
@@ -81,7 +81,7 @@ node <skill>/scripts/curate-media.mjs fetch T2 --maps all --resolution 1k --dir 
 
 截图和取证优先用这里的截图工具。确实要自己写浏览器脚本（例如 Puppeteer 或 Playwright）时，启动参数加 `--use-mock-keychain --password-store=basic`，并用临时的用户数据目录；否则在 macOS 上会反复弹出钥匙串授权窗口，打断用户。
 
-每张截图都会运行[三级质量门禁](quality-gates.md)的可观察规则，结果写进 `report.json` 的 `lint`。普通提示由 `--gates` 升为失败，后台原生下拉可独立用 `--admin-controls` 拦截。仍需核对实际截图。检查报出接口 401、404 这类和画面无关的错误时，在交付说明里记一行，不为了让检查通过去改登录、接口这类业务代码。
+每张截图都会运行[三级质量门禁](quality-gates.md)的可观察规则，结果写进 `report.json` 的 `lint`。普通提示由 `--gates` 升为失败。仍需核对实际截图。检查报出接口 401、404 这类和画面无关的错误时，在交付说明里记一行，不为了让检查通过去改登录、接口这类业务代码。
 
 其中截图工具会检查：
 

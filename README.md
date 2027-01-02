@@ -8,6 +8,8 @@ Joyally Design 是给 Codex 等编程 Agent 用的设计技能（Skill）。在�
 
 ## 快速上手
 
+Web 下拉用项目的 Select 或 Combobox。打开选择器，试长名称、键盘选择和取消，确认实际结果。普通截图会提示可见原生下拉，`node scripts/shoot.mjs <页面> --gates` 会拦截。详见[控件选型](references/admin-workspace.md#控件选型)。
+
 给已有产品换主题时，先看[青山湖落地页](https://joyally-design.youngjunning.com/ai-elements/qingshan/)。切换三个问题，核对页面记录和主办方通知，再试试不同材质。[改版方法](references/web-landing-page.md#换主题时保留好用的布局) · [青山湖布局与接入](references/project-themes.md#青山湖布局)
 
 做文件目录、模板卡片或多操作列表时，先看[资源行示例](https://joyally-design.youngjunning.com/samples/resource-rows.html)。可切换明暗、材质和容器宽度，展开说明，下载示例文件。[设计方法与验收](references/resource-rows.md) · [离线样例](assets/resource-rows.html)

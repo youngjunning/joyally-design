@@ -1319,9 +1319,53 @@ style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden
         self.assertIn('#theme', violations[0]['examples'][0])
         self.assertIn('可见原生下拉', failed.stdout)
 
-        self.shoot(self.folder / 'outside-admin', '--size', 'desktop')
+        ordinary = self.folder / 'outside-admin'
+        self.shoot(ordinary, '--size', 'desktop')
+        hints = json.loads((ordinary / 'report.json').read_text(encoding='utf-8'))[0]['lint']
+        self.assertIn('nativeAdminSelect', {item['rule'] for item in hints})
         self.page.write_text(page.replace('<select id="theme"', '<select hidden id="theme"'), encoding='utf-8')
         self.shoot(self.folder / 'form-bridge', '--size', 'desktop', '--admin-controls')
+
+    def test_admin_controls_find_open_shadow_dropdown_and_skip_clipped_bridges(self):
+        self.page.write_text('''<!doctype html><html lang="zh"><meta charset="utf-8"><title>选择</title>
+<form><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
+<select tabindex="-1" name="bridge"><option>同步</option></select></span>
+<select tabindex="-1" style="clip-path:inset(50%)"><option>同步</option></select></form>
+<label style="overflow:hidden"><select id="inline"><option>可见行内选择</option></select></label>
+<div id="host"></div><script>
+const nested = document.querySelector('#host').attachShadow({mode:'open'}).appendChild(document.createElement('div'));
+nested.attachShadow({mode:'open'}).innerHTML = '<select aria-hidden="true" id="visible"><option>可见</option></select>';
+</script></html>''', encoding='utf-8')
+        output = self.folder / 'shadow-select'
+        self.run_failure(output, '--size', 'desktop', '--admin-controls')
+        lint = json.loads((output / 'report.json').read_text(encoding='utf-8'))[0]['lint']
+        violation = next(item for item in lint if item['rule'] == 'nativeAdminSelect')
+        self.assertEqual(violation['count'], 2)
+        self.assertIn('#inline', violation['examples'][0])
+        self.assertIn('#visible', violation['examples'][1])
+        bridges = self.page.read_text(encoding='utf-8').split('</form>')[0]
+        self.page.write_text(bridges + '</form></html>', encoding='utf-8')
+        self.shoot(self.folder / 'mobile-bridges', '--size', '390x844', '--gates')
+
+    def test_gates_reject_styled_dropdown_without_admin_flag(self):
+        page = '''<!doctype html><html lang="zh"><meta charset="utf-8"><title>切换</title>
+<style>select {font:16px/1.5 sans-serif;color:#123;background:white}</style>
+<main><h1>选择项目</h1>
+<select multiple aria-label="项目列表"><option>项目甲</option></select>
+<select size="3" aria-label="分组列表"><option>分组乙</option></select>
+<select aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;padding:0;border:0;clip:rect(0,0,0,0)"><option>同步</option></select>
+<select id="project" aria-label="项目" style="appearance:none"><option>当前项目</option></select>
+</main></html>'''
+        self.page.write_text(page, encoding='utf-8')
+        output = self.folder / 'styled-native'
+        self.run_failure(output, '--size', 'desktop', '--gates')
+        report = json.loads((output / 'report.json').read_text(encoding='utf-8'))[0]
+        self.assertFalse(report['gates']['passed'])
+        violation = next(item for item in report['lint'] if item['rule'] == 'nativeAdminSelect')
+        self.assertEqual(violation['count'], 1)
+        self.assertIn('#project', violation['examples'][0])
+        self.page.write_text(page.replace('id="project"', 'hidden id="project"'), encoding='utf-8')
+        self.shoot(self.folder / 'no-dropdown', '--size', 'desktop,mobile', '--gates')
 
     def test_landing_journey_keeps_each_task_visible_and_actionable(self):
         self.page.write_text('''<!doctype html><html lang="zh"><meta charset="utf-8"><title>核对时间</title>
@@ -1450,7 +1494,7 @@ body{margin:0;padding:40px;font:16px/1.6 sans-serif;color:#222;background:#fff}
         self.page.write_text('''<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>结构</title>
 <meta name="description" content="结构指纹"><link rel="icon" href="data:,"></head><body>
 <header><nav aria-label="主导航"><a href="/tasks">任务</a><a href="/reports">报告</a></nav></header>
-<main><h1>任务台账</h1><form id="filters"><label>状态<select name="status"><option>待处理</option></select></label>
+<main><h1>任务台账</h1><form id="filters"><label>状态<input name="status" value="待处理"></label>
 <button type="submit" aria-controls="results">筛选</button></form>
 <table id="results"><caption>任务</caption><thead><tr><th>名称</th><th>状态</th></tr></thead><tbody><tr><td>示例</td><td>待处理</td></tr></tbody></table></main>
 </body></html>''', encoding='utf-8')
@@ -1799,7 +1843,8 @@ input,textarea,select{font:16px/1.6 sans-serif;background:white;color:#111;borde
 .stage{position:relative;width:400px;height:50px}.plate{position:absolute;inset:0;background:#111}
 .stage input{position:relative;z-index:1;background:transparent}
 ''')
-        self.assertEqual(set(hints), {'smallText', 'contrastLow'})
+        self.assertEqual(set(hints), {'smallText', 'contrastLow', 'nativeAdminSelect'})
+        self.assertEqual(hints['nativeAdminSelect']['count'], 4)
         self.assertEqual(hints['smallText']['count'], 4)
         self.assertEqual(hints['contrastLow']['count'], 8)
         for example, expected in zip(hints['contrastLow']['examples'], ['#low-value', '#low-placeholder', '#low-opacity']):
@@ -1832,11 +1877,14 @@ input::placeholder{color:#8a8a8a;opacity:1}input.ok::placeholder{color:#666}
 """
         style = 'input,textarea,select,button{font:16px/1.6 sans-serif;background:white;color:#111;border:1px solid #333}'
         hints = self.lint_fixture(markup, style, size='390x844')
-        self.assertEqual(set(hints), {'inputZoom'})
+        self.assertEqual(set(hints), {'inputZoom', 'nativeAdminSelect'})
+        self.assertEqual(hints['nativeAdminSelect']['count'], 1)
         self.assertEqual(hints['inputZoom']['count'], 2)
         for example, expected in zip(hints['inputZoom']['examples'], ['input#small', 'select#pick']):
             self.assertIn(expected, example)
-        self.assertEqual(self.lint_fixture(markup, style), {})
+        desktop = self.lint_fixture(markup, style)
+        self.assertEqual(set(desktop), {'nativeAdminSelect'})
+        self.assertEqual(desktop['nativeAdminSelect']['count'], 1)
 
     def test_lint_flags_dialog_actions_that_need_scrolling(self):
         style = """

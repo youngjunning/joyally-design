@@ -62,13 +62,19 @@ body.focus-only {
   body.focus-only .showcase-card { flex-basis:min(332px,86vw); }
 }
 
-.attribute-control { display:flex; align-items:center; gap:5px; color:var(--page-muted); white-space:nowrap; & select { border:1px solid var(--page-line); border-radius:4px; color:var(--page-ink); background:var(--page-bg); padding:4px; font:inherit; cursor:pointer; } }
+.attribute-control { display:flex; flex-wrap:wrap; gap:3px; align-items:center; margin:0; padding:0; border:0; min-width:0; color:var(--page-muted); }
+.attribute-control legend { float:left; margin-right:5px; }
+.attribute-control label { position:relative; cursor:pointer; }
+.attribute-control input { position:absolute; opacity:0; }
+.attribute-control span { display:block; padding:6px; border-radius:5px; color:var(--page-ink); }
+.attribute-control input:checked + span { background:var(--page-ink); color:var(--page-bg); }
+.attribute-control input:focus-visible + span { outline:2px solid var(--page-ink); outline-offset:1px; }
 @media(min-width:1051px) { .gallery-intro { flex-wrap:wrap; } .gallery-controls { gap:12px; } }
 @media(max-width:650px) { .utility-grid { grid-template-columns:1fr; } .showcase-intro { padding:35px 0 25px; } }
 
 .palette-editor { display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; padding:18px 0; border-top:1px solid var(--page-line); border-bottom:1px solid var(--page-line); }
 .palette-editor .attribute-control { font-size:12px; }
-.palette-editor .attribute-control select { padding:7px 8px; }
+.palette-editor .attribute-control span { padding:7px 8px; }
 .palette-color { display:flex; align-items:center; gap:8px; min-width:0; }
 .palette-color > label { font-size:12px; color:var(--page-muted); }
 .palette-color input[type="color"] { appearance:none; width:30px; height:30px; flex:none; border:1px solid var(--page-line); padding:3px; border-radius:6px; background:var(--page-bg); cursor:pointer; }
@@ -95,7 +101,7 @@ main[data-category]:not([data-category="all"]) {
 }
 @media(max-width:650px) {
   .palette-editor { gap:14px 20px; }
-  .palette-mode { margin-right:calc(100% - 120px); }
+  .palette-mode { flex-basis:100%; }
   .palette-reset { margin-left:0; }
   .category-controls { column-gap:18px; }
 }

@@ -45,6 +45,8 @@ metadata:
 
 ## 4. 设计反馈
 
+**Web 下拉**（含局部修改、筛选、对象切换和示例）先找项目共享 Select，需搜索时用 Combobox。触发器和展开面板都由组件绘制，禁止用可见原生 `<select>`、NativeSelect 或只换箭头的包装。保留组件内部隐藏的表单同步节点。按[控件选型](references/admin-workspace.md#控件选型)实测展开、键盘、取消与选值结果。
+
 **后台默认检查[动效与反馈选型](references/admin-workspace.md#动效与反馈选型)**，覆盖单页、局部精修、交互 Demo 和只读评审。逐项判断结果是否可见、是否持续、能否撤销与如何恢复。其他 Web 任务按[反馈场景](references/feedback-and-motion.md)选型。可见状态就地更新，短回执可用通知，持续错误留在受影响的位置。避免反馈推动工作区跳动。
 
 遇到异步内容，默认检查[加载与切页](references/feedback-and-motion.md#加载与切页)。区分页面首次进入、站内跳转、局部加载、后台刷新与操作提交。保留还可用的导航和内容，按最终布局预留空间，核对快速完成、慢网和中途改道时的真实画面。
@@ -54,6 +56,8 @@ metadata:
 检查搜索列表、菜单和侧栏中[选中态的重复强调](references/anti-ai-taste.md#选中态的重复强调)。当前项已清晰可辨时，去掉多余的侧条、局部描边和装饰性阴影，优先检查沿大圆角弯曲的单侧描边。单选菜单用底色和字重标明当前项，移除默认对号和占位，保留选中语义。
 
 ## 5. 验证结果
+
+Web 下拉在数据加载后运行 `shoot.mjs --gates`，关闭和展开各验一次。记录使用的组件路径、展开画面和选值后的业务变化。只有触发器截图时，展开态仍待验证。
 
 按场景核对分层选择与跳过理由。用 `node scripts/design-engine.mjs layers dispatch` 查看批量发货的十一层，追加 `--layer feedback` 只看反馈。维护应用案例时运行 `node scripts/design-engine.mjs layers --check` 查缺项，另行实测。
 

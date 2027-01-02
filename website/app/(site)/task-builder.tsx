@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { Choice } from '@/components/joyally/choice'
 import { ArrowUpRight } from 'lucide-react'
 import { apps, appCategories, byType } from '@/content/applications'
 import { applicationTask, modes } from '../../../scripts/application-task.mjs'
@@ -25,15 +26,11 @@ export default function TaskBuilder(){
   return <div className="studio-task">
     <div>
       <div className="task-row">
-        <label>应用类型<select value={app.category.id} onChange={e=>choose(byType(e.target.value)[0].slug)}>
-          {appCategories.map(g=><option key={g.id} value={g.id}>{g.label}</option>)}
-        </select></label>
-        <label>参考应用<select value={app.slug} onChange={e=>choose(e.target.value)}>
-          {byType(app.category.id).map(w=><option key={w.slug} value={w.slug}>{w.name}</option>)}
-        </select></label>
-        <label>工作方式<select value={intent} onChange={e=>setIntent(e.target.value)}>
-          {modes.map(mode=><option value={mode.id} key={mode.id}>{mode.label}</option>)}
-        </select></label>
+        <label>应用类型<Choice label="应用类型" value={app.category.id} items={appCategories}
+          onChange={type=>choose(byType(type)[0].slug)}/></label>
+        <label>参考应用<Choice label="参考应用" value={app.slug} onChange={choose}
+          items={byType(app.category.id).map(w=>({id:w.slug,label:w.name}))}/></label>
+        <label>工作方式<Choice label="工作方式" value={intent} onChange={setIntent} items={modes}/></label>
       </div>
       <label>你的需求<textarea rows={3} value={brief} placeholder={app.goal} onChange={e=>write(e.target.value)}/></label>
       <p>{prompt}</p>

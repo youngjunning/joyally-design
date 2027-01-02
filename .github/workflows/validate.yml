@@ -17,6 +17,10 @@ jobs:
       - run: python3 scripts/sync-skills.py --verify
       - run: python3 -m unittest discover -s tests -p 'test_sync_skills.py'
       - run: node --test tests/test_applications.mjs
+      - name: Check dropdown gates in Chrome
+        run: |
+          google-chrome --version
+          python3 -m unittest discover -s tests -p test_shoot.py -k gates_reject_styled -k admin_controls
 
   publish:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

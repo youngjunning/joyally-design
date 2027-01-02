@@ -41,7 +41,7 @@ const HELP = `常用命令：
   --evidence            一次取齐状态截图、并排图和遮字并排图、首状态 2 倍图、动效探测、
                         首次出场录屏和每组动作录屏；显式 --zoom 按倍数截每个状态；一项失败仍继续
   --gates               启用 Joyally 三级门禁，逐个测量视口内按钮的交互态；未解释的 Floor 或 Reflex 使命令返回 1，Finish 只提示
-  --admin-controls      后台截图遇到可见原生下拉时返回 1；可与 --gates 同用
+  --admin-controls      单独拦截可见原生下拉；--gates 已包含此项
   --before <文件>       把当前页面的链接、表单、字段、ID、测试钩子、标题与媒体写成存量基线 JSON
   --kept <文件>         对照 --before 基线；链接、表单、字段、ID 或测试钩子缺失时返回 1
   --materials <文件>    核对真实素材清单与页面 data-joyally-material 接线；配 --gates 执行门禁
@@ -843,7 +843,7 @@ async function check() {
 
 // ---------- 三级质量门禁：基础故障、默认风险与交付回答 ----------
 // 在页面里运行，不能引用外层变量。
-function lintPage(button, adminControls = false) {
+function lintPage(button) {
   const RULES = {
     contrastLow: { tier: "floor", label: "文字对比度不达标（普通文字和占位文字低于 4.5:1，大字和禁用按钮低于 3:1）" },
     stuck: { tier: "floor", label: "首屏有内容停在透明状态（出场动画没触发？）" },
@@ -866,7 +866,7 @@ function lintPage(button, adminControls = false) {
     arrowSuffix: { tier: "reflex", label: "链接或按钮把箭头字符粘在文字末尾" },
     headingSkip: { tier: "finish", label: "标题层级发生跳级" },
     missingMeta: { tier: "finish", label: "页面缺少语言、标题或摘要元数据" },
-    nativeAdminSelect: { tier: "floor", label: "后台仍有可见原生下拉；使用 shadcn Select 或 Combobox" },
+    nativeAdminSelect: { tier: "floor", label: "页面仍有可见原生下拉；复用项目 Select 或 Combobox 并验收展开态" },
   };
   const found = new Map();
   const describe = (el) => {
@@ -904,12 +904,33 @@ function lintPage(button, adminControls = false) {
     const r = el.getBoundingClientRect(), s = css(el);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   };
-  if (adminControls) {
-    for (const select of document.querySelectorAll("select")) {
-      const box = select.getBoundingClientRect();
-      // Radix keeps a clipped 1 px select for form integration.
-      if (box.width > 1 && box.height > 1 && select.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
-        add("nativeAdminSelect", select);
+  const hiddenSelects = new Set();
+  if (!button) {
+    // checkVisibility alone includes clipped form bridges and their children.
+    const clipped = (el) => {
+      for (let node = el; node; node = node.assignedSlot || node.parentElement || node.getRootNode().host) {
+        const s = css(node);
+        if (s.display === "contents") continue;
+        if (s.clipPath === "inset(50%)") return true;
+        if (["absolute", "fixed"].includes(s.position) && s.clip === "rect(0px, 0px, 0px, 0px)") return true;
+        if (s.display !== "inline" && ["hidden", "clip"].includes(s.overflow)) {
+          const rect = node.getBoundingClientRect();
+          if (rect.width <= 1 && rect.height <= 1) return true;
+        }
+      }
+      return false;
+    };
+    const roots = [document];
+    for (const root of roots) {
+      for (const el of root.querySelectorAll("*")) {
+        if (el.shadowRoot) roots.push(el.shadowRoot);
+        if (!(el instanceof HTMLSelectElement)) continue;
+        const box = el.getBoundingClientRect();
+        if (box.width <= 1 || box.height <= 1 || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || clipped(el)) {
+          hiddenSelects.add(el);
+        } else if (!el.multiple && el.size <= 1) {
+          add("nativeAdminSelect", el);
+        }
       }
     }
   }
@@ -1089,7 +1110,7 @@ function lintPage(button, adminControls = false) {
   }
   const nonTextInputs = new Set(["hidden", "checkbox", "radio", "range", "color", "file", "button", "submit", "reset", "image"]);
   const textControl = (el) => el.matches("textarea,select") || (el.tagName === "INPUT" && !nonTextInputs.has(el.type));
-  const texts = all.filter((el) => (ownText(el).length >= 2 || textControl(el)) && shown(el));
+  const texts = all.filter((el) => !hiddenSelects.has(el) && (ownText(el).length >= 2 || textControl(el)) && shown(el));
   for (const el of texts) {
     const s = css(el), r = el.getBoundingClientRect();
     const control = textControl(el);
@@ -1499,7 +1520,7 @@ async function checkButtonStates(touch, hints) {
 let svgGeometryCoverage = [];
 async function lint() {
   try {
-    const result = await evaluate(`(() => ({ page: (${lintPage.toString()})(undefined, ${flags.has("admin-controls")}), svg: (${lintSvgGeometry.toString()})() }))()`);
+    const result = await evaluate(`(() => ({ page: (${lintPage.toString()})(), svg: (${lintSvgGeometry.toString()})() }))()`);
     svgGeometryCoverage = result.svg.coverage;
     return [...result.page, ...result.svg.findings];
   } catch (error) {

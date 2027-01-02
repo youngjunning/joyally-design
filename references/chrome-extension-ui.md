@@ -42,7 +42,7 @@ Manifest V3 的 background 是事件驱动的 service worker，不能把持久�
 
 | 候选 | 适用范围 | 必须核对 |
 | --- | --- | --- |
-| [daisyUI](https://daisyui.com/docs/install/) | 原生 DOM + TypeScript 或现有 Tailwind 项目，重视轻量、主题切换与直接使用 HTML | 原生 [Select](https://daisyui.com/components/select/) 的展开菜单可能沿用系统外观；需要统一菜单表面时补充成熟的行为组件并验证表单值，不能只给 `<select>` 加类名 |
+| [daisyUI](https://daisyui.com/docs/install/) | 原生 DOM + TypeScript 或现有 Tailwind 项目，重视轻量、主题切换与直接使用 HTML | 原生 [Select](https://daisyui.com/components/select/) 会保留系统菜单。下拉复用能绘制展开面的共享组件并验证表单值，少量选项可直接用单选组 |
 | [Preline UI](https://preline.co/docs/) | 原生 DOM + TypeScript，希望比 daisyUI 有更多现成的页面模式、交互插件与视觉样板 | Tailwind 构建与 JS 初始化；[Advanced Select](https://preline.co/docs/components/advanced-select.html)等插件的展开态、键盘与包体；[MIT 与 Fair Use 双许可](https://preline.co/docs/license.html)是否适合目标项目 |
 | [shadcn-svelte](https://www.shadcn-svelte.com/docs/components/select) + [Bits UI](https://bits-ui.com/docs/components/select) | 接受 Svelte，希望沿用 shadcn 风格并能改组件源码 | WXT 的 Svelte 集成、组件依赖、Popup 体积与内容脚本隔离；Select 的键盘、焦点与选值回填 |
 
@@ -52,7 +52,7 @@ Manifest V3 的 background 是事件驱动的 service worker，不能把持久�
 
 语义 HTML 是组件结构，不是默认皮肤。面向用户的按钮、输入、选择、文本域、弹窗及其他可操作元素，必须使用选定组件库的完整组件、项目共享组件或经过实际验收的完整变体；只有一个无实际样式的 class 名不算通过。普通文本和只读结构可以使用语义 HTML，但页面不得出现浏览器裸按钮、裸输入框、裸下拉框或其他默认交互外观。
 
-浏览器或操作系统拥有的内部表面不冒充可完全换肤：原生日期／时间／颜色面板、文件选择器、`select` 展开菜单、Chrome 权限弹窗和工具栏菜单可能仍由 Chrome 或系统绘制。先完整设计调用它们的外层控件；产品确实要求控制内部画面时，改用具备键盘、焦点、读屏和恢复行为的成熟自定义组件，并单独验收，不以隐藏默认箭头或 `appearance: none` 充当完成。
+Web 下拉使用项目的 Select 或 Combobox，按[控件选型](admin-workspace.md#控件选型)检查展开面、键盘和表单回填。隐藏箭头或设置 `appearance: none` 仍会打开系统菜单。原生日期、时间、颜色面板、文件选择器、Chrome 权限弹窗和工具栏菜单另按平台能力验收。
 
 从 npm 只引入实际使用的组件、插件和样式，核对构建后的包体、字体、图标与许可文件。使用 Tailwind 时，状态或变体 class 应使用可静态发现的完整字符串映射，不用 `btn-${state}`、`bg-${color}` 一类运行时拼接；生成的 CSS 随安装包本地提供。安装方式以当前组件官方文档和项目锁文件为准，不照抄旧版配置。
 

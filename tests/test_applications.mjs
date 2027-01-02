@@ -7,6 +7,16 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const root = new URL('../', import.meta.url)
+test('interactive examples use shared choices or inline options', () => {
+  for (const path of [
+    'website/app/(site)/task-builder.tsx', 'website/app/(site)/layouts/review-workbench.tsx',
+    'website/app/(site)/ui-layers/studio.tsx', 'website/app/(exhibit)/apps/[slug]/landing.tsx',
+    'website/components/joyally/choice.tsx', 'website/public/samples/templates/proof-plan.html',
+    'assets/resource-rows.html', 'assets/cards/gallery.template.html', 'assets/cards/gallery.html',
+  ]) {
+    assert.doesNotMatch(readFileSync(new URL(path, root), 'utf8'), /<(?:select|NativeSelect)\b/, path)
+  }
+})
 const run = (...args) => spawnSync(process.execPath, [
   fileURLToPath(new URL('scripts/design-engine.mjs', root)), 'apps', ...args,
 ], {cwd: tmpdir(), encoding: 'utf8'})
