@@ -40,6 +40,7 @@ metadata:
 - 用户说「卡片」时先看框里重复的单元。文件、模板、搜索结果等需要连续扫读的对象，先试[一组资源行](references/resource-rows.md)，保留可识别的图标、名称与判断依据，把常用动作排在同一端。查找项目已有的好例子，用长短不同的多条内容比较。换主题也保留有效的结构。独立展示的内容查[卡片构型](references/cards.md)。
 - 新建或重排时先按[布局选型与压力测试](references/grid-systems.md#布局选型与压力测试)比较同一批真实内容的两种排布，说明保留方案的理由。再用[网格](references/grid-systems.md)和[排版](references/typography.md)确定主次、阅读顺序、回退字体与换行。用[视觉检查](references/anti-ai-taste.md)去掉无职责的装饰。整套主题按[主题制作](references/theme-creation.md)对照同一任务下的布局、组件与语义色，[手绘主题](references/hand-drawn.md)按选定需求启用。
 - 用 [UI 设计十一层](references/ui-layers.md)划分职责。基础组件层、AI 组件层与交互与动效层决定如何操作。设计来源层、设计规范层和页面设计层确定依据与布局。业务交互模式层明确流程和风险，反馈与状态层安排等待、结果和恢复，视觉表现层负责插画与场景叙事。平台适配层核对宿主约束，设计验收层串起证据。只展开相关层。
+- 视觉组织贯穿从容感、秩序感与克制感。先让任务、内容、状态和下一步稳定可见，再用主题、材质与动效建立气质；每项装饰都要有职责，去掉它后仍须能完成任务。具体判断见[主题与交付约定](references/design-contracts.md#从容感秩序感与克制感)。
 - Joyally 自有 React Web 统一使用项目内维护的 shadcn/ui 组件层，基础库采用 Base UI，按需组合 AI Elements。这条组件基础规则只约束 React Web，不强加给 H5 或浏览器扩展。React Web 业务页面不得直接写原生交互控件，也不得直接引入 Base UI、Radix 或其他底层 primitive；按钮、表单、菜单、弹窗、抽屉、标签页、选择器和反馈都从项目内组件层接入。H5 和浏览器扩展按各自平台专项选定并维护一套组件基础，选择后同样禁止逐页手写默认交互外观。过渡按需用 CSS 或 Motion。Motion 不等于装饰，先用它表达空间连续、状态因果和品牌节奏，再检查减弱动效和无动画状态。解决确认、通知、加载或主题串色问题时查[职责与验收对照](references/ui-layers.md#常见问题怎么分层)。
 - Lucian、Magic UI 等提供可选参考。允许模型自主构图和原创业务交互，遵循目标项目的主题与行为约定。参考案例不要求安装或渲染该库。实际采用源码时再按[组件工作流](references/component-workflow.md)和[官方 Skill 索引](references/official-skills.md)核对实现。
 
