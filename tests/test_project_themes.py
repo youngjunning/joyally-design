@@ -53,6 +53,23 @@ class ThemeChecks(unittest.TestCase):
         self.assertIn("outdated shared stylesheet: qingshan-lake.css",
                       self.invoke("--check", status=1)["changes"])
 
+    def test_landing_layout_only_affects_apps_using_it(self):
+        entry = self.project / "home.tsx"
+        entry.write_text('<main data-joyally-theme="qingshan-lake"/>')
+        self.invoke("--record")
+        self.assertEqual(self.invoke("--check")["changes"], [])
+        entry.write_text('<main data-joyally-theme="qingshan-lake"><div data-lake-layout="landing"/></main>')
+        self.assertIn("contracts: qingshan-landing.css", self.invoke("--check", status=1)["changes"])
+        (self.project / "qingshan-landing.css").write_text(".page { padding: 1rem }")
+        copy = self.project / "public" / "qingshan-landing.css"
+        copy.parent.mkdir()
+        copy.write_bytes((BASE / "assets/qingshan-landing.css").read_bytes())
+        self.invoke("--record")
+        self.invoke("--check")
+        copy.write_text(".obsolete{}")
+        self.assertIn("outdated shared stylesheet: public/qingshan-landing.css",
+                      self.invoke("--check", status=1)["changes"])
+
     def test_theme_creation_is_bundled_with_design(self):
         skill = (BASE / "SKILL.md").read_text()
         guide = BASE / "references/theme-creation.md"

@@ -109,11 +109,29 @@ Web 应用可导入[青山湖公共字体样式](../assets/qingshan-fonts.css)�
 
 | 布局 | 构图与主要操作 |
 | --- | --- |
-| 落地页 | 承诺、说明和主要操作落在雾白留白内。用一个可核对的案例展示路径、发现和下一步。 |
+| 落地页 | 先保留[原来顺手的操作](web-landing-page.md#换主题时保留好用的布局)。雾白留给标题和短说明，实色阅读面承载样例、结果和操作。切换材质不改变任务。 |
 | 文件与资源目录 | [资源行](resource-rows.md)让图标、名称和副信息相邻，多个对象共用阅读面与分隔线。保留对象辨识色。材质作用于外层和有交互的控件，逐行检查是否重复出现厚重主按钮。[切换四种材质与明暗](../assets/resource-rows.html)。 |
 | 管理后台 | 可折叠的模块侧栏和紧凑顶栏提供全局定位。筛选条件与常用操作靠近数据区，表格、表单和审计证据使用实色阅读面。 |
 | 会话工作台 | 产品导航、会话列表和当前会话各有位置。消息和输入构成主要阅读轴，运行场景与证据可在侧面按需展开。 |
 
 首屏氛围来自远景留白、近处边界与层级。正文、输入和数据区保持清楚，景观退到工作区边缘。落地页的标题、案例和下一步在明暗模式和窄屏中保持相同的阅读顺序。
 
-[查看青山湖落地页示例](https://joyally-design.youngjunning.com/ai-elements/qingshan/)。
+[青山湖落地页示例](https://joyally-design.youngjunning.com/ai-elements/qingshan/)把同一件事排成两种宽度。桌面左侧提问，右侧直接对照；手机先读问题，紧接着看到差异和核对按钮。设置收起时，不为材质、字号或湖景单独留出一排。景观适合做背景，产品演示需要清晰的输入、结果和可用的操作。
+
+需要这种构图时，在公共 CSS 后引入可选的[落地页布局](../assets/qingshan-landing.css)。在现有主题根内使用下面的结构，按项目替换问题、证据和真实入口。图片可以省略。更换图片后要重新检查文字对比和裁切。布局在 800px 及以下转为单列，可用 `--lake-content` 和 `--lake-gutter` 调整内容宽度和页边距。
+
+```html
+<section data-lake-layout="landing">
+  <img data-lake-scene src="lake.jpg" alt="">
+  <div data-lake-stage data-joyally-journey>
+    <h1 data-joyally-step="claim">活动报名几点截止？</h1>
+    <div data-lake="panel">
+      <p data-joyally-step="proof">介绍写周五 18:00，报名页写周五 17:00。</p>
+      <a data-joyally-step="action" href="#notice">核对主办方通知</a>
+    </div>
+  </div>
+</section>
+<p id="notice">模拟通知 · 周五 17:00 截止报名，18:00 公布名单。</p>
+```
+
+交付前用[首屏检查](validation.md#landing-pages)找出被挤走的内容，再切换项目、字体、明暗与材质，核实选择、结论和后续操作仍然一致。

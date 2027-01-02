@@ -19,6 +19,14 @@ Do not claim completion from source inspection or a successful build alone.
 11. For rounded interactive containers such as report disclosures, inspect all four corners in default, hover, keyboard focus, and expanded states. The fill must remain clipped inside one continuous border; use the bundled `report-disclosure` pattern for generated reports.
 12. For every new or changed layout, complete the [post-implementation spacing acceptance](layout.md#实现后间距验收): inspect the real page and adjacent module boundaries at supported viewports, fix spacing at its owning container, and recheck the same content states. Keep viewport, state, findings, and screenshot references; source tokens and automated checks alone do not pass this gate.
 
+## Landing pages
+
+For a task that should start in the first viewport, add `data-joyally-journey` to the shared container. Mark the shortest meaningful claim, visible evidence and primary control with `data-joyally-step="claim"`, `"proof"` and `"action"` respectively. Mark the result itself, not a tall demo wrapper. Keep responsive alternatives inside the same container. Leave long editorial sequences unmarked.
+
+Run `node scripts/shoot.mjs "$url" --out "$out" --size desktop,mobile --gates` on the initial page at scroll position zero. `journeyMissing` rejects absent or hidden steps and disabled actions. `journeyViewport` flags a step outside the viewport or a clipping ancestor, or an action whose center cannot be hit. An alternative for the same step can satisfy the check. These checks cover geometry and control availability. Compare [the same task before and after](web-landing-page.md#换主题时保留好用的布局), inspect contrast over the actual picture, navigate with the keyboard, and verify the destination or file after switching scenarios. Reducing motion must preserve the outcome.
+
+For the live example, run `node website/scripts/check-studio-theme.mjs "$origin"` against the built site with Playwright and Chrome available. This tests three scenarios, resets, appearance controls and responsive layouts.
+
 ## Resource rows
 
 For repeated files and multi-action lists, check [resource rows](resource-rows.md) in both the full page and a narrow container. Use `data-joyally-row` and `data-joyally-actions` for the optional geometry checks in `shoot.mjs --gates`. Compare real row heights, visible titles, action alignment and task completion before and after. A clean report cannot judge visual hierarchy.

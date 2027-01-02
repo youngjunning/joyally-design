@@ -1323,6 +1323,55 @@ style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden
         self.page.write_text(page.replace('<select id="theme"', '<select hidden id="theme"'), encoding='utf-8')
         self.shoot(self.folder / 'form-bridge', '--size', 'desktop', '--admin-controls')
 
+    def test_landing_journey_keeps_each_task_visible_and_actionable(self):
+        self.page.write_text('''<!doctype html><html lang="zh"><meta charset="utf-8"><title>核对时间</title>
+<meta name="description" content="可操作的示例"><style>
+body{background:white;color:black}button{font:16px/1.5 sans-serif}
+#covered{position:relative}#covered:after{content:"";position:absolute;inset:0;background:white}
+</style><body>
+<button style="position:absolute;top:150vh">普通页面允许长内容</button>
+<section data-joyally-journey>
+ <span data-joyally-step="claim">何时截止</span><span data-joyally-step="proof">两处记录</span>
+ <button data-joyally-step="action" hidden>另一布局</button>
+ <button data-joyally-step="action"><span>核对通知</span></button>
+</section>
+<section data-joyally-journey>
+ <span data-joyally-step="claim">通知</span><span data-joyally-step="proof">相差一小时</span>
+ <input type="button" data-joyally-step="action" value="核对" onclick="this.value='完成'">
+</section>
+<section data-joyally-journey>
+ <span data-joyally-step="claim">报名</span><span data-joyally-step="proof">截止</span>
+ <input type="image" data-joyally-step="action" alt="查看" width="30" height="30"
+  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='12'/%3E%3C/svg%3E">
+</section>
+<section id="blocked" data-joyally-journey>
+ <span data-joyally-step="claim">集合地点</span><span data-joyally-step="proof" hidden>入口</span>
+ <button data-joyally-step="action" disabled>核对地点</button>
+ <input type="button" disabled data-joyally-step="action" value="核对地点">
+</section>
+<section id="covered" data-joyally-journey>
+ <span data-joyally-step="claim">出发时间</span><span data-joyally-step="proof">出发</span>
+ <button id="obstructed" data-joyally-step="action">核对时间</button>
+</section>
+<section data-joyally-journey>
+ <span data-joyally-step="claim">报名时间</span>
+ <div style="overflow:hidden;height:5px"><div id="cut" data-joyally-step="proof">报名</div></div>
+ <a id="below" data-joyally-step="action" href="#notice" style="position:absolute;top:120vh">报名入口</a>
+</section></body></html>''', encoding='utf-8')
+        output = self.folder / 'journey'
+        result = subprocess.run([NODE, str(SCRIPT), str(self.page), '--out', str(output), '--size', 'desktop,mobile', '--gates'],
+                                cwd=ROOT, env=self.env, capture_output=True, text=True, timeout=90)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        reports = json.loads((output/'report.json').read_text())
+        self.assertEqual(len(reports), 2)
+        for report in reports:
+            issues = {item['rule']: item for item in report['lint']}
+            self.assertEqual(issues['journeyMissing']['count'], 2)
+            self.assertTrue(all('#blocked' in s for s in issues['journeyMissing']['examples']))
+            self.assertEqual(issues['journeyViewport']['count'], 3)
+            for name in ['obstructed', 'cut', 'below']:
+                self.assertIn('#' + name, ' '.join(issues['journeyViewport']['examples']))
+
     def test_repeated_resource_rows_distinguish_compact_stacked_and_colliding_actions(self):
         controls = '<button>预览</button><button>下载</button>'
         old = ('<article><details><summary>说明</summary></details>'
@@ -1468,6 +1517,20 @@ img{width:320px;height:200px;object-fit:cover}</style></head><body><h1>真实素
         self.shoot(waived, '--size', 'desktop', '--materials', str(manifest), '--gates')
         findings = json.loads((waived / 'report.json').read_text(encoding='utf-8'))[0]['materials']['findings']
         self.assertTrue(any(item['rule'] == 'materialPlaceholder' and item['status'] == 'waived' for item in findings))
+
+    def test_lint_distinguishes_card_cta_from_nested_content(self):
+        self.page.write_text('''<!doctype html><meta charset="utf-8"><style>
+article,button{border-radius:12px;background:white;border:1px solid black;min-width:200px;min-height:46px}
+</style><article>
+<button><svg width="16" height="16"></svg>核对通知</button>
+<button id="preview"><strong>完整行程</strong><small>共三项</small></button>
+</article>''', encoding='utf-8')
+        output = self.folder / 'nested'
+        self.shoot(output, '--size', 'desktop')
+        hints = json.loads((output / 'report.json').read_text())[0]['lint']
+        finding = next(h for h in hints if h['rule'] == 'nestedCards')
+        self.assertEqual(finding['count'], 1)
+        self.assertIn('#preview', finding['examples'][0])
 
     def test_lint_spares_interaction_boundaries_attachments_and_empty_slots(self):
         self.page.write_text('''<!doctype html><link rel="icon" href="data:,"><style>

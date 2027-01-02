@@ -10,6 +10,7 @@ import tempfile
 BASE = Path(__file__).resolve().parents[1]
 LAKE_NAV = BASE / "assets/references/qingshan-lake/navigation"
 NAV_SHEET = "qingshan-navigation.css"
+LANDING_SHEET = "qingshan-landing.css"
 STORE = Path(os.environ.get("JOYALLY_THEME_HOME", Path.home() / ".local/share/joyally-design/themes"))
 ALIASES = {
     "sparse-grove": "qingshan-lake", "qingshan": "qingshan-lake",
@@ -43,7 +44,7 @@ def sources(root):
         folders[:] = sorted(name for name in folders if name not in SKIP and not name.startswith("."))
         static = "public" in Path(directory).relative_to(root).parts
         for name in sorted(files):
-            if static and name not in {"qingshan-lake.css", NAV_SHEET}:
+            if static and name not in {"qingshan-lake.css", NAV_SHEET, LANDING_SHEET}:
                 continue
             path = Path(directory) / name
             if path.suffix not in SOURCE or path.is_symlink() or path.stat().st_size > 2_000_000:
@@ -75,7 +76,14 @@ def inspect(root):
                 raise ValueError("default must belong to themes")
             default = canonical(config["default"])
     shared = (BASE / "assets/qingshan-lake.css").read_bytes()
+    lake_landing = False
+    landing_copies = []
     for path, source in sources(root):
+        # A public distribution is a shared copy. Applications can also have
+        # a local, page-specific stylesheet with this name in their source tree.
+        if Path(path).name == LANDING_SHEET and "public" in Path(path).parts:
+            landing_copies.append(path)
+            continue
         source = re.sub(r"/\*.*?\*/|<!--.*?-->", "", source, flags=re.S)
         source = re.sub(r"(?m)^\s*//.*$", "", source)
         ids = (set(BINDING.findall(source)) | set(CSS_BINDING.findall(source))) - OTHER_AXES
@@ -87,6 +95,9 @@ def inspect(root):
                 ids.update(re.findall(r"""['"]([a-z][a-z0-9-]*)['"]""", options))
             ids -= OTHER_AXES
         if "qingshan-lake.css" in source or "qingshan-primary-action" in source or "/qingshan/" in source:
+            ids.add("qingshan-lake")
+        if re.search(r"""\bdata-lake-layout\s*=\s*\{?\s*['"]landing['"]""", source):
+            lake_landing = True
             ids.add("qingshan-lake")
         if Path(path).name == NAV_SHEET:
             ids.add("qingshan-lake")
@@ -119,6 +130,15 @@ def inspect(root):
         files = [BASE / "assets" / f"{theme}-theme.tokens.json"]
         if theme == "qingshan-lake":
             files = [BASE / "assets/joyally-design.tokens.json", BASE / "assets/qingshan-lake.css"]
+            if lake_landing:
+                layout = BASE / "assets" / LANDING_SHEET
+                files.append(layout)
+                expected = layout.read_bytes()
+                for copy in landing_copies:
+                    content = (root / copy).read_bytes()
+                    if content != expected:
+                        issues.append(f"outdated shared stylesheet: {copy}")
+                    tracked[copy] = digest(content)
         if theme in {"west-lake", "suzhou-gardens", "maldives", "alpine-snow-mountains", "qingshan-lake"}:
             files.append(BASE / "references/visual-language.md")
         for path in files:

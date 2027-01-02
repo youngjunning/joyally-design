@@ -858,6 +858,8 @@ function lintPage(button, adminControls = false) {
     rowOverflow: { tier: "floor", label: "资源行的操作超出行边界或互相遮挡" },
     rowStack: { tier: "reflex", label: "同组资源操作分成多排，检查窄栏能否整体换行" },
     rowDensity: { tier: "finish", label: "列表重复展示多个折叠入口和操作，复核扫读与动作层级" },
+    journeyMissing: { tier: "floor", label: "首屏缺少已约定的主张、依据或可用操作" },
+    journeyViewport: { tier: "reflex", label: "首屏关键内容被裁切、遮挡或需要滚动" },
     sideStripe: { tier: "reflex", label: "无已知状态语义的粗侧边强调条" },
     emojiIcon: { tier: "reflex", label: "Emoji 被当作功能图标" },
     accentWord: { tier: "reflex", label: "标题中的单个词被单独着色或改字重" },
@@ -1058,6 +1060,33 @@ function lintPage(button, adminControls = false) {
 
   const all = [document.body, ...document.body.querySelectorAll("*")]
     .filter((el) => !el.closest("svg,script,style,noscript,template,head,[aria-hidden='true'],#joyally-mark"));
+  // Only measure explicitly marked landing pages in their initial position.
+  // A later button-state probe may already have scrolled the page.
+  if (!button && !scrollX && !scrollY) {
+    const root = "[data-joyally-journey]";
+    function inFrame(el, action) {
+      const box = el.getBoundingClientRect();
+      if (box.top < -1 || box.left < -1 || box.bottom > innerHeight + 1 || box.right > document.documentElement.clientWidth + 1) return false;
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const bounds = p.getBoundingClientRect(), style = css(p);
+        if (style.overflowY !== "visible" && (box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1)) return false;
+        if (style.overflowX !== "visible" && (box.left < bounds.left - 1 || box.right > bounds.right + 1)) return false;
+      }
+      // Non-interactive copy may intentionally have pointer-events: none.
+      return !action || el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    }
+    for (const group of document.querySelectorAll(root)) {
+      for (const step of ["claim", "proof", "action"]) {
+        const action = step === "action";
+        const candidates = [...group.querySelectorAll('[data-joyally-step="' + step + '"]')].filter(el =>
+          el.closest(root) === group && shown(el) && opacity(el) > 0.05 && !el.closest('[aria-hidden="true"],[inert]') &&
+          (!action || (el.matches('a[href],button,input:is([type=submit],[type=button],[type=image],[type=reset]),summary,[role=button],[role=link]') &&
+            !el.matches(':disabled') && !el.closest('[aria-disabled="true"]'))));
+        if (!candidates.length) add("journeyMissing", group, step);
+        else if (!candidates.some(el => inFrame(el, action))) add("journeyViewport", candidates[0], step);
+      }
+    }
+  }
   const nonTextInputs = new Set(["hidden", "checkbox", "radio", "range", "color", "file", "button", "submit", "reset", "image"]);
   const textControl = (el) => el.matches("textarea,select") || (el.tagName === "INPUT" && !nonTextInputs.has(el.type));
   const texts = all.filter((el) => (ownText(el).length >= 2 || textControl(el)) && shown(el));
@@ -1170,6 +1199,10 @@ function lintPage(button, adminControls = false) {
 
   const cardLike = (el) => {
     if (!shown(el) || el.matches("form,fieldset,details,dialog,blockquote,nav,aside,[role='dialog'],[role='menu'],[role='listbox'],[role='tooltip'],[popover]")) return false;
+    // A rounded action with a text label and an icon is still a button.
+    // Keep rich, clickable previews in scope for the nested-card check.
+    if (el.matches("button,[role='button']") && [...el.children].every(child => child.matches("svg") ||
+        (child.matches("span,i") && !child.childElementCount)) && el.innerText.trim().split(/\n/).length === 1) return false;
     const style = css(el), rect = el.getBoundingClientRect();
     if (/absolute|fixed/.test(style.position) || rect.width < 100 || rect.height < 30) return false;
     if (!(el.textContent || "").trim() && !el.querySelector("img,svg,canvas,video,audio,input,select,textarea,button,a[href]")) return false;

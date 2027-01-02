@@ -18,6 +18,44 @@ function contrast(fg, bg) {
   assert.ok((max + 0.05) / (min + 0.05) >= 4.5, fg + ' on ' + bg)
 }
 
+async function checkLanding(page) {
+  const sample = page.locator('.qsc-sample')
+  const action = sample.locator('[aria-controls=qsc-notice]')
+  const notice = sample.locator('#qsc-notice')
+  const topics = sample.locator('[aria-label=核对项目] button')
+  const cases = [
+    ['报名截止', '几点截止', '周五 18:00', '周五 17:00', '报名截止时间为周五 17:00', 1],
+    ['集合地点', '在哪集合', '游客中心', '湖畔码头', '先到游客中心集合', 0],
+    ['出发时间', '几点出发', '早上 08:00', '早上 08:30', '周六早上 08:30 出发', 1],
+  ]
+  await sample.locator('[aria-controls=qsc-notice]:enabled').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  // Measure before click/focus. Playwright actions may silently scroll targets into view.
+  assert.deepEqual(await sample.locator('[data-joyally-step]').evaluateAll(nodes => nodes.map(el => {
+    const {x, y, right, bottom} = el.getBoundingClientRect()
+    return !scrollY && x >= 0 && y >= 0 && right <= innerWidth && bottom <= innerHeight && el.dataset.joyallyStep
+  })), ['claim', 'proof', 'action'])
+  for (const i of [0, 1, 2, 0]) {
+    const [tab, heading, first, second, result, selected] = cases[i]
+    assert.equal(await topics.nth(i).innerText(), tab)
+    await topics.nth(i).press('Enter')
+    assert.equal(await sample.locator('[aria-label=核对项目] [aria-pressed=true]').innerText(), tab)
+    assert.ok((await sample.locator('h2').innerText()).includes(heading))
+    assert.deepEqual(await sample.locator('dd').allInnerTexts(), [first, second])
+    assert.equal(await action.getAttribute('aria-expanded'), 'false')
+    assert.ok(await notice.isHidden())
+    assert.equal(await sample.locator('[data-confirmed=true]').count(), 0)
+    await action.press('Space')
+    await notice.waitFor()
+    await page.waitForFunction(() => document.querySelector('[aria-controls=qsc-notice]').getBoundingClientRect().bottom <= innerHeight + 1)
+    assert.equal(await notice.locator('strong').innerText(), result)
+    assert.equal(await sample.locator('[data-confirmed=true] dd').innerText(), [first, second][selected])
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  await action.click()
+  assert.ok(await notice.isHidden())
+}
+
 try {
   for (const width of [1512, 375]) {
     const page = await browser.newPage({viewport:{width, height:827}, reducedMotion:'reduce'})
@@ -139,12 +177,25 @@ try {
     assert.ok(palette.includes('磨砂玻璃'))
     await page.goto(base + '/ai-elements/qingshan/')
     await page.locator('.qsc-sample[data-mode=dark][data-finish=glass]').waitFor()
+    await checkLanding(page)
+    const settings = page.locator('.qsc-bar summary')
+    await page.locator('[aria-controls=qsc-notice]').click()
+    await page.locator('#qsc-notice').waitFor()
+    await settings.click()
+    const materials = page.locator('.qsc-bar [aria-label=青山湖材质] button')
+    for (const finish of finishes) {
+      await materials.nth(finishes.indexOf(finish)).click()
+      await page.locator('.qsc-sample[data-finish="' + finish + '"]').waitFor()
+      assert.equal(await page.locator('#qsc-notice strong').innerText(), '报名截止时间为周五 17:00')
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
     await page.getByRole('button', {name:'青瓷釉', exact:true}).click()
     await page.locator('.qsc-sample[data-finish=celadon-glaze]').waitFor()
     await page.locator('[aria-label=示例字体] button').last().click()
-    await page.locator('[aria-controls=qsc-notice]').click()
+    await settings.click()
     await page.locator('#qsc-notice').waitFor()
     assert.equal(await site.getAttribute('data-finish'), 'celadon-glaze')
+    assert.equal(await page.locator('.qsc-sample').getAttribute('data-font'), 'jinkai-02')
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     console.log(width, 'scenes, keyboard, seasonal links, samples and persistence ok')
     await page.goto(base + '/foundations/')
@@ -202,6 +253,43 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     }
     console.log(width, 'material swatches and banner contrast ok')
+    await page.close()
+  }
+  for (const [width, height] of [[320,568], [390,844], [820,768], [1440,900]]) {
+    const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'})
+    page.setDefaultTimeout(6000)
+    await page.goto(base + '/ai-elements/qingshan/')
+    await checkLanding(page)
+    // Exercise both supported host names and an unrelated nested theme with the actual built CSS.
+    const layouts = await page.evaluate(() => {
+      const scene = document.createElement('section')
+      const sample = document.querySelector('.qsc-sample')
+      sample.append(scene)
+      const probe = document.createElement('div')
+      probe.dataset.lakeLayout = 'landing'
+      probe.innerHTML = '<div data-lake-stage></div><div data-lake-scene></div>'
+      scene.append(probe)
+      const read = () => {
+        const stage = getComputedStyle(probe.firstElementChild)
+        const picture = getComputedStyle(probe.lastElementChild)
+        return [stage.display, stage.gridTemplateColumns.split(' ').length, picture.position, picture.opacity]
+      }
+      scene.dataset.theme = 'other'
+      const isolated = read()
+      delete scene.dataset.theme
+      scene.dataset.scene = 'sparse-grove'
+      scene.dataset.mode = 'dark'
+      const legacy = read()
+      delete scene.dataset.scene
+      scene.dataset.joyallyTheme = 'qingshan-lake'
+      const canonical = read()
+      scene.remove()
+      return { isolated, legacy, canonical }
+    })
+    assert.deepEqual(layouts.isolated, ['block', 1, 'static', '1'])
+    assert.deepEqual(layouts.legacy, ['grid', width <= 800 ? 1 : 2, 'absolute', '0.52'])
+    assert.deepEqual(layouts.canonical, layouts.legacy)
+    console.log(width, 'landing evidence, keyboard and next action ok')
     await page.close()
   }
 } finally {

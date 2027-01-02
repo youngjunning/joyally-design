@@ -25,7 +25,7 @@ metadata:
 | 应用类型 | 先决定什么 | 交付时实际检查 |
 | --- | --- | --- |
 | 移动 App · `app` | 按运行环境选 [H5](references/h5-ui.md)、[iOS](references/ios.md)、[Android](references/android.md) 或 [React Native](references/react-native.md) | 单手操作、安全区、返回、软键盘与中断恢复 |
-| 落地页 · `landing` | [品牌与产品页面](references/web-landing-page.md)先明确访客判断、证明材料和主行动。[场景叙事型 Hero](references/scenic-narrative-hero.md) 由 joyally-illust 维护和主导，含静态版。整页由 Design 集成并验收 | 手机与桌面从首屏读到依据，完成领取、试用或其他主行动 |
+| 落地页 · `landing` | [品牌与产品页面](references/web-landing-page.md)先明确访客判断、证明材料和主行动。改版先[复走旧版任务](references/web-landing-page.md#换主题时保留好用的布局)，再选构图。[场景叙事型 Hero](references/scenic-narrative-hero.md) 由 joyally-illust 维护和主导，含静态版。整页由 Design 集成并验收 | 手机与桌面首屏能看懂用途、看到依据并开始操作。切换示例后验证结果和去向 |
 | 桌面应用 · `desktop` | [桌面工作区](references/direction-workspace.md)区分导航、工作对象和检查器；[macOS](references/macos.md)优先原生约定 | 调整窗口、切换对象、用快捷键操作、重新打开保存内容 |
 | Chrome 扩展 · `extension` | [扩展专项](references/chrome-extension-ui.md)按任务时长与页面关系选 popup、侧栏、设置页、独立窗口或浮层 | 真实扩展安装后查入口、权限、CSP、失焦与状态恢复 |
 | 企业中后台 · `enterprise` | 新建 Joyally 自有 Web 中后台及其交互 Demo 默认使用 Next.js App Router。存量沿用现有框架。[工作台](references/admin-workspace.md)围绕一条业务记录安排搜索、批量操作与回查 | 查权限、空态、部分失败、恢复、通知与键盘焦点 |
