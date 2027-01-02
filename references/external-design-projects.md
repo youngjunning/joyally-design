@@ -40,7 +40,7 @@
 
 前五项于 2026-11-21 回读，chris-skills 于 2026-12-14 回读。以下提交只作为本页方法来源，不表示安装或整体采用：
 
-- **Oil UI Pro 0.39.0**（2027-01-02 回读本地设计源包）：README、SKILL 和参考文件中的方向收敛、真实画面复核、主操作反馈、回改停止点与多页一致性，分别对应现有的[设计流程](design-workflow.md)、[显式探索](task-explore.md)、[轻路径](light-path.md)、[回改](iterate.md)、[视觉评审](visual-review.md)和[从一页铺成一套](rollout.md)。本轮只做方法研究，不合并其对比页面、文档原文、脚本、组件或素材；现有规则已覆盖可验证的行为，没有新增同义规则。
+- **Oil UI Pro 0.39.0**（2027-01-02 回读本地设计源包）：README、SKILL 和参考文件中的方向收敛、真实画面复核、主操作反馈、回改停止点与多页一致性，分别对应现有的[设计流程](design-workflow.md)、[显式探索](task-explore.md)、[轻路径](light-path.md)、[回改](iterate.md)、[视觉评审](visual-review.md)和[从一页铺成一套](rollout.md)。本轮只做方法研究，不合并其对比页面、文档原文、脚本、组件或素材；借鉴的布局判断已改写并落到[说服型页面首屏骨架](direction-persuasion.md)、[设计方向](design-direction.md)和[从一页铺成一套](rollout.md)，其余规则沿用现有实现。
 
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/f6b76575f949707b4e3c37cd86cb44b0b98643e8)，Leon Lin，MIT。
 - [Impeccable](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c)，Paul Bakaus 与贡献者，Apache-2.0；Joyally Design 既有改编来源与许可证仍见 `legal/quality-guidance/`。
