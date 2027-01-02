@@ -101,9 +101,9 @@
 .review-picker {display:grid;gap:10px;grid-template-columns:2.2em minmax(0,1fr);align-items:center}
 .review-picker [data-slot=select-trigger] svg {opacity:1;color:var(--sub)}
 body .review-options {
-  width:var(--radix-select-trigger-width);
+  width:var(--anchor-width);
   max-width:calc(100vw - 24px);
-  max-height:min(300px,var(--radix-select-content-available-height));
+  max-height:min(300px,var(--available-height));
   background:var(--popover);
   color:var(--popover-foreground);
   z-index:100;

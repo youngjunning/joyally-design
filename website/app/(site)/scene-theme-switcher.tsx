@@ -55,7 +55,7 @@ export default function SceneThemeSwitcher() {
       <span className="jyd-scene-trigger-copy"><small>视觉主题</small><strong>{currentTheme.label}</strong></span>
       <ChevronDown className="jyd-scene-trigger-chevron" size={15} aria-hidden="true" />
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" sideOffset={10} collisionPadding={12} className="jyd-theme-menu"
+    <DropdownMenuContent align="end" sideOffset={10} className="jyd-theme-menu"
       data-joyally-theme={theme === 'sparse-grove' ? 'qingshan-lake' : undefined}
       data-mode={mode} data-finish={theme === 'sparse-grove' ? finish : undefined}>
       {theme === 'sparse-grove' && <>

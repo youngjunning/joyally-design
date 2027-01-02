@@ -1,6 +1,6 @@
 "use client"
 
-// Adapted from shadcn/ui radix-nova registry (MIT): https://ui.shadcn.com/docs/components
+// Adapted from shadcn/ui base-nova registry (MIT): https://ui.shadcn.com/docs/components
 
 import * as React from "react"
 import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"

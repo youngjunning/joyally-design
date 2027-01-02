@@ -48,14 +48,14 @@ test('the installed entry exposes the shared layer catalog from a different work
 
 test('Web foundation precedes the studio and selection guides distinguish references from dependencies', () => {
   const page = read('website/app/(site)/ui-layers/page.tsx')
-  assert.match(page, /Web 技术基座[\s\S]*Next\.js[\s\S]*React[\s\S]*Radix[\s\S]*<LayerStudio/)
+  assert.match(page, /Web 技术基座[\s\S]*Next\.js[\s\S]*React[\s\S]*Base UI[\s\S]*<LayerStudio/)
   const names = new Set()
   for (const file of ['website/package.json', 'website/package-lock.json']) {
-    assert.doesNotMatch(read(file), /@base-ui\//)
+    assert.match(read(file), /@base-ui\//)
   }
   for (const { id, options, rule } of catalog.layers.slice(0, 4)) {
     const text = layers('--layer', id)
-    if (id === 'base') assert.match(rule, /统一使用 Radix/)
+    if (id === 'base') assert.match(rule, /统一使用 Base UI/)
     for (const { name, use, url } of options) {
       assert.ok(use.trim() && text.includes(name) && text.includes(use) && text.includes(url))
       assert.equal(new URL(url).protocol, 'https:')

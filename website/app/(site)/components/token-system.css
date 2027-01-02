@@ -1,4 +1,4 @@
-/* Color contract used by the gallery and by Radix portals mounted on body.
+/* Color contract used by the gallery and by Base UI portals mounted on body.
    Qingshan Lake owns explicit light/dark seeds. Other scenes can keep their
    existing theme values while consuming the same map, alias and component roles. */
 .jyd-site .jyd-gallery,
@@ -56,7 +56,7 @@ body:has(.jyd-gallery[data-mode=dark]) {
   --jyd-seed-info: #a4d2de;
 }
 
-/* The nested preview and its Radix portals share the public Lake roles. */
+/* The nested preview and its Base UI portals share the public Lake roles. */
 body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]),
 .jyd-site .jyd-gallery[data-scene=sparse-grove] {
   --jyd-seed-brand: var(--lake-focus);
@@ -77,7 +77,7 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
   --jyd-button-fg: var(--lake-on-action);
 }
 /* Scope portaled controls to the preview while excluding other scenes. */
-:is(.jyd-site .jyd-gallery[data-scene=sparse-grove], body[data-joyally-theme=qingshan-lake] > :is([role=dialog],[role=alertdialog],[data-radix-popper-content-wrapper])) {
+:is(.jyd-site .jyd-gallery[data-scene=sparse-grove], body[data-joyally-theme=qingshan-lake] > :is([role=dialog],[role=alertdialog],[data-slot$=-content])) {
   & :is([data-slot=button]:is([data-variant=default],[data-variant=secondary],[data-variant=outline]),[data-slot=alert-dialog-action],[data-slot=alert-dialog-cancel]) {
     border-radius: var(--lake-control);
     transition: background-color .14s, box-shadow .14s;
@@ -115,12 +115,12 @@ body[data-joyally-theme=qingshan-lake]:has(.jyd-gallery[data-scene=sparse-grove]
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  & :is([data-slot=input],[data-slot=textarea],[data-slot=native-select],[data-slot=input-group],[data-slot=input-otp-slot],[data-slot=select-trigger]):not([data-slot=input-group] *) {
+  & :is([data-slot=input],[data-slot=textarea],[data-slot=input-group],[data-slot=input-otp-slot],[data-slot=select-trigger]):not([data-slot=input-group] *) {
     background: var(--lake-field);
     background-origin: border-box;
     border-radius: min(12px, var(--lake-control));
   }
-  & :is([data-slot=input],[data-slot=textarea],[data-slot=native-select],[data-slot=input-group],[data-slot=select-trigger]):not(:focus-within,[aria-invalid=true],[data-slot=input-group] *) {
+  & :is([data-slot=input],[data-slot=textarea],[data-slot=input-group],[data-slot=select-trigger]):not(:focus-within,[aria-invalid=true],[data-slot=input-group] *) {
     box-shadow: var(--lake-field-shadow);
   }
   & :is([data-slot=tabs-trigger][data-state=active],[data-slot=toggle][data-state=on],[data-slot=toggle-group-item][data-state=on],[data-slot=select-item][data-state=checked]) {

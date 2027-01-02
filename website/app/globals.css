@@ -4,9 +4,9 @@
 @source "../components";
 body { margin: 0; }
 body .jyd-choices {
-  min-width: var(--radix-select-trigger-width);
-  max-width: min(28rem, var(--radix-select-content-available-width));
-  max-height: min(20rem, var(--radix-select-content-available-height));
+  min-width: var(--anchor-width);
+  max-width: min(28rem, var(--available-width));
+  max-height: min(20rem, var(--available-height));
   background: var(--popover, #faf8ee);
   color: var(--popover-foreground, #163e3d);
   border: 1px solid var(--border, #bcc4bf);

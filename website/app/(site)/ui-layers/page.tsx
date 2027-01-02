@@ -30,7 +30,7 @@ export default function LayersPage() {
           <div><dt>React</dt><dd>组合组件，管理交互状态</dd></div>
           <div><dt>TypeScript</dt><dd>检查组件属性和数据类型</dd></div>
           <div><dt>Tailwind CSS</dt><dd>用工具类控制布局和样式</dd></div>
-          <div><dt>Radix</dt><dd>本页用它管理键盘操作和焦点</dd></div>
+          <div><dt>Base UI</dt><dd>本页用它管理键盘操作和焦点</dd></div>
         </dl>
       </section>
       <LayerStudio palette={{

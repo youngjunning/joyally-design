@@ -18,9 +18,9 @@ type DatePickerProps = {
 export function DatePicker({ value, onChange, placeholder = "选择日期", disabled }: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
   return <Popover open={open} onOpenChange={setOpen}>
-    <PopoverTrigger asChild><Button type="button" variant="outline" disabled={disabled} className="min-w-40 justify-start font-normal">
+    <PopoverTrigger render={<Button type="button" variant="outline" disabled={disabled} className="min-w-40 justify-start font-normal">
       <CalendarDays className="size-4" aria-hidden="true" />{value ? format(value, "yyyy年M月d日", { locale: zhCN }) : placeholder}
-    </Button></PopoverTrigger>
+    </Button>} />
     <PopoverContent align="start" className="w-auto p-0"><Calendar mode="single" selected={value} onSelect={date => { onChange?.(date); setOpen(false) }} locale={zhCN} /></PopoverContent>
   </Popover>
 }

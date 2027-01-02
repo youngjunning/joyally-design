@@ -78,7 +78,7 @@ export function Atoll(){
       <h2>{confirmed?'行程已生成':'计划入住'}</h2>
       {confirmed?<p>{date} 入住　·　{nights} 晚</p>:<>
         <label>入住日期<input type="date" min={today} required value={date} onChange={e=>setDate(e.target.value)}/></label>
-        <label>住几晚<Choice label="住几晚" container={dialog} value={String(nights)} onChange={value=>setNights(Number(value))}
+        <label>住几晚<Choice label="住几晚" value={String(nights)} onChange={value=>setNights(Number(value))}
           items={Array.from({length:14},(_,k)=>({id:String(k+1),label:(k+1)+' 晚'}))}/></label>
       </>}
       <p>预计合计 <b>¥{cost}</b></p>

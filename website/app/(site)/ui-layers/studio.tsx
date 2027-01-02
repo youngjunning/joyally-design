@@ -131,7 +131,7 @@ const demos = {
   patterns: Confirmation, feedback: Feedback, visual: LakeScene, acceptance: Review, platform: Platform,
 } satisfies Record<keyof typeof catalog.examples[number]['decisions'], React.ElementType>
 
-// Radix handles a single column. Follow the visible rows when the tabs wrap.
+// Base UI handles a single column. Follow the visible rows when the tabs wrap.
 function moveBetweenLayers(event: KeyboardEvent<HTMLDivElement>) {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !event.key.startsWith('Arrow')) return
   const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=tab]'))

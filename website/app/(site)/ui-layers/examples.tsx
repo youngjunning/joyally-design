@@ -57,7 +57,7 @@ function Landing() {
   const trail = trails.find(t => t.name === route)!
   return <>
     <TrailProfile trail={trail}/>
-    <RadioGroup aria-label="徒步路线" value={route} onValueChange={select}>
+    <RadioGroup aria-label="徒步路线" value={route} onValueChange={value => value != null && select(value)}>
       {trails.map(t => <label key={t.name}>
         <RadioGroupItem value={t.name} aria-label={t.name} onFocus={() => select(t.name)}/>{t.name}
       </label>)}

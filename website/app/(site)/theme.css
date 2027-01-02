@@ -1,5 +1,5 @@
 /* shadcn/ui semantic roles mapped to Joyally Design. Variables are scoped to
-   this subsite; body receives them for Radix portals mounted outside the page. */
+   this subsite; body receives them for Base UI portals mounted outside the page. */
 .jyd-site,body:has(.jyd-site){
   --background:#f5f8f5;--foreground:#25443e;--card:#fffefa;--card-foreground:#25443e;
   --popover:#fffefa;--popover-foreground:#25443e;--primary:#3c8076;--primary-foreground:#fffefa;

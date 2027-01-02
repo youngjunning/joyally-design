@@ -1,4 +1,4 @@
-// Adapted from shadcn/ui radix-nova registry (MIT): https://ui.shadcn.com/docs/components
+// Adapted from shadcn/ui base-nova registry (MIT): https://ui.shadcn.com/docs/components
 import * as React from "react"
 import { cn } from "cn"
 
@@ -134,7 +134,7 @@ function TraceCollapsibleContent({
   return (
     <CollapsibleContent
       data-slot="trace-collapsible-content"
-      className="min-w-0 overflow-hidden duration-200 [--radix-accordion-content-height:var(--radix-collapsible-content-height)] data-open:animate-accordion-down data-closed:animate-accordion-up"
+      className="min-w-0 overflow-hidden duration-200 [--accordion-content-height:var(--collapsible-panel-height)] data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >
       <div

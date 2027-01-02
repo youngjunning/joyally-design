@@ -6,12 +6,12 @@
       "basis": "shadcn/ui",
       "options": [
         { "name": "shadcn/ui", "use": "复用按钮、表格与表单源码", "url": "https://ui.shadcn.com/docs/components" },
-        { "name": "Radix", "use": "本页选用的基础库，管理标签和单选组的键盘焦点", "url": "https://www.radix-ui.com/primitives/docs/overview/introduction" },
+        { "name": "Base UI", "use": "本页选用的基础库，管理标签和单选组的键盘焦点", "url": "https://base-ui.com/react/overview/quick-start" },
         { "name": "Monaco Editor", "use": "专业控件，按需提供代码编辑和补全", "url": "https://github.com/microsoft/monaco-editor" }
       ],
       "href": "https://ui.shadcn.com/docs/components",
       "link": "shadcn/ui 官方文档",
-      "rule": "先复用项目控件。新建 Joyally React Web 默认用 shadcn/ui，底层统一使用 Radix。已有项目沿用原选型。",
+      "rule": "先复用项目控件。新建 Joyally React Web 默认用 shadcn/ui，底层统一使用 Base UI。已有项目沿用原选型。",
       "output": "控件清单、组合方式、键盘行为与必要变体。",
       "check": "键盘和触屏都能操作，焦点可见，读屏可以识别名称与状态。",
       "question": "可复用的控件和缺少的状态有哪些？",

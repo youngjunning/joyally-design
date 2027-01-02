@@ -144,7 +144,7 @@ export default function ShapePhysics() {
     <div className="jyd-shape-physics-controls">
       <Button variant="outline" disabled={reduced} onClick={() => { pausedRef.current = !paused; setPaused(!paused); startRef.current?.(); }}>{paused ? <Play /> : <Pause />}{paused ? '继续' : '暂停'}</Button>
       <Button variant="outline" onClick={() => setGeneration(value => value + 1)}><RotateCcw />重新摆放</Button>
-      <div className="jyd-shape-physics-count"><label id="shape-count-label">小物数量 <output>{count[0]}</output></label><Slider aria-labelledby="shape-count-label" min={6} max={30} step={6} value={count} onValueChange={setCount} /></div>
+      <div className="jyd-shape-physics-count"><label id="shape-count-label">小物数量 <output>{count[0]}</output></label><Slider aria-labelledby="shape-count-label" min={6} max={30} step={6} value={count} onValueChange={value => setCount(Array.isArray(value) ? [...value] : [value])} /></div>
     </div>
     <canvas ref={canvasRef} className="jyd-shape-physics-canvas" role="img" aria-label="Joyally 小物物理画布；鼠标或触控可拖拽，数量与重新摆放支持键盘操作。"
       onPointerDown={event => {

@@ -8,7 +8,7 @@
 
 ## 01 基础组件层 · base
 
-Joyally 自有 React Web 只采用 Radix 作为 shadcn/ui 的基础库。运行 `node scripts/design-engine.mjs layers --layer base` 查看控件用途与出处。改用 `ai`、`motion` 或 `sources` 可查看各层候选。Ant Design 归入设计来源，用于比较中后台布局与密度。候选清单不代表项目已安装这些依赖。
+Joyally 自有 React Web 只采用 Base UI 作为 shadcn/ui 的基础库。运行 `node scripts/design-engine.mjs layers --layer base` 查看控件用途与出处。改用 `ai`、`motion` 或 `sources` 可查看各层候选。Ant Design 归入设计来源，用于比较中后台布局与密度。候选清单不代表项目已安装这些依赖。
 
 - **依据**　现有控件、平台操作习惯、可访问性和已有变体。新建 Joyally React Web 默认用 shadcn/ui 本地源码。按[组件工作流](component-workflow.md)复用项目组件，指定手绘主题时遵循[手绘约定](hand-drawn.md)。
 - **产出**　明确按钮、表格或浮层的语义、组合和状态。例如收藏路线用一个可切换的按钮，保留可访问名称，通过按下状态和图标表达是否已收藏。

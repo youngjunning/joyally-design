@@ -1,22 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { Direction } from "radix-ui"
 
-function DirectionProvider({
-  dir,
-  direction,
-  children,
-}: React.ComponentProps<typeof Direction.DirectionProvider> & {
-  direction?: React.ComponentProps<typeof Direction.DirectionProvider>["dir"]
-}) {
-  return (
-    <Direction.DirectionProvider dir={direction ?? dir}>
-      {children}
-    </Direction.DirectionProvider>
-  )
+const DirectionContext = React.createContext<"ltr" | "rtl">("ltr")
+
+function DirectionProvider({ dir, direction, children }: { dir?: "ltr" | "rtl"; direction?: "ltr" | "rtl"; children: React.ReactNode }) {
+  return <DirectionContext.Provider value={direction ?? dir ?? "ltr"}>{children}</DirectionContext.Provider>
 }
 
-const useDirection = Direction.useDirection
+const useDirection = () => React.useContext(DirectionContext)
 
 export { DirectionProvider, useDirection }

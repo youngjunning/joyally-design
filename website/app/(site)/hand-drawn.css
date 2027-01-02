@@ -412,7 +412,7 @@ body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option-check { color: 
 }
 
 .jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is(
-  [data-slot=button], [data-slot=input], [data-slot=textarea], [data-slot=native-select],
+  [data-slot=button], [data-slot=input], [data-slot=textarea],
   [data-slot=select-trigger], [data-slot=input-group], [data-slot=command], [data-slot=menubar],
   [data-slot=card], [data-slot=alert], [data-slot=empty], [data-slot=item], [data-slot=table-container],
   [data-slot=tabs-list], [data-slot=toggle], [data-slot=toggle-group], [data-slot=badge],
@@ -423,7 +423,7 @@ body:has(.jyd-site[data-scene=paper-notebook]) .jyd-theme-option-check { color: 
   box-shadow: var(--ll-shadow-hair);
   font-family: var(--font-hand), system-ui, sans-serif;
 }
-.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is([data-slot=input],[data-slot=textarea],[data-slot=native-select],[data-slot=select-trigger],[data-slot=input-group],[data-slot=command],[data-slot=menubar]) {
+.jyd-site[data-scene=paper-notebook] .jyd-gallery[data-scene=paper-notebook] :is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger],[data-slot=input-group],[data-slot=command],[data-slot=menubar]) {
   border-width: 1.7px;
   background: var(--ll-slip);
   color: var(--ll-ink);

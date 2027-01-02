@@ -35,9 +35,9 @@ function Picker({ label, value, items, onChange }: PickerProps) {
   const id = useId()
   return <div className="review-picker">
     <span id={id}>{label}</span>
-    <Select value={value} onValueChange={onChange}>
+    <Select value={value} onValueChange={value => value != null && onChange(value)}>
       <SelectTrigger aria-labelledby={id}><SelectValue/></SelectTrigger>
-      <SelectContent className="review-options" position="popper" align="start" collisionPadding={12}>
+      <SelectContent className="review-options" side="bottom" align="start">
         {items.map(item => <SelectItem key={item.id} value={item.id}>{item.label}</SelectItem>)}
       </SelectContent>
     </Select>

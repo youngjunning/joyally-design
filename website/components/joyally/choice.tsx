@@ -7,13 +7,12 @@ type Props = {
   value: string
   items: readonly { id: string, label: string }[]
   onChange: (value: string) => void
-  container?: HTMLElement | null
 }
 
-export function Choice({ label, value, items, onChange, container }: Props) {
-  return <Select value={value} onValueChange={onChange}>
+export function Choice({ label, value, items, onChange }: Props) {
+  return <Select value={value} onValueChange={value => onChange(value ?? '')}>
     <SelectTrigger aria-label={label}><SelectValue /></SelectTrigger>
-    <SelectContent container={container} className="jyd-choices" position="popper" align="start" collisionPadding={12}>
+    <SelectContent className="jyd-choices" side="bottom" align="start">
       {items.map(item => <SelectItem key={item.id} value={item.id}>{item.label}</SelectItem>)}
     </SelectContent>
   </Select>
