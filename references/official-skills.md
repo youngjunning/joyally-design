@@ -19,6 +19,18 @@
 安装时已经带齐原版文件。维护者在 Joyally Design 仓库根目录使用 Python 3 和 Git 执行以下命令。
 
 ```sh
+python3 scripts/sync-sources.py --verify
+python3 scripts/sync-sources.py --check
+python3 scripts/sync-sources.py --check --archive <design-source.zip>
+python3 scripts/sync-sources.py --update-all --archive <design-source.zip>
+python3 scripts/sync-sources.py --update-all --skills-only  # 工作流使用，设计源包需另给压缩包
+```
+
+统一入口会检查三个官方 Skill 和已导入的设计源包。源包没有固定的公开下载入口，因此不会猜测 URL。拿到经审查的压缩包后传给 `--archive`，脚本仍使用 `sync-upstream.py` 的路径映射、哈希和冲突保护。没有 `--archive` 时，`--check` 会明确跳过源包，`--update-all` 会失败。
+
+需要单独处理官方 Skill 时仍可使用原命令：
+
+```sh
 python3 scripts/sync-skills.py --verify          # 离线核对锁文件
 python3 scripts/sync-skills.py --check           # 在线只读，0 无更新，2 有更新，1 失败
 python3 scripts/sync-skills.py --update motion   # 也可选择 shadcn 或 magic-ui

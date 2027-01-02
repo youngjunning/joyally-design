@@ -120,7 +120,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory website/out
 
 ## 内置官方 Skill
 
-一次安装包含 shadcn/ui、Magic UI、Motion 官方入口和 Motion 动画指南。按任务读取原文，无需分别安装。项目运行依赖与在线 MCP 服务另行配置。维护者每周自动检查更新，通过评审后合入。详见[任务对照与同步命令](references/official-skills.md)。
+一次安装包含 shadcn/ui、Magic UI、Motion 官方入口和 Motion 动画指南。按任务读取原文，无需分别安装。项目运行依赖与在线 MCP 服务另行配置。维护者可用统一入口核对官方 Skill 和设计源包，每周自动检查 Skill 更新，通过评审后合入。详见[任务对照与同步命令](references/official-skills.md)。
 
 ## 许可
 
