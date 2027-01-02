@@ -37,7 +37,7 @@
 | 来源 | 适合参考或选用的内容 |
 | --- | --- |
 | [Magic UI](https://magicui.design/docs) | 概览指标、实时活动、预览、状态变化和关键操作反馈。有数据变化需要提示时，可评估数字过渡或活动列表。 |
-| [21st.dev Community](https://21st.dev/community/components) | React 与 Next.js 的可交互案例。可比较后台布局、工具栏、筛选、详情和表单组合，选取符合任务的局部模式。 |
+| [21st.dev Community](https://21st.dev/community/components) | React/Next.js 的社区组件素材库，按 shadcn registry 提供 TypeScript、Tailwind CSS 源码。可比较后台布局、工具栏、筛选、详情和表单组合，按需复制源码，或通过 CLI/MCP 让编码 Agent 取用局部模式。 |
 | [Lucian UX/UI](https://lucianlabs.dev/uxui-prompt/) | 可交互的布局与状态案例。已确定任务和区块后，可参考详情呈现、空状态、表单和反馈，按项目技术栈适配。 |
 
 同一页面可以组合多个来源，按区域选择合适的实现。基础交互沿用项目组件库，统一主题变量、密度、间距、键盘与焦点行为。采用外部源码前核对依赖和许可，最终在代表页检查组合效果、窄屏和减少动态效果设置。接入细节见[组件工作流](component-workflow.md)。

@@ -68,19 +68,19 @@
     {
       "id": "sources",
       "label": "设计来源层",
-      "basis": "Lucian · Magic UI",
+      "basis": "Lucian · Magic UI · 21st.dev",
       "options": [
         { "name": "Lucian", "use": "比较交互细节和反馈方式", "url": "https://github.com/Seokwoooo/lucian-uxui" },
         { "name": "Magic UI", "use": "参考活动列表和内容展示节奏", "url": "https://github.com/magicuidesign/magicui" },
         { "name": "Ant Design", "use": "参考中后台表格密度、表单布局和设计变量分层", "url": "https://ant.design/components/overview/" },
         { "name": "React Bits", "use": "参考文本动效和交互背景", "url": "https://www.reactbits.dev/" },
         { "name": "Aceternity UI", "use": "研究首屏构图和卡片层次", "url": "https://ui.aceternity.com/" },
-        { "name": "21st.dev", "use": "比较工具栏、筛选器和详情区的组合", "url": "https://21st.dev/community/components" },
+        { "name": "21st.dev", "use": "比较 React/Next.js 的工具栏、筛选器和详情区组合，按需复制源码或通过 CLI/MCP 取用", "url": "https://21st.dev/community/components" },
         { "name": "Mobbin", "use": "对照真实产品的跨页面操作流程", "url": "https://mobbin.com/" }
       ],
       "href": "/resources",
       "link": "设计资源",
-      "rule": "从 Lucian、Magic UI 或产品实例中提取有用的交互。借鉴思路时用本地控件重组，采用源码时核对许可与依赖。",
+      "rule": "从 Lucian、Magic UI、21st.dev 或产品实例中提取有用的交互。借鉴思路时用本地控件重组，采用外部源码时核对组件页面的许可、作者署名、依赖和主题适配。",
       "output": "借鉴点、改造理由，以及实际引入的源码与依赖。",
       "check": "能用具体任务解释改进，采用源码时能回查出处与许可。",
       "question": "参考里的哪一点值得保留？",

@@ -70,7 +70,7 @@ Style and mood are separate peer-level creative descriptors layered above these 
 | New Joyally React Web baseline | shadcn/ui CLI | Verify the complete inventory, token mapping and interaction states |
 | AI interaction patterns | shadcn/ui AI Elements | Compose local controls and bind them to real message, source and tool events |
 | Transitions and gestures | Built-in behavior, CSS, optional Motion | Choose the simplest implementation that preserves feedback through interruptions and reduced motion |
-| Visual and interaction references | Magic UI, Lucian UX/UI, React Bits and other examples | Borrow a useful detail or design an original solution. Check licensing, dependencies and behavior when adopting source code |
+| Visual and interaction references | Magic UI, Lucian UX/UI, 21st.dev, React Bits and other examples | Borrow a useful detail or design an original solution. For 21st.dev, treat the shadcn registry source and MCP/CLI access as optional implementation paths. Check each component's license, author credit, dependencies and behavior when adopting source code |
 | Brand and cultural expression | Joyally Design | For the Qingshan Lake preset, apply lake-landscape and contemporary Chinese cues through Alias tokens and bounded artwork; other themes use their own references |
 
 These references are complementary. Do not merge their APIs into a new abstraction layer or install a library only to imitate its look.
